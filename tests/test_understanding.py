@@ -21,6 +21,7 @@ decisions = load("decisions", "decision-ledger/scripts/decisions.py")
 trace = load("trace", "trace-a-number/scripts/trace.py")
 teachback = load("teachback", "teach-back/scripts/teachback.py")
 methods = load("methods_facts", "code-to-methods/scripts/methods_facts.py")
+handoff = load("handoff", "lab-handoff/scripts/handoff.py")
 
 TOY_LEAN = {
     "Base.lean": "/-! Basic facts. -/\n\n/-- One is positive. -/\ntheorem one_pos' : 0 < 1 := by decide\n\n"
@@ -135,6 +136,23 @@ class MethodsTests(unittest.TestCase):
         self.assertIn("statistics.fmean", sheet["procedures"]["statistics"])
         self.assertEqual(sheet["randomness"], [])
         self.assertEqual(len(sheet["outputs"]), 3)
+
+
+class HandoffTests(unittest.TestCase):
+    def test_handoff_for_the_example(self):
+        report = handoff.build(EXAMPLE)
+        self.assertTrue(all(report["tools"].values()))
+        script = report["scripts"][0]
+        self.assertEqual(script["file"], "growth_analysis.py")
+        self.assertEqual(script["reads"], ["growth.csv"])
+        self.assertEqual(script["decisions_unrecorded"], 4)
+        asks = handoff.questions(report)
+        self.assertTrue(any("no lockfile" in q for q in asks))
+        self.assertIn("## Questions for the departing author", handoff.markdown(report))
+
+    def test_notebook_problems_are_reported(self):
+        report = handoff.build(ROOT / "examples/data-stats")
+        self.assertIn("use-before-def", report["notebooks"][0]["problems"])
 
 
 if __name__ == "__main__":

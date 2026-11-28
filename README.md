@@ -46,6 +46,7 @@ Most scientists who write code with an AI agent aren't software engineers, and a
 | understanding | [trace-a-number](packs/understanding/skills/trace-a-number/SKILL.md) | Where a number in a result came from |
 | understanding | [teach-back](packs/understanding/skills/teach-back/SKILL.md) | Checking a researcher can predict what their code does |
 | understanding | [code-to-methods](packs/understanding/skills/code-to-methods/SKILL.md) | Writing or checking a methods section against the code |
+| understanding | [lab-handoff](packs/understanding/skills/lab-handoff/SKILL.md) | Someone is leaving, or you are inheriting their code |
 
 ## Understanding what you built
 
@@ -56,6 +57,7 @@ Correctness checks will be absorbed into better models. The need to understand w
 - **Trace a number** (`trace-a-number`): the recipe behind any printed value, covering its files, fields, parameters and the lines in execution order.
 - **Teach-back** (`teach-back`): the researcher predicts what the code does on probing cases before seeing it. In the example, the first case revealed a real bug: one spike deletes three readings.
 - **Code to methods** (`code-to-methods`): a methods section written from, and checked against, what the code actually does.
+- **Lab handoff** (`lab-handoff`): before a student or postdoc leaves, a generated handoff for the whole codebase, and the questions only they can answer.
 
 See [examples/understanding](examples/understanding/).
 
@@ -127,7 +129,7 @@ To add a skill, see [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
 ### Done
 
-- [x] Thirty-one skills in eleven packs (core, compute-env, lean, numerics, data-stats, testing, bio, astro, climate, chem, understanding), including the router
+- [x] Thirty-two skills in eleven packs (core, compute-env, lean, numerics, data-stats, testing, bio, astro, climate, chem, understanding), including the router
 - [x] Understanding pack: Proof Atlas of the RH proof, decision ledger and multiverse, number tracing, teach-back, methods fact sheets
 - [x] Field packs for astronomy (`astro_scan.py`), climate (`climate_scan.py`) and chemistry; profiles for biology, astronomy, earth-science, chemistry, simulation, experimental and math
 - [x] Lean hooks: scan each edited `.lean` file; block "verified" claims without a fresh passing audit (`install.py --hooks`)

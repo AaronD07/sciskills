@@ -59,6 +59,7 @@ This table lists only the skills installed with this router. Use a skill only if
 | Someone asks where a number, figure or table value came from | `trace-a-number` |
 | Before a researcher relies on code they did not write: check they can predict what it does | `teach-back` |
 | Writing or checking a paper's methods section against the code | `code-to-methods` |
+| Someone is leaving a project, or you are inheriting a codebase from someone else | `lab-handoff` |
 <!-- routes:end -->
 
 If nothing fits, proceed with ordinary care and say that no SciSkills skill applied. Do not imply that a skill was followed when none was.

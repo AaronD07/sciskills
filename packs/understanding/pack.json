@@ -1,6 +1,6 @@
 {
   "name": "understanding",
-  "description": "Human understanding of what was built: proof atlases, decision ledgers and multiverse checks, number tracing, teach-back quizzes, and methods written from code.",
+  "description": "Human understanding of what was built: proof atlases, decision ledgers and multiverse checks, number tracing, teach-back quizzes, methods written from code, and lab handoffs.",
   "skills": [
     {
       "name": "proof-atlas",
@@ -21,6 +21,10 @@
     {
       "name": "code-to-methods",
       "route": "Writing or checking a paper's methods section against the code"
+    },
+    {
+      "name": "lab-handoff",
+      "route": "Someone is leaving a project, or you are inheriting a codebase from someone else"
     }
   ]
 }
