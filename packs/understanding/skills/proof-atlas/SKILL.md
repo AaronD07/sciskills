@@ -16,9 +16,10 @@ Use when a formal proof is correct, or claimed to be, but nobody understands it.
    - **a reading order** from foundations to the main theorem
 2. **Check the map against the authors' own outline.** Large formalizations usually have a guide, a blueprint or module docstrings. The RH proof's `Main.lean` describes "the spine of the proof" in prose, and the computed spine should agree with it. Where they disagree, find out why before presenting either.
 3. **Separate the new from the known.** Distinguish results the authors label as known or background (`Known result`, `src/Lib`, Mathlib) from the new argument. A reader's attention belongs on the new parts. Background results need a citation, not a re-derivation.
-4. **Write the human outline.** For each spine step, write one or two sentences in ordinary mathematical language: what it says, why it is needed, and what it hands to the next step. Quote the authors' docstrings, and mark your paraphrases as yours.
-5. **Publish an explorable atlas if useful.** `site/proof-atlas/index.html` in this repository is a template: copy it and point it at the new `atlas.json`. It shows the spine on the critical line, the regions, a searchable index of every declaration, and the trust status.
-6. **Pair it with the trust audit.** Understanding is not verification. Report the `lean-trust-audit` verdict alongside the map, and the statement lines a person must read.
+4. **Open up individual steps.** For any spine step, run `python3 scripts/lean_map.py PROJECT --explain NAME`. It prints the statement, then a proof outline that interleaves the intermediate claims (`have`, `obtain`, `calc`, `set`, case splits) with the authors' own inline comments, followed by the results the proof uses and the declarations that use it. For `star_inequality` in the RH proof, the outline shows a crude bound, then a two-sided estimate built from `integral_forms_long`, then "divide by `d`; `h_main` cancels".
+5. **Write the human outline.** For each spine step, write one or two sentences in ordinary mathematical language: what it says, why it is needed, and what it hands to the next step. Quote the authors' docstrings, and mark your paraphrases as yours.
+6. **Publish an explorable atlas if useful.** `site/proof-atlas/index.html` in this repository is a template: copy it and point it at the new `atlas.json`. It shows the spine on the critical line, the regions, a searchable index of every declaration, and the trust status.
+7. **Pair it with the trust audit.** Understanding is not verification. Report the `lean-trust-audit` verdict alongside the map, and the statement lines a person must read.
 
 ## Guardrails
 

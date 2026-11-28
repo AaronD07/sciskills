@@ -130,7 +130,7 @@ def parse(project):
         for index, (number, full, kind, doc, ns, opens) in enumerate(starts):
             end = starts[index + 1][0] - 1 if index + 1 < len(starts) else len(lines)
             body = "\n".join(lines[number - 1:end])
-            decls[full] = {"name": full, "kind": kind, "module": module, "line": number,
+            decls[full] = {"name": full, "kind": kind, "module": module, "line": number, "path": str(path),
                            "length": end - number + 1, "doc": " ".join(doc.split())[:400],
                            "body": body, "namespaces": ns, "opened": opens}
             modules[module]["decls"].append(full)
@@ -168,7 +168,8 @@ def resolve_edges(decls, modules):
         header_name = full.rsplit(".", 1)[-1]
         for token in set(IDENT.findall(d["body"])):
             token = token.rstrip(".")
-            if token == header_name or not token:
+            # Very short unqualified names are almost always local variables (h, n, hx, d0).
+            if token == header_name or not token or ("." not in token and len(token) <= 2):
                 continue
             candidates = []
             if token in decls:
@@ -351,6 +352,59 @@ def build_atlas(project, main=None, top=40):
     }
 
 
+STEP = re.compile(r"^\s*(?:·\s*)?(have|obtain|suffices|calc|set|let|show|induction|cases|rcases|by_contra|by_cases|"
+                  r"refine|constructor|use|filter_upwards|intro|rintro|apply|exact)\b(.*)$")
+
+
+def explain(project, name, width=110):
+    """A readable outline of one declaration's proof: claims, steps, the authors' comments, results used."""
+    decls, modules = parse(project)
+    if name not in decls:
+        matches = [d for d in decls if d.endswith("." + name) or d == name]
+        if len(matches) != 1:
+            raise ValueError(f"no unique declaration named {name!r}" + (f"; candidates: {matches[:5]}" if matches else ""))
+        name = matches[0]
+    edges = resolve_edges(decls, modules)
+    d = decls[name]
+    raw = Path(d["path"]).read_text(encoding="utf-8", errors="replace").splitlines()
+    block = raw[d["line"] - 1:d["line"] - 1 + d["length"]]
+    statement, rest = [], []
+    for i, line in enumerate(block):
+        statement.append(line.strip())
+        if ":=" in line:
+            rest = block[i + 1:]
+            head, _, tail = line.partition(":=")
+            statement[-1] = head.strip()
+            if tail.strip():
+                rest = [" " + tail] + rest
+            break
+    out = [f"## `{name}` ({d['kind']}, {modules[d['module']]['file']}:{d['line']})", ""]
+    if d["doc"]:
+        out += [f"> {d['doc']}", ""]
+    out += ["**Statement**", "", "```lean", " ".join(statement), "```", "", "**Proof outline**", ""]
+    base = None
+    for line in rest:
+        if not line.strip():
+            continue
+        indent = len(line) - len(line.lstrip())
+        base = indent if base is None else min(base, indent)
+        text = line.strip()
+        depth = "  " * min(2, max(0, (indent - base) // 2))
+        if text.startswith("--"):
+            out.append(f"{depth}- *note:* {text.lstrip('- ').strip()}")
+            continue
+        m = STEP.match(text)
+        if m and m.group(1) in {"have", "obtain", "suffices", "calc", "set", "let", "show", "induction", "cases",
+                                "rcases", "by_contra", "by_cases", "filter_upwards"}:
+            claim = (m.group(1) + m.group(2)).split(":=")[0].rstrip(" :=by").strip()
+            out.append(f"{depth}- {claim[:width]}{'…' if len(claim) > width else ''}")
+    used = [u for u in edges[name]]
+    out += ["", "**Results it uses**: " + (", ".join(f"`{u}`" for u in used[:25]) or "none found")]
+    users = [n for n, deps in edges.items() if name in deps]
+    out += ["", "**Used by**: " + (", ".join(f"`{u}`" for u in users[:15]) or "nothing in this project")]
+    return "\n".join(out)
+
+
 def markdown(atlas, limit=20):
     s = atlas["stats"]
     lines = [f"# Reading guide: {atlas['project']}", "",
@@ -378,7 +432,14 @@ def main():
     parser.add_argument("--json", type=Path, help="write the full atlas as JSON")
     parser.add_argument("--markdown", type=Path, help="write a reading guide")
     parser.add_argument("--top", type=int, default=40)
+    parser.add_argument("--explain", metavar="NAME", help="print a readable outline of one declaration's proof")
     args = parser.parse_args()
+    if args.explain:
+        try:
+            print(explain(args.project, args.explain))
+        except ValueError as exc:
+            parser.error(str(exc))
+        return 0
     try:
         atlas = build_atlas(args.project, args.main, args.top)
     except ValueError as exc:
