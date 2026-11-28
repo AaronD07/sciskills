@@ -23,6 +23,7 @@
     "packs": [
       "core",
       "numerics",
+      "testing",
       "compute-env"
     ]
   },

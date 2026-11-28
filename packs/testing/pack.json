@@ -1,0 +1,18 @@
+{
+  "name": "testing",
+  "description": "Tests for scientific code beyond known answers: properties that must always hold, golden-file regression, and characterizing legacy code before changing it.",
+  "skills": [
+    {
+      "name": "property-based-testing",
+      "route": "No exact expected values, but rules that must always hold (conservation, symmetry, bounds)"
+    },
+    {
+      "name": "golden-file-regression",
+      "route": "Refactoring, optimizing or upgrading code whose current results are trusted"
+    },
+    {
+      "name": "characterize-legacy-code",
+      "route": "Changing inherited or untested code, or porting it from MATLAB or Fortran"
+    }
+  ]
+}

@@ -32,6 +32,9 @@ Most scientists who write code with an AI agent aren't software engineers, and a
 | data-stats | [stats-sanity](packs/data-stats/skills/stats-sanity/SKILL.md) | Hypothesis tests, error bars, model evaluation |
 | data-stats | [notebook-hygiene](packs/data-stats/skills/notebook-hygiene/SKILL.md) | Sharing or rerunning a Jupyter notebook |
 | data-stats | [data-provenance](packs/data-stats/skills/data-provenance/SKILL.md) | Tracing which data and code produced a result |
+| testing | [property-based-testing](packs/testing/skills/property-based-testing/SKILL.md) | Rules that must always hold, but no exact expected values |
+| testing | [golden-file-regression](packs/testing/skills/golden-file-regression/SKILL.md) | Refactoring or upgrading code whose results are trusted |
+| testing | [characterize-legacy-code](packs/testing/skills/characterize-legacy-code/SKILL.md) | Changing inherited, untested or ported code |
 
 ## The Lean pack
 
@@ -100,19 +103,19 @@ To add a skill, see [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
 ### Done
 
-- [x] Seventeen skills in five packs (core, compute-env, lean, numerics, data-stats), including the router
+- [x] Twenty skills in six packs (core, compute-env, lean, numerics, data-stats, testing), including the router
 - [x] `lean_audit.py`: layered Lean proof audit with statement locking; practice project with eight planted fake proofs
 - [x] Pack manifests, profiles, and an installer that generates the router per install
 - [x] Skill linter, tests for the installer and benchmark harness, CI
 - [x] Numerics pack: units scanner, order-of-magnitude checker, floating-point scanner, convergence study; worked exercise
 - [x] Data-stats pack: statistics scanner, notebook checker, provenance recorder; worked exercise
+- [x] Testing pack: property catalog and Hypothesis template, `golden.py` record/check/diff with tolerances, legacy-code workflow
 - [x] `AGENTS.md` template for research projects
 - [x] Synthetic benchmark tasks and scorer (harness validated, no agent trials yet)
 
 ### Planned
 
 - [ ] **lean** follow-ups: a hook that blocks "proved" claims until the audit passes; run the audit on the compact RH proof on a Linux machine with 24 GB or more, with planted variants
-- [ ] **testing**: property-based tests, golden-file regression tests, characterizing legacy code before changing it
 - [ ] **compute-env** additions: dependency diagnosis, HPC and SLURM jobs
 - [ ] Field packs with catalogs of common bugs: bio, astro, chem, climate
 - [ ] More field profiles once the field packs exist (`math`, `simulation` and `experimental` exist)

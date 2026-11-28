@@ -45,6 +45,9 @@ This table lists only the skills installed with this router. Use a skill only if
 | About to trust or report a computed physical number; a result looks off | `order-of-magnitude` |
 | Comparing, summing or subtracting floats; overflow, NaN, or results that differ between machines | `floating-point-hygiene` |
 | A result depends on a step size, grid or sample count; claiming a simulation is converged | `convergence-testing` |
+| No exact expected values, but rules that must always hold (conservation, symmetry, bounds) | `property-based-testing` |
+| Refactoring, optimizing or upgrading code whose current results are trusted | `golden-file-regression` |
+| Changing inherited or untested code, or porting it from MATLAB or Fortran | `characterize-legacy-code` |
 <!-- routes:end -->
 
 If nothing fits, proceed with ordinary care and say that no SciSkills skill applied. Do not imply that a skill was followed when none was.
