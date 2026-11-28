@@ -46,6 +46,22 @@ class InstallTests(unittest.TestCase):
         install.uninstall(self.project)
         self.assertEqual([p.name for p in self.target.iterdir()], ["my-own-skill"])
 
+    def test_claude_md_pointer_is_added_once_and_removed_cleanly(self):
+        (self.project / "CLAUDE.md").write_text("# My lab notes\n\nUse tabs.\n")
+        install.install(ROOT, self.project, ["core"], claude_md=True)
+        install.install(ROOT, self.project, ["core"], claude_md=True)
+        text = (self.project / "CLAUDE.md").read_text()
+        self.assertEqual(text.count(install.POINTER_START), 1)
+        self.assertIn("sciskills-start-here", text)
+        install.uninstall(self.project)
+        self.assertEqual((self.project / "CLAUDE.md").read_text(), "# My lab notes\n\nUse tabs.\n")
+
+    def test_claude_md_created_and_deleted_when_absent(self):
+        install.install(ROOT, self.project, ["core"], claude_md=True)
+        self.assertTrue((self.project / "CLAUDE.md").is_file())
+        install.uninstall(self.project)
+        self.assertFalse((self.project / "CLAUDE.md").exists())
+
     def test_refuses_to_overwrite_foreign_skill(self):
         (self.target / "check-the-numbers").mkdir(parents=True)
         with self.assertRaises(ValueError):

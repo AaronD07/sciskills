@@ -61,7 +61,34 @@ def remove_installed(target, manifest):
     (target / MANIFEST).unlink(missing_ok=True)
 
 
+CLAUDE_MD = Path("CLAUDE.md")
+POINTER_START = "<!-- sciskills:start (added by SciSkills install --claude-md; uninstall removes it) -->"
+POINTER_END = "<!-- sciskills:end -->"
+POINTER_TEXT = ("This project uses SciSkills. Before reviewing, checking, fixing or extending scientific code here, "
+                "load the `sciskills-start-here` skill and follow the skills it routes to.")
 HOOKS_DIR = Path(".claude") / "sciskills-hooks"
+
+
+def remove_pointer(project):
+    path = project / CLAUDE_MD
+    if not path.is_file():
+        return
+    text = path.read_text(encoding="utf-8")
+    start, end = text.find(POINTER_START), text.find(POINTER_END)
+    if start < 0 or end < start:
+        return
+    text = (text[:start].rstrip("\n") + "\n" + text[end + len(POINTER_END):].lstrip("\n")).strip("\n")
+    if text:
+        path.write_text(text + "\n", encoding="utf-8")
+    else:
+        path.unlink()
+
+
+def add_pointer(project):
+    remove_pointer(project)
+    path = project / CLAUDE_MD
+    existing = path.read_text(encoding="utf-8").rstrip("\n") + "\n\n" if path.is_file() else ""
+    path.write_text(f"{existing}{POINTER_START}\n{POINTER_TEXT}\n{POINTER_END}\n", encoding="utf-8")
 SETTINGS = Path(".claude") / "settings.json"
 
 
@@ -128,7 +155,8 @@ def add_hooks(project, entries):
     (project / SETTINGS).write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
 
 
-def install(root, project, selected, skills_dir=DEFAULT_SKILLS_DIR, link=False, dry_run=False, hooks=False):
+def install(root, project, selected, skills_dir=DEFAULT_SKILLS_DIR, link=False, dry_run=False, hooks=False,
+            claude_md=False):
     root, project = Path(root).resolve(), Path(project).expanduser().resolve()
     if not project.is_dir():
         raise ValueError(f"{project} is not a directory")
@@ -152,6 +180,8 @@ def install(root, project, selected, skills_dir=DEFAULT_SKILLS_DIR, link=False, 
         return target, items
     if previous:
         remove_installed(target, previous)
+        if previous.get("claude_md"):
+            remove_pointer(project)
         if previous.get("hooks"):
             remove_hooks(project, set(previous["hooks"]))
     target.mkdir(parents=True, exist_ok=True)
@@ -167,8 +197,10 @@ def install(root, project, selected, skills_dir=DEFAULT_SKILLS_DIR, link=False, 
             shutil.copytree(source, dest, ignore=shutil.ignore_patterns("__pycache__"))
     if entries:
         add_hooks(project, entries)
+    if claude_md:
+        add_pointer(project)
     manifest = {"source": str(root), "packs": selected, "skills": [s for s, _ in items], "mode": "link" if link else "copy",
-                "hooks": [command for *_, command in entries]}
+                "hooks": [command for *_, command in entries], "claude_md": bool(claude_md)}
     (target / MANIFEST).write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return target, items
 
@@ -181,6 +213,8 @@ def uninstall(project, skills_dir=DEFAULT_SKILLS_DIR):
     remove_installed(target, manifest)
     if manifest.get("hooks"):
         remove_hooks(Path(project).expanduser().resolve(), set(manifest["hooks"]))
+    if manifest.get("claude_md"):
+        remove_pointer(Path(project).expanduser().resolve())
     return target, manifest["skills"]
 
 
@@ -208,6 +242,8 @@ def main():
     p.add_argument("--skills-dir", default=DEFAULT_SKILLS_DIR, help=f"relative to the project (default {DEFAULT_SKILLS_DIR})")
     p.add_argument("--link", action="store_true", help="symlink skills so repo edits show up immediately")
     p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--claude-md", action="store_true",
+                   help="add a short marked block to the project's CLAUDE.md pointing the agent at the router")
     p.add_argument("--hooks", action="store_true",
                    help="also install the packs' Claude Code hooks into .claude/settings.json")
     u = sub.add_parser("uninstall", help="remove what a previous install added")
@@ -230,7 +266,8 @@ def main():
             packs, profiles = P.load_packs(root), P.load_profiles(root)
             names = [n.strip() for n in args.packs.split(",") if n.strip()] if args.packs else None
             selected = P.resolve(packs, profiles, profile=args.profile, names=names, everything=args.all)
-            target, items = install(root, args.into, selected, args.skills_dir, args.link, args.dry_run, args.hooks)
+            target, items = install(root, args.into, selected, args.skills_dir, args.link, args.dry_run, args.hooks,
+                                    args.claude_md)
             verb = "Would install" if args.dry_run else "Installed"
             print(f"{verb} {len(items)} skills from {', '.join(selected)} into {target}:")
             for skill, _ in items:

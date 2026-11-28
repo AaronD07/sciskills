@@ -1,0 +1,4 @@
+gene	chrom	tss	strand
+geneA	chr1	450	+
+geneB	chr1	900	-
+geneC	chr2	260	+

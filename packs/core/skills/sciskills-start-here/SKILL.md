@@ -1,6 +1,6 @@
 ---
 name: sciskills-start-here
-description: Entry point for SciSkills. Use when a researcher starts a coding task in a scientific project, asks how to make sure code or results are right, or it is unclear which SciSkills skill applies; it triages the task, asks the few questions that matter, and picks the skills to follow.
+description: Entry point for SciSkills. Use when reviewing, auditing, checking, fixing, porting or extending code in a scientific or research project (including vendored scientific libraries), when asked whether code, data or results are correct or trustworthy, or when it is unclear which SciSkills skill applies; it triages the task, asks the few questions that matter, and picks the skills to follow.
 ---
 
 # SciSkills: start here
