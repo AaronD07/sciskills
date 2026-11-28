@@ -4,7 +4,7 @@ Target **pending**. Complete three-arm comparisons **19/24**.
 
 | | First draft | Ordinary review | Repair skill |
 | --- | ---: | ---: | ---: |
-| Scored assignments | 20 | 19 | 19 |
+| Scored assignments | 20 | 20 | 19 |
 | Full passes among complete comparisons | 4 | 4 | 5 |
 
 The net change in full passes over ordinary review was +1. The skill repaired 1 distinct task on which both the draft and ordinary review failed.
@@ -38,7 +38,7 @@ Scores below are upstream rewards. A full pass earns 1. Where the verifier repor
 | si-fracture-fbc | terra | 0 (3 failed, 6 passed) | 0 (3 failed, 6 passed) | 0 (3 failed, 6 passed) |
 | si-fracture-fbc | sonnet | 0 (1 failed, 8 passed) | 0 (1 failed, 8 passed) | 0 (1 failed, 8 passed) |
 | small-area-equivalence | terra | 0 (1 failed, 24 passed) | 0 (1 failed, 24 passed) | 0 (1 failed, 24 passed) |
-| small-area-equivalence | sonnet | 0 (1 failed, 24 passed) | awaiting grade | missing |
+| small-area-equivalence | sonnet | 0 (1 failed, 24 passed) | 0 (1 failed, 24 passed) | missing |
 | stacking-disorder-diffraction | terra | 0 (3 failed, 2 passed) | 0 (3 failed, 2 passed) | 0 (3 failed, 2 passed) |
 | stacking-disorder-diffraction | sonnet | 1 (5 passed) | 1 (5 passed) | 1 (5 passed) |
 | xrd-multiphase-qpa | terra | 0 (1 failed, 3 passed) | 0 (1 failed, 3 passed) | 0 (1 failed, 3 passed) |
