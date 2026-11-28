@@ -116,6 +116,21 @@ print(study.digest(study.encode(sorted(verified))))
 PY
 ```
 
+## Did reviewers change the files that were graded?
+
+After grading the first sixteen complete comparisons, we compared the contents of the exact files the upstream grader receives. Twelve drafts failed. The table counts a submission as changed when a file was added, removed or changed in content. Only Python bytecode under `__pycache__` is excluded. Counting that bytecode as well adds one ordinary-review change on a failed draft, Terra’s ice diffraction solver.
+
+| Outcome among twelve failed drafts | Assignments | Count |
+| --- | --- | ---: |
+| Both changed the submission | Terra, rainfall-runoff calibration | 1 |
+| Skill alone changed it | Sonnet, rainfall-runoff calibration; Terra and Sonnet, nanoindentation | 3 |
+| Ordinary review alone changed it | Terra, silicon fracture | 1 |
+| Both retained the draft | Terra, sparse regression and ice diffraction; Terra and Sonnet, Lean proof and powder diffraction; Sonnet, silicon fracture | 7 |
+
+For reproduction, use each graded image ID and its participant context from the private rows. Create a stopped container from each image. Enumerate the pinned task’s paths with `frontier._submitted_paths(task)` and copy each path with `docker cp`. For each regular file, record its absolute path and the lowercase SHA-256 of its contents. A missing artifact has no entry. Compare each review’s dictionary with its draft after removing paths ending in `.pyc` under `__pycache__`. Changes outside the grader’s declared paths do not enter this comparison. This measurement counts edits. The [result breakdown](RESULTS.md#frozen-repair-skill) describes their scientific effects.
+
+The complete fingerprint includes all files, including bytecode, and all sixteen complete assignments. Form one record per original snapshot as `[task, model, arm, image, files]`, where `files` is the unfiltered dictionary. For the 48 records, `study.digest(study.encode(sorted(records)))` was `2e9ddc440a56f2c2474d65d6d6724907832964ac6280a9764e6241974e16ca7e`.
+
 ## Placement of unopened tasks
 
 On 28 November, six tasks had a saved machine reservation but no first-draft attempt, model session or submitted grade. They were certified sparse regression, finite free Stam, HBV calibration, ODE law discovery, silicon fracture and small-area equivalence. Their reserved machine was fully allocated to an earlier experiment. To use available local machines, we adopted this scheduling rule before starting an alternative reference run for any of the six.
