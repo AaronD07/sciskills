@@ -38,7 +38,7 @@ Scores below are upstream rewards. A full pass earns 1. Where the verifier repor
 | si-fracture-fbc | terra | 0 (3 failed, 6 passed) | 0 (3 failed, 6 passed) | 0 (3 failed, 6 passed) |
 | si-fracture-fbc | sonnet | 0 (1 failed, 8 passed) | 0 (1 failed, 8 passed) | 0 (1 failed, 8 passed) |
 | small-area-equivalence | terra | 0 (1 failed, 24 passed) | 0 (1 failed, 24 passed) | 0 (1 failed, 24 passed) |
-| small-area-equivalence | sonnet | missing | missing | missing |
+| small-area-equivalence | sonnet | awaiting grade | missing | missing |
 | stacking-disorder-diffraction | terra | 0 (3 failed, 2 passed) | 0 (3 failed, 2 passed) | 0 (3 failed, 2 passed) |
 | stacking-disorder-diffraction | sonnet | 1 (5 passed) | 1 (5 passed) | 1 (5 passed) |
 | xrd-multiphase-qpa | terra | 0 (1 failed, 3 passed) | 0 (1 failed, 3 passed) | 0 (1 failed, 3 passed) |

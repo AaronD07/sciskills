@@ -1,0 +1,119 @@
+{
+  "design": {
+    "effort": "high",
+    "model_order": {
+      "duan-thesis": [
+        "sonnet",
+        "terra"
+      ],
+      "variable-star-vetting": [
+        "terra",
+        "sonnet"
+      ]
+    },
+    "models": [
+      "terra",
+      "sonnet"
+    ],
+    "provider_models": {
+      "sonnet": "claude-sonnet-5-5",
+      "terra": "gpt-6.1-terra"
+    },
+    "repair_definition": "draft and ordinary both fail, skill passes",
+    "review_order": "ascending SHA-256 of challenge-transfer/task/model/arm",
+    "skill_sha256": "7619c9353d9077a755170179c5924772a0cc7b51a6b56e3ccdfac1089d349262",
+    "target_additional_passes": 2,
+    "target_distinct_tasks": 2,
+    "tasks": {
+      "duan-thesis": {
+        "path": "tasks/earth-sciences/geosciences/duan-thesis",
+        "tree": "8199245687dd9661fa3fb1b674b3950347a9866d"
+      },
+      "variable-star-vetting": {
+        "path": "tasks/physical-sciences/astronomy/variable-star-vetting",
+        "tree": "bd9819234e6c1126adb05a4ec4c384baedf9d2cd"
+      }
+    }
+  },
+  "observations": [
+    {
+      "task": "duan-thesis",
+      "model": "sonnet",
+      "arms": {}
+    },
+    {
+      "task": "duan-thesis",
+      "model": "terra",
+      "arms": {}
+    },
+    {
+      "task": "variable-star-vetting",
+      "model": "terra",
+      "arms": {
+        "draft": {
+          "checks": {
+            "failed": 1,
+            "passed": 5
+          },
+          "correct": false,
+          "draft_sha256": "b643cd1729b74a85ab5a8c03d93475b9beb1912b5643baf985436d675ee03df8",
+          "failed_checks": [],
+          "missing_artifacts": 0,
+          "model_identity": "requested_only",
+          "outcome": "graded",
+          "pytest_outcomes": {
+            "failed": 1,
+            "passed": 7
+          },
+          "reward": 0.0
+        },
+        "ordinary": {
+          "checks": {
+            "failed": 1,
+            "passed": 5
+          },
+          "correct": false,
+          "draft_sha256": "b643cd1729b74a85ab5a8c03d93475b9beb1912b5643baf985436d675ee03df8",
+          "failed_checks": [],
+          "missing_artifacts": 0,
+          "model_identity": "requested_only",
+          "outcome": "graded",
+          "pytest_outcomes": {
+            "failed": 1,
+            "passed": 7
+          },
+          "reward": 0.0
+        },
+        "repair": {
+          "checks": {
+            "failed": 1,
+            "passed": 5
+          },
+          "correct": false,
+          "draft_sha256": "b643cd1729b74a85ab5a8c03d93475b9beb1912b5643baf985436d675ee03df8",
+          "failed_checks": [],
+          "missing_artifacts": 0,
+          "model_identity": "requested_only",
+          "outcome": "graded",
+          "pytest_outcomes": {
+            "failed": 1,
+            "passed": 7
+          },
+          "reward": 0.0
+        }
+      }
+    },
+    {
+      "task": "variable-star-vetting",
+      "model": "sonnet",
+      "arms": {}
+    }
+  ],
+  "complete": 1,
+  "scheduled": 4,
+  "skill_only_repairs": [],
+  "ordinary_only_passes": [],
+  "broken_first_drafts": [],
+  "net_additional_passes": 0,
+  "target": "pending"
+}
