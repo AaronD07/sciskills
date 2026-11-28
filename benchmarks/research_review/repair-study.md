@@ -122,9 +122,9 @@ The SHA-256 of the twelve JSON lines printed above, in order with their final ne
 
 We checked the ten qualified tasks for accidental copies of evaluator files in the starting task directories. The upstream `tests/` and `solution/` trees contained 151 nonempty file fingerprints across these tasks, counting each fingerprint once per task. The search found 25 matching paths in the participant images. Every match was also present in that task's public `environment/` source. Examples include the rainfall-runoff observations, the public equation-submission checker and the survey contract. To reproduce the check, enumerate the three trees at the pinned source commit, hash each regular file, and compare with the files under `/app`, `/workspace`, `/data`, `/root`, `/tests` and `/solution` in the qualified environment image for the same task. This check covers exact file copies in those directories. Prior model exposure to the published benchmark remains unknown.
 
-In the first sixteen complete comparisons, Docker recorded the qualified participant environment as the immediate parent of all sixteen draft snapshots. Each of the 32 review snapshots had its own model's first-draft snapshot as its immediate parent. The archive separately checks the fingerprints of the tool history and final reply staged for review.
+In the first seventeen complete comparisons, Docker recorded the qualified participant environment as the immediate parent of all seventeen draft snapshots. Each of the 34 review snapshots had its own model's first-draft snapshot as its immediate parent. The archive separately checks the fingerprints of the tool history and final reply staged for review.
 
-With the original private grades and Docker snapshots available, run this from the repository root. The command checks the private grades against each complete comparison in the checked-out archive and inspects the image metadata on the original engine. The SHA-256 of the sorted task, model and image records for the first sixteen comparisons was `15bfd88ef12d4a072e9cae5076f4bd648ccafb3ea3df1cbeee2cd1c145b489a0`. An archive with additional complete comparisons produces a new fingerprint.
+With the original private grades and Docker snapshots available, run this from the repository root. The command checks the private grades against each complete comparison in the checked-out archive and inspects the image metadata on the original engine. The SHA-256 of the sorted task, model and image records for the first seventeen comparisons was `aca01953aa1c8689f4faa408fad3a2c81b6861670f7a7f15c325caaec72fb509`. An archive with additional complete comparisons produces a new fingerprint.
 
 ```bash
 python3 - <<'PY'
@@ -166,18 +166,18 @@ PY
 
 ## Did reviewers change the files that were graded?
 
-After grading the first sixteen complete comparisons, we compared the contents of the exact files the upstream grader receives. Twelve drafts failed. The table counts a submission as changed when a file was added, removed or changed in content. Only Python bytecode under `__pycache__` is excluded. Counting that bytecode as well adds one ordinary-review change on a failed draft, Terra’s ice diffraction solver.
+After grading the first seventeen complete comparisons, we compared the contents of the exact files the upstream grader receives. Thirteen drafts failed. The table counts a submission as changed when a file was added, removed or changed in content. Only Python bytecode under `__pycache__` is excluded. Counting that bytecode as well adds one ordinary-review change on a failed draft, Terra’s ice diffraction solver.
 
-| Outcome among twelve failed drafts | Assignments | Count |
+| Outcome among thirteen failed drafts | Assignments | Count |
 | --- | --- | ---: |
 | Both changed the submission | Terra, rainfall-runoff calibration | 1 |
 | Skill alone changed it | Sonnet, rainfall-runoff calibration; Terra and Sonnet, nanoindentation | 3 |
-| Ordinary review alone changed it | Terra, silicon fracture | 1 |
+| Ordinary review alone changed it | Terra, silicon fracture and glacier survey | 2 |
 | Both retained the draft | Terra, sparse regression and ice diffraction; Terra and Sonnet, Lean proof and powder diffraction; Sonnet, silicon fracture | 7 |
 
 For reproduction, use each graded image ID and its participant context from the private rows. Create a stopped container from each image. Enumerate the pinned task’s paths with `frontier._submitted_paths(task)` and copy each path with `docker cp`. For each regular file, record its absolute path and the lowercase SHA-256 of its contents. A missing artifact has no entry. Compare each review’s dictionary with its draft after removing paths ending in `.pyc` under `__pycache__`. Changes outside the grader’s declared paths do not enter this comparison. This measurement counts edits. The [result breakdown](RESULTS.md#frozen-repair-skill) describes their scientific effects.
 
-The complete fingerprint includes all files, including bytecode, and all sixteen complete assignments. Form one record per original snapshot as `[task, model, arm, image, files]`, where `files` is the unfiltered dictionary. For the 48 records, `study.digest(study.encode(sorted(records)))` was `2e9ddc440a56f2c2474d65d6d6724907832964ac6280a9764e6241974e16ca7e`.
+The complete fingerprint includes all files, including bytecode, and all seventeen complete assignments. Form one record per original snapshot as `[task, model, arm, image, files]`, where `files` is the unfiltered dictionary. For the 51 records, `study.digest(study.encode(sorted(records)))` was `14ac39950814ac024aeee73baa006be417a072d1b4004eb07fcfff7977da0387`.
 
 ## Placement of unopened tasks
 
