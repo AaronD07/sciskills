@@ -1,9 +1,11 @@
 """Qualify two previously unused science tasks without opening them to model agents."""
 
 import argparse
+import fcntl
+import os
 import tomllib
 
-from . import frontier
+from . import frontier, study
 
 
 TASKS = {
@@ -45,17 +47,101 @@ def task(name):
     }
 
 
-def qualify(name):
+def usable(case, record, participant, verifier):
+    active = frontier._scoped_receipt(case, participant)
+    if (
+        record.get("task") != case["id"]
+        or record.get("phase") != case["phase"]
+        or record.get("commit") != frontier.MANIFEST["commit"]
+        or record.get("build_source_tree") != case["git_tree"]
+        or record.get("platform") != frontier.platform(case)
+        or record.get("participant_context") != participant
+        or record.get("verifier_context") != verifier
+        or not active.is_file()
+        or study.read(active) != record
+        or not frontier.live_control(case, record)
+    ):
+        return False
+    for context, key in ((participant, "environment_image"), (verifier, "tests_image")):
+        image = record.get(key)
+        if not isinstance(image, str) or not image.startswith("sha256:"):
+            return False
+        found = frontier.command(
+            "docker",
+            "--context",
+            context,
+            "image",
+            "inspect",
+            "-f",
+            "{{.Id}}",
+            image,
+            check=False,
+        )
+        if found.returncode or found.stdout.strip() != image:
+            return False
+    return True
+
+
+def qualify(name, retry=False):
     case = task(name)
-    if frontier.ready(case):
-        record = frontier._read_control(case)
-    else:
-        record = frontier.preflight(case)
-    print(name, record["status"], flush=True)
-    return record["ready"] is True
+    participant = frontier._participant_context()
+    verifier = os.environ.get("SCISKILLS_TBS_VERIFIER_CONTEXT") or participant
+    scoped = frontier._scoped_receipt(case, participant)
+    directory = scoped.with_suffix(".attempts")
+    directory.mkdir(parents=True, exist_ok=True, mode=0o700)
+    with (directory / "control.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        attempts = sorted(directory.glob("attempt-*.json"))
+        if not attempts and scoped.is_file():
+            imported = directory / "attempt-0000-legacy.json"
+            study.immutable(imported, study.read(scoped))
+            attempts = [imported]
+        if attempts:
+            previous = study.read(attempts[-1])
+            if usable(case, previous, participant, verifier):
+                print(name, "verified", flush=True)
+                return True
+            if not retry:
+                print(
+                    name,
+                    previous["status"]
+                    if not previous["ready"]
+                    else "cached images unavailable",
+                    flush=True,
+                )
+                return False
+        # Seal any interruption as well as the final outcome so repeating a command
+        # cannot silently replace an incomplete or unsuccessful control.
+        slot = len(list(directory.glob("attempt-*-begin.json"))) + 1
+        started = directory / f"attempt-{slot:04d}-begin.json"
+        study.immutable(
+            started,
+            {
+                "task": name,
+                "status": "control_started",
+                "ready": False,
+                "participant_context": participant,
+                "verifier_context": verifier,
+            },
+        )
+        record = frontier.preflight(case, from_source=True)
+        study.immutable(directory / f"attempt-{slot:04d}-result.json", record)
+        ok = usable(case, record, participant, verifier)
+        print(
+            name,
+            record["status"] if not record["ready"] or ok else "unverified images",
+            flush=True,
+        )
+        return ok
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("name", choices=TASKS)
-    raise SystemExit(0 if qualify(parser.parse_args().name) else 1)
+    parser.add_argument(
+        "--retry",
+        action="store_true",
+        help="Retain the preceding attempt and run a new control",
+    )
+    args = parser.parse_args()
+    raise SystemExit(0 if qualify(args.name, args.retry) else 1)

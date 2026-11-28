@@ -143,7 +143,7 @@ def image(task, role):
     return f"sciskills-tbs01-{task['id']}:{role}{suffix}"
 
 
-def build(task, role):
+def build(task, role, *, from_source=False):
     _require_local(_participant_context())
     root = SOURCE / task["path"]
     dockerfile = []
@@ -158,22 +158,21 @@ def build(task, role):
     else:
         raise ValueError(role)
     tag = image(task, role)
-    if command("docker", "image", "inspect", tag, check=False).returncode:
+    if not from_source:
+        cached = command("docker", "image", "inspect", "-f", "{{.Id}}", tag, check=False)
+        if cached.returncode == 0:
+            return cached.stdout.strip()
+    with tempfile.TemporaryDirectory() as work:
+        iid = Path(work) / "image-id"
         run = command(
-            "docker",
-            "build",
-            "--platform",
-            platform(task),
-            "-t",
-            tag,
-            *dockerfile,
-            str(context),
+            "docker", "build", "--platform", platform(task), "-t", tag,
+            "--iidfile", str(iid), *dockerfile, str(context),
             timeout=task["config"]["environment"].get("build_timeout_sec", 1800) + 120,
             check=False,
         )
         if run.returncode:
             raise RuntimeError((run.stderr + run.stdout)[-1800:])
-    return command("docker", "image", "inspect", "-f", "{{.Id}}", tag).stdout.strip()
+        return iid.read_text().strip()
 
 
 def _auxiliary_container(context, *options):
@@ -741,7 +740,7 @@ def grade(task, snapshot_id):
         )
 
 
-def preflight(task):
+def preflight(task, *, from_source=False):
     """No upstream references or grader output are added to participant snapshots."""
     record = {
         "platform": platform(task),
@@ -750,6 +749,8 @@ def preflight(task):
         "commit": MANIFEST["commit"],
         "ready": False,
     }
+    if from_source:
+        record["build_source_tree"] = task["git_tree"]
     participant = _participant_context()
     context = os.environ.get("SCISKILLS_TBS_VERIFIER_CONTEXT") or participant
     record.update(participant_context=participant, verifier_context=context)
@@ -760,11 +761,11 @@ def preflight(task):
             verifier_engine=_engine_id(context),
         )
         for role in ("environment", "tests"):
-            record[role + "_image"] = build(task, role)
+            record[role + "_image"] = build(task, role, from_source=from_source)
         if context != participant:
             _sync_image(context, record["tests_image"], image(task, "tests"))
         if service := SIDECARS.get(task["id"]):
-            record["sidecar_image"] = build(task, service)
+            record["sidecar_image"] = build(task, service, from_source=from_source)
         stage = "negative_control"
         with temporary_container(
             task,
