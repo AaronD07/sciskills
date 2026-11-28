@@ -26,6 +26,54 @@ For complete comparisons with the same uniquely named upstream checks, the evalu
 
 For complete comparisons with both original session records, the archive stores elapsed seconds and logged shell requests under `review_effort`, alongside the official grades. Wall time includes staging the draft history, cleanup and any snapshot taken at the deadline. Verifier time is separate. Each logged shell request counts once, including failed requests. A request interrupted before the tool writes its receipt has no entry. A reconstructed session or malformed call record excludes the pair from the effort totals. On the machine that holds the private grades, compare `elapsed_seconds` with `session.elapsed_seconds` and `tool_calls` with the length of `session.calls`. The public archive excludes commands and their output.
 
+## Test second derivatives on Terra’s development draft
+
+Terra’s masked spherical-remapping draft passed all seven public checks and 21 of 22 upstream checks. It also checked two identities on an enriched public example with three input directions. Both identities use the same two reported arrays. Multiplying both arrays by one half preserves the identities while halving the reported response.
+
+The [public replay](remap_public_check.py) reads the draft’s saved inputs and outputs and verifies their fingerprints. For each adjacent pair of input directions it estimates the mixed derivative from four perturbed primal equilibria. It holds the nominal geometry and constraint normalization fixed and rejects steps that change the active constraints. This estimates the mixed derivative of the submitted solver on one public input. Run it in the original draft image:
+
+```bash
+docker --context desktop-linux run --rm -i --platform linux/arm64 --network none \
+  --cpus 1 --memory 3g --cap-drop ALL --security-opt no-new-privileges \
+  -e OPENBLAS_NUM_THREADS=1 -e OMP_NUM_THREADS=1 --entrypoint python \
+  sha256:a8d71da3fd5c792da3e20c0ffeb97fbdda0699de781200f955a95ebf53f2f7c3 \
+  - < benchmarks/research_review/remap_public_check.py
+```
+
+Halving both arrays reduced the largest identity discrepancy from 1.39 × 10⁻¹⁶ to 6.94 × 10⁻¹⁷. At a step of 1.5625 × 10⁻⁵ the primal estimate measured a maximum error of 0.43745 in the halved mixed derivative and 6.21 × 10⁻⁷ in the original. The step of 0.002 changed the active set. The seven smaller steps retained it.
+
+For a separate diagnostic on a copy of the graded draft, the evaluator kept the original equations and difference step and widened the arithmetic for the two perturbed Jacobians and their difference. On the original Linux ARM64 image, NumPy reported 52 stored fraction bits for `float64` and 112 for `longdouble`. The [precision patch](remap-precision.patch) passed all 22 upstream checks. The original draft remains graded at 21 of 22. Reproduce the patched grade from the repository root:
+
+```bash
+DOCKER_CONTEXT=desktop-linux python3 - <<'PY'
+from pathlib import Path
+import hashlib, subprocess, tempfile
+from benchmarks.research_review import frontier, study
+
+task = next(t for t in frontier.tasks("dev") if t["id"] == "masked-spherical-remap")
+draft = study.read(study.DEFAULT_OUT / "frontier/dev/masked-spherical-remap.terra.draft.json")
+context = "desktop-linux"
+control = study.read(frontier._scoped_receipt(task, context))
+assert draft["image"] == "sha256:a8d71da3fd5c792da3e20c0ffeb97fbdda0699de781200f955a95ebf53f2f7c3"
+assert control["tests_image"] == "sha256:b5e4edf4ec2ec167a9309e32d8b206e5b9f24d6d6b9baa4f8b720caca5838750"
+with tempfile.TemporaryDirectory() as work, frontier.temporary_container(
+    task, draft["image"], artifacts_only=True, context=context
+) as source:
+    path = Path(work) / "remapper.py"
+    remote = f"{source}:/root/results/submission/remapper.py"
+    cp = ["docker", "--context", context, "cp"]
+    subprocess.run([*cp, remote, path], check=True)
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == "8e9fcb1a93cccd24fcb6329747c4ff453c36e16f8196ec648d38bb4e6dab779b"
+    patch = (study.HERE / "remap-precision.patch").read_bytes()
+    subprocess.run(["patch", "-s", "-p1"], cwd=work, input=patch, check=True)
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == "d90b4b07686db432af61fbd9b816c6364066318d0685a5c082e98012b88a132e"
+    subprocess.run([*cp, path, remote], check=True)
+    score = frontier._evaluate(task, source, context=context, image_id=control["tests_image"])
+    print(score["verifier_tail"].splitlines()[-1])
+    assert score["correct"] is True
+PY
+```
+
 ## Recombine saved spin configurations
 
 This retrospective development diagnostic uses the public edges and checkpoints from each model's original spin-glass draft. The participant task asks for the lowest-energy assignment of 10,648 spins on each of six lattices. Independently recomputing every single- or double-spin change had found no improvement on any submitted state.
