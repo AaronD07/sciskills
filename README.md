@@ -83,6 +83,7 @@ This copies the skills into `~/my-project/.claude/skills`, where Claude Code fin
 - `--packs core,compute-env` installs specific packs instead of a profile.
 - `--link` symlinks instead of copying, so edits in this repo show up in the project immediately.
 - `--dry-run` shows what would be installed without writing anything.
+- `--hooks` also installs the packs' Claude Code hooks into the project's `.claude/settings.json`. The Lean pack's hooks scan every edited `.lean` file and stop the agent from claiming a proof is verified without a fresh passing audit. Your own settings and hooks are kept, and `uninstall` removes only what was added.
 
 Running `install` again replaces the previous install. `uninstall --into ~/my-project` removes it. Both only touch skills that SciSkills installed, which are tracked in `.sciskills.json`.
 
@@ -111,6 +112,7 @@ To add a skill, see [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
 - [x] Twenty-six skills in ten packs (core, compute-env, lean, numerics, data-stats, testing, bio, astro, climate, chem), including the router
 - [x] Field packs for astronomy (`astro_scan.py`), climate (`climate_scan.py`) and chemistry; profiles for biology, astronomy, earth-science, chemistry, simulation, experimental and math
+- [x] Lean hooks: scan each edited `.lean` file; block "verified" claims without a fresh passing audit (`install.py --hooks`)
 - [x] Bio pack: `genomics_check.py` for 0- vs 1-based coordinates, chr naming, hg19/hg38 build mix-ups, bad intervals and strands
 - [x] Compute-env additions: `deps_check.py` (undeclared and unpinned dependencies, NumPy 2 / pandas 2 removed APIs) and `slurm_lint.py` (SLURM job scripts)
 - [x] `lean_audit.py`: layered Lean proof audit with statement locking; practice project with eight planted fake proofs
@@ -124,8 +126,8 @@ To add a skill, see [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
 ### Planned
 
-- [ ] **lean** follow-ups: a hook that blocks "proved" claims until the audit passes; run the audit on the compact RH proof on a Linux machine with 24 GB or more, with planted variants
-- [ ] Optional Claude Code extras per pack: hooks for enforcement, a fresh-context reviewer subagent
+- [ ] **lean** follow-up: run the full audit on the compact RH proof on a Linux machine with 24 GB or more, with planted variants
+- [ ] A fresh-context reviewer subagent for `adversarial-review`
 - [ ] Benchmark v2:
   - real bug fixes from well-tested scientific repos, graded by the maintainers' own tests
   - new bugs planted in well-tested libraries

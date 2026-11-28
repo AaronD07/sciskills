@@ -457,7 +457,22 @@ def audit(project, level="standard", config_path=None, sandbox=None, timeout=Non
         report["verdict"] = "PASSED, STATEMENTS NOT YET REVIEWED"
     else:
         report["verdict"] = "PASSED"
+    report["finished_at"] = time.time()
+    save_last_report(project, report)
     return report
+
+
+LAST_REPORT = Path(".lake") / "sciskills" / "last-audit.json"
+
+
+def save_last_report(project, report):
+    """Keep the latest report where the proof-claim hook can find it (.lake is a build folder)."""
+    try:
+        path = project / LAST_REPORT
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    except OSError:
+        pass
 
 
 def render(report):

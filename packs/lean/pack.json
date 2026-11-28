@@ -14,5 +14,18 @@
       "name": "lean-trust-audit",
       "route": "Deciding whether a Lean proof can be trusted, before saying it is proved, or choosing which Lean checkers to run"
     }
+  ],
+  "hooks": [
+    {
+      "event": "PostToolUse",
+      "matcher": "Edit|Write|MultiEdit",
+      "script": "hooks/lean_scan_hook.py",
+      "purpose": "scan each edited .lean file for sorry, axioms, native_decide and kernel switches"
+    },
+    {
+      "event": "Stop",
+      "script": "hooks/proof_claim_hook.py",
+      "purpose": "block claims that a proof is verified unless a passing standard audit is newer than the .lean files"
+    }
   ]
 }

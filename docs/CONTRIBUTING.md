@@ -10,6 +10,10 @@
 6. Add a row to the table in the README.
 7. Run `python3 scripts/lint_skills.py .` and the tests. CI runs both.
 
+## Adding a hook
+
+Claude Code hooks enforce what a skill can only ask for. Put the script in `packs/<pack>/hooks/`, using only the standard library. Declare it in `pack.json` under `"hooks"` with an `event` (for example `PostToolUse` or `Stop`), an optional `matcher`, a `script` path and a one-line `purpose`. Hooks are installed only with `install.py --hooks`. Keep them fast, and silent unless something is wrong. Never let a hook block twice in a row (`stop_hook_active`).
+
 ## Adding a profile
 
 Add an entry to `packs/profiles.json` listing existing packs. The linter rejects profiles that name packs that don't exist.

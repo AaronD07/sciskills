@@ -31,6 +31,13 @@ Each of these is in [the fake-proof catalog](references/fake-proof-catalog.md), 
 5. **Full audit when the stakes are high.** `--level full` adds the independent kernels (paranoid Lean kernel, lean4lean, nanoda, con-leche, con-ron) and a whole-project `lake check`. Check time and memory first; large projects can need tens of GB and hours. See [the checker guide](references/checkers.md).
 6. **Report.** Give the trust report table, the verdict, the level, whether it was sandboxed, and what was not checked. Phrase a pass as "Lean's checkers accept that the project proves the challenge statements using only the axioms listed". Do not phrase it as "the theorem is true" or "the proof is correct" without that qualification.
 
+## Hooks (Claude Code)
+
+Installed with `scripts/install.py install --into PROJECT --profile math --hooks`, the Lean pack adds two hooks that run outside the agent:
+
+- After every edit of a `.lean` file, the file is scanned. A new `sorry`, `axiom`, `native_decide` or kernel switch is reported back immediately.
+- When the agent is about to finish, if its last message claims the proof is proved or verified, the stop is blocked. It is released only if a passing standard-level audit (statements locked) is newer than every `.lean` file.
+
 ## Choosing the level
 
 | Situation | Level |

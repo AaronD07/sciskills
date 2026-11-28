@@ -3,13 +3,16 @@
     python3 scripts/install.py list
     python3 scripts/install.py install --into ~/my-project --profile general
     python3 scripts/install.py install --into ~/my-project --packs core,compute-env --link
+    python3 scripts/install.py install --into ~/my-project --profile math --hooks
     python3 scripts/install.py uninstall --into ~/my-project
     python3 scripts/install.py sync-router
 
 Skills are copied (or symlinked with --link) into <project>/.claude/skills by default.
 The router is always installed, and always written fresh, with a routing table listing
 only the installed skills. A .sciskills.json manifest records what was installed so a
-reinstall or uninstall touches nothing else. Standard library only.
+reinstall or uninstall touches nothing else. With --hooks, packs that ship Claude Code
+hooks (the Lean pack does) also get them merged into <project>/.claude/settings.json;
+uninstall removes exactly those entries. Standard library only.
 """
 import argparse
 import json
@@ -58,7 +61,74 @@ def remove_installed(target, manifest):
     (target / MANIFEST).unlink(missing_ok=True)
 
 
-def install(root, project, selected, skills_dir=DEFAULT_SKILLS_DIR, link=False, dry_run=False):
+HOOKS_DIR = Path(".claude") / "sciskills-hooks"
+SETTINGS = Path(".claude") / "settings.json"
+
+
+def hook_entries(packs, selected):
+    """[(pack, event, matcher, script path, command)] for the selected packs' hooks."""
+    entries = []
+    for name in selected:
+        for hook in packs[name].get("hooks", []):
+            script = packs[name]["dir"] / hook["script"]
+            command = f'python3 "$CLAUDE_PROJECT_DIR/{(HOOKS_DIR / name / script.name).as_posix()}"'
+            entries.append((name, hook["event"], hook.get("matcher"), script, command))
+    return entries
+
+
+def read_settings(project):
+    path = project / SETTINGS
+    if not path.is_file():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"{path} is not valid JSON ({exc}); fix it before installing hooks") from None
+    if not isinstance(data, dict):
+        raise ValueError(f"{path} is not a JSON object")
+    return data
+
+
+def remove_hooks(project, commands):
+    """Delete settings entries whose command is one we installed, and our hook folder."""
+    settings = read_settings(project)
+    hooks = settings.get("hooks", {})
+    for event in list(hooks):
+        kept = []
+        for group in hooks[event]:
+            group = dict(group)
+            group["hooks"] = [h for h in group.get("hooks", []) if h.get("command") not in commands]
+            if group["hooks"]:
+                kept.append(group)
+        if kept:
+            hooks[event] = kept
+        else:
+            del hooks[event]
+    if "hooks" in settings and not hooks:
+        del settings["hooks"]
+    if (project / SETTINGS).is_file():
+        (project / SETTINGS).write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
+    shutil.rmtree(project / HOOKS_DIR, ignore_errors=True)
+
+
+def add_hooks(project, entries):
+    settings = read_settings(project)
+    hooks = settings.setdefault("hooks", {})
+    for pack, event, matcher, script, command in entries:
+        dest = project / HOOKS_DIR / pack
+        dest.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(script, dest / script.name)
+        group = {"hooks": [{"type": "command", "command": command}]}
+        if matcher:
+            group = {"matcher": matcher, **group}
+        existing = [h.get("command") for g in hooks.get(event, []) for h in g.get("hooks", [])]
+        if command not in existing:
+            hooks.setdefault(event, []).append(group)
+    (project / SETTINGS).parent.mkdir(parents=True, exist_ok=True)
+    (project / SETTINGS).write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
+
+
+def install(root, project, selected, skills_dir=DEFAULT_SKILLS_DIR, link=False, dry_run=False, hooks=False):
     root, project = Path(root).resolve(), Path(project).expanduser().resolve()
     if not project.is_dir():
         raise ValueError(f"{project} is not a directory")
@@ -73,10 +143,17 @@ def install(root, project, selected, skills_dir=DEFAULT_SKILLS_DIR, link=False, 
     if clashes:
         raise ValueError(f"{target} already has skills not installed by SciSkills: {', '.join(clashes)}")
     router_text = P.with_routes((items[0][1] / "SKILL.md").read_text(encoding="utf-8"), P.render_routes(packs, selected))
+    entries = hook_entries(packs, selected) if hooks else []
+    if hooks and Path(skills_dir) != Path(DEFAULT_SKILLS_DIR):
+        raise ValueError("hooks are a Claude Code feature; install them with the default .claude/skills folder")
+    if hooks:
+        read_settings(project)  # fail early on an unreadable settings file
     if dry_run:
         return target, items
     if previous:
         remove_installed(target, previous)
+        if previous.get("hooks"):
+            remove_hooks(project, set(previous["hooks"]))
     target.mkdir(parents=True, exist_ok=True)
     for skill, source in items:
         dest = target / skill
@@ -88,7 +165,10 @@ def install(root, project, selected, skills_dir=DEFAULT_SKILLS_DIR, link=False, 
             os.symlink(source, dest, target_is_directory=True)
         else:
             shutil.copytree(source, dest, ignore=shutil.ignore_patterns("__pycache__"))
-    manifest = {"source": str(root), "packs": selected, "skills": [s for s, _ in items], "mode": "link" if link else "copy"}
+    if entries:
+        add_hooks(project, entries)
+    manifest = {"source": str(root), "packs": selected, "skills": [s for s, _ in items], "mode": "link" if link else "copy",
+                "hooks": [command for *_, command in entries]}
     (target / MANIFEST).write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return target, items
 
@@ -99,6 +179,8 @@ def uninstall(project, skills_dir=DEFAULT_SKILLS_DIR):
     if not manifest:
         raise ValueError(f"no SciSkills install found in {target}")
     remove_installed(target, manifest)
+    if manifest.get("hooks"):
+        remove_hooks(Path(project).expanduser().resolve(), set(manifest["hooks"]))
     return target, manifest["skills"]
 
 
@@ -126,6 +208,8 @@ def main():
     p.add_argument("--skills-dir", default=DEFAULT_SKILLS_DIR, help=f"relative to the project (default {DEFAULT_SKILLS_DIR})")
     p.add_argument("--link", action="store_true", help="symlink skills so repo edits show up immediately")
     p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--hooks", action="store_true",
+                   help="also install the packs' Claude Code hooks into .claude/settings.json")
     u = sub.add_parser("uninstall", help="remove what a previous install added")
     u.add_argument("--into", type=Path, required=True)
     u.add_argument("--skills-dir", default=DEFAULT_SKILLS_DIR)
@@ -146,11 +230,17 @@ def main():
             packs, profiles = P.load_packs(root), P.load_profiles(root)
             names = [n.strip() for n in args.packs.split(",") if n.strip()] if args.packs else None
             selected = P.resolve(packs, profiles, profile=args.profile, names=names, everything=args.all)
-            target, items = install(root, args.into, selected, args.skills_dir, args.link, args.dry_run)
+            target, items = install(root, args.into, selected, args.skills_dir, args.link, args.dry_run, args.hooks)
             verb = "Would install" if args.dry_run else "Installed"
             print(f"{verb} {len(items)} skills from {', '.join(selected)} into {target}:")
             for skill, _ in items:
                 print(f"  {skill}")
+            if args.hooks:
+                entries = hook_entries(packs, selected)
+                print(f"{verb} {len(entries)} hook(s) in {Path(args.into).expanduser() / SETTINGS}:" if entries
+                      else "The selected packs have no hooks.")
+                for pack, event, matcher, script, _ in entries:
+                    print(f"  {event}{f' ({matcher})' if matcher else ''}: {pack}/{script.name}")
         elif args.command == "uninstall":
             target, skills = uninstall(args.into, args.skills_dir)
             print(f"Removed {len(skills)} skills from {target}")
