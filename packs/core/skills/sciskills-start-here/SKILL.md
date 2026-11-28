@@ -17,6 +17,8 @@ Use at the start of scientific coding work, or whenever a researcher asks "is th
    - "What would a wrong answer look like to you?"
    - "Is there a paper or protocol this should match, and which version?"
    Do not ask about things the repository already answers.
+
+   Asking must not stall the work. Unless the task cannot start without an answer, state your working assumption for each question, carry on with the checks, and list the open questions with your report so the researcher can confirm or correct them. Never end a turn with only questions when you could have made progress.
 4. **Pick skills from the routing table.** Usually choose one to three skills. Read each chosen `SKILL.md` in full before acting on it. Do not load every skill by default.
 5. **Order the work.** Use the environment first (so results can be reproduced), then known answers (so there is a test to trust), then the numbers and method checks, then review. Skip steps that clearly do not apply and say so.
 6. **Explain the plan in two or three sentences** before making large changes: which checks you will run and what a pass would and would not show.
