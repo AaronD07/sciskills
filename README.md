@@ -104,6 +104,8 @@ This copies the skills into `~/my-project/.claude/skills`, where Claude Code fin
 - `--packs core,compute-env` installs specific packs instead of a profile.
 - `--link` symlinks instead of copying, so edits in this repo show up in the project immediately.
 - `--dry-run` shows what would be installed without writing anything.
+- `--claude-md` adds a two-line, clearly marked pointer to the router in the project's `CLAUDE.md`. In our trials, Haiku never loaded an installed skill without it.
+- `--agents` installs the `science-reviewer` subagent, an independent reviewer that works in a fresh context.
 - `--hooks` also installs the packs' Claude Code hooks into the project's `.claude/settings.json`. The Lean pack's hooks scan every edited `.lean` file and stop the agent from claiming a proof is verified without a fresh passing audit. Your own settings and hooks are kept, and `uninstall` removes only what was added.
 
 Running `install` again replaces the previous install. `uninstall --into ~/my-project` removes it. Both only touch skills that SciSkills installed, which are tracked in `.sciskills.json`.
@@ -134,6 +136,7 @@ To add a skill, see [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 - [x] Thirty-three skills in eleven packs (core, compute-env, lean, numerics, data-stats, testing, bio, astro, climate, chem, understanding), including the router
 - [x] Understanding pack: Proof Atlas of the RH proof, decision ledger and multiverse, number tracing, teach-back, methods fact sheets
 - [x] Field packs for astronomy (`astro_scan.py`), climate (`climate_scan.py`) and chemistry; profiles for biology, astronomy, earth-science, chemistry, simulation, experimental and math
+- [x] `science-reviewer` subagent (`install.py --agents`) and the `CLAUDE.md` pointer (`--claude-md`)
 - [x] Lean hooks: scan each edited `.lean` file; block "verified" claims without a fresh passing audit (`install.py --hooks`)
 - [x] Bio pack: `genomics_check.py` for 0- vs 1-based coordinates, chr naming, hg19/hg38 build mix-ups, bad intervals and strands
 - [x] Compute-env additions: `deps_check.py` (undeclared and unpinned dependencies, NumPy 2 / pandas 2 removed APIs) and `slurm_lint.py` (SLURM job scripts)
@@ -149,7 +152,6 @@ To add a skill, see [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 ### Planned
 
 - [ ] **lean** follow-up: run the full audit on the compact RH proof on a Linux machine with 24 GB or more, with planted variants
-- [ ] A fresh-context reviewer subagent for `adversarial-review`
 - [ ] Benchmark v2:
   - real bug fixes from well-tested scientific repos, graded by the maintainers' own tests
   - new bugs planted in well-tested libraries

@@ -62,6 +62,14 @@ class InstallTests(unittest.TestCase):
         install.uninstall(self.project)
         self.assertFalse((self.project / "CLAUDE.md").exists())
 
+    def test_agents_installed_and_removed(self):
+        (self.project / ".claude/agents").mkdir(parents=True)
+        (self.project / ".claude/agents/mine.md").write_text("my agent")
+        install.install(ROOT, self.project, ["core"], agents=True)
+        self.assertTrue((self.project / ".claude/agents/science-reviewer.md").is_file())
+        install.uninstall(self.project)
+        self.assertEqual(sorted(p.name for p in (self.project / ".claude/agents").iterdir()), ["mine.md"])
+
     def test_refuses_to_overwrite_foreign_skill(self):
         (self.target / "check-the-numbers").mkdir(parents=True)
         with self.assertRaises(ValueError):

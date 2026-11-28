@@ -90,6 +90,7 @@ def add_pointer(project):
     existing = path.read_text(encoding="utf-8").rstrip("\n") + "\n\n" if path.is_file() else ""
     path.write_text(f"{existing}{POINTER_START}\n{POINTER_TEXT}\n{POINTER_END}\n", encoding="utf-8")
 SETTINGS = Path(".claude") / "settings.json"
+AGENTS_DIR = Path(".claude") / "agents"
 
 
 def hook_entries(packs, selected):
@@ -155,8 +156,12 @@ def add_hooks(project, entries):
     (project / SETTINGS).write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
 
 
+def agent_files(packs, selected):
+    return [packs[name]["dir"] / rel for name in selected for rel in packs[name].get("agents", [])]
+
+
 def install(root, project, selected, skills_dir=DEFAULT_SKILLS_DIR, link=False, dry_run=False, hooks=False,
-            claude_md=False):
+            claude_md=False, agents=False):
     root, project = Path(root).resolve(), Path(project).expanduser().resolve()
     if not project.is_dir():
         raise ValueError(f"{project} is not a directory")
@@ -176,12 +181,20 @@ def install(root, project, selected, skills_dir=DEFAULT_SKILLS_DIR, link=False, 
         raise ValueError("hooks are a Claude Code feature; install them with the default .claude/skills folder")
     if hooks:
         read_settings(project)  # fail early on an unreadable settings file
+    agent_paths = agent_files(packs, selected) if agents else []
+    previous_agents = set(previous.get("agents", [])) if previous else set()
+    clashing = [a.name for a in agent_paths if (project / AGENTS_DIR / a.name).exists() and a.name not in previous_agents]
+    if clashing:
+        raise ValueError(f"{project / AGENTS_DIR} already has agents not installed by SciSkills: {', '.join(clashing)}")
     if dry_run:
         return target, items
     if previous:
         remove_installed(target, previous)
         if previous.get("claude_md"):
             remove_pointer(project)
+        for name in previous.get("agents", []):
+            if Path(name).name == name:
+                (project / AGENTS_DIR / name).unlink(missing_ok=True)
         if previous.get("hooks"):
             remove_hooks(project, set(previous["hooks"]))
     target.mkdir(parents=True, exist_ok=True)
@@ -199,8 +212,12 @@ def install(root, project, selected, skills_dir=DEFAULT_SKILLS_DIR, link=False, 
         add_hooks(project, entries)
     if claude_md:
         add_pointer(project)
+    for path in agent_paths:
+        (project / AGENTS_DIR).mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(path, project / AGENTS_DIR / path.name)
     manifest = {"source": str(root), "packs": selected, "skills": [s for s, _ in items], "mode": "link" if link else "copy",
-                "hooks": [command for *_, command in entries], "claude_md": bool(claude_md)}
+                "hooks": [command for *_, command in entries], "claude_md": bool(claude_md),
+                "agents": [p.name for p in agent_paths]}
     (target / MANIFEST).write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return target, items
 
@@ -215,6 +232,9 @@ def uninstall(project, skills_dir=DEFAULT_SKILLS_DIR):
         remove_hooks(Path(project).expanduser().resolve(), set(manifest["hooks"]))
     if manifest.get("claude_md"):
         remove_pointer(Path(project).expanduser().resolve())
+    for name in manifest.get("agents", []):
+        if Path(name).name == name:
+            (Path(project).expanduser().resolve() / AGENTS_DIR / name).unlink(missing_ok=True)
     return target, manifest["skills"]
 
 
@@ -242,6 +262,8 @@ def main():
     p.add_argument("--skills-dir", default=DEFAULT_SKILLS_DIR, help=f"relative to the project (default {DEFAULT_SKILLS_DIR})")
     p.add_argument("--link", action="store_true", help="symlink skills so repo edits show up immediately")
     p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--agents", action="store_true",
+                   help="also install the packs' Claude Code subagents (such as science-reviewer) into .claude/agents")
     p.add_argument("--claude-md", action="store_true",
                    help="add a short marked block to the project's CLAUDE.md pointing the agent at the router")
     p.add_argument("--hooks", action="store_true",
@@ -267,7 +289,7 @@ def main():
             names = [n.strip() for n in args.packs.split(",") if n.strip()] if args.packs else None
             selected = P.resolve(packs, profiles, profile=args.profile, names=names, everything=args.all)
             target, items = install(root, args.into, selected, args.skills_dir, args.link, args.dry_run, args.hooks,
-                                    args.claude_md)
+                                    args.claude_md, args.agents)
             verb = "Would install" if args.dry_run else "Installed"
             print(f"{verb} {len(items)} skills from {', '.join(selected)} into {target}:")
             for skill, _ in items:

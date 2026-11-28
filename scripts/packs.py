@@ -52,6 +52,9 @@ def load_packs(root=REPO):
                 raise ValueError(f"{where}: each hook needs an event, one of {', '.join(sorted(HOOK_EVENTS))}")
             if not (manifest_path.parent / str(hook.get("script", ""))).is_file():
                 raise ValueError(f"{where}: hook script {hook.get('script')!r} does not exist")
+        for agent in data.get("agents", []):
+            if not (manifest_path.parent / str(agent)).is_file():
+                raise ValueError(f"{where}: agent file {agent!r} does not exist")
         data["dir"] = manifest_path.parent
         packs[data["name"]] = data
     if ROUTER_PACK not in packs:

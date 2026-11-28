@@ -22,5 +22,8 @@
       "name": "adversarial-review",
       "route": "Asking for a review of an analysis, a code change or AI-written code; results look too good"
     }
+  ],
+  "agents": [
+    "agents/science-reviewer.md"
   ]
 }
