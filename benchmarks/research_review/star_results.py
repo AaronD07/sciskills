@@ -1,12 +1,46 @@
 """Count changed variable-star decisions in a fresh copy of the official verifier."""
 
 import json
+import math
 import runpy
 import subprocess
 import sys
 
 
 ARMS = ("draft", "ordinary", "repair")
+
+
+def period_changes(rows, original, truth, period_value):
+    """Summarize period revisions and bin the worst unwrapped cycle-count error."""
+    changed = better = worse = periodic = 0
+    worst = 0.0
+    for key, reference in truth.items():
+        expected = period_value(reference)
+        before = period_value(original[key])
+        after = period_value(rows[key])
+        if before != after:
+            changed += 1
+            better += int(abs(after - expected) < abs(before - expected))
+            worse += int(abs(after - expected) > abs(before - expected))
+        if expected > 0:
+            periodic += 1
+            drift = 500 * abs(1 / after - 1 / expected) if after > 0 else math.inf
+            worst = max(worst, drift) if math.isfinite(drift) else math.inf
+    band = None
+    if periodic and math.isfinite(worst):
+        lower = 0
+        for upper in (0.1, 0.5, 1, 2, 4, 8, None):
+            if upper is None or worst < upper:
+                band = {"min_inclusive": lower, "max_exclusive": upper}
+                break
+            lower = upper
+    return {
+        "changed_from_draft": changed,
+        "closer_to_reference": better,
+        "farther_from_reference": worse,
+        "periodic_reference_targets": periodic,
+        "worst_cycle_error_band_500_days": band,
+    }
 
 
 def count():
@@ -47,6 +81,9 @@ def count():
         results[arm] = {
             "correct_classes": len(correct),
             "correct_periods": periods,
+            "period_changes": period_changes(
+                rows, original, truth, upstream["_period_value"]
+            ),
             "corrected": len(correct - initially_correct),
             "broken": len(initially_correct - correct),
             "changed_between_wrong_classes": changed_wrong,
@@ -90,4 +127,8 @@ if __name__ == "__main__":
     arg = sys.argv[1]
     if arg not in ("count", "terra", "sonnet"):
         raise SystemExit("Expected terra or sonnet")
-    print(json.dumps(count() if arg == "count" else replay(arg), indent=2))
+    print(
+        json.dumps(
+            count() if arg == "count" else replay(arg), indent=2, allow_nan=False
+        )
+    )

@@ -212,15 +212,49 @@
             "passed": 7
           },
           "reward": 0.0
+        },
+        "ordinary": {
+          "checks": {
+            "failed": 1,
+            "passed": 5
+          },
+          "correct": false,
+          "draft_sha256": "b954975762f0fada3a242231ad48567e9c2cf9f2ef9b84a8b49c09866d67aae5",
+          "failed_checks": [],
+          "missing_artifacts": 0,
+          "model_identity": "provider_reported",
+          "outcome": "graded",
+          "pytest_outcomes": {
+            "failed": 1,
+            "passed": 7
+          },
+          "reward": 0.0
+        },
+        "repair": {
+          "checks": {
+            "failed": 1,
+            "passed": 5
+          },
+          "correct": false,
+          "draft_sha256": "b954975762f0fada3a242231ad48567e9c2cf9f2ef9b84a8b49c09866d67aae5",
+          "failed_checks": [],
+          "missing_artifacts": 0,
+          "model_identity": "provider_reported",
+          "outcome": "graded",
+          "pytest_outcomes": {
+            "failed": 1,
+            "passed": 7
+          },
+          "reward": 0.0
         }
       }
     }
   ],
-  "complete": 3,
+  "complete": 4,
   "scheduled": 4,
   "skill_only_repairs": [],
   "ordinary_only_passes": [],
   "broken_first_drafts": [],
   "net_additional_passes": 0,
-  "target": "pending"
+  "target": "missed"
 }
