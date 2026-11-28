@@ -129,6 +129,7 @@ def summary():
     matched = []
     for name, models in design["model_order"].items():
         for model in models:
+            projection = repair_trial.assignment(OUT, name, model, design)
             arms = {}
             for arm in ("draft", "ordinary", "repair"):
                 receipt = OUT / "verified" / f"{name}.{model}.{arm}.json"
@@ -144,6 +145,10 @@ def summary():
                     ):
                         raise ValueError(
                             "Archived row differs from its verified receipt"
+                        )
+                    if sealed["grade"] != projection[arm]:
+                        raise ValueError(
+                            "Saved grade differs from the verified submission"
                         )
                     arms[arm] = sealed["grade"]
             observations.append({"task": name, "model": model, "arms": arms})

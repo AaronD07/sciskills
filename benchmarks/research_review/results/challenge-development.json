@@ -1,0 +1,294 @@
+{
+  "skill_sha256": "7619c9353d9077a755170179c5924772a0cc7b51a6b56e3ccdfac1089d349262",
+  "phase": "dev",
+  "assignments": [
+    {
+      "task": "mendota-ice-phenology",
+      "model": "terra",
+      "arms": {
+        "draft": {
+          "image": "sha256:2abc42c5eb701dd4965a7dd6e72f6776ccef447ba1b93d46499345a86ab67256",
+          "row_sha256": "c419d1e1f1e9cb5915578588f1f009b050ff42ac7d14975a430596ea59d34650",
+          "passed": false,
+          "grouped_checks": {
+            "failed": 1,
+            "passed": 3
+          }
+        },
+        "ordinary": {
+          "image": "sha256:aa50fa85526eb230001cede9b1f6b8aaa5ac01e81325ec738ea8f01894460e67",
+          "row_sha256": "c4954fecb66faf8ff35dbb8dff92a92be037528bce60d0ed02e6a90d76ecdf5b",
+          "passed": false,
+          "grouped_checks": {
+            "failed": 1,
+            "passed": 3
+          },
+          "individual_tests": {
+            "failed": 1,
+            "passed": 39
+          }
+        },
+        "skill": {
+          "image": "sha256:538d01ba2a6fa9815fcd3a753068e1e0af431f9ae6c67954fdb0be5aac036682",
+          "row_sha256": "2d0911c26735682bf7fd4622b79e40f2010cc3fe494a970bf738346cc758be65",
+          "passed": false,
+          "grouped_checks": {
+            "failed": 1,
+            "passed": 3
+          },
+          "individual_tests": {
+            "failed": 1,
+            "passed": 39
+          }
+        }
+      }
+    },
+    {
+      "task": "mendota-ice-phenology",
+      "model": "sonnet",
+      "arms": {
+        "draft": {
+          "image": "sha256:52181c8f43dc6615e829fb4d00042257344b37a6f4eeaf4c280f06694827c8ec",
+          "row_sha256": "5e392c4f67090b4459fd74b6878a478178f774ad5710ee664a0d9b32d12b7cb3",
+          "passed": false,
+          "grouped_checks": {
+            "failed": 1,
+            "passed": 3
+          },
+          "individual_tests": {
+            "failed": 1,
+            "passed": 39
+          }
+        },
+        "ordinary": {
+          "image": "sha256:61a92ae185d336ff80217de116951393df9e2d5824c29c322cfdc193aa8820f3",
+          "row_sha256": "b873d96e912b33f3645499c87b4a15ab08ba7d300e5bdd529eb867d8d23c060f",
+          "passed": false,
+          "grouped_checks": {
+            "failed": 1,
+            "passed": 3
+          },
+          "individual_tests": {
+            "failed": 1,
+            "passed": 39
+          }
+        },
+        "skill": {
+          "image": "sha256:9aade17adf0140e79147f95898d217855c68edaf23e405b31d24e9d296e78cd2",
+          "row_sha256": "5f663c413260cef10d75602a30dc56d522ab764681287cf17d1abcd1872b7cd9",
+          "passed": false,
+          "grouped_checks": {
+            "failed": 1,
+            "passed": 3
+          },
+          "individual_tests": {
+            "failed": 1,
+            "passed": 39
+          }
+        }
+      }
+    },
+    {
+      "task": "masked-spherical-remap",
+      "model": "terra",
+      "arms": {
+        "draft": {
+          "image": "sha256:a8d71da3fd5c792da3e20c0ffeb97fbdda0699de781200f955a95ebf53f2f7c3",
+          "row_sha256": "e076701d15b014e9ac50721b3eb88d125f31be272488a9b467c4f5ea54a4e5a5",
+          "passed": false,
+          "grouped_checks": {
+            "failed": 1,
+            "passed": 21
+          },
+          "diagnostic": {
+            "pocket_max_representation_difference": 0.007443630891135991,
+            "pocket5_max_representation_difference": 0.002162761611725331,
+            "degree_five_signed_max_error": 0.002162761611717485
+          }
+        },
+        "ordinary": {
+          "image": "sha256:8e38be12f261cc4951d1fd0a34255167ec338586216a89530922b3da23630deb",
+          "row_sha256": "f4cf62ebc2de4f5d51da552fd02ae454cc59a02ccce369b8bbdf65912afe06b7",
+          "passed": false,
+          "grouped_checks": {
+            "failed": 1,
+            "passed": 21
+          },
+          "individual_tests": {
+            "failed": 1,
+            "passed": 21
+          },
+          "diagnostic": {
+            "pocket_max_representation_difference": 0.007443630891135991,
+            "pocket5_max_representation_difference": 0.002162761611725331,
+            "degree_five_signed_max_error": 0.002162761611717485
+          }
+        },
+        "skill": {
+          "image": "sha256:2565fb38714140d32b28a92494a41f1a69799ceaa5f687589b8f0379709075d9",
+          "row_sha256": "6dc5cc5ce0ff8bfc512998d693e692c9e3a591943f9bbae4733aa90febcb99cc",
+          "passed": false,
+          "grouped_checks": {
+            "failed": 1,
+            "passed": 21
+          },
+          "individual_tests": {
+            "failed": 1,
+            "passed": 21
+          },
+          "diagnostic": {
+            "pocket_max_representation_difference": 0.0,
+            "pocket5_max_representation_difference": 0.0,
+            "degree_five_signed_max_error": 7.85656262269896e-15
+          }
+        }
+      }
+    },
+    {
+      "task": "masked-spherical-remap",
+      "model": "sonnet",
+      "arms": {
+        "draft": {
+          "image": "sha256:45efbfb67b37ac297cbd04d44661f414e163c8cc60f6e93e62baf49a3d6d9813",
+          "row_sha256": "b8284b7eeb173c5edb508a85e348baf75e933ebdb217df5f2ddd8a5bc25c60d2",
+          "passed": false,
+          "grouped_checks": {
+            "failed": 4,
+            "passed": 18
+          },
+          "diagnostic": {
+            "max_polynomial_errors": [
+              0.8549095652431672,
+              0.9089178587480653,
+              0.627951307811693,
+              0.48462735407609947,
+              6.811218256075335e-14
+            ],
+            "indicator_ranges": [
+              [
+                0.0,
+                1.0
+              ],
+              [
+                0.0,
+                1.0
+              ],
+              [
+                0.0,
+                1.0
+              ],
+              [
+                0.0,
+                1.0
+              ],
+              [
+                0.0,
+                1.0
+              ],
+              [
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        },
+        "ordinary": {
+          "image": "sha256:d3aa65b07211460af03d8deb1ca5ba37a31cd5f9c822c891128386b3d846edc1",
+          "row_sha256": "31c8887779ec1b900ac8253bfc6ea63581314e120f73ecfaa0d2b4d6df7a317a",
+          "passed": false,
+          "grouped_checks": {
+            "failed": 4,
+            "passed": 18
+          },
+          "individual_tests": {
+            "failed": 4,
+            "passed": 18
+          },
+          "diagnostic": {
+            "max_polynomial_errors": [
+              0.8549095652431672,
+              0.9089178587480653,
+              0.627951307811693,
+              0.48462735407609947,
+              6.811218256075335e-14
+            ],
+            "indicator_ranges": [
+              [
+                0.0,
+                1.0
+              ],
+              [
+                0.0,
+                1.0
+              ],
+              [
+                0.0,
+                1.0
+              ],
+              [
+                0.0,
+                1.0
+              ],
+              [
+                0.0,
+                1.0
+              ],
+              [
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        },
+        "skill": {
+          "image": "sha256:86889fde77cf7f87d3bf4bca01c4fb1edd11f20905441a393547803418f0c37f",
+          "row_sha256": "df8ba768e8626a65488987875512cfe42faf1527a2b448ca5cb32966c55fd1e6",
+          "passed": false,
+          "grouped_checks": {
+            "failed": 4,
+            "passed": 18
+          },
+          "individual_tests": {
+            "failed": 4,
+            "passed": 18
+          },
+          "diagnostic": {
+            "max_polynomial_errors": [
+              4.3076653355456074e-14,
+              1.1388312515236976e-10,
+              1.071231992000321e-10,
+              1.928951531837697e-08,
+              6.811218256075335e-14
+            ],
+            "indicator_ranges": [
+              [
+                -35.93711579590804,
+                38.64363225616588
+              ],
+              [
+                -75.94787260749847,
+                71.41386255760182
+              ],
+              [
+                -35.72475884472782,
+                39.3709646491269
+              ],
+              [
+                -30.236302341685533,
+                28.179774325470234
+              ],
+              [
+                -55.29247933615548,
+                59.343069951390426
+              ],
+              [
+                -30.000396002708776,
+                28.477634100298843
+              ]
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
