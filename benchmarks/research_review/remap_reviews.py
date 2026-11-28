@@ -4,7 +4,7 @@ import fcntl
 import os
 import subprocess
 
-from . import client, frontier, repair_trial, study
+from . import client, frontier, repair_trial, report, study
 
 
 TASK = "masked-spherical-remap"
@@ -49,6 +49,10 @@ def verify(out, task, model, arm, skill_hash, control):
         and auth["claude_extra_usage"] is False
     ):
         raise ValueError(f"Unverified {model} {arm} review")
+    if session.get("client_deadline_reached") and (
+        not session.get("cutoff_image") or row["image"] != session["cutoff_image"]
+    ):
+        raise ValueError("Review image differs from the deadline snapshot")
     parent = frontier.command(
         "docker",
         "--context",
@@ -82,13 +86,20 @@ def verify(out, task, model, arm, skill_hash, control):
             context=control["verifier_context"],
             image_id=control["tests_image"],
         )
-    if score.get("status") != "graded" or type(score.get("correct")) is not bool:
+    if (
+        score.get("status") not in ("graded", "missing_artifact")
+        or type(score.get("correct")) is not bool
+        or not report.number(score.get("reward"))
+        or not 0 <= score["reward"] <= 1
+        or score["correct"] != (score["reward"] == 1)
+        or (score["status"] == "missing_artifact" and score["reward"] != 0)
+    ):
         raise RuntimeError(f"Pinned verifier returned {score.get('status')}")
-    fields = ("correct", "reward", "checks")
+    fields = ("status", "correct", "reward", "checks")
     if any(score.get(k) != (row.get("score") or {}).get(k) for k in fields):
         raise ValueError("Independent grade differs from original review grade")
     study.immutable(
-        receipt, {"binding": binding, "score": {k: score[k] for k in fields}}
+        receipt, {"binding": binding, "score": {k: score[k] for k in fields if k in score}}
     )
 
 
