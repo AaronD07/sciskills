@@ -141,6 +141,10 @@ The development comparison counts additional full passes over ordinary review, b
 
 Run `python3 -m benchmarks.research_review.remap_reviews --challenge lake` and `python3 -m benchmarks.research_review.remap_reviews --challenge remap` from the repository root. Both commands use the original task budgets, subscription clients and pinned verifiers.
 
+For a separate transfer test we reserved two unused tasks from the same pinned release. **Variable star vetting** asks for classifications and periods from 100 light curves. **Duan thesis** asks for optima of two functions using a dissertation’s search procedure and an R implementation of its Fortran hydrology models. Both have a 2 GiB participant budget, fit the available local machines, and use a separate original verifier. There were no prior model rows for either in the local study. Selection used the public tasks and resource declarations before either control ran. An unqualified case remains in the accounting. The existing 24-assignment holdout keeps its original membership.
+
+Run `python3 -m benchmarks.research_review.challenge_controls variable-star-vetting` and `python3 -m benchmarks.research_review.challenge_controls duan-thesis` with the chosen local Docker context. These commands verify the upstream Git trees, grade the untouched environment and grade the original reference solution. The control stage has no model clients. Any subsequent transfer estimate requires the chosen skill text to be frozen before drafting and both models' ordinary and skill reviews to branch from identical drafts.
+
 ## Recombine saved spin configurations
 
 This retrospective development diagnostic uses the public edges and checkpoints from each model's original spin-glass draft. The participant task asks for the lowest-energy assignment of 10,648 spins on each of six lattices. Independently recomputing every single- or double-spin change had found no improvement on any submitted state.

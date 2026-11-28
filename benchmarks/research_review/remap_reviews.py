@@ -234,17 +234,24 @@ def run(challenge=None):
     task = next(t for t in frontier.tasks("dev") if t["id"] == TASK)
     control = study.read(frontier._scoped_receipt(task, CONTEXT))
     published = study.read(study.HERE / "results/remap-development.json")
+    if (
+        control["tests_image"] != REMAP_VERIFIER
+        or published["verifier_image"] != REMAP_VERIFIER
+    ):
+        raise ValueError("The published ordinary verifier is required")
     for model, fingerprint in DRAFTS.items():
         draft = study.read(study.row_path(old, "frontier", "dev", task, model, "draft"))
         if study.draft_identity(draft) != fingerprint:
             raise ValueError("Ordinary review used a different starting draft")
-        verify(old, task, model, "ordinary", published["skill_sha256"], control)
-        receipt = study.read(old / "verified" / f"{model}.ordinary.json")
+        row = study.read(
+            study.row_path(old, "frontier", "dev", task, model, "ordinary")
+        )
         if (
-            receipt["binding"]["row_sha256"]
+            study.digest(study.encode(row))
             != published["models"][model]["ordinary"]["row_sha256"]
         ):
             raise ValueError("Ordinary review differs from the published comparison")
+        verify(old, task, model, "ordinary", published["skill_sha256"], control)
     return run_panel(
         TASK,
         "challenge-remap-development",
