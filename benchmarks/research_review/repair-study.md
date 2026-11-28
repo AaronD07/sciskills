@@ -20,7 +20,7 @@ python3 -m benchmarks.research_review.repair_trial render
 
 For a single task, pass `--tasks nanoindentation-property-extraction`. Select one primary model with `--models terra` or `--models sonnet`. Repeated runs reuse saved grades. If a supervisor exits before it saves the participant row, the pending attempt and private subscription receipt identify the original launch for recovery. Confirm the original process has exited and retain its container and receipts before recovering the row. A missing qualified control blocks only the affected task.
 
-The [results table](results/repair-results.md) shows each arm's upstream reward and available check counts. The [public archive](results/repair-archive.json) regenerates that table offline with the render command. Each scored arm includes a fingerprint of its original draft. The renderer checks that all three match. The archive records whether the CLI reported the model identity or only accepted the requested model. A completed subset describes only those matched assignments. Missing grades leave the target pending. If a grade proves permanently unavailable, the final report must name that assignment and treat the target as inconclusive.
+The [results table](results/repair-results.md) shows each arm's upstream reward and available check counts. The [public archive](results/repair-archive.json) regenerates that table offline with the render command. Each scored arm includes a fingerprint of its original draft. The renderer checks that all three match. The evaluator checks each scored session’s private subscription receipt. For the graded runs so far, Claude Code reported `claude-sonnet-5-5`, matching the requested model. The Codex records show the request for `gpt-6.1-terra` and leave the served model identifier unspecified. The archive preserves that distinction. A completed subset describes only those matched assignments. Missing grades leave the target pending. If a grade proves permanently unavailable, the final report must name that assignment and treat the target as inconclusive.
 
 For complete comparisons with the same uniquely named upstream checks, the evaluator also counts which draft defects each review repaired and which passing checks each review broke. A skipped check remains unscored. Missing names, ambiguous matches and different check sets are reported as unavailable. Only transition counts leave the evaluator. This also detects opposing changes when the total number of passing checks stays the same.
 
@@ -74,9 +74,9 @@ The SHA-256 of the twelve JSON lines printed above, in order with their final ne
 
 We checked the ten qualified tasks for accidental copies of evaluator files in the starting task directories. The upstream `tests/` and `solution/` trees contained 151 nonempty file fingerprints across these tasks, counting each fingerprint once per task. The search found 25 matching paths in the participant images. Every match was also present in that task's public `environment/` source. Examples include the rainfall-runoff observations, the public equation-submission checker and the survey contract. To reproduce the check, enumerate the three trees at the pinned source commit, hash each regular file, and compare with the files under `/app`, `/workspace`, `/data`, `/root`, `/tests` and `/solution` in the qualified environment image for the same task. This check covers exact file copies in those directories. Prior model exposure to the published benchmark remains unknown.
 
-In the first fifteen complete comparisons, Docker recorded the qualified participant environment as the immediate parent of all fifteen draft snapshots. Each of the 30 review snapshots had its own model's first-draft snapshot as its immediate parent. The archive separately checks the fingerprints of the tool history and final reply staged for review.
+In the first sixteen complete comparisons, Docker recorded the qualified participant environment as the immediate parent of all sixteen draft snapshots. Each of the 32 review snapshots had its own model's first-draft snapshot as its immediate parent. The archive separately checks the fingerprints of the tool history and final reply staged for review.
 
-With the original private grades and Docker snapshots available, run this from the repository root. The command checks the private grades against each complete comparison in the checked-out archive and inspects the image metadata on the original engine. The SHA-256 of the sorted task, model and image records for the first fifteen comparisons was `ca47c0b3c192d798504b200b62f815af6663bed8afd1bedd316b202194fe2085`. An archive with additional complete comparisons produces a new fingerprint.
+With the original private grades and Docker snapshots available, run this from the repository root. The command checks the private grades against each complete comparison in the checked-out archive and inspects the image metadata on the original engine. The SHA-256 of the sorted task, model and image records for the first sixteen comparisons was `15bfd88ef12d4a072e9cae5076f4bd648ccafb3ea3df1cbeee2cd1c145b489a0`. An archive with additional complete comparisons produces a new fingerprint.
 
 ```bash
 python3 - <<'PY'
@@ -241,14 +241,15 @@ For structural vibration analysis, use the same container procedure with `/app/a
 
 Run the submitted `solve.py` on each of the four packets in each of six public populations. Each packet contains 18 prediction-only catchments. The replay reads the 256 draws in the emitted CSV for each catchment, wave and outcome, matches the observation by catchment and wave, and computes its continuous ranked probability score. Every population contributes 576 forecast distributions. The pooled score gives each of the 3,456 distributions equal weight. [Scoring code](survey_crps.py)
 
-The following Bash command runs Terra's first draft and ordinary review in disposable containers with read-only filesystems and temporary output directories. Each image is an original submitted snapshot. Its JSON records the fingerprint of the solver file and all 24 emitted CSVs. All evaluation inputs in this replay come from the public populations.
+The following Bash command runs Terra's first draft, ordinary review and skill-assisted review in that order in disposable containers with read-only filesystems and temporary output directories. Each image is an original submitted snapshot. Its JSON records the fingerprint of the solver file and all 24 emitted CSVs. All evaluation inputs in this replay come from the public populations.
 
 ```bash
 set -eu
 context=${SCISKILLS_REPLAY_CONTEXT:-colima-sciskills-statistics}
 for image in \
   sha256:6e8065b8a2c6d281de3dbbc5d3a9571e66147e19c4ba477bbfe321a715b0bfb2 \
-  sha256:04f6c49c27e6dc6ffbfb0c147654c107223f87fa9580c66db2c37517b035ec6b
+  sha256:04f6c49c27e6dc6ffbfb0c147654c107223f87fa9580c66db2c37517b035ec6b \
+  sha256:4df5a86f2c9d89e34271ae0046d1f794f233bdc43276138d26210a98addbc733
 do
   docker --context "$context" run --rm -i --platform linux/amd64 --network none \
     --read-only --tmpfs /tmp:rw,size=512m --cpus 1 --memory 2g \
@@ -258,7 +259,7 @@ do
 done
 ```
 
-The two JSON lines, including the final newline, have SHA-256 `fa95dbe693970c5dfe02b8c3af71c245e340d8d8c3873abddf2025f175e9c085`. All 24 forecast CSVs changed between the two submissions.
+The three JSON lines, including the final newline, have SHA-256 `c59eb8dbf898b13d62871fcb294a7c56543d78a1e9c33dc239ce90807a86dd45`. Ordinary review changed all 24 forecast CSVs. The skill-assisted solver and all its forecast CSVs matched the draft byte-for-byte.
 
 ## Verify the equation discovery deliverables
 
@@ -278,6 +279,8 @@ docker --context "$(jq -er .participant_context "$row")" run --rm \
 ```
 
 To verify the symmetry correction, copy `/app/out/chi_surrogate.npz` from the stopped draft and ordinary-review snapshots. In each file, `chi_forbidden` has nine rows with three displacement components per row. The draft has zero nonzero values. Ordinary review has 27, with maximum absolute magnitude 1.3334881050558444 × 10⁻⁶ Å. The second and fourteenth shell requests in the ordinary-review row show the original zero assignment and the subsequent evaluation of the fitted model. The repair snapshot contains the same four files under `/app/out` as the draft, with matching SHA-256 digests. Its eighth shell request records the three local force comparisons and its ninth records the two crack-force discrepancies.
+
+For Sonnet's first draft, copy `/app/out/trapping_limits.json` and `/app/out/trapping_folds.npz` from its graded snapshot. Their SHA-256 fingerprints are `6a0b86af9bd52f9967f8da789b74c672b85e7624a9c8874a8737bc17520c47dc` and `9b07ae94d828fe590ee1c0bad91297f863521f3cd033bd61bbf60779ccaec307`, respectively. Read the trapped and de-trapped loads from the NumPy file and average each pair. The upper pair is 1.170497 and 1.178497. The lower pair is 0.482172 and 0.474172. Both midpoints match the submitted JSON. The original grader's first failing assertion compared the upper midpoint with the reference. For each of the three Sonnet snapshots, hash the contents of every file in `/app/out` with SHA-256 and store the lowercase hexadecimal digests in a dictionary keyed by basename. With Python’s `hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest()`, all three dictionaries give `b92a47457dbfba119b772126e4604d7c20be23a287513c675cf00087f953b2f2` for the eight deliverables.
 
 ## Verify the proof and optimization certificate
 
