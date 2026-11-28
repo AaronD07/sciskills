@@ -208,6 +208,19 @@ All four tasks moved before their first model attempt. The original machine had 
 | Small-area estimation | `colima-sciskills-statistics` | 2 / 8 | 11 passed, 7 failed | 18 passed | `60ffc2f260fbc544039362d7e83707a22a2e11dac5d25bb7284f51b1f472ccea` |
 | Silicon fracture | `colima-sciskills-stacking` | 4 / 8 | 9 failed | 9 passed | `31ff8f0043330ed9b9ac6ba56bbf68f3fb725bdc7ee049ee880c2e0f47ccd1e6` |
 
+### Aquifer reference qualification
+
+The published aquifer solver reached the 28,800-second deadline on Docker Desktop, the shared review VM and a dedicated four-vCPU VM. All three used the same Linux AMD64 participant and verifier image digests. The dedicated container had the upstream two-CPU quota and 4 GiB memory limit. At the last sample its Linux control group reported 50,104,601,588 microseconds of CPU time and zero out-of-memory kills. Each untouched submission failed as expected. There is no positive reference grade and no participant attempt on these engines.
+
+To verify the qualification result on the original machine, inspect the three private receipts that match the pinned commit. The shared VM’s recovered receipt records the exhausted time budget in words. The other two carry the 28,800-second runtime error. This command prints only the qualification fields:
+
+```bash
+jq '{participant_context,platform,status,environment_image,tests_image,
+     untouched:.negative.correct,reference:.positive.correct,
+     deadline:(.error | test("timed out after 28800 seconds|exhausted its unchanged time budget"))}' \
+  benchmark-runs/research-review/frontier-controls/contexts/*/hysteretic-aquifer-control.json
+```
+
 ## Replay the hydrology calibration
 
 This diagnostic uses the public catchment data and the submitted 15-parameter vectors. It does not refit the model. For each vector it evaluates the same 2,923 observed daily flows after the 365-day warmup. One calculation uses the sampled gamma weights directly. The other divides them by their sum. The reported NSE comes from the submission's CSV. The grader NSE comes from the original private score record. [R replay](hydrology_routing.R)

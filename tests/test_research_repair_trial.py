@@ -161,6 +161,37 @@ class RepairTrialTests(unittest.TestCase):
                 {**archive, "observations": [*rows[:-1], rows[0]]}, protocol
             )
 
+    def test_unplaced_assignment_reports_only_observed_control_status(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            receipt = root / "frontier-controls" / "test-case.json"
+            receipt.parent.mkdir()
+
+            def check(expected):
+                arms = repair_trial.assignment(root, "test-case", "terra", {})
+                self.assertEqual(arms, {arm: expected for arm in repair_trial.ARMS})
+
+            missing = {"outcome": "missing"}
+            check(missing)
+            study.save(receipt, {})
+            check(missing)
+            control = {
+                "task": "test-case",
+                "phase": "holdout",
+                "commit": frontier.MANIFEST["commit"],
+                "negative": {"correct": False},
+                "ready": False,
+            }
+            study.save(receipt, control)
+            check({**missing, "reason": "no_qualified_control"})
+            study.save(receipt, {**control, "phase": "dev"})
+            check(missing)
+            study.save(
+                receipt,
+                {**control, "ready": True, "positive": {"correct": True, "reward": 1}},
+            )
+            check(missing)
+
     def test_unresolved_attempt_never_resamples_after_supervisor_loss(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)

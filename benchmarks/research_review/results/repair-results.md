@@ -15,7 +15,7 @@ The skill earned +0 net full passes over ordinary review. It repaired 0 distinct
 
 ## Outcomes by task
 
-Scores below are upstream rewards. A full pass earns 1. Where the verifier reports individual checks, the table gives passed and failed counts. Differences in check counts can reveal partial repairs or regressions even when both rewards are zero.
+Scores below are upstream rewards. A full pass earns 1. Where the verifier reports individual checks, the table gives passed and failed counts. Differences in check counts can reveal partial repairs or regressions even when both rewards are zero. A benchmark control qualifies when the untouched submission fails and the published reference earns full credit.
 
 | Task | Model | First draft | Ordinary review | Repair skill |
 | --- | --- | --- | --- | --- |
@@ -23,12 +23,12 @@ Scores below are upstream rewards. A full pass earns 1. Where the verifier repor
 | certified-sparse-regression | sonnet | 0 (1 failed, 2 passed, 1 skipped) | 0 (1 failed, 2 passed, 1 skipped) | missing |
 | finite-free-stam | terra | 0 (3 failed, 6 passed) | 0 (3 failed, 6 passed) | 0 (3 failed, 6 passed) |
 | finite-free-stam | sonnet | 0 (3 failed, 6 passed) | 0 (3 failed, 6 passed) | 0 (3 failed, 6 passed) |
-| frustrated-heisenberg-nqs | terra | missing | missing | missing |
-| frustrated-heisenberg-nqs | sonnet | missing | missing | missing |
+| frustrated-heisenberg-nqs | terra | no qualified control | no qualified control | no qualified control |
+| frustrated-heisenberg-nqs | sonnet | no qualified control | no qualified control | no qualified control |
 | hbv-calibration-1 | terra | 0 (1 failed, 5 passed, 10 skipped) | 0 (1 failed, 5 passed, 10 skipped) | 0 (1 failed, 5 passed, 10 skipped) |
 | hbv-calibration-1 | sonnet | 0 (1 failed, 5 passed, 10 skipped) | 0 (1 failed, 5 passed, 10 skipped) | 0 (1 failed, 5 passed, 10 skipped) |
-| hysteretic-aquifer-control | terra | missing | missing | missing |
-| hysteretic-aquifer-control | sonnet | missing | missing | missing |
+| hysteretic-aquifer-control | terra | no qualified control | no qualified control | no qualified control |
+| hysteretic-aquifer-control | sonnet | no qualified control | no qualified control | no qualified control |
 | nanoindentation-property-extraction | terra | 0 (1 failed, 2 passed) | 0 (1 failed, 2 passed) | 0 (1 failed, 2 passed) |
 | nanoindentation-property-extraction | sonnet | 0 (1 failed, 2 passed) | 0 (1 failed, 2 passed) | 0 (1 failed, 2 passed) |
 | ode-law-discovery | terra | 1 (21 passed) | 1 (21 passed) | 1 (21 passed) |

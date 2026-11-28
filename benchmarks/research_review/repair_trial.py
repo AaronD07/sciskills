@@ -38,7 +38,17 @@ def assignment(out, task, model, protocol, *, components=None, validated_rows=No
     folder = out / "frontier"
     placement = folder / "execution-contexts" / (task + ".json")
     if not placement.exists():
-        return {arm: {"outcome": "missing"} for arm in ARMS}
+        controls = report._controls(
+            out / "frontier-controls", "frontier", task, "holdout"
+        )
+        missing = {"outcome": "missing"}
+        if (
+            controls
+            and not controls["any_context_ready"]
+            and any(c["negative_correct"] is not None for c in controls["contexts"])
+        ):
+            missing["reason"] = "no_qualified_control"
+        return {arm: missing.copy() for arm in ARMS}
     machine = study.read(placement)
     if not study.placement_control_matches(
         task, machine, control_root=out / "frontier-controls"
@@ -432,7 +442,7 @@ def render(archive):
             "",
             "## Outcomes by task",
             "",
-            "Scores below are upstream rewards. A full pass earns 1. Where the verifier reports individual checks, the table gives passed and failed counts. Differences in check counts can reveal partial repairs or regressions even when both rewards are zero.",
+            "Scores below are upstream rewards. A full pass earns 1. Where the verifier reports individual checks, the table gives passed and failed counts. Differences in check counts can reveal partial repairs or regressions even when both rewards are zero. A benchmark control qualifies when the untouched submission fails and the published reference earns full credit.",
             "",
             "| Task | Model | First draft | Ordinary review | Repair skill |",
             "| --- | --- | --- | --- | --- |",
