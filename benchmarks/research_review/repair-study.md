@@ -173,6 +173,26 @@ Sonnet’s precipitation transcription matched all 200 reference inputs in its d
 
 The official verifier stops the optimization comparison at its first failure. After grading, we replayed its row-count and minimum-value predicates independently on all six surfaces. Every submission returned the expected number of optima for all six surfaces. Five minimum values passed. The Hosaki minimum missed the original tolerance in the draft and both reviews. This was an actual numerical error that both review methods left in the deliverable. The six-surface measurement covers the count and lowest reported objective value. To replay the individual predicates, run `python3 -m benchmarks.research_review.streamflow_results sonnet --optima`. [Original-predicate replay](optimization_checks.R)
 
+Terra already passed every scientific gate on the Duan task. Its draft and both reviews reported the expected counts and minimum values on all six surfaces. Each also passed all 200 streamflow tolerances for both hydrology models. Terra failed the required list of grammatical errors in the dissertation in every arm. Its ordinary review changed only that list.
+
+The skill also changed Terra's TWOPAR implementation. The draft subtracted the outflow from the total water to recover storage. That subtraction can lose the entire reservoir after a sufficiently large pulse. The revision computed the retained fraction of the capped water directly. We ran the submitted functions with a release fraction of 0.2, storage capacity of 10 and rain followed by a dry day. For every pulse at or above capacity, 8 units should remain after day one and the next flow should be 1.6. All three versions returned 1.6 for pulses of 20, 200, 2,000, 10¹² and 10¹⁶. At 10¹⁸ the draft and ordinary review returned zero and the skill returned 1.6. This stress case establishes a numerical robustness improvement at an artificial scale. The published series had the same measured RMSE in every arm.
+
+To reproduce the pulse check, run the following from the repository root with the archived local images. The answer keys are unnecessary.
+
+```bash
+for arm in draft ordinary repair; do
+  track=frontier
+  if [[ $arm == repair ]]; then track=repair-study; fi
+  row="benchmark-runs/research-review/challenge-transfer/$track/holdout/duan-thesis.terra.$arm.json"
+  docker --context "$(jq -er .participant_context "$row")" run --rm --read-only \
+    --platform linux/amd64 --network none --tmpfs /tmp --entrypoint Rscript \
+    "$(jq -er .image "$row")" --vanilla -e \
+    'source("/results/Duan_models.R"); for (p in c(20,200,2000,1e12,1e16,1e18)) print(c(p, TWOPAR(c(.2,10), c(p,0))[2]))'
+done
+```
+
+Three of four transfer comparisons are complete. Neither reviewer earned a full pass on any of the three. Only one comparison remains, so the target of two additional passes on distinct tasks is out of reach. The transfer archive retains the pending label until every assignment has a final grade.
+
 ## Recombine saved spin configurations
 
 This retrospective development diagnostic uses the public edges and checkpoints from each model's original spin-glass draft. The participant task asks for the lowest-energy assignment of 10,648 spins on each of six lattices. Independently recomputing every single- or double-spin change had found no improvement on any submitted state.
@@ -319,6 +339,10 @@ jq '{participant_context,platform,status,environment_image,tests_image,
      deadline:(.error | test("timed out after 28800 seconds|exhausted its unchanged time budget"))}' \
   benchmark-runs/research-review/frontier-controls/contexts/*/hysteretic-aquifer-control.json
 ```
+
+### Spin-model reference qualification
+
+The published solver for the frustrated Heisenberg task exhausted its eight-hour limit on the shared review VM and then on the dedicated repair VM. The participant and verifier image digests matched across both attempts. The dedicated container had the published four-CPU and 8 GiB limits. During its final two hours, 236 samples recorded a maximum cgroup memory charge of 5.11 GiB and zero out-of-memory kills. Both model assignments remain ungradable on this setup. They contribute zero observations to the matched comparison. To inspect the two original receipts, use the aquifer command above with `frustrated-heisenberg-nqs.json` as its filename.
 
 ## Replay the hydrology calibration
 

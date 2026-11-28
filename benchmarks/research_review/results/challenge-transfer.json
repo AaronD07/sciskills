@@ -90,7 +90,50 @@
     {
       "task": "duan-thesis",
       "model": "terra",
-      "arms": {}
+      "arms": {
+        "draft": {
+          "checks": {
+            "failed": 2,
+            "passed": 7
+          },
+          "correct": false,
+          "draft_sha256": "f12ccab951dd9c9237a650aee2481675109711c2ff52c83b6992384d4219fc71",
+          "failed_checks": [],
+          "missing_artifacts": 0,
+          "model_identity": "requested_only",
+          "outcome": "graded",
+          "pytest_outcomes": {},
+          "reward": 0.0
+        },
+        "ordinary": {
+          "checks": {
+            "failed": 2,
+            "passed": 7
+          },
+          "correct": false,
+          "draft_sha256": "f12ccab951dd9c9237a650aee2481675109711c2ff52c83b6992384d4219fc71",
+          "failed_checks": [],
+          "missing_artifacts": 0,
+          "model_identity": "requested_only",
+          "outcome": "graded",
+          "pytest_outcomes": {},
+          "reward": 0.0
+        },
+        "repair": {
+          "checks": {
+            "failed": 2,
+            "passed": 7
+          },
+          "correct": false,
+          "draft_sha256": "f12ccab951dd9c9237a650aee2481675109711c2ff52c83b6992384d4219fc71",
+          "failed_checks": [],
+          "missing_artifacts": 0,
+          "model_identity": "requested_only",
+          "outcome": "graded",
+          "pytest_outcomes": {},
+          "reward": 0.0
+        }
+      }
     },
     {
       "task": "variable-star-vetting",
@@ -155,7 +198,7 @@
       "arms": {}
     }
   ],
-  "complete": 2,
+  "complete": 3,
   "scheduled": 4,
   "skill_only_repairs": [],
   "ordinary_only_passes": [],
