@@ -202,7 +202,13 @@ def check():
     return 0 if ok else 1
 
 
+LIMIT_HIT = False  # set once the account's usage limit is reached; later jobs are skipped, not wasted
+
+
 def run_trial(case, condition, trial, out, model, timeout):
+    global LIMIT_HIT
+    if LIMIT_HIT:
+        return None
     lib_name = CASES[case][0]
     lib = LIBRARIES[lib_name]
     workspace = out / "workspaces" / f"{case}--{condition}--{trial}"
@@ -234,9 +240,26 @@ def run_trial(case, condition, trial, out, model, timeout):
               "skills_used": sorted({t.split(": ", 1)[1] for t in tools if t.startswith("Skill")}),
               "valid": bool(result) and "hit your" not in answer.lower(),
               **grade(case, workspace), "answer": answer, "tools": tools}
+    if "hit your" in answer.lower():
+        LIMIT_HIT = True
+        shutil.rmtree(workspace, ignore_errors=True)
+        return None
     with open(out / "results.jsonl", "a", encoding="utf-8") as handle:
         handle.write(json.dumps(record) + "\n")
     return record
+
+
+def resume_jobs(out, jobs):
+    """Keep valid records from an interrupted run; return the jobs still to do."""
+    path = out / "results.jsonl"
+    rows = [json.loads(l) for l in path.read_text().splitlines() if l.strip()] if path.exists() else []
+    kept = [r for r in rows if r["valid"]]
+    path.write_text("".join(json.dumps(r) + "\n" for r in kept))
+    done = {(r["case"], r["condition"], r["trial"]) for r in kept}
+    todo = [tuple(j) for j in jobs if tuple(j) not in done]
+    for case, condition, trial in todo:
+        shutil.rmtree(out / "workspaces" / f"{case}--{condition}--{trial}", ignore_errors=True)
+    return todo
 
 
 def main():
@@ -256,6 +279,7 @@ def main():
     r.add_argument("--timeout", type=int, default=900)
     r.add_argument("--seed", type=int, default=0)
     r.add_argument("--out", type=Path, default=REPO / "benchmark-runs" / time.strftime("realcode-%Y%m%d-%H%M%S"))
+    r.add_argument("--resume", action="store_true", help="continue an interrupted run in --out, redoing invalid trials")
     args = parser.parse_args()
     if args.command == "fetch":
         fetch()
@@ -268,13 +292,22 @@ def main():
         return 0
     jobs = [(c, cond, t) for c in args.cases for cond in ("baseline", "skill") for t in range(1, args.trials + 1)]
     random.Random(args.seed).shuffle(jobs)
-    args.out.mkdir(parents=True, exist_ok=False)
-    (args.out / "config.json").write_text(json.dumps({"model": args.model, "jobs": jobs, "allowed": ALLOWED,
-                                                       "prompt_template": PROMPT}, indent=2))
+    if args.resume:
+        jobs = resume_jobs(args.out, json.loads((args.out / "config.json").read_text())["jobs"])
+        print(f"Resuming: {len(jobs)} trials to run", flush=True)
+    else:
+        args.out.mkdir(parents=True, exist_ok=False)
+        (args.out / "config.json").write_text(json.dumps({"model": args.model, "jobs": jobs, "allowed": ALLOWED,
+                                                           "prompt_template": PROMPT}, indent=2))
     with ThreadPoolExecutor(args.parallel) as pool:
         for rec in pool.map(lambda j: run_trial(*j, args.out, args.model, args.timeout), jobs):
+            if rec is None:
+                continue
             print(f"{rec['case']:<22} {rec['condition']:<8} #{rec['trial']:<2} match={rec['outputs_match']!s:<5} "
                   f"wrong={rec['wrong']:<4} skills={','.join(rec['skills_used']) or '-'} {rec['seconds']}s", flush=True)
+    if LIMIT_HIT:
+        print("Stopped: usage limit reached. Rerun with --resume to finish.")
+        return 2
     print(f"Results in {args.out}")
     return 0
 

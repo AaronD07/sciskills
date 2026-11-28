@@ -71,6 +71,9 @@ def run_trial(condition, trial, out, model, timeout):
              for e in events if e.get("type") == "assistant"
              for b in e.get("message", {}).get("content", []) if isinstance(b, dict) and b.get("type") == "tool_use"]
     answer = result.get("result", "") or ""
+    if "hit your" in answer.lower():  # usage limit: stop rather than record empty trials
+        shutil.rmtree(workspace, ignore_errors=True)
+        return None
     record = {"condition": condition, "trial": trial, "model": model, "seconds": round(time.time() - started),
               "valid": bool(result) and "hit your" not in answer.lower(),
               "skills_used": sorted({t.split(": ", 1)[1] for t in tools if t.startswith("Skill")}),
@@ -90,6 +93,7 @@ def main():
     r.add_argument("--timeout", type=int, default=900)
     r.add_argument("--seed", type=int, default=0)
     r.add_argument("--out", type=Path, default=REPO / "benchmark-runs" / time.strftime("understanding-%Y%m%d-%H%M%S"))
+    r.add_argument("--resume", action="store_true", help="continue an interrupted run in --out")
     g = sub.add_parser("grade")
     g.add_argument("results", type=Path)
     args = parser.parse_args()
@@ -102,10 +106,19 @@ def main():
         return 0
     jobs = [(c, t) for c in ("baseline", "skill") for t in range(1, args.trials + 1)]
     random.Random(args.seed).shuffle(jobs)
-    args.out.mkdir(parents=True, exist_ok=False)
-    (args.out / "config.json").write_text(json.dumps({"prompt": PROMPT, "model": args.model, "jobs": jobs}, indent=2))
+    if args.resume:
+        done = {(r["condition"], r["trial"]) for r in map(json.loads, (args.out / "results.jsonl").read_text().splitlines())}
+        jobs = [tuple(j) for j in json.loads((args.out / "config.json").read_text())["jobs"] if tuple(j) not in done]
+        for condition, trial in jobs:
+            shutil.rmtree(args.out / "workspaces" / f"{condition}--{trial}", ignore_errors=True)
+    else:
+        args.out.mkdir(parents=True, exist_ok=False)
+        (args.out / "config.json").write_text(json.dumps({"prompt": PROMPT, "model": args.model, "jobs": jobs}, indent=2))
     for condition, trial in jobs:
         rec = run_trial(condition, trial, args.out, args.model, args.timeout)
+        if rec is None:
+            print("Stopped: usage limit reached. Rerun with --resume to finish.")
+            return 2
         print(f"{condition:<8} #{trial:<2} neighbours={rec['flag_neighbours']!s:<5} sensitivity={rec['flag_sensitivity']!s:<5} "
               f"skills={','.join(rec['skills_used']) or '-'} {rec['seconds']}s", flush=True)
     print(f"Results in {args.out}")
