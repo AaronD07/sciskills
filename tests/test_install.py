@@ -28,11 +28,12 @@ class InstallTests(unittest.TestCase):
 
     def test_router_lists_only_installed_skills(self):
         install.install(ROOT, self.project, ["compute-env"])
+        pack_skills = [s["name"] for s in P.load_packs(ROOT)["compute-env"]["skills"]]
         installed = sorted(p.name for p in self.target.iterdir() if p.is_dir())
-        self.assertEqual(installed, ["memory-budget", "pin-the-environment", P.ROUTER])
+        self.assertEqual(installed, sorted(pack_skills + [P.ROUTER]))
         rows = router_rows(self.target / P.ROUTER / "SKILL.md")
-        self.assertEqual(len(rows), 2)
-        self.assertTrue(all("memory-budget" in r or "pin-the-environment" in r for r in rows))
+        self.assertEqual(len(rows), len(pack_skills))
+        self.assertTrue(all(any(f"`{s}`" in r for s in pack_skills) for r in rows))
 
     def test_reinstall_replaces_and_uninstall_leaves_other_skills(self):
         (self.target / "my-own-skill").mkdir(parents=True)
