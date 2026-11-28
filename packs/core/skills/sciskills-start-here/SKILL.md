@@ -35,6 +35,9 @@ This table lists only the skills installed with this router. Use a skill only if
 | Asking for a review of an analysis, a code change or AI-written code; results look too good | `adversarial-review` |
 | Starting, sharing or publishing a Python project; getting different results on different machines | `pin-the-environment` |
 | Running out of RAM or GPU memory, or scaling to much larger data | `memory-budget` |
+| Running hypothesis tests, computing error bars, or evaluating a model; reporting a significant result | `stats-sanity` |
+| Sharing or rerunning a Jupyter notebook; a notebook's results cannot be reproduced | `notebook-hygiene` |
+| Producing results or figures to share; tracing which data and code made a result | `data-provenance` |
 | Stating a theorem in Lean, writing a challenge file, or checking a Lean statement means what was intended | `lean-formalization` |
 | Writing or fixing Lean proofs, or setting up a Lean and Mathlib project | `lean-proving` |
 | Deciding whether a Lean proof can be trusted, before saying it is proved, or choosing which Lean checkers to run | `lean-trust-audit` |

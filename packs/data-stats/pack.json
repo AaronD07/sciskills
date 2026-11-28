@@ -1,0 +1,18 @@
+{
+  "name": "data-stats",
+  "description": "Experimental data analysis: statistical mistakes, notebook hidden state, and tracing results back to their data.",
+  "skills": [
+    {
+      "name": "stats-sanity",
+      "route": "Running hypothesis tests, computing error bars, or evaluating a model; reporting a significant result"
+    },
+    {
+      "name": "notebook-hygiene",
+      "route": "Sharing or rerunning a Jupyter notebook; a notebook's results cannot be reproduced"
+    },
+    {
+      "name": "data-provenance",
+      "route": "Producing results or figures to share; tracing which data and code made a result"
+    }
+  ]
+}

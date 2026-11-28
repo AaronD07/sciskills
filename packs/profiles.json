@@ -25,5 +25,13 @@
       "numerics",
       "compute-env"
     ]
+  },
+  "experimental": {
+    "description": "Core checks, data and statistics, and reproducible environments, for lab and field data analysis.",
+    "packs": [
+      "core",
+      "data-stats",
+      "compute-env"
+    ]
   }
 }

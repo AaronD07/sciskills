@@ -29,6 +29,9 @@ Most scientists who write code with an AI agent aren't software engineers, and a
 | numerics | [order-of-magnitude](packs/numerics/skills/order-of-magnitude/SKILL.md) | About to trust or report a computed physical number |
 | numerics | [floating-point-hygiene](packs/numerics/skills/floating-point-hygiene/SKILL.md) | Float comparisons, long sums, overflow, NaN |
 | numerics | [convergence-testing](packs/numerics/skills/convergence-testing/SKILL.md) | A result depends on a step size, grid or sample count |
+| data-stats | [stats-sanity](packs/data-stats/skills/stats-sanity/SKILL.md) | Hypothesis tests, error bars, model evaluation |
+| data-stats | [notebook-hygiene](packs/data-stats/skills/notebook-hygiene/SKILL.md) | Sharing or rerunning a Jupyter notebook |
+| data-stats | [data-provenance](packs/data-stats/skills/data-provenance/SKILL.md) | Tracing which data and code produced a result |
 
 ## The Lean pack
 
@@ -46,6 +49,16 @@ Four skills for simulation and modeling code, each with a script that gives a de
 - `convergence.py` measures a solver's observed order of accuracy and gives a Richardson estimate of the remaining error.
 
 [examples/numerics](examples/numerics/) walks through a projectile and a cooling model with planted mistakes that each tool catches.
+
+## The data-stats pack
+
+For lab and field data analysis:
+
+- `stats_scan.py` finds hypothesis tests run in a loop without a multiple-comparison correction, preprocessing fitted before the train/test split (leakage), fitting on test data, and `np.std` without an explicit `ddof`.
+- `nb_check.py` finds notebooks run out of order, variables used before the cell that defines them, saved errors, personal paths and unseeded randomness.
+- `provenance.py` records the hashes of a result's input data, the git commit and package versions, and later reports anything that changed.
+
+The skills also cover what no scan can see, such as pseudoreplication and post hoc subgroup analyses. [examples/data-stats](examples/data-stats/) has a planted analysis script and notebook.
 
 ## Install into a project
 
@@ -87,22 +100,22 @@ To add a skill, see [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
 ### Done
 
-- [x] Fourteen skills in four packs (core, compute-env, lean, numerics), including the router
+- [x] Seventeen skills in five packs (core, compute-env, lean, numerics, data-stats), including the router
 - [x] `lean_audit.py`: layered Lean proof audit with statement locking; practice project with eight planted fake proofs
 - [x] Pack manifests, profiles, and an installer that generates the router per install
 - [x] Skill linter, tests for the installer and benchmark harness, CI
 - [x] Numerics pack: units scanner, order-of-magnitude checker, floating-point scanner, convergence study; worked exercise
+- [x] Data-stats pack: statistics scanner, notebook checker, provenance recorder; worked exercise
 - [x] `AGENTS.md` template for research projects
 - [x] Synthetic benchmark tasks and scorer (harness validated, no agent trials yet)
 
 ### Planned
 
 - [ ] **lean** follow-ups: a hook that blocks "proved" claims until the audit passes; run the audit on the compact RH proof on a Linux machine with 24 GB or more, with planted variants
-- [ ] **data-stats**: statistics sanity checks, notebook hygiene, data provenance
 - [ ] **testing**: property-based tests, golden-file regression tests, characterizing legacy code before changing it
 - [ ] **compute-env** additions: dependency diagnosis, HPC and SLURM jobs
 - [ ] Field packs with catalogs of common bugs: bio, astro, chem, climate
-- [ ] Field profiles (biology, ML for science) once those packs exist (`math` and `simulation` exist)
+- [ ] More field profiles once the field packs exist (`math`, `simulation` and `experimental` exist)
 - [ ] Optional Claude Code extras per pack: hooks for enforcement, a fresh-context reviewer subagent
 - [ ] Benchmark v2:
   - real bug fixes from well-tested scientific repos, graded by the maintainers' own tests
