@@ -22,6 +22,8 @@ Most scientists who write code with an AI agent aren't software engineers, and a
 | core | [adversarial-review](packs/core/skills/adversarial-review/SKILL.md) | Reviewing an analysis or AI-written code; results look too good |
 | compute-env | [pin-the-environment](packs/compute-env/skills/pin-the-environment/SKILL.md) | Sharing a project, or results differ between machines |
 | compute-env | [memory-budget](packs/compute-env/skills/memory-budget/SKILL.md) | Running out of RAM or GPU memory, or scaling up |
+| compute-env | [dependency-doctor](packs/compute-env/skills/dependency-doctor/SKILL.md) | An import or install fails, or code broke after an upgrade |
+| compute-env | [hpc-jobs](packs/compute-env/skills/hpc-jobs/SKILL.md) | Writing or debugging SLURM jobs on a cluster |
 | lean | [lean-formalization](packs/lean/skills/lean-formalization/SKILL.md) | Stating a theorem in Lean so it means what you intend |
 | lean | [lean-proving](packs/lean/skills/lean-proving/SKILL.md) | Writing Lean proofs, or setting up Lean and Mathlib |
 | lean | [lean-trust-audit](packs/lean/skills/lean-trust-audit/SKILL.md) | Deciding whether a Lean proof can be trusted |
@@ -103,7 +105,8 @@ To add a skill, see [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
 ### Done
 
-- [x] Twenty skills in six packs (core, compute-env, lean, numerics, data-stats, testing), including the router
+- [x] Twenty-two skills in six packs (core, compute-env, lean, numerics, data-stats, testing), including the router
+- [x] Compute-env additions: `deps_check.py` (undeclared and unpinned dependencies, NumPy 2 / pandas 2 removed APIs) and `slurm_lint.py` (SLURM job scripts)
 - [x] `lean_audit.py`: layered Lean proof audit with statement locking; practice project with eight planted fake proofs
 - [x] Pack manifests, profiles, and an installer that generates the router per install
 - [x] Skill linter, tests for the installer and benchmark harness, CI
@@ -116,7 +119,6 @@ To add a skill, see [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 ### Planned
 
 - [ ] **lean** follow-ups: a hook that blocks "proved" claims until the audit passes; run the audit on the compact RH proof on a Linux machine with 24 GB or more, with planted variants
-- [ ] **compute-env** additions: dependency diagnosis, HPC and SLURM jobs
 - [ ] Field packs with catalogs of common bugs: bio, astro, chem, climate
 - [ ] More field profiles once the field packs exist (`math`, `simulation` and `experimental` exist)
 - [ ] Optional Claude Code extras per pack: hooks for enforcement, a fresh-context reviewer subagent

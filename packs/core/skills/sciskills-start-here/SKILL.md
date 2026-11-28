@@ -35,6 +35,8 @@ This table lists only the skills installed with this router. Use a skill only if
 | Asking for a review of an analysis, a code change or AI-written code; results look too good | `adversarial-review` |
 | Starting, sharing or publishing a Python project; getting different results on different machines | `pin-the-environment` |
 | Running out of RAM or GPU memory, or scaling to much larger data | `memory-budget` |
+| An import or install fails, code broke after an upgrade, or setting up someone else's project | `dependency-doctor` |
+| Writing or debugging SLURM jobs, parameter sweeps or long runs on a cluster | `hpc-jobs` |
 | Running hypothesis tests, computing error bars, or evaluating a model; reporting a significant result | `stats-sanity` |
 | Sharing or rerunning a Jupyter notebook; a notebook's results cannot be reproduced | `notebook-hygiene` |
 | Producing results or figures to share; tracing which data and code made a result | `data-provenance` |

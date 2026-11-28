@@ -1,6 +1,6 @@
 {
   "name": "compute-env",
-  "description": "Reproducible environments and computing limits: pinned dependencies, seeds and memory budgets.",
+  "description": "Reproducible environments and computing: pinned dependencies, seeds, dependency diagnosis, memory budgets and cluster jobs.",
   "skills": [
     {
       "name": "pin-the-environment",
@@ -9,6 +9,14 @@
     {
       "name": "memory-budget",
       "route": "Running out of RAM or GPU memory, or scaling to much larger data"
+    },
+    {
+      "name": "dependency-doctor",
+      "route": "An import or install fails, code broke after an upgrade, or setting up someone else's project"
+    },
+    {
+      "name": "hpc-jobs",
+      "route": "Writing or debugging SLURM jobs, parameter sweeps or long runs on a cluster"
     }
   ]
 }
