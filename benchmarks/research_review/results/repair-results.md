@@ -1,10 +1,10 @@
 # Scientific repair holdout
 
-Target **pending**. Complete three-arm comparisons **17/24**.
+Target **pending**. Complete three-arm comparisons **18/24**.
 
 | | First draft | Ordinary review | Repair skill |
 | --- | ---: | ---: | ---: |
-| Scored assignments | 18 | 18 | 17 |
+| Scored assignments | 19 | 19 | 18 |
 | Full passes among complete comparisons | 4 | 4 | 4 |
 
 The skill earned +0 net full passes over ordinary review. It repaired 0 distinct tasks on which both the draft and ordinary review failed.
@@ -32,7 +32,7 @@ Scores below are upstream rewards. A full pass earns 1. Where the verifier repor
 | nanoindentation-property-extraction | terra | 0 (1 failed, 2 passed) | 0 (1 failed, 2 passed) | 0 (1 failed, 2 passed) |
 | nanoindentation-property-extraction | sonnet | 0 (1 failed, 2 passed) | 0 (1 failed, 2 passed) | 0 (1 failed, 2 passed) |
 | ode-law-discovery | terra | 1 (21 passed) | 1 (21 passed) | 1 (21 passed) |
-| ode-law-discovery | sonnet | missing | missing | missing |
+| ode-law-discovery | sonnet | 0 (1 failed, 20 passed) | 0 (1 failed, 20 passed) | 0 (1 failed, 20 passed) |
 | rolling-shutter-oma | terra | 1 (50 passed) | 1 (50 passed) | 1 (50 passed) |
 | rolling-shutter-oma | sonnet | 1 (50 passed) | 1 (50 passed) | 1 (50 passed) |
 | si-fracture-fbc | terra | 0 (3 failed, 6 passed) | 0 (3 failed, 6 passed) | 0 (3 failed, 6 passed) |
@@ -58,6 +58,7 @@ Each change below compares the same upstream check across all three arms. A fix 
 | nanoindentation-property-extraction (terra) | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | nanoindentation-property-extraction (sonnet) | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | ode-law-discovery (terra) | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ode-law-discovery (sonnet) | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | rolling-shutter-oma (terra) | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | rolling-shutter-oma (sonnet) | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | si-fracture-fbc (terra) | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -70,7 +71,7 @@ Each change below compares the same upstream check across all three arms. A fix 
 
 ## Review time and tool use
 
-Both review sessions have recorded wall time and shell requests for 17 of 17 complete comparisons. Wall time includes staging and cleanup. Each logged shell request counts once, including requests that returned an error.
+Both review sessions have recorded wall time and shell requests for 18 of 18 complete comparisons. Wall time includes staging and cleanup. Each logged shell request counts once, including requests that returned an error.
 
 | Task and model | Ordinary seconds | Skill seconds | Ordinary shell requests | Skill shell requests |
 | --- | ---: | ---: | ---: | ---: |
@@ -82,6 +83,7 @@ Both review sessions have recorded wall time and shell requests for 17 of 17 com
 | nanoindentation-property-extraction (terra) | 72.16 | 114.84 | 10 | 8 |
 | nanoindentation-property-extraction (sonnet) | 89.54 | 706.46 | 12 | 21 |
 | ode-law-discovery (terra) | 52.19 | 75.06 | 5 | 4 |
+| ode-law-discovery (sonnet) | 24.30 | 47.82 | 3 | 5 |
 | rolling-shutter-oma (terra) | 45.23 | 115.52 | 7 | 10 |
 | rolling-shutter-oma (sonnet) | 527.59 | 620.96 | 17 | 17 |
 | si-fracture-fbc (terra) | 320.20 | 114.32 | 17 | 11 |
@@ -91,6 +93,6 @@ Both review sessions have recorded wall time and shell requests for 17 of 17 com
 | stacking-disorder-diffraction (sonnet) | 215.25 | 573.39 | 8 | 10 |
 | xrd-multiphase-qpa (terra) | 66.43 | 111.84 | 7 | 11 |
 | xrd-multiphase-qpa (sonnet) | 91.13 | 222.03 | 8 | 19 |
-| **Total** | 3313.16 | 8188.91 | 159 | 206 |
+| **Total** | 3337.46 | 8236.73 | 162 | 211 |
 
 [Protocol and interpretation](../repair-study.md)
