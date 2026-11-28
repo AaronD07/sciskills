@@ -38,6 +38,10 @@ This table lists only the skills installed with this router. Use a skill only if
 | Stating a theorem in Lean, writing a challenge file, or checking a Lean statement means what was intended | `lean-formalization` |
 | Writing or fixing Lean proofs, or setting up a Lean and Mathlib project | `lean-proving` |
 | Deciding whether a Lean proof can be trusted, before saying it is proved, or choosing which Lean checkers to run | `lean-trust-audit` |
+| Converting units, combining measurements, or a result off by a conversion-sized factor | `units-and-dimensions` |
+| About to trust or report a computed physical number; a result looks off | `order-of-magnitude` |
+| Comparing, summing or subtracting floats; overflow, NaN, or results that differ between machines | `floating-point-hygiene` |
+| A result depends on a step size, grid or sample count; claiming a simulation is converged | `convergence-testing` |
 <!-- routes:end -->
 
 If nothing fits, proceed with ordinary care and say that no SciSkills skill applied. Do not imply that a skill was followed when none was.

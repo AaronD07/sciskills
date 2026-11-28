@@ -1,0 +1,22 @@
+{
+  "name": "numerics",
+  "description": "Numerical correctness for simulation and modeling code: units, order-of-magnitude estimates, floating-point hazards and convergence.",
+  "skills": [
+    {
+      "name": "units-and-dimensions",
+      "route": "Converting units, combining measurements, or a result off by a conversion-sized factor"
+    },
+    {
+      "name": "order-of-magnitude",
+      "route": "About to trust or report a computed physical number; a result looks off"
+    },
+    {
+      "name": "floating-point-hygiene",
+      "route": "Comparing, summing or subtracting floats; overflow, NaN, or results that differ between machines"
+    },
+    {
+      "name": "convergence-testing",
+      "route": "A result depends on a step size, grid or sample count; claiming a simulation is converged"
+    }
+  ]
+}

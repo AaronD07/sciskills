@@ -17,5 +17,13 @@
     "packs": [
       "lean"
     ]
+  },
+  "simulation": {
+    "description": "Core checks, numerics and reproducible environments, for simulation and modeling.",
+    "packs": [
+      "core",
+      "numerics",
+      "compute-env"
+    ]
   }
 }

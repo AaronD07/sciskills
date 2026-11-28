@@ -25,12 +25,27 @@ Most scientists who write code with an AI agent aren't software engineers, and a
 | lean | [lean-formalization](packs/lean/skills/lean-formalization/SKILL.md) | Stating a theorem in Lean so it means what you intend |
 | lean | [lean-proving](packs/lean/skills/lean-proving/SKILL.md) | Writing Lean proofs, or setting up Lean and Mathlib |
 | lean | [lean-trust-audit](packs/lean/skills/lean-trust-audit/SKILL.md) | Deciding whether a Lean proof can be trusted |
+| numerics | [units-and-dimensions](packs/numerics/skills/units-and-dimensions/SKILL.md) | Converting units, or a result off by a conversion-sized factor |
+| numerics | [order-of-magnitude](packs/numerics/skills/order-of-magnitude/SKILL.md) | About to trust or report a computed physical number |
+| numerics | [floating-point-hygiene](packs/numerics/skills/floating-point-hygiene/SKILL.md) | Float comparisons, long sums, overflow, NaN |
+| numerics | [convergence-testing](packs/numerics/skills/convergence-testing/SKILL.md) | A result depends on a step size, grid or sample count |
 
 ## The Lean pack
 
 The Lean pack came out of the 2026 Riemann Hypothesis proof: about 17 million lines of Lean, checked by half a dozen independent verifiers before anyone trusted it. `lean-trust-audit` runs those same checkers in layers (source scan, build, `#print axioms`, kernel replay, `lake comparator`, independent kernels) and writes a trust report saying what passed, what was skipped and what no tool can check. It also lists the few files a person must read to trust a proof. For the compact 76,000-line edition of the RH proof, that is 36 lines.
 
 [examples/lean-trust-audit](examples/lean-trust-audit/) has a practice project with eight fake proofs that all build cleanly, and a table of which checker catches each one.
+
+## The numerics pack
+
+Four skills for simulation and modeling code, each with a script that gives a definite answer:
+
+- `unit_scan.py` finds arithmetic that mixes unit suffixes (`t_ms + t_s`), trig on degree-named values, Celsius added to Kelvin, and bare conversion factors.
+- `oom_check.py` compares a result with a back-of-envelope estimate and names the factor that explains a mismatch: ×1000 for a prefix, 57.3 for degrees and radians, 3600 for hours.
+- `fp_scan.py` finds NaN comparisons, exact float equality and silently overflowing integer types.
+- `convergence.py` measures a solver's observed order of accuracy and gives a Richardson estimate of the remaining error.
+
+[examples/numerics](examples/numerics/) walks through a projectile and a cooling model with planted mistakes that each tool catches.
 
 ## Install into a project
 
@@ -72,22 +87,22 @@ To add a skill, see [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
 ### Done
 
-- [x] Ten skills in three packs (core, compute-env, lean), including the router
+- [x] Fourteen skills in four packs (core, compute-env, lean, numerics), including the router
 - [x] `lean_audit.py`: layered Lean proof audit with statement locking; practice project with eight planted fake proofs
 - [x] Pack manifests, profiles, and an installer that generates the router per install
 - [x] Skill linter, tests for the installer and benchmark harness, CI
+- [x] Numerics pack: units scanner, order-of-magnitude checker, floating-point scanner, convergence study; worked exercise
 - [x] `AGENTS.md` template for research projects
 - [x] Synthetic benchmark tasks and scorer (harness validated, no agent trials yet)
 
 ### Planned
 
 - [ ] **lean** follow-ups: a hook that blocks "proved" claims until the audit passes; run the audit on the compact RH proof on a Linux machine with 24 GB or more, with planted variants
-- [ ] **numerics**: units and dimensions, order-of-magnitude estimates, floating-point pitfalls, convergence testing
 - [ ] **data-stats**: statistics sanity checks, notebook hygiene, data provenance
 - [ ] **testing**: property-based tests, golden-file regression tests, characterizing legacy code before changing it
 - [ ] **compute-env** additions: dependency diagnosis, HPC and SLURM jobs
 - [ ] Field packs with catalogs of common bugs: bio, astro, chem, climate
-- [ ] Field profiles (biology, physics, ML for science) once those packs exist (`math` exists)
+- [ ] Field profiles (biology, ML for science) once those packs exist (`math` and `simulation` exist)
 - [ ] Optional Claude Code extras per pack: hooks for enforcement, a fresh-context reviewer subagent
 - [ ] Benchmark v2:
   - real bug fixes from well-tested scientific repos, graded by the maintainers' own tests
