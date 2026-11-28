@@ -9,6 +9,7 @@ from pathlib import Path
 from . import client, dispatch, report, study
 
 PROTOCOL = study.HERE / "repair-protocol.json"
+REFERENCE_TIMEOUTS = study.HERE / "reference-timeouts.json"
 ARMS = ("draft", "ordinary", "repair")
 
 
@@ -287,18 +288,55 @@ def observation(out, task, model, protocol):
     return row
 
 
+def closed_references(out, observations):
+    """Identify final local qualification attempts using their original receipts."""
+    closed = {}
+    root = out / "frontier-controls/contexts"
+    for task, expected in study.read(REFERENCE_TIMEOUTS).items():
+        assigned = [r for r in observations if r["task"] == task]
+        if not assigned or any(
+            arm.get("reason") != "no_qualified_control"
+            for row in assigned
+            for arm in row["arms"].values()
+        ):
+            continue
+        paths = (
+            study.row_path(out, "frontier", "holdout", {"id": task}, row["model"], arm)
+            for row in assigned
+            for arm in ARMS
+        )
+        if any(
+            path.exists() or path.with_suffix(".attempt").exists() for path in paths
+        ):
+            continue
+        receipts = [study.read(p) for p in root.glob(f"*/{task}.json")]
+        if any(
+            not isinstance(r, dict) or not isinstance(r.get("participant_context"), str)
+            for r in receipts
+        ):
+            continue
+        hashes = {
+            r["participant_context"]: study.digest(study.encode(r)) for r in receipts
+        }
+        if len(hashes) == len(receipts) and hashes == expected:
+            closed[task] = hashes
+    return closed
+
+
 def export(out):
     protocol, _, _ = validate_protocol(out)
+    observations = [
+        observation(out, task, model, protocol)
+        for task in protocol["tasks"]
+        for model in protocol["models"]
+    ]
     return {
         "protocol_sha256": study.digest(PROTOCOL.read_text()),
         "skill_sha256": protocol["skill_sha256"],
         "tasks": list(protocol["tasks"]),
         "models": protocol["models"],
-        "observations": [
-            observation(out, task, model, protocol)
-            for task in protocol["tasks"]
-            for model in protocol["models"]
-        ],
+        "observations": observations,
+        "closed_references": closed_references(out, observations),
     }
 
 
@@ -313,9 +351,27 @@ def summarize(archive, protocol):
     keys = [(r["task"], r["model"]) for r in rows]
     if len(keys) != len(expected) or set(keys) != expected:
         raise ValueError("Missing, duplicate or unexpected assignment")
+    closed = archive.get("closed_references", {})
+    if closed:
+        audited = study.read(REFERENCE_TIMEOUTS)
+        if any(
+            t not in protocol["tasks"] or evidence != audited.get(t) or not evidence
+            for t, evidence in closed.items()
+        ):
+            raise ValueError("Unrecognized reference qualification receipts")
     matched = []
+    ungradable = []
     for row in rows:
         arms = row["arms"]
+        if row["task"] in closed:
+            if any(
+                arms[a] != {"outcome": "missing", "reason": "no_qualified_control"}
+                for a in ARMS
+            ):
+                raise ValueError(
+                    "Closed reference conflicts with recorded model assignment"
+                )
+            ungradable.append((row["task"], row["model"]))
         if all(type(arms[a].get("correct")) is bool for a in ARMS):
             draft_hash = arms["draft"].get("draft_sha256")
             if not re.fullmatch(r"[0-9a-f]{64}", draft_hash or "") or any(
@@ -332,10 +388,20 @@ def summarize(archive, protocol):
     broken_drafts = [(t, m) for t, m, d, o, s in matched if d and not s]
     net = sum(int(s) - int(o) for _, _, _, o, s in matched)
     distinct = len({t for t, _ in repairs})
-    finished = len(matched) == len(expected)
+    if len(matched) == len(expected):
+        met = (
+            distinct >= protocol["minimum_distinct_repaired_tasks"]
+            and net >= protocol["minimum_net_additional_passes"]
+        )
+        target = "met" if met else "missed"
+    elif len(matched) + len(ungradable) == len(expected):
+        target = "inconclusive"
+    else:
+        target = "pending"
     return {
         "matched": len(matched),
         "scheduled": len(expected),
+        "ungradable": ungradable,
         "draft_passes": sum(d for _, _, d, _, _ in matched),
         "ordinary_passes": sum(o for _, _, _, o, _ in matched),
         "repair_passes": sum(s for _, _, _, _, s in matched),
@@ -344,14 +410,7 @@ def summarize(archive, protocol):
         "repairs": repairs,
         "ordinary_only": regressions,
         "broken_drafts": broken_drafts,
-        "target": (
-            "met"
-            if distinct >= protocol["minimum_distinct_repaired_tasks"]
-            and net >= protocol["minimum_net_additional_passes"]
-            else "missed"
-        )
-        if finished
-        else "pending",
+        "target": target,
     }
 
 
@@ -409,10 +468,15 @@ def render(archive):
         )
         for a in ARMS
     }
+    headline = f"Target **{result['target']}**. Complete three-arm comparisons **{result['matched']}/{result['scheduled']}**."
+    if result["ungradable"]:
+        count = len(result["ungradable"])
+        remaining = result["scheduled"] - result["matched"] - count
+        headline += f" Ungradable after reference timeouts **{count}**. Still pending **{remaining}**."
     lines = [
         "# Scientific repair holdout",
         "",
-        f"Target **{result['target']}**. Complete three-arm comparisons **{result['matched']}/{result['scheduled']}**.",
+        headline,
         "",
         "| | First draft | Ordinary review | Repair skill |",
         "| --- | ---: | ---: | ---: |",

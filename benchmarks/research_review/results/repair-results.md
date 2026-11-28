@@ -1,6 +1,6 @@
 # Scientific repair holdout
 
-Target **pending**. Complete three-arm comparisons **19/24**.
+Target **pending**. Complete three-arm comparisons **19/24**. Ungradable after reference timeouts **4**. Still pending **1**.
 
 | | First draft | Ordinary review | Repair skill |
 | --- | ---: | ---: | ---: |

@@ -161,6 +161,100 @@ class RepairTrialTests(unittest.TestCase):
                 {**archive, "observations": [*rows[:-1], rows[0]]}, protocol
             )
 
+    def test_audited_timeouts_explain_missing_pairs_without_scoring_them(self):
+        protocol = study.read(repair_trial.PROTOCOL)
+        closed = study.read(repair_trial.REFERENCE_TIMEOUTS)
+        rows = []
+        for task in protocol["tasks"]:
+            for model in protocol["models"]:
+                arm = (
+                    {"outcome": "missing", "reason": "no_qualified_control"}
+                    if task in closed
+                    else {
+                        "outcome": "graded",
+                        "correct": False,
+                        "reward": 0,
+                        "draft_sha256": study.digest(task + model),
+                    }
+                )
+                rows.append(
+                    {
+                        "task": task,
+                        "model": model,
+                        "arms": {a: arm.copy() for a in repair_trial.ARMS},
+                    }
+                )
+        archive = {
+            "protocol_sha256": study.digest(repair_trial.PROTOCOL.read_text()),
+            "skill_sha256": protocol["skill_sha256"],
+            "observations": rows,
+        }
+        self.assertEqual(repair_trial.summarize(archive, protocol)["target"], "pending")
+        archive["closed_references"] = closed
+        summary = repair_trial.summarize(archive, protocol)
+        self.assertEqual(
+            (summary["matched"], len(summary["ungradable"]), summary["target"]),
+            (20, 4, "inconclusive"),
+        )
+        next(r for r in rows if r["task"] not in closed)["arms"]["repair"] = {
+            "outcome": "missing"
+        }
+        self.assertEqual(repair_trial.summarize(archive, protocol)["target"], "pending")
+        with self.assertRaisesRegex(ValueError, "Unrecognized"):
+            repair_trial.summarize(
+                {**archive, "closed_references": {next(iter(closed)): {}}}, protocol
+            )
+        next(r for r in rows if r["task"] in closed)["arms"]["draft"] = {
+            "outcome": "awaiting grade"
+        }
+        with self.assertRaisesRegex(ValueError, "conflicts"):
+            repair_trial.summarize(archive, protocol)
+
+    def test_reference_closure_requires_the_audited_private_receipts(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            task = "example"
+            receipt = {
+                "participant_context": "engine",
+                "status": "unqualified_reference_solution",
+            }
+            expected = {task: {"engine": study.digest(study.encode(receipt))}}
+            manifest = root / "reference-timeouts.json"
+            study.save(manifest, expected)
+            path = root / "frontier-controls/contexts/machine/example.json"
+            missing = {"outcome": "missing", "reason": "no_qualified_control"}
+            rows = [
+                {
+                    "task": task,
+                    "model": "terra",
+                    "arms": {a: missing for a in repair_trial.ARMS},
+                }
+            ]
+            with patch.object(repair_trial, "REFERENCE_TIMEOUTS", manifest):
+                self.assertEqual(repair_trial.closed_references(root, rows), {})
+                study.save(path, receipt)
+                self.assertEqual(repair_trial.closed_references(root, rows), expected)
+                extra = path.parent.parent / "legacy" / path.name
+                study.save(extra, {})
+                self.assertEqual(repair_trial.closed_references(root, rows), {})
+                extra.unlink()
+                attempt = study.row_path(
+                    root, "frontier", "holdout", {"id": task}, "terra", "draft"
+                ).with_suffix(".attempt")
+                study.save(attempt, {})
+                self.assertEqual(repair_trial.closed_references(root, rows), {})
+                attempt.unlink()
+                study.save(path, {**receipt, "status": "verified"})
+                self.assertEqual(repair_trial.closed_references(root, rows), {})
+                study.save(path, receipt)
+                study.save(
+                    study.row_path(
+                        root, "frontier", "holdout", {"id": task}, "terra", "draft"
+                    ),
+                    {},
+                )
+                self.assertEqual(repair_trial.closed_references(root, rows), {})
+
     def test_unplaced_assignment_reports_only_observed_control_status(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
