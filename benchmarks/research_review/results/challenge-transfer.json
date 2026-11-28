@@ -195,7 +195,25 @@
     {
       "task": "variable-star-vetting",
       "model": "sonnet",
-      "arms": {}
+      "arms": {
+        "draft": {
+          "checks": {
+            "failed": 1,
+            "passed": 5
+          },
+          "correct": false,
+          "draft_sha256": "b954975762f0fada3a242231ad48567e9c2cf9f2ef9b84a8b49c09866d67aae5",
+          "failed_checks": [],
+          "missing_artifacts": 0,
+          "model_identity": "provider_reported",
+          "outcome": "graded",
+          "pytest_outcomes": {
+            "failed": 1,
+            "passed": 7
+          },
+          "reward": 0.0
+        }
+      }
     }
   ],
   "complete": 3,
