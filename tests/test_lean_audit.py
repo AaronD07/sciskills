@@ -89,6 +89,17 @@ class StatementTests(unittest.TestCase):
         self.assertEqual(status, "fail")
         self.assertIn("changed: Practice/Defs.lean", details)
 
+    def test_lock_refuses_to_hide_a_change(self):
+        lock = self.project / audit.LOCK_NAME
+        audit.write_lock(self.project, self.config, lock)
+        defs = self.project / "Practice/Defs.lean"
+        defs.write_text(defs.read_text().replace("n * (n + 1)", "n * n"))
+        with self.assertRaises(ValueError):
+            audit.write_lock(self.project, self.config, lock)
+        self.assertEqual(audit.layer_statements(self.project, self.config, lock)[0], "fail")
+        audit.write_lock(self.project, self.config, lock, relock=True)
+        self.assertEqual(audit.layer_statements(self.project, self.config, lock)[0], "pass")
+
     def test_quick_audit_needs_no_lean(self):
         report = audit.audit(self.project, level="quick")
         self.assertEqual([l["layer"] for l in report["layers"]], ["statements", "scan"])

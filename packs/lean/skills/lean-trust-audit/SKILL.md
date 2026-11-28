@@ -42,6 +42,7 @@ Each of these is in [the fake-proof catalog](references/fake-proof-catalog.md), 
 ## Guardrails
 
 - Never edit the challenge, the statement files, the theorem list or the permitted axioms to make an audit pass. Adding a permitted axiom is the user's decision, stated in the report.
+- Never run `--lock` or `--relock` on your own. A lock records that a person reviewed the statements. If the statements layer fails because files changed since the lock, that is the finding: report which files changed and show the user the current statements. Do not replace the lock to make the audit pass.
 - Building a project runs its code (the lakefile, macros, `#eval`). On a project you did not write, use a Linux machine with `bwrap` so Lean can sandbox it. `bwrap` is not available on macOS; if the audit ran unsandboxed, say so.
 - A clean scan is a heuristic, not a pass. Obfuscated code defeats it.
 - A pass is conditional on Lean's kernels and on the trusted definitions meaning what they should. Say so.

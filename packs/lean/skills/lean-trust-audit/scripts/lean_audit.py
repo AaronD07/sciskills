@@ -198,10 +198,21 @@ def fingerprint(paths):
     return {rel: hashlib.sha256(path.read_bytes()).hexdigest() for rel, path in sorted(paths.items())}
 
 
-def write_lock(project, config, lock_path):
+def write_lock(project, config, lock_path, relock=False):
+    """Record the statement files' hashes. An existing lock that no longer matches is
+    evidence that the statements changed, so it is only replaced with relock=True."""
     base, external = statement_base(project, config)
     if not base:
         raise ValueError(f"cannot find the challenge module {config['challenge_module']} in the project")
+    if lock_path.is_file() and not relock:
+        old = json.loads(lock_path.read_text(encoding="utf-8")).get("files", {})
+        now = fingerprint(base)
+        if old == now:
+            return json.loads(lock_path.read_text(encoding="utf-8"))
+        changed = sorted(f for f in set(old) | set(now) if old.get(f) != now.get(f))
+        raise ValueError(f"refusing to overwrite {lock_path.name}: {', '.join(changed)} changed since it was "
+                         "locked. A person must review that change first; only on their instruction, "
+                         "rerun with --relock.")
     lock = {"challenge_module": config["challenge_module"], "theorem_names": config["theorem_names"],
             "files": fingerprint(base), "trusted_dependencies": external,
             "locked_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
@@ -483,6 +494,8 @@ def main():
     parser.add_argument("--lock", action="store_true",
                         help="after reading the statement files yourself, record their hashes and exit")
     parser.add_argument("--lock-file", type=Path, help=f"where the lock lives (default: PROJECT/{LOCK_NAME})")
+    parser.add_argument("--relock", action="store_true",
+                        help="with --lock, replace a lock whose files have changed (only on a person's instruction)")
     sandbox = parser.add_mutually_exclusive_group()
     sandbox.add_argument("--sandbox", dest="sandbox", action="store_true", default=None, help="require bwrap")
     sandbox.add_argument("--no-sandbox", dest="sandbox", action="store_false", help="never sandbox")
@@ -496,7 +509,7 @@ def main():
             parser.error(problem)
         lock_path = args.lock_file or project / LOCK_NAME
         try:
-            lock = write_lock(project, config, lock_path)
+            lock = write_lock(project, config, lock_path, relock=args.relock)
         except ValueError as exc:
             parser.error(str(exc))
         print(f"Locked {len(lock['files'])} statement file(s) in {lock_path}:")
