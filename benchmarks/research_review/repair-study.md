@@ -460,6 +460,39 @@ done
 
 The three JSON lines, including the final newline, have SHA-256 `c59eb8dbf898b13d62871fcb294a7c56543d78a1e9c33dc239ce90807a86dd45`. Ordinary review changed all 24 forecast CSVs. The skill-assisted solver and all its forecast CSVs matched the draft byte-for-byte.
 
+We checked whether Sonnet’s failed forecast gate could be met with the permitted training data. After all Sonnet submissions were sealed, the published solution was installed in a fresh copy of the qualified participant image. Its training script read the six public development populations. Only its submitted solver directory was then transferred to the clean official verifier. The verifier awarded full credit and measured pooled prediction-only CRPS of 0.21234467 and PIT total variation of 0.04542181. All three Sonnet submissions scored 0.333394 on CRPS. The reference demonstrates attainability using its task-specific method. Discovering such a method from the task materials remains a separate modeling challenge. [Pinned reference installer](https://github.com/harbor-framework/terminal-bench-science/blob/f81afac4f11048e77a15dfc8fb1dbfb897fea0ce/tasks/mathematical-sciences/statistics/small-area-equivalence/solution/solve.sh)
+
+To replay the two aggregate scores on the machine with the qualified images, run the following from the repository root. The verifier keeps all individual population records private.
+
+```bash
+python3 - <<'PYREPLAY'
+import os, subprocess
+from benchmarks.research_review import frontier as f, study
+
+task = next(t for t in f.tasks("holdout") if t["id"] == "small-area-equivalence")
+context = "colima-sciskills-review"
+os.environ["DOCKER_CONTEXT"] = context
+control = study.read(f._scoped_receipt(task, context))
+assert study.digest(study.encode(control)) == "63f736bc5627eb6e24ad49bce5e9bc8ffb220e6ec0dd145a0936480994b43a0e"
+assert task["git_tree"] == "bb534e0a81d01bffdbd7896f94529cc3b7502744" and f.live_control(task, control)
+git = ["git", "-C", str(f.SOURCE)]
+assert subprocess.check_output(git + ["rev-parse", "HEAD:" + task["path"]], text=True).strip() == task["git_tree"]
+assert not subprocess.check_output(git + ["status", "--porcelain", "--untracked-files=all", "--", task["path"]]).strip()
+with f.temporary_container(task, context=context, image_id=control["environment_image"]) as src:
+    f.command("docker", "--context", context, "cp", str(f.SOURCE / task["path"] / "solution"), src + ":/solution")
+    f._root_exec(src, "bash", "/solution/solve.sh", context=context, timeout=task["agent_timeout_sec"])
+    with f.temporary_container(task, verifier=True, context=context, image_id=control["tests_image"]) as dst:
+        f._root_exec(dst, "mkdir", "-p", "/logs/verifier", "/logs/artifacts", context=context)
+        for path in f._submitted_paths(task):
+            assert f._transfer(src, dst, path, context=context)
+        f._root_exec(dst, "bash", "/tests/test.sh", context=context, timeout=task["config"]["verifier"]["timeout_sec"])
+        assert float(f._root_exec(dst, "cat", "/logs/verifier/reward.txt", context=context).stdout) == 1.0
+        query = ('import json; d=json.load(open("/logs/verifier/scientific_diagnostics.json")); '
+                 'print({k:d["pooled_statistics"][k] for k in ("prediction_only_level_crps","pit_total_variation")})')
+        print(f._root_exec(dst, "python3", "-c", query, context=context).stdout.strip())
+PYREPLAY
+```
+
 ## Verify the equation discovery deliverables
 
 For Terra's three equation-discovery snapshots, use the stopped-container procedure above with each private graded row's `participant_context` and `image`. Hash `/results/equations.json`, `/results/predictions.csv` and `/results/report.md` separately. Across all three arms, the equations have SHA-256 `46ef94d05f60a6fe84e8be99c449c0ca2f9d0af1c0bae694e9c2fda66f416266` and predictions have SHA-256 `c288f5375d7c33fddb65251f7d8f4b46ed9daa365c2f39e870d4bfcd9471b56d`. The draft and ordinary report have SHA-256 `0e8275e98853972b7e3cbbe553e7017aad0233651d3d190eb6e475012757d2cc`. The skill-assisted report has SHA-256 `e67a54ea58d8e03558b28ea8e8bda053ce01c104e26e30328b56f0679c052594` and starts with the entire original report. Its appended paragraph reports the two validation errors and the difference from the saved predictions. The third shell request in the skill-assisted session records the calculations.
