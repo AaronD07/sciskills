@@ -1,0 +1,10 @@
+name = "practice"
+defaultTargets = ["Practice"]
+
+# The solution: what `lake build` builds.
+[[lean_lib]]
+name = "Practice"
+
+# The challenge: statements only, built separately by the checkers.
+[[lean_lib]]
+name = "Challenge"

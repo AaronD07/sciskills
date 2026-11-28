@@ -22,6 +22,15 @@ Most scientists who write code with an AI agent aren't software engineers, and a
 | core | [adversarial-review](packs/core/skills/adversarial-review/SKILL.md) | Reviewing an analysis or AI-written code; results look too good |
 | compute-env | [pin-the-environment](packs/compute-env/skills/pin-the-environment/SKILL.md) | Sharing a project, or results differ between machines |
 | compute-env | [memory-budget](packs/compute-env/skills/memory-budget/SKILL.md) | Running out of RAM or GPU memory, or scaling up |
+| lean | [lean-formalization](packs/lean/skills/lean-formalization/SKILL.md) | Stating a theorem in Lean so it means what you intend |
+| lean | [lean-proving](packs/lean/skills/lean-proving/SKILL.md) | Writing Lean proofs, or setting up Lean and Mathlib |
+| lean | [lean-trust-audit](packs/lean/skills/lean-trust-audit/SKILL.md) | Deciding whether a Lean proof can be trusted |
+
+## The Lean pack
+
+The Lean pack came out of the 2026 Riemann Hypothesis proof: about 17 million lines of Lean, checked by half a dozen independent verifiers before anyone trusted it. `lean-trust-audit` runs those same checkers in layers (source scan, build, `#print axioms`, kernel replay, `lake comparator`, independent kernels) and writes a trust report saying what passed, what was skipped and what no tool can check. It also lists the few files a person must read to trust a proof. For the compact 76,000-line edition of the RH proof, that is 36 lines.
+
+[examples/lean-trust-audit](examples/lean-trust-audit/) has a practice project with eight fake proofs that all build cleanly, and a table of which checker catches each one.
 
 ## Install into a project
 
@@ -63,7 +72,8 @@ To add a skill, see [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
 ### Done
 
-- [x] Seven skills in two packs (core, compute-env), including the router
+- [x] Ten skills in three packs (core, compute-env, lean), including the router
+- [x] `lean_audit.py`: layered Lean proof audit with statement locking; practice project with eight planted fake proofs
 - [x] Pack manifests, profiles, and an installer that generates the router per install
 - [x] Skill linter, tests for the installer and benchmark harness, CI
 - [x] `AGENTS.md` template for research projects
@@ -71,13 +81,13 @@ To add a skill, see [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
 ### Planned
 
-- [ ] **lean**: `lean-formalization` (does the Lean statement say what you mean?), `lean-proving` (proof loop, tactics, Mathlib search), `lean-trust-audit` (no `sorry`, axioms checked, statement unchanged, independent kernel re-check). Includes a `lean_audit.py` script and a hook that blocks "proved" claims until the audit passes.
+- [ ] **lean** follow-ups: a hook that blocks "proved" claims until the audit passes; run the audit on the compact RH proof on a Linux machine with 24 GB or more, with planted variants
 - [ ] **numerics**: units and dimensions, order-of-magnitude estimates, floating-point pitfalls, convergence testing
 - [ ] **data-stats**: statistics sanity checks, notebook hygiene, data provenance
 - [ ] **testing**: property-based tests, golden-file regression tests, characterizing legacy code before changing it
 - [ ] **compute-env** additions: dependency diagnosis, HPC and SLURM jobs
 - [ ] Field packs with catalogs of common bugs: bio, astro, chem, climate
-- [ ] Field profiles (biology, physics, math, ML for science) once those packs exist
+- [ ] Field profiles (biology, physics, ML for science) once those packs exist (`math` exists)
 - [ ] Optional Claude Code extras per pack: hooks for enforcement, a fresh-context reviewer subagent
 - [ ] Benchmark v2:
   - real bug fixes from well-tested scientific repos, graded by the maintainers' own tests

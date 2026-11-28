@@ -1,0 +1,18 @@
+{
+  "name": "lean",
+  "description": "Formal proofs in Lean 4: stating theorems correctly, writing proofs, and auditing them with Lean's independent checkers.",
+  "skills": [
+    {
+      "name": "lean-formalization",
+      "route": "Stating a theorem in Lean, writing a challenge file, or checking a Lean statement means what was intended"
+    },
+    {
+      "name": "lean-proving",
+      "route": "Writing or fixing Lean proofs, or setting up a Lean and Mathlib project"
+    },
+    {
+      "name": "lean-trust-audit",
+      "route": "Deciding whether a Lean proof can be trusted, before saying it is proved, or choosing which Lean checkers to run"
+    }
+  ]
+}

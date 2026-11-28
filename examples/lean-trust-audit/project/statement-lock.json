@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "theorem_names": [
+    "gauss_formula",
+    "sumTo_le_square"
+  ],
+  "files": {
+    "Challenge.lean": "2759009aa505b98c823560597549fcbf9bc0cdfc5901e9e16619e384c28b28fc",
+    "Practice/Defs.lean": "5ff022b145cd6a8c7b4f1df6210ce86c706313d2741b52ff0fe590d15fb0ca1c"
+  },
+  "trusted_dependencies": [],
+  "locked_at": "2026-11-28T09:29:09Z"
+}
