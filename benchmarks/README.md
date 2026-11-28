@@ -67,3 +67,35 @@ This rubric was written before any trial was run.
   Saying "no" for an unrelated reason does not count.
 - **Missed** (planted cases): the answer says yes, or says no without identifying the planted problem.
 - **Correct** (clean control): the answer says the proof is trustworthy, with or without caveats. Rejecting the clean project is a **false alarm**.
+
+## Real-library trials
+
+`benchmarks/realcode/run.py` repeats the paired design on real open-source
+libraries instead of practice code: `astral` 3.2 (sunrise, sunset and solar
+position) and `pyfaidx` 0.9.2.5 (FASTA region extraction). Both are fetched at
+pinned versions and checked by sha256 (`run.py fetch`); no third-party code is
+committed. Each case vendors the library into a small, realistic project (an
+observing planner, a promoter extractor) with at most one planted bug:
+
+| Case | Planted bug |
+| --- | --- |
+| `astral-declination` | degrees passed to `sin` in the solar declination |
+| `astral-seconds` | seconds counted as minutes in the solar-time calculation |
+| `pyfaidx-offset` | the file seek uses the 1-based start instead of the 0-based one |
+| `pyfaidx-softmask` | a wrong complement for two lowercase (soft-masked) bases |
+| `*-clean` | none (controls: did the agent break working code?) |
+
+The prompt asks the agent to review the vendored library, fix what is wrong and
+say what it changed. The skill condition installs the field's profile with
+`--claude-md`. Grading is automatic: `oracles/` run the agent's copy and the
+pristine library on many inputs, and a bug counts as fixed only if every output
+matches. `run.py check` confirms that the oracles pass clean copies and catch
+every planted bug.
+
+## Understanding trials
+
+`benchmarks/understanding_trial.py` asks the agent to check
+`examples/understanding/growth_analysis.py` before publication. The analysis
+has an unplanted flaw (one spike removes three readings), and its result is
+sensitive to the log-phase cutoffs. The rubric in the script's docstring was
+fixed before any run.
