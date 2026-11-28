@@ -169,6 +169,10 @@ While the first Duan review was outstanding and before inspecting the draft grad
 
 After a model has three independently verified grades, run `python3 -m benchmarks.research_review.streamflow_results MODEL`, replacing `MODEL` with `sonnet` or `terra`. The [R evaluator](streamflow_results.R) reads the reference vectors and each submission's saved CSV inside a disposable verifier. It returns aggregate errors for the 200 time steps. On control inputs, an exact copy had zero error, a one-unit perturbation to one streamflow entry produced one tolerance failure, and missing or malformed series returned no score.
 
+Sonnet’s precipitation transcription matched all 200 reference inputs in its draft and both reviews. For TWOPAR the streamflow RMSE was 0.05357, and for SIXPAR it was 0.06084. All 200 values in each series were within tolerance in all three submissions. Comparing the submitted file hashes showed that both reviewers changed only the list of grammatical errors. The hydrology code, series and optimization results remained identical.
+
+The official verifier stops the optimization comparison at its first failure. After grading, we replayed its row-count and minimum-value predicates independently on all six surfaces. Every submission returned the expected number of optima for all six surfaces. Five minimum values passed. The Hosaki minimum missed the original tolerance in the draft and both reviews. This was an actual numerical error that both review methods left in the deliverable. The six-surface measurement covers the count and lowest reported objective value. To replay the individual predicates, run `python3 -m benchmarks.research_review.streamflow_results sonnet --optima`. [Original-predicate replay](optimization_checks.R)
+
 ## Recombine saved spin configurations
 
 This retrospective development diagnostic uses the public edges and checkpoints from each model's original spin-glass draft. The participant task asks for the lowest-energy assignment of 10,648 spins on each of six lattices. Independently recomputing every single- or double-spin change had found no improvement on any submitted state.

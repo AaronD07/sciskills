@@ -51,7 +51,44 @@ def replay(model):
         return aggregate(container, context)
 
 
+def optimization_checks(model):
+    """Replay each original row-count and minimum-value predicate independently."""
+    results = {}
+    source = Path(__file__).with_name("optimization_checks.R")
+    for name in ("camel", "hosaki", "TWOPAR", "SIXPAR1", "SIXPAR10", "SIXPAR15"):
+        with transfer_outputs.verified_csvs(
+            "duan-thesis", model, f"/results/{name}.csv"
+        ) as (container, context, _):
+            target = "/tmp/optimization_checks.R"
+            subprocess.run(
+                ["docker", "--context", context, "cp", source, f"{container}:{target}"],
+                check=True,
+            )
+            lines = frontier._root_exec(
+                container, "Rscript", "--vanilla", target, name, context=context
+            ).stdout.splitlines()
+        values = {}
+        for line in lines:
+            arm, *bits = line.split()
+            if len(bits) != 2 or not set(bits) <= {"0", "1", "NA"} or arm in values:
+                raise ValueError("Malformed optimization check result")
+            decoded = {"0": False, "1": True, "NA": None}
+            values[arm] = {
+                "count_matches": decoded[bits[0]],
+                "minimum_matches": decoded[bits[1]],
+            }
+        if set(values) != set(transfer_outputs.ARMS):
+            raise ValueError("Missing optimization check result")
+        results[name] = values
+    return results
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model", choices=("terra", "sonnet"))
-    print(json.dumps(replay(parser.parse_args().model), indent=2, allow_nan=False))
+    parser.add_argument(
+        "--optima", action="store_true", help="Recheck all six search surfaces"
+    )
+    args = parser.parse_args()
+    result = optimization_checks(args.model) if args.optima else replay(args.model)
+    print(json.dumps(result, indent=2, allow_nan=False))
