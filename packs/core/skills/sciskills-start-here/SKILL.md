@@ -11,14 +11,13 @@ Use at the start of scientific coding work, or whenever a researcher asks "is th
 
 1. **Understand the science before the code.** Read the task and any project `AGENTS.md`, `CLAUDE.md` or README. Identify what quantity is being computed, what goes in and what comes out.
 2. **Judge the stakes.** Ask, or infer from context, whether the result is exploratory or will feed a paper, thesis, dataset or decision. Higher stakes mean more checks and more explicit reporting. A quick plot needs less than a published number.
-3. **Ask only what you cannot find.** Use plain questions, at most three at a time:
-   - "What units are the inputs and outputs in?"
-   - "Do you know any case where the answer is known exactly, or a value it should be close to?"
-   - "What would a wrong answer look like to you?"
-   - "Is there a paper or protocol this should match, and which version?"
-   Do not ask about things the repository already answers.
+3. **Work first, ask at the end.** Do not stop to ask before you have checked anything. For each of these that the repository does not answer, write down your working assumption and carry on:
+   - what units the inputs and outputs are in
+   - any case where the answer is known exactly, or a value it should be close to
+   - what a wrong answer would look like
+   - which paper or protocol the code should match, and which version
 
-   Asking must not stall the work. Unless the task cannot start without an answer, state your working assumption for each question, carry on with the checks, and list the open questions with your report so the researcher can confirm or correct them. Never end a turn with only questions when you could have made progress.
+   Put the open questions at the end of your report, in plain language and at most three, so the researcher can confirm or correct your assumptions. Stop early only when the task cannot start at all without an answer. A report that is only questions has failed the researcher.
 4. **Pick skills from the routing table.** Usually choose one to three skills. Read each chosen `SKILL.md` in full before acting on it. Do not load every skill by default.
 5. **Order the work.** Use the environment first (so results can be reproduced), then known answers (so there is a test to trust), then the numbers and method checks, then review. Skip steps that clearly do not apply and say so.
 6. **Explain the plan in two or three sentences** before making large changes: which checks you will run and what a pass would and would not show.
@@ -36,7 +35,7 @@ This table lists only the skills installed with this router. Use a skill only if
 | Implementing or checking a method from a paper or written protocol | `paper-to-code-consistency` |
 | Asking for a review of an analysis, a code change or AI-written code; results look too good | `adversarial-review` |
 | Working with catalogs, coordinates, photometry, spectra, light curves or cosmological distances | `astro-pitfalls` |
-| Working with BED, VCF, GTF/GFF, BAM or gene tables; joining or overlapping genomic files | `genomics-pitfalls` |
+| Working with BED, VCF, GTF/GFF, BAM, FASTA or gene tables; extracting sequences; joining or overlapping genomic files | `genomics-pitfalls` |
 | Working with molecules, quantum chemistry or MD output, kinetics, thermodynamics or chemical datasets | `chem-pitfalls` |
 | Averaging, comparing or converting gridded NetCDF/GRIB/Zarr data, model output or reanalyses | `climate-pitfalls` |
 | Starting, sharing or publishing a Python project; getting different results on different machines | `pin-the-environment` |

@@ -20,7 +20,7 @@ Use whenever code turns data into a conclusion. Every analysis is full of choice
 
    Move buried literals into named parameters at the top of the script, so they can be varied. Rerun the scan until nothing is "not recorded".
 3. **Review the AI-made decisions with the researcher.** Go through every `DECISION(ai)` line, explain the alternatives in plain language, and let the researcher choose. Change the tag to `human` only when they do.
-4. **Run the multiverse.** For each parameter where reasonable people could choose differently, give two or three defensible values:
+4. **Run the multiverse.** For each parameter where reasonable people could choose differently, give two or three defensible values. They should span the range a careful colleague might pick, from the literature or the instrument's limits. Small nudges either side of the chosen value make any result look robust:
 
    ```
    python3 scripts/decisions.py multiverse ANALYSIS.py --vary NAME=a,b,c --vary OTHER=auto --metric RESULT_NAME

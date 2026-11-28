@@ -66,7 +66,7 @@ grid is refined.
 
 | Case | Exact answer | Exposes |
 | --- | --- | --- |
-| Reverse complement of `ACGTN` | `NACGT` | complement tables, lowercase handling |
+| Reverse complement of `ACGTNacgtn` | `nacgtNACGT` | complement tables, soft-masked (lowercase) bases |
 | BED interval `chr1 999 1000` | the single base at 1-based position 1000 | 0- or 1-based conversion (`genomics-pitfalls`) |
 | GC content of `GGCC` / `AATT` | 1.0 / 0.0 | N handling, empty input |
 | A read identical to the reference | 0 mismatches, CIGAR `nM` | off-by-one in alignment parsing |

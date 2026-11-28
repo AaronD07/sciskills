@@ -4,7 +4,7 @@
   "skills": [
     {
       "name": "genomics-pitfalls",
-      "route": "Working with BED, VCF, GTF/GFF, BAM or gene tables; joining or overlapping genomic files"
+      "route": "Working with BED, VCF, GTF/GFF, BAM, FASTA or gene tables; extracting sequences; joining or overlapping genomic files"
     }
   ]
 }
