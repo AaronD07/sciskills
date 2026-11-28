@@ -43,5 +43,34 @@
       "compute-env",
       "bio"
     ]
+  },
+  "astronomy": {
+    "description": "Core checks, numerics, environments and astronomy conventions.",
+    "packs": [
+      "core",
+      "numerics",
+      "compute-env",
+      "astro"
+    ]
+  },
+  "earth-science": {
+    "description": "Core checks, numerics, data and statistics, environments and climate-data conventions.",
+    "packs": [
+      "core",
+      "numerics",
+      "data-stats",
+      "compute-env",
+      "climate"
+    ]
+  },
+  "chemistry": {
+    "description": "Core checks, numerics, data and statistics, environments and chemistry conventions.",
+    "packs": [
+      "core",
+      "numerics",
+      "data-stats",
+      "compute-env",
+      "chem"
+    ]
   }
 }

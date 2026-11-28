@@ -38,6 +38,9 @@ Most scientists who write code with an AI agent aren't software engineers, and a
 | testing | [golden-file-regression](packs/testing/skills/golden-file-regression/SKILL.md) | Refactoring or upgrading code whose results are trusted |
 | testing | [characterize-legacy-code](packs/testing/skills/characterize-legacy-code/SKILL.md) | Changing inherited, untested or ported code |
 | bio | [genomics-pitfalls](packs/bio/skills/genomics-pitfalls/SKILL.md) | Joining or overlapping BED, VCF, GTF or gene tables |
+| astro | [astro-pitfalls](packs/astro/skills/astro-pitfalls/SKILL.md) | Catalogs, coordinates, photometry, time scales, cosmology |
+| climate | [climate-pitfalls](packs/climate/skills/climate-pitfalls/SKILL.md) | Averaging or converting gridded climate and Earth-science data |
+| chem | [chem-pitfalls](packs/chem/skills/chem-pitfalls/SKILL.md) | Molecules, energies, concentrations and chemical datasets |
 
 ## The Lean pack
 
@@ -106,7 +109,8 @@ To add a skill, see [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
 ### Done
 
-- [x] Twenty-three skills in seven packs (core, compute-env, lean, numerics, data-stats, testing, bio), including the router
+- [x] Twenty-six skills in ten packs (core, compute-env, lean, numerics, data-stats, testing, bio, astro, climate, chem), including the router
+- [x] Field packs for astronomy (`astro_scan.py`), climate (`climate_scan.py`) and chemistry; profiles for biology, astronomy, earth-science, chemistry, simulation, experimental and math
 - [x] Bio pack: `genomics_check.py` for 0- vs 1-based coordinates, chr naming, hg19/hg38 build mix-ups, bad intervals and strands
 - [x] Compute-env additions: `deps_check.py` (undeclared and unpinned dependencies, NumPy 2 / pandas 2 removed APIs) and `slurm_lint.py` (SLURM job scripts)
 - [x] `lean_audit.py`: layered Lean proof audit with statement locking; practice project with eight planted fake proofs
@@ -121,8 +125,6 @@ To add a skill, see [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 ### Planned
 
 - [ ] **lean** follow-ups: a hook that blocks "proved" claims until the audit passes; run the audit on the compact RH proof on a Linux machine with 24 GB or more, with planted variants
-- [ ] More field packs with catalogs of common bugs: astro, chem, climate (bio exists)
-- [ ] More field profiles once the field packs exist (`math`, `simulation` and `experimental` exist)
 - [ ] Optional Claude Code extras per pack: hooks for enforcement, a fresh-context reviewer subagent
 - [ ] Benchmark v2:
   - real bug fixes from well-tested scientific repos, graded by the maintainers' own tests

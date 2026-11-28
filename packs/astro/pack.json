@@ -1,0 +1,10 @@
+{
+  "name": "astro",
+  "description": "Astronomy and astrophysics: coordinates, time scales, photometry, flux units and cosmology conventions.",
+  "skills": [
+    {
+      "name": "astro-pitfalls",
+      "route": "Working with catalogs, coordinates, photometry, spectra, light curves or cosmological distances"
+    }
+  ]
+}

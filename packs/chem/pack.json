@@ -1,0 +1,10 @@
+{
+  "name": "chem",
+  "description": "Chemistry and materials: energy and concentration units, structure standardization, stereo and protonation.",
+  "skills": [
+    {
+      "name": "chem-pitfalls",
+      "route": "Working with molecules, quantum chemistry or MD output, kinetics, thermodynamics or chemical datasets"
+    }
+  ]
+}

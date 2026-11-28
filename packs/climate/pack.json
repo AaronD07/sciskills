@@ -1,0 +1,10 @@
+{
+  "name": "climate",
+  "description": "Climate, weather, ocean and Earth science: area weighting, calendars, longitude conventions, units and fill values.",
+  "skills": [
+    {
+      "name": "climate-pitfalls",
+      "route": "Averaging, comparing or converting gridded NetCDF/GRIB/Zarr data, model output or reanalyses"
+    }
+  ]
+}
