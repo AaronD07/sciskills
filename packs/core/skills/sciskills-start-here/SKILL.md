@@ -33,6 +33,7 @@ This table lists only the skills installed with this router. Use a skill only if
 | Handling measurements, unit conversions, missing values, NaN or aggregates | `check-the-numbers` |
 | Implementing or checking a method from a paper or written protocol | `paper-to-code-consistency` |
 | Asking for a review of an analysis, a code change or AI-written code; results look too good | `adversarial-review` |
+| Working with BED, VCF, GTF/GFF, BAM or gene tables; joining or overlapping genomic files | `genomics-pitfalls` |
 | Starting, sharing or publishing a Python project; getting different results on different machines | `pin-the-environment` |
 | Running out of RAM or GPU memory, or scaling to much larger data | `memory-budget` |
 | An import or install fails, code broke after an upgrade, or setting up someone else's project | `dependency-doctor` |

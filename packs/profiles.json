@@ -34,5 +34,14 @@
       "data-stats",
       "compute-env"
     ]
+  },
+  "biology": {
+    "description": "Core checks, data and statistics, environments and genomics, for biology and bioinformatics.",
+    "packs": [
+      "core",
+      "data-stats",
+      "compute-env",
+      "bio"
+    ]
   }
 }

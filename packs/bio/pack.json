@@ -1,0 +1,10 @@
+{
+  "name": "bio",
+  "description": "Biology and bioinformatics: genomic coordinates, chromosome naming, genome builds, strand and gene identifiers.",
+  "skills": [
+    {
+      "name": "genomics-pitfalls",
+      "route": "Working with BED, VCF, GTF/GFF, BAM or gene tables; joining or overlapping genomic files"
+    }
+  ]
+}

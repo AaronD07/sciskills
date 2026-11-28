@@ -1,0 +1,2 @@
+1	ensembl	gene	0	2000	.	+	.	gene_id "G1";
+1	ensembl	exon	500	800	.	-	.	gene_id "G1";

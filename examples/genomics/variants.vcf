@@ -1,0 +1,6 @@
+##fileformat=VCFv4.2
+##reference=GRCh38
+##contig=<ID=1,length=248956422>
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+1	1000	rs1	A	G	50	PASS	.
+1	249000000	rs2	C	T	50	PASS	.

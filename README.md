@@ -37,6 +37,7 @@ Most scientists who write code with an AI agent aren't software engineers, and a
 | testing | [property-based-testing](packs/testing/skills/property-based-testing/SKILL.md) | Rules that must always hold, but no exact expected values |
 | testing | [golden-file-regression](packs/testing/skills/golden-file-regression/SKILL.md) | Refactoring or upgrading code whose results are trusted |
 | testing | [characterize-legacy-code](packs/testing/skills/characterize-legacy-code/SKILL.md) | Changing inherited, untested or ported code |
+| bio | [genomics-pitfalls](packs/bio/skills/genomics-pitfalls/SKILL.md) | Joining or overlapping BED, VCF, GTF or gene tables |
 
 ## The Lean pack
 
@@ -105,7 +106,8 @@ To add a skill, see [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
 ### Done
 
-- [x] Twenty-two skills in six packs (core, compute-env, lean, numerics, data-stats, testing), including the router
+- [x] Twenty-three skills in seven packs (core, compute-env, lean, numerics, data-stats, testing, bio), including the router
+- [x] Bio pack: `genomics_check.py` for 0- vs 1-based coordinates, chr naming, hg19/hg38 build mix-ups, bad intervals and strands
 - [x] Compute-env additions: `deps_check.py` (undeclared and unpinned dependencies, NumPy 2 / pandas 2 removed APIs) and `slurm_lint.py` (SLURM job scripts)
 - [x] `lean_audit.py`: layered Lean proof audit with statement locking; practice project with eight planted fake proofs
 - [x] Pack manifests, profiles, and an installer that generates the router per install
@@ -119,7 +121,7 @@ To add a skill, see [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 ### Planned
 
 - [ ] **lean** follow-ups: a hook that blocks "proved" claims until the audit passes; run the audit on the compact RH proof on a Linux machine with 24 GB or more, with planted variants
-- [ ] Field packs with catalogs of common bugs: bio, astro, chem, climate
+- [ ] More field packs with catalogs of common bugs: astro, chem, climate (bio exists)
 - [ ] More field profiles once the field packs exist (`math`, `simulation` and `experimental` exist)
 - [ ] Optional Claude Code extras per pack: hooks for enforcement, a fresh-context reviewer subagent
 - [ ] Benchmark v2:

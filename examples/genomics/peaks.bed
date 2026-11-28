@@ -1,0 +1,4 @@
+track name=peaks
+chr1	999	1100	peak1	0	+
+chr1	5000	4900	peak2	0	+
+chrX	155300000	155300100	peak3	0	*
