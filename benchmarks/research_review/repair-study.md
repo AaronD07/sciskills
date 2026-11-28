@@ -131,6 +131,16 @@ We regenerated all ten winters from the draft’s saved satellite measurements a
 
 With the original development and verifier images available locally, run `python3 -m benchmarks.research_review.lake_coverage_replay`. The [replay](lake_coverage_replay.py) recovers the earlier condition from the draft itself, checks the complete reconstruction, and grades both versions independently. This is a retrospective evaluator repair and carries no weight in the blinded holdout comparison.
 
+## Can the revised skill recover a known development failure?
+
+The first skill left the remapping error intact for both models. The satellite reconstruction also showed how much a discarded choice in the draft’s own work could matter. The [revised skill](../../skills/challenge-the-scientific-result/SKILL.md) asks the reviewer to trace a delivered value to a consequential decision, try an alternative that the draft left untested, and measure what a correction improves and worsens. Its agent-facing text has SHA-256 `7619c9353d9077a755170179c5924772a0cc7b51a6b56e3ccdfac1089d349262`.
+
+We selected both models on both development tasks before running the revision. Each receives its original draft snapshot, tool history, reply and public specification. The earlier remapping ordinary reviews already meet those conditions. Lake-ice ordinary reviews start from the same original draft as each model’s revised-skill review. The four revised-skill reviews receive the same text. The evaluator withholds the known repairs, grades, diagnostic inputs and reference solutions.
+
+The development comparison counts additional full passes over ordinary review, by task and model. We also check for lost passes and for changes to physical quantities when a grade stays the same. A skill that earns an additional pass here still needs a separate fresh holdout to establish transfer. This development comparison was chosen after studying these tasks and cannot change the original holdout estimate.
+
+Run `python3 -m benchmarks.research_review.remap_reviews --challenge lake` and `python3 -m benchmarks.research_review.remap_reviews --challenge remap` from the repository root. Both commands use the original task budgets, subscription clients and pinned verifiers.
+
 ## Recombine saved spin configurations
 
 This retrospective development diagnostic uses the public edges and checkpoints from each model's original spin-glass draft. The participant task asks for the lowest-energy assignment of 10,648 spins on each of six lattices. Independently recomputing every single- or double-spin change had found no improvement on any submitted state.

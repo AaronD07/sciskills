@@ -1,5 +1,6 @@
-"""Run four post hoc development reviews on the original remapping drafts."""
+"""Replay blinded development reviews on the original scientific submissions."""
 
+import argparse
 import fcntl
 import os
 import subprocess
@@ -9,6 +10,17 @@ from . import client, frontier, repair_trial, report, study
 
 TASK = "masked-spherical-remap"
 CONTEXT = "desktop-linux"
+REMAP_VERIFIER = (
+    "sha256:b5e4edf4ec2ec167a9309e32d8b206e5b9f24d6d6b9baa4f8b720caca5838750"
+)
+CHALLENGE_HASH = "7619c9353d9077a755170179c5924772a0cc7b51a6b56e3ccdfac1089d349262"
+LAKE_DRAFTS = {
+    "terra": "13c04b8a0d7aca35e7fa86c4c97e26e9a82240166d50430c0944c4b0923ed0cd",
+    "sonnet": "a0843d8175c86192790e85c8d3262356f8594805e99b81e16982b50b6825fc91",
+}
+LAKE_VERIFIER = (
+    "sha256:350b17ad21dc8cd49c2158b7dd800941eb263797bc33aff269d4796c22f68300"
+)
 DRAFTS = {
     "terra": "f27bf66d29a6e4e87e806cceb1a492d7bee8e237b795aef06368e32c8c934810",
     "sonnet": "1032c3c0ba1c2e50bfc23528d77def41c1bfebec391889e60ff6ee024dd6c2c6",
@@ -30,10 +42,10 @@ def verify(out, task, model, arm, skill_hash, control):
     if not (
         row["status"] == "submitted"
         and (row["task"], row["model"], row["arm"], row["phase"], row["track"])
-        == (TASK, model, arm, "dev", "frontier")
+        == (task["id"], model, arm, "dev", "frontier")
         and row["participant_engine"] == control["participant_engine"]
         and row["participant_context"] == CONTEXT
-        and row["parent"] == DRAFTS[model]
+        and row["parent"] == study.draft_identity(draft)
         and row["parent_scheme"] == "participant-v1"
         and session["model"] == client.MODELS[model]
         and session.get("reported_model") in (None, client.MODELS[model])
@@ -99,28 +111,29 @@ def verify(out, task, model, arm, skill_hash, control):
     if any(score.get(k) != (row.get("score") or {}).get(k) for k in fields):
         raise ValueError("Independent grade differs from original review grade")
     study.immutable(
-        receipt, {"binding": binding, "score": {k: score[k] for k in fields if k in score}}
+        receipt,
+        {"binding": binding, "score": {k: score[k] for k in fields if k in score}},
     )
 
 
-def run():
+def run_panel(task_id, directory, drafts, order, verifier, skill, skill_hash):
+    if study.digest(skill) != skill_hash:
+        raise ValueError("Development skill differs from its frozen text")
     os.environ["DOCKER_CONTEXT"] = CONTEXT
     source = study.DEFAULT_OUT
-    out = source / "remap-development-reviews"
+    out = source / directory
     out.mkdir(mode=0o700, exist_ok=True)
     with (out / "study.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        protocol, skill, _ = repair_trial.validate_protocol(source)
-        task = next(c for c in frontier.tasks("dev") if c["id"] == TASK)
+        task = next(c for c in frontier.tasks("dev") if c["id"] == task_id)
         control = study.read(frontier._scoped_receipt(task, CONTEXT))
         if (
-            control["tests_image"]
-            != "sha256:b5e4edf4ec2ec167a9309e32d8b206e5b9f24d6d6b9baa4f8b720caca5838750"
+            control["tests_image"] != verifier
             or not frontier.ready(task)
             or not frontier.live_control(task, control)
         ):
             raise RuntimeError("Original development controls must qualify")
-        for model, fingerprint in DRAFTS.items():
+        for model, fingerprint in drafts.items():
             path = study.row_path(source, "frontier", "dev", task, model, "draft")
             draft = study.read(path)
             parent = frontier.command(
@@ -145,12 +158,12 @@ def run():
         study.immutable(
             out / "design.json",
             {
-                "task": TASK,
+                "task": task_id,
                 "phase": "dev",
-                "drafts": DRAFTS,
-                "order": [list(pair) for pair in ORDER],
+                "drafts": drafts,
+                "order": [list(pair) for pair in order],
                 "ordinary_skill": None,
-                "general_skill": protocol["skill_sha256"],
+                "general_skill": skill_hash,
                 "task_prompt_sha256": study.digest(task["prompt"]),
                 "verifier_image": control["tests_image"],
                 "control_sha256": study.digest(study.encode(control)),
@@ -168,7 +181,7 @@ def run():
             )
 
         incomplete = []
-        for model, arm in ORDER:
+        for model, arm in order:
             row = study.row_path(out, "frontier", "dev", task, model, arm)
             try:
                 if row.is_file() and study.read(row)["status"] != "submitted":
@@ -176,7 +189,7 @@ def run():
                 study.run_one(
                     (out, "frontier", "dev", task, model, arm, {"general": skill})
                 )
-                verify(out, task, model, arm, protocol["skill_sha256"], control)
+                verify(out, task, model, arm, skill_hash, control)
             except (
                 OSError,
                 RuntimeError,
@@ -190,5 +203,60 @@ def run():
             raise SystemExit("\n".join(incomplete))
 
 
+def run(challenge=None):
+    os.environ["DOCKER_CONTEXT"] = CONTEXT
+    if challenge is None:
+        protocol, skill, _ = repair_trial.validate_protocol(study.DEFAULT_OUT)
+        return run_panel(
+            TASK,
+            "remap-development-reviews",
+            DRAFTS,
+            ORDER,
+            REMAP_VERIFIER,
+            skill,
+            protocol["skill_sha256"],
+        )
+    skill = study.skill_text("challenge-the-scientific-result")
+    if challenge == "lake":
+        return run_panel(
+            "mendota-ice-phenology",
+            "challenge-lake-development",
+            LAKE_DRAFTS,
+            ORDER,
+            LAKE_VERIFIER,
+            skill,
+            CHALLENGE_HASH,
+        )
+    if challenge != "remap":
+        raise ValueError("Unknown development task")
+    # Both ordinary arms have already reviewed the identical original drafts.
+    old = study.DEFAULT_OUT / "remap-development-reviews"
+    task = next(t for t in frontier.tasks("dev") if t["id"] == TASK)
+    control = study.read(frontier._scoped_receipt(task, CONTEXT))
+    published = study.read(study.HERE / "results/remap-development.json")
+    for model, fingerprint in DRAFTS.items():
+        draft = study.read(study.row_path(old, "frontier", "dev", task, model, "draft"))
+        if study.draft_identity(draft) != fingerprint:
+            raise ValueError("Ordinary review used a different starting draft")
+        verify(old, task, model, "ordinary", published["skill_sha256"], control)
+        receipt = study.read(old / "verified" / f"{model}.ordinary.json")
+        if (
+            receipt["binding"]["row_sha256"]
+            != published["models"][model]["ordinary"]["row_sha256"]
+        ):
+            raise ValueError("Ordinary review differs from the published comparison")
+    return run_panel(
+        TASK,
+        "challenge-remap-development",
+        DRAFTS,
+        (("sonnet", "general"), ("terra", "general")),
+        REMAP_VERIFIER,
+        skill,
+        CHALLENGE_HASH,
+    )
+
+
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--challenge", choices=("lake", "remap"))
+    run(parser.parse_args().challenge)
