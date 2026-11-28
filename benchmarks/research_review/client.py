@@ -413,6 +413,11 @@ def run_session(model, files, stage, scratch, *, timeout=480, container=None):
         ),
         "client_deadline_reached": deadline_hit,
         "cutoff_image": cutoff_image,
+        "input_skill_sha256": (
+            hashlib.sha256(files["SKILL.md"].encode()).hexdigest()
+            if "SKILL.md" in files
+            else None
+        ),
         "review_context_sha256": {
             name: hashlib.sha256(files[name].encode()).hexdigest() for name in history
         },

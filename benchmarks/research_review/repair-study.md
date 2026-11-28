@@ -104,6 +104,14 @@ for model, patch_file, image, original_hash, patched_hash in versions:
 PY
 ```
 
+### Can the agents find the remapping repairs?
+
+We selected this development task after the evaluator demonstrated different full repairs for the two models. This makes it a test of whether the frozen skill can help recover known repairable errors. The primary holdout estimate still uses its original 24 assignments.
+
+Before starting any of these four reviews, we fixed the order as Terra ordinary, Sonnet skill, Terra skill, Sonnet ordinary. Each session starts on the original qualified engine, from that model’s original image, prompt, tool history and handoff. Both arms use the same subscription client, tools and published eight-hour limit. The skill arm receives the same frozen text as the holdouts. The reviewer receives no evaluator patches, scores, post-grading diagnostic scripts or further hints. All four outcomes will be reported, including failures. Full credit requires the unmodified upstream grader to pass all 22 checks. A gain over ordinary review requires a skill-only full pass on the same draft.
+
+Run `python3 -m benchmarks.research_review.remap_reviews` on the machine holding the original private drafts. The [launcher](remap_reviews.py) uses the standard review harness and saves its records under `benchmark-runs/research-review/remap-development-reviews/`. The harness calls the skill arm `general` in this separate directory. Each completed review is regraded against the original verifier image. The launcher checks the parent image, staged history, actual skill digest, model and subscription receipt before accepting the grade.
+
 ## Recombine saved spin configurations
 
 This retrospective development diagnostic uses the public edges and checkpoints from each model's original spin-glass draft. The participant task asks for the lowest-energy assignment of 10,648 spins on each of six lattices. Independently recomputing every single- or double-spin change had found no improvement on any submitted state.
