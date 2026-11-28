@@ -419,11 +419,12 @@ def render(archive):
         f"| Scored assignments | {available['draft']} | {available['ordinary']} | {available['repair']} |",
     ]
     if result["matched"]:
+        task_word = "task" if result["distinct"] == 1 else "tasks"
         lines.extend(
             [
                 f"| Full passes among complete comparisons | {result['draft_passes']} | {result['ordinary_passes']} | {result['repair_passes']} |",
                 "",
-                f"The skill earned {result['net']:+d} net full passes over ordinary review. It repaired {result['distinct']} distinct tasks on which both the draft and ordinary review failed.",
+                f"The net change in full passes over ordinary review was {result['net']:+d}. The skill repaired {result['distinct']} distinct {task_word} on which both the draft and ordinary review failed.",
                 "",
                 f"- Skill-only repairs of wrong drafts — {listing(result['repairs'])}.",
                 f"- Ordinary-only full passes — {listing(result['ordinary_only'])}.",
