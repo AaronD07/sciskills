@@ -25,6 +25,10 @@
     {
       "name": "lab-handoff",
       "route": "Someone is leaving a project, or you are inheriting a codebase from someone else"
+    },
+    {
+      "name": "explain-a-change",
+      "route": "Reviewing changes to analysis code (often by an AI): what changed scientifically and how much results moved"
     }
   ]
 }

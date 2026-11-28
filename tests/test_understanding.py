@@ -22,6 +22,7 @@ trace = load("trace", "trace-a-number/scripts/trace.py")
 teachback = load("teachback", "teach-back/scripts/teachback.py")
 methods = load("methods_facts", "code-to-methods/scripts/methods_facts.py")
 handoff = load("handoff", "lab-handoff/scripts/handoff.py")
+science_diff = load("science_diff", "explain-a-change/scripts/science_diff.py")
 
 TOY_LEAN = {
     "Base.lean": "/-! Basic facts. -/\n\n/-- One is positive. -/\ntheorem one_pos' : 0 < 1 := by decide\n\n"
@@ -136,6 +137,31 @@ class MethodsTests(unittest.TestCase):
         self.assertIn("statistics.fmean", sheet["procedures"]["statistics"])
         self.assertEqual(sheet["randomness"], [])
         self.assertEqual(len(sheet["outputs"]), 3)
+
+
+class ScienceDiffTests(unittest.TestCase):
+    def test_static_and_run_comparison(self):
+        old = (EXAMPLE / "growth_analysis.py").read_text()
+        new = old.replace("OUTLIER_RATIO = 1.5", "OUTLIER_RATIO = 2.0").replace(
+            "LOG_PHASE_MIN_OD <= od <= LOG_PHASE_MAX_OD]", "LOG_PHASE_MIN_OD <= od <= LOG_PHASE_MAX_OD and t > 30]")
+        new = new.replace("def read_wells(path):\n", "def read_wells(path):\n    \"\"\"Docstring only.\"\"\"\n")
+        static = science_diff.static_diff(old, new)
+        self.assertEqual(static["parameters"], [{"name": "OUTLIER_RATIO", "change": "changed", "old": 1.5, "new": 2.0}])
+        self.assertEqual([f["name"] for f in static["functions"]], ["growth_rate"])
+        self.assertEqual([d["value"] for d in static["decisions"]["added"]], [30])
+        with tempfile.TemporaryDirectory() as temp:
+            for name, text in (("old.py", old), ("new.py", new)):
+                (Path(temp) / name).write_text(text)
+            (Path(temp) / "growth.csv").write_text((EXAMPLE / "growth.csv").read_text())
+            rows = science_diff.compare_outputs(science_diff.run_outputs(Path(temp) / "old.py", 60)[0],
+                                                science_diff.run_outputs(Path(temp) / "new.py", 60)[0])
+        changed = {r["name"]: r for r in rows if r["change"] == "changed"}
+        self.assertEqual(changed["slowdown_percent"]["old"], 7.9)
+        self.assertIn("control_doubling_min", {r["name"] for r in rows if r["change"] == "unchanged"})
+
+    def test_cosmetic_only(self):
+        static = science_diff.static_diff("X = 1\ndef f():\n    return X\n", "X = 1  # same\ndef f():\n    \"\"\"Doc.\"\"\"\n    return X\n")
+        self.assertTrue(static["only_cosmetic"])
 
 
 class HandoffTests(unittest.TestCase):
