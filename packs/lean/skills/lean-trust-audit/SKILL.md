@@ -62,3 +62,5 @@ Installed with `scripts/install.py install --into PROJECT --profile math --hooks
 - [ ] Standard audit run; every failure and flag explained
 - [ ] Full audit run, or the reason it was not stated
 - [ ] Trust report given, with verdict, level, sandbox status and what no tool checked
+
+A passing audit shows the proof is valid, not that anyone understands it. For a large proof, pair the report with the `proof-atlas` skill (understanding pack), which maps what the main theorem rests on.
