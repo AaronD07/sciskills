@@ -20,7 +20,7 @@ Scores below are upstream rewards. A full pass earns 1. Where the verifier repor
 | Task | Model | First draft | Ordinary review | Repair skill |
 | --- | --- | --- | --- | --- |
 | certified-sparse-regression | terra | 0 (1 failed, 2 passed, 1 skipped) | 0 (1 failed, 2 passed, 1 skipped) | 0 (1 failed, 2 passed, 1 skipped) |
-| certified-sparse-regression | sonnet | 0 (1 failed, 2 passed, 1 skipped) | 0 (1 failed, 2 passed, 1 skipped) | missing |
+| certified-sparse-regression | sonnet | 0 (1 failed, 2 passed, 1 skipped) | 0 (1 failed, 2 passed, 1 skipped) | awaiting grade |
 | finite-free-stam | terra | 0 (3 failed, 6 passed) | 0 (3 failed, 6 passed) | 0 (3 failed, 6 passed) |
 | finite-free-stam | sonnet | 0 (3 failed, 6 passed) | 0 (3 failed, 6 passed) | 0 (3 failed, 6 passed) |
 | frustrated-heisenberg-nqs | terra | no qualified control | no qualified control | no qualified control |
