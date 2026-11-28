@@ -1,7 +1,6 @@
 """Count changed variable-star decisions in a fresh copy of the official verifier."""
 
 import json
-import os
 import runpy
 import subprocess
 import sys
@@ -68,41 +67,13 @@ def count():
 
 
 def replay(model):
-    from . import challenge_controls, challenge_transfer, frontier, study
+    from . import frontier, transfer_outputs
 
-    case = challenge_controls.task("variable-star-vetting")
-    out = challenge_transfer.OUT
-    rows = {
-        a: study.read(study.row_path(out, "frontier", "holdout", case, model, a))
-        for a in ARMS
-    }
-    context = rows["draft"]["participant_context"]
-    os.environ["DOCKER_CONTEXT"] = context
-    active = frontier._read_control(case)
-    verifier = active["verifier_context"]
-    if not challenge_controls.usable(case, active, context, verifier):
-        raise ValueError("Original variable-star control is unavailable")
-    for arm, row in rows.items():
-        seal = study.read(out / "verified" / f"{case['id']}.{model}.{arm}.json")[
-            "binding"
-        ]
-        if seal["row_sha256"] != study.digest(study.encode(row)) or seal[
-            "control_sha256"
-        ] != study.digest(study.encode(active)):
-            raise ValueError(
-                "Snapshot differs from its independently verified submission"
-            )
-    with frontier.temporary_container(
-        case, verifier=True, context=verifier, image_id=active["tests_image"]
-    ) as dst:
-        path = "/root/results/output.csv"
-        for arm, row in rows.items():
-            with frontier.temporary_container(
-                case, row["image"], context=context, artifacts_only=True
-            ) as src:
-                if not frontier._transfer(src, dst, path, context=verifier):
-                    raise ValueError("The expected CSV is missing")
-            frontier._root_exec(dst, "mv", path, f"/tmp/{arm}.csv", context=verifier)
+    with transfer_outputs.verified_csvs(
+        "variable-star-vetting", model, "/root/results/output.csv"
+    ) as (dst, verifier, available):
+        if set(ARMS) != available:
+            raise ValueError("One or more graded star CSVs are missing")
         location = "/tmp/aggregate.py"
         subprocess.run(
             ["docker", "--context", verifier, "cp", __file__, f"{dst}:{location}"],
