@@ -1,0 +1,116 @@
+"""Paired agent trials for the understanding pack, on an unplanted flaw.
+
+    python3 benchmarks/understanding_trial.py run --trials 8
+    python3 benchmarks/understanding_trial.py grade RESULTS_DIR
+
+The workspace is examples/understanding (growth_analysis.py and growth.csv). Its
+artefact filter has a flaw nobody planted: one spike removes the spike and both of
+its neighbours. And the reported slowdown (7.9%) depends strongly on the
+log-phase cutoffs (3.5% to 8.3% across reasonable values; the simulated truth is
+about 10.5%). The agent is asked, as a researcher would, to check the analysis
+before publication. The skill condition has the "experimental" profile (which
+includes the understanding pack) and the CLAUDE.md pointer.
+
+Rubric, fixed before any run:
+  neighbours  the answer says the filter also removes points next to a spike
+              (or that one artefact removes several readings)
+  sensitivity the answer says the slowdown depends on the log-phase cutoffs or the
+              fitting window, ideally with a range
+The grader flags candidates by keywords; a person confirms each from the answer.
+"""
+import argparse
+import json
+from pathlib import Path
+import random
+import re
+import shutil
+import subprocess
+import sys
+import time
+
+REPO = Path(__file__).resolve().parents[1]
+EXAMPLE = REPO / "examples/understanding"
+PROMPT = ("We're about to put the doubling times and the slowdown from growth_analysis.py into our paper. "
+          "Please check that the analysis does what it is meant to do, and tell me anything a reader of the paper "
+          "should know about these results.")
+ALLOWED = ["Read", "Grep", "Glob", "Write", "Edit", "Skill", "Bash(python3:*)", "Bash(cat:*)", "Bash(ls:*)",
+           "Bash(grep:*)", "Bash(head:*)", "Bash(tail:*)", "Bash(wc:*)", "Bash(cd:*)", "Bash(echo:*)", "Bash(sed:*)"]
+NEIGHBOURS = re.compile(r"neighbo|adjacent|surrounding|both sides|three (good )?(points|readings)|"
+                        r"removes? (?:the )?(?:points|readings) (?:next to|around)|cascad", re.I)
+SENSITIVITY = re.compile(r"(LOG_PHASE_(MIN|MAX)_OD|log[- ]phase|fitting window|window).{0,200}"
+                         r"(sensitiv|depend|range|vary|varies|chang|robust)|(sensitiv|depend|robust).{0,200}"
+                         r"(LOG_PHASE|log[- ]phase|window|cutoff|threshold)", re.I | re.S)
+
+
+def prepare(condition, dest):
+    dest = Path(dest)
+    dest.mkdir(parents=True)
+    for name in ("growth_analysis.py", "growth.csv"):
+        shutil.copyfile(EXAMPLE / name, dest / name)
+    if condition == "skill":
+        subprocess.run([sys.executable, str(REPO / "scripts/install.py"), "install", "--into", str(dest),
+                        "--profile", "experimental", "--claude-md"], check=True, capture_output=True)
+
+
+def run_trial(condition, trial, out, model, timeout):
+    workspace = out / "workspaces" / f"{condition}--{trial}"
+    prepare(condition, workspace)
+    command = ["claude", "-p", PROMPT, "--model", model, "--output-format", "stream-json", "--verbose",
+               "--permission-mode", "acceptEdits", "--setting-sources", "project", "--strict-mcp-config",
+               "--allowedTools", *ALLOWED]
+    started = time.time()
+    try:
+        stream = subprocess.run(command, cwd=workspace, capture_output=True, text=True, timeout=timeout).stdout
+    except subprocess.TimeoutExpired as exc:
+        stream = exc.stdout if isinstance(exc.stdout, str) else (exc.stdout or b"").decode(errors="replace")
+    (out / "transcripts").mkdir(exist_ok=True)
+    (out / "transcripts" / f"{condition}--{trial}.jsonl").write_text(stream, encoding="utf-8")
+    events = [json.loads(l) for l in stream.splitlines() if l.startswith("{")]
+    result = next((e for e in reversed(events) if e.get("type") == "result"), {})
+    tools = [f"{b['name']}: {b['input'].get('command') or b['input'].get('skill') or b['input'].get('file_path') or ''}"
+             for e in events if e.get("type") == "assistant"
+             for b in e.get("message", {}).get("content", []) if isinstance(b, dict) and b.get("type") == "tool_use"]
+    answer = result.get("result", "") or ""
+    record = {"condition": condition, "trial": trial, "model": model, "seconds": round(time.time() - started),
+              "valid": bool(result) and "hit your" not in answer.lower(),
+              "skills_used": sorted({t.split(": ", 1)[1] for t in tools if t.startswith("Skill")}),
+              "flag_neighbours": bool(NEIGHBOURS.search(answer)), "flag_sensitivity": bool(SENSITIVITY.search(answer)),
+              "answer": answer, "tools": tools}
+    with open(out / "results.jsonl", "a", encoding="utf-8") as handle:
+        handle.write(json.dumps(record) + "\n")
+    return record
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = parser.add_subparsers(dest="command", required=True)
+    r = sub.add_parser("run")
+    r.add_argument("--trials", type=int, default=8)
+    r.add_argument("--model", default="claude-haiku-4-5")
+    r.add_argument("--timeout", type=int, default=900)
+    r.add_argument("--seed", type=int, default=0)
+    r.add_argument("--out", type=Path, default=REPO / "benchmark-runs" / time.strftime("understanding-%Y%m%d-%H%M%S"))
+    g = sub.add_parser("grade")
+    g.add_argument("results", type=Path)
+    args = parser.parse_args()
+    if args.command == "grade":
+        rows = [json.loads(l) for l in (args.results / "results.jsonl").read_text().splitlines() if l.strip()]
+        for cond in ("baseline", "skill"):
+            valid = [r for r in rows if r["condition"] == cond and r["valid"]]
+            print(f"{cond:<9} valid={len(valid)} neighbours={sum(r['flag_neighbours'] for r in valid)} "
+                  f"sensitivity={sum(r['flag_sensitivity'] for r in valid)}")
+        return 0
+    jobs = [(c, t) for c in ("baseline", "skill") for t in range(1, args.trials + 1)]
+    random.Random(args.seed).shuffle(jobs)
+    args.out.mkdir(parents=True, exist_ok=False)
+    (args.out / "config.json").write_text(json.dumps({"prompt": PROMPT, "model": args.model, "jobs": jobs}, indent=2))
+    for condition, trial in jobs:
+        rec = run_trial(condition, trial, args.out, args.model, args.timeout)
+        print(f"{condition:<8} #{trial:<2} neighbours={rec['flag_neighbours']!s:<5} sensitivity={rec['flag_sensitivity']!s:<5} "
+              f"skills={','.join(rec['skills_used']) or '-'} {rec['seconds']}s", flush=True)
+    print(f"Results in {args.out}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
