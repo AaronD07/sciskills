@@ -1,0 +1,26 @@
+{
+  "name": "understanding",
+  "description": "Human understanding of what was built: proof atlases, decision ledgers and multiverse checks, number tracing, teach-back quizzes, and methods written from code.",
+  "skills": [
+    {
+      "name": "proof-atlas",
+      "route": "Understanding, reviewing or presenting a large Lean proof someone else wrote"
+    },
+    {
+      "name": "decision-ledger",
+      "route": "AI-written analysis code; before reporting an effect, check which choices it rests on and whether it survives alternatives"
+    },
+    {
+      "name": "trace-a-number",
+      "route": "Someone asks where a number, figure or table value came from"
+    },
+    {
+      "name": "teach-back",
+      "route": "Before a researcher relies on code they did not write: check they can predict what it does"
+    },
+    {
+      "name": "code-to-methods",
+      "route": "Writing or checking a paper's methods section against the code"
+    }
+  ]
+}

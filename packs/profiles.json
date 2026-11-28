@@ -2,20 +2,23 @@
   "minimal": {
     "description": "The router and the core checks only.",
     "packs": [
-      "core"
+      "core",
+      "understanding"
     ]
   },
   "general": {
     "description": "Core checks plus reproducible environments; a reasonable default for any field.",
     "packs": [
       "core",
-      "compute-env"
+      "compute-env",
+      "understanding"
     ]
   },
   "math": {
-    "description": "The router plus the Lean pack, for formal mathematics.",
+    "description": "The router, the Lean pack and the understanding pack, for formal mathematics.",
     "packs": [
-      "lean"
+      "lean",
+      "understanding"
     ]
   },
   "simulation": {
@@ -24,7 +27,8 @@
       "core",
       "numerics",
       "testing",
-      "compute-env"
+      "compute-env",
+      "understanding"
     ]
   },
   "experimental": {
@@ -32,7 +36,8 @@
     "packs": [
       "core",
       "data-stats",
-      "compute-env"
+      "compute-env",
+      "understanding"
     ]
   },
   "biology": {
@@ -41,7 +46,8 @@
       "core",
       "data-stats",
       "compute-env",
-      "bio"
+      "bio",
+      "understanding"
     ]
   },
   "astronomy": {
@@ -50,7 +56,8 @@
       "core",
       "numerics",
       "compute-env",
-      "astro"
+      "astro",
+      "understanding"
     ]
   },
   "earth-science": {
@@ -60,7 +67,8 @@
       "numerics",
       "data-stats",
       "compute-env",
-      "climate"
+      "climate",
+      "understanding"
     ]
   },
   "chemistry": {
@@ -70,7 +78,8 @@
       "numerics",
       "data-stats",
       "compute-env",
-      "chem"
+      "chem",
+      "understanding"
     ]
   }
 }

@@ -1,0 +1,400 @@
+<title>Proof Atlas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column; the proof's spine is drawn down the critical line Re(s) = 1/2 at its left edge. */
+:root {
+  --paper: #f5f7fa;
+  --sheet: #ffffff;
+  --ink: #142033;
+  --muted: #586378;
+  --rule: #d8dee8;
+  --line: #c2185b;          /* the critical line */
+  --line-soft: #f7d6e3;
+  --new: #1d5fa8;           /* new mathematics (src/New) */
+  --lib: #6b7a90;           /* background results (src/Lib) */
+  --known: #8a6d00;         /* results marked "Known result" */
+  --ok: #1e7b4a;
+  --display: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0d1320; --sheet: #141c2c; --ink: #e5eaf3; --muted: #9aa6bb; --rule: #27324a;
+    --line: #ff5c9a; --line-soft: #3a1a2a; --new: #6aa8f0; --lib: #8d9bb3; --known: #e2c15a; --ok: #5fcf93;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0d1320; --sheet: #141c2c; --ink: #e5eaf3; --muted: #9aa6bb; --rule: #27324a;
+  --line: #ff5c9a; --line-soft: #3a1a2a; --new: #6aa8f0; --lib: #8d9bb3; --known: #e2c15a; --ok: #5fcf93;
+  color-scheme: dark;
+}
+body { background: var(--paper); color: var(--ink); font-family: var(--serif); font-size: 17px; line-height: 1.55; }
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; letter-spacing: -0.01em; margin: 0; }
+code, .mono { font-family: var(--mono); font-size: 0.86em; }
+a { color: var(--new); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--line); outline-offset: 2px; }
+.eyebrow { font-family: var(--display); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--line); }
+section { padding-block: 56px 8px; }
+section > .wrap > p.lead { max-width: 65ch; color: var(--muted); margin: 10px 0 28px; }
+
+/* Hero */
+.hero { padding-block: 64px 32px; border-bottom: 1px solid var(--rule); }
+.hero h1 { font-size: clamp(40px, 7vw, 76px); font-weight: 800; line-height: 1; margin: 14px 0 18px; }
+.hero h1 span { color: var(--line); }
+.hero p { max-width: 62ch; font-size: 19px; margin: 0 0 30px; }
+.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; border-top: 1px solid var(--rule); }
+.figure { padding: 16px 14px 14px 0; border-right: 1px solid var(--rule); min-width: 0; }
+.figure:last-child { border-right: 0; }
+.figure b { display: block; font-family: var(--display); font-size: clamp(26px, 4vw, 38px); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.figure span { font-family: var(--display); font-size: 13px; color: var(--muted); }
+.figure.hl b { color: var(--line); }
+
+/* Statement */
+.statement { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 760px) { .statement { grid-template-columns: 1fr; } }
+pre.lean { margin: 0; padding: 18px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; overflow-x: auto; font-family: var(--mono); font-size: 13px; line-height: 1.6; }
+pre.lean .kw { color: var(--line); font-weight: 600; }
+.plain { font-size: 18px; }
+.plain p { margin: 0 0 12px; }
+
+/* Spine */
+.spine { position: relative; margin-top: 8px; padding-left: 56px; }
+.spine::before { content: ""; position: absolute; left: 21px; top: 6px; bottom: 6px; width: 3px; background: var(--line); border-radius: 2px; }
+.spine-label { position: absolute; left: 0; top: -26px; font-family: var(--mono); font-size: 12px; color: var(--line); }
+.step { position: relative; padding: 0 0 26px; }
+.step::before { content: ""; position: absolute; left: -42px; top: 6px; width: 15px; height: 15px; border-radius: 50%; background: var(--paper); border: 3px solid var(--line); }
+.step.main::before { background: var(--line); }
+.step h3 { font-family: var(--mono); font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+.step .doc { margin: 6px 0 8px; max-width: 70ch; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-family: var(--display); font-size: 13px; color: var(--muted); }
+.share { flex: 1 1 160px; max-width: 260px; height: 6px; background: var(--line-soft); border-radius: 3px; overflow: hidden; }
+.share i { display: block; height: 100%; background: var(--line); }
+.chip { font-family: var(--display); font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; }
+.chip.new { color: var(--new); }
+.chip.lib { color: var(--lib); }
+.chip.known { color: var(--known); }
+details.more { margin-top: 4px; }
+details.more summary { cursor: pointer; font-family: var(--display); font-size: 14px; color: var(--new); }
+
+/* Regions */
+.regions { display: grid; gap: 6px; }
+.region { display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr) 92px; gap: 14px; align-items: center; padding: 6px 8px; border-radius: 6px; cursor: pointer; background: transparent; border: 0; color: inherit; text-align: left; font: inherit; width: 100%; }
+.region:hover, .region[aria-pressed="true"] { background: var(--sheet); }
+.region .name { font-family: var(--mono); font-size: 13px; overflow-wrap: anywhere; }
+.region .bar { height: 14px; background: var(--rule); border-radius: 3px; overflow: hidden; display: flex; }
+.region .bar i { display: block; height: 100%; }
+.region .num { font-family: var(--display); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; font-family: var(--display); font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -1px; margin-right: 6px; }
+@media (max-width: 560px) { .region { grid-template-columns: minmax(0, 1fr) 70px; } .region .bar { grid-column: 1 / -1; order: 3; } }
+
+/* Explorer */
+.search { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+.search input { flex: 1 1 260px; min-width: 0; font-family: var(--mono); font-size: 15px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--sheet); color: var(--ink); }
+.search .filter { font-family: var(--display); font-size: 13px; color: var(--muted); }
+.search button { font-family: var(--display); font-size: 13px; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); border-radius: 6px; padding: 8px 10px; cursor: pointer; }
+.explorer { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr); gap: 18px; }
+@media (max-width: 760px) { .explorer { grid-template-columns: 1fr; } }
+.results { max-height: 520px; overflow-y: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--sheet); }
+.results button { display: block; width: 100%; text-align: left; padding: 8px 12px; border: 0; border-bottom: 1px solid var(--rule); background: transparent; color: var(--ink); cursor: pointer; font: inherit; }
+.results button:hover, .results button[aria-current="true"] { background: var(--paper); }
+.results .rn { font-family: var(--mono); font-size: 13px; display: block; overflow-wrap: anywhere; }
+.results .rd { font-size: 13px; color: var(--muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card { border: 1px solid var(--rule); border-radius: 6px; background: var(--sheet); padding: 18px; min-width: 0; }
+.card h3 { font-family: var(--mono); font-size: 16px; overflow-wrap: anywhere; margin-bottom: 8px; }
+.card .doc { margin: 10px 0 14px; }
+.links { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 12px; }
+.links button { font-family: var(--mono); font-size: 12px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); padding: 3px 7px; border-radius: 4px; cursor: pointer; max-width: 100%; overflow-wrap: anywhere; text-align: left; }
+.links button:hover { border-color: var(--new); }
+.k { font-family: var(--display); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-top: 10px; }
+
+/* Trust */
+.trust { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+.trust .card ul { margin: 8px 0 0; padding-left: 18px; }
+.trust .card li { margin-bottom: 6px; }
+.trust .card h3 { font-family: var(--display); font-size: 18px; }
+.tick { color: var(--ok); font-weight: 700; }
+footer { padding-block: 48px 64px; color: var(--muted); font-size: 15px; border-top: 1px solid var(--rule); margin-top: 48px; }
+footer p { max-width: 70ch; }
+.loading { color: var(--muted); font-family: var(--display); font-size: 14px; }
+@media (prefers-reduced-motion: no-preference) { .share i { transition: width .6s ease; } }
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Proof Atlas · SciSkills understanding pack</div>
+    <h1>The Riemann Hypothesis, <span>mapped for humans</span></h1>
+    <p>In November 2026 a machine-checked Lean proof of the Riemann Hypothesis appeared. Its compact edition is 113,650 lines that no mathematician has yet read through. This atlas reads the source and shows what the final theorem actually rests on: the short chain of results every route to it passes through, the regions of mathematics it draws on, and the few lines a person must check by hand.</p>
+    <div class="figures" id="figures">
+      <div class="figure"><b id="f-lines">113,650</b><span>lines of Lean</span></div>
+      <div class="figure"><b id="f-decls">10,376</b><span>declarations</span></div>
+      <div class="figure"><b id="f-support">5,203</b><span>that the main theorem rests on</span></div>
+      <div class="figure hl"><b id="f-spine">20</b><span>steps on the spine</span></div>
+      <div class="figure hl"><b>36</b><span>lines a person must read</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="statement">
+  <div class="wrap">
+    <div class="eyebrow">What is claimed</div>
+    <h2>The statement, and the only part you have to trust by reading</h2>
+    <p class="lead">Machines check that the proof is valid. Only a person can check that the statement says what mathematicians mean. Here the main theorem uses Mathlib's own definition, written before this proof existed, so nobody had to trust a new definition.</p>
+    <div class="statement">
+<pre class="lean"><span class="kw">def</span> RiemannHypothesis : Prop :=
+  ∀ (s : ℂ) (_ : riemannZeta s = 0)
+    (_ : ¬∃ n : ℕ, s = -2 * (n + 1))
+    (_ : s ≠ 1),
+  s.re = 1 / 2
+
+<span class="kw">theorem</span> riemannHypothesis : RiemannHypothesis</pre>
+      <div class="plain">
+        <p>Every zero of the Riemann zeta function, other than the trivial zeros at −2, −4, −6, … (and the excluded point s = 1), has real part exactly ½.</p>
+        <p>The proof also states four companion theorems: zeros on the line, and non-vanishing to the right of ½, for every Dirichlet L-function. Those statements live in a 16-line project file, <code>Statements.lean</code>, which a reader must check against the textbook definitions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="spine-section">
+  <div class="wrap">
+    <div class="eyebrow">The argument</div>
+    <h2>The spine of the proof</h2>
+    <p class="lead">These are the dominators of the main theorem: results that every chain of reasoning to it must pass through. Each is followed by the authors' own one-line summary. The bar shows how much of the whole proof sits underneath that step. Reading these in order, from the top, gives the argument's outline in a few pages.</p>
+    <div class="spine" id="spine"><span class="spine-label">Re(s) = ½</span><p class="loading">Loading the map…</p></div>
+  </div>
+</section>
+
+<section id="regions">
+  <div class="wrap">
+    <div class="eyebrow">Where the mathematics lives</div>
+    <h2>Regions of the proof</h2>
+    <p class="lead">The proof is split into background libraries (<code>src/Lib</code>, mathematics that exists in the literature but not yet in Mathlib) and the new argument (<code>src/New</code>). Each bar is one region, sized by how many of its declarations the main theorem uses. The gold part is results the authors label "Known result". Select a region to list its declarations below.</p>
+    <div class="legend"><span><i style="background:var(--new)"></i>new argument</span><span><i style="background:var(--lib)"></i>background library</span><span><i style="background:var(--known)"></i>marked "Known result"</span></div>
+    <div class="regions" id="region-list"><p class="loading">Loading…</p></div>
+  </div>
+</section>
+
+<section id="explore">
+  <div class="wrap">
+    <div class="eyebrow">Explore</div>
+    <h2>Every declaration the theorem rests on</h2>
+    <p class="lead">Search by name or by words in the authors' summaries, then follow what each result uses and what uses it. Every entry links to its exact line in the published source.</p>
+    <div class="search">
+      <input id="q" type="search" placeholder="Try: theta, Selmer, star_inequality, Galois" aria-label="Search declarations">
+      <span class="filter" id="filter-label"></span>
+      <button id="clear-filter" hidden>Show all regions</button>
+    </div>
+    <div class="explorer">
+      <div class="results" id="results" role="list"></div>
+      <div class="card" id="detail"><p class="loading">Select a declaration.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="trust">
+  <div class="wrap">
+    <div class="eyebrow">Trust</div>
+    <h2>What machines checked, and what they cannot</h2>
+    <p class="lead">A proof is trustworthy when independent checkers accept it and a person has confirmed the statement means what it should. Neither half replaces the other.</p>
+    <div class="trust">
+      <div class="card">
+        <h3>Checked by machine</h3>
+        <ul>
+          <li><span class="tick">✓</span> Compiles with no <code>sorry</code>, and the five theorems use only the axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code> (repository README).</li>
+          <li><span class="tick">✓</span> Lean's Comparator confirms the theorems match the statements-only challenge file (repository README, Comparator v4.35.0).</li>
+          <li><span class="tick">✓</span> The original 17-million-line proof was accepted by Lean's kernel, its paranoid kernel, nanoda, lean4lean, con-leche and con-ron (Andrew Sutherland's verification page).</li>
+          <li><span class="tick">✓</span> SciSkills quick audit of this source: no <code>sorry</code>, <code>axiom</code>, <code>native_decide</code> or kernel switches in 796 files; 373 <code>include</code> lines flagged for review.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Only a person can check</h3>
+        <ul>
+          <li>That the 36 lines of <code>Challenge.lean</code> and <code>Statements.lean</code> state the intended theorems.</li>
+          <li>That Mathlib's definitions of ζ and of Dirichlet L-functions mean what number theorists mean.</li>
+          <li>Whether the argument along the spine is new mathematics, and what it teaches. No checker explains a proof.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>How this was made.</b> <code>lean_map.py</code> from the SciSkills understanding pack read the source of <a href="https://github.com/lsernau/grh-lean" target="_blank" rel="noopener">lsernau/grh-lean</a> (<code>grh-compact/</code>, commit <code>72fead1</code>, Apache-2.0) in about two seconds on a laptop, without building it. It finds declarations, resolves the names each one mentions against what its file imports, and computes dominators of <code>riemannHypothesis</code> in the resulting graph. The graph is approximate: instances, notation and lemmas found by tactics are missed. Treat it as a reading guide, not a certificate. Summaries are the authors' docstrings, quoted unchanged.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var COMMIT = "72fead102f663d5c7a407964a13dc0cf9d977207";
+  var SOURCE = "https://github.com/lsernau/grh-lean/blob/" + COMMIT + "/grh-compact/";
+  var atlas = null, byName = {}, areaFilter = null, current = null;
+
+  function el(tag, attrs, text) {
+    var node = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === "class") node.className = attrs[k]; else node.setAttribute(k, attrs[k]);
+    });
+    if (text != null) node.textContent = text;
+    return node;
+  }
+  function fmt(n) { return n.toLocaleString("en-US"); }
+  function isNew(area) { return area.indexOf("New") === 0 || area === "Main" || area === "Statements"; }
+  function areaChip(area) { return el("span", { "class": "chip " + (isNew(area) ? "new" : "lib") }, area); }
+  function sourceLink(file, line) {
+    var a = el("a", { href: SOURCE + file + "#L" + line, target: "_blank", rel: "noopener" }, file + ":" + line);
+    return a;
+  }
+
+  function renderSpine() {
+    var box = document.getElementById("spine");
+    box.innerHTML = "";
+    box.appendChild(el("span", { "class": "spine-label" }, "Re(s) = ½"));
+    var support = atlas.stats.support;
+    var main = atlas.main_card;
+    var steps = [main].concat(atlas.spine.slice(0, 20));
+    steps.forEach(function (c, i) {
+      var step = el("div", { "class": "step" + (i === 0 ? " main" : "") });
+      step.appendChild(el("h3", null, c.name));
+      var docText = c.doc || (i === 0 ? "The Riemann Hypothesis, stated with Mathlib's definition." : "");
+      if (docText) step.appendChild(el("p", { "class": "doc" }, docText));
+      var meta = el("div", { "class": "meta" });
+      var below = i === 0 ? support : c.dominates;
+      var share = el("span", { "class": "share", title: fmt(below) + " of " + fmt(support) + " declarations" });
+      var fill = el("i");
+      fill.style.width = Math.max(1, Math.round(100 * below / support)) + "%";
+      share.appendChild(fill);
+      meta.appendChild(share);
+      meta.appendChild(el("span", null, fmt(below) + " declarations below"));
+      meta.appendChild(areaChip(c.area));
+      if (c.known_result) meta.appendChild(el("span", { "class": "chip known" }, "Known result"));
+      meta.appendChild(sourceLink(c.file, c.line));
+      var open = el("button", { "class": "chip new", type: "button", style: "cursor:pointer;background:transparent" }, "Explore");
+      open.addEventListener("click", function () { select(c.name, true); });
+      meta.appendChild(open);
+      step.appendChild(meta);
+      box.appendChild(step);
+    });
+    document.getElementById("f-spine").textContent = String(steps.length - 1);
+  }
+
+  function renderRegions() {
+    var list = document.getElementById("region-list");
+    list.innerHTML = "";
+    var areas = atlas.areas.filter(function (a) { return a.support > 0; })
+      .sort(function (a, b) { return b.support - a.support; });
+    var max = areas.reduce(function (m, a) { return Math.max(m, a.support); }, 1);
+    areas.forEach(function (a) {
+      var row = el("button", { "class": "region", type: "button", "aria-pressed": "false" });
+      row.appendChild(el("span", { "class": "name" }, a.name));
+      var bar = el("span", { "class": "bar", title: fmt(a.support) + " used, " + a.known + " known results" });
+      var plain = el("i"); plain.style.width = (100 * (a.support - a.known) / max) + "%";
+      plain.style.background = isNew(a.name) ? "var(--new)" : "var(--lib)";
+      var known = el("i"); known.style.width = (100 * a.known / max) + "%"; known.style.background = "var(--known)";
+      bar.appendChild(plain); bar.appendChild(known);
+      row.appendChild(bar);
+      row.appendChild(el("span", { "class": "num" }, fmt(a.support) + " used"));
+      row.addEventListener("click", function () {
+        areaFilter = areaFilter === a.name ? null : a.name;
+        Array.prototype.forEach.call(list.children, function (b) { b.setAttribute("aria-pressed", "false"); });
+        if (areaFilter) row.setAttribute("aria-pressed", "true");
+        document.getElementById("q").value = "";
+        search();
+        document.getElementById("explore").scrollIntoView({ behavior: "smooth" });
+      });
+      list.appendChild(row);
+    });
+  }
+
+  function search() {
+    var q = document.getElementById("q").value.trim().toLowerCase();
+    var results = document.getElementById("results");
+    var label = document.getElementById("filter-label");
+    var clear = document.getElementById("clear-filter");
+    label.textContent = areaFilter ? "Region: " + areaFilter : "";
+    clear.hidden = !areaFilter;
+    var rows = atlas.index.filter(function (d) {
+      if (areaFilter && d.a !== areaFilter) return false;
+      if (!q) return true;
+      return d.n.toLowerCase().indexOf(q) >= 0 || (d.d && d.d.toLowerCase().indexOf(q) >= 0);
+    });
+    rows.sort(function (a, b) { return (b.dom - a.dom) || (b.ub - a.ub) || (a.n < b.n ? -1 : 1); });
+    results.innerHTML = "";
+    rows.slice(0, 150).forEach(function (d) {
+      var b = el("button", { type: "button", role: "listitem" });
+      if (current === d.n) b.setAttribute("aria-current", "true");
+      b.appendChild(el("span", { "class": "rn" }, d.n));
+      b.appendChild(el("span", { "class": "rd" }, d.d || d.k + " in " + d.f));
+      b.addEventListener("click", function () { select(d.n, false); });
+      results.appendChild(b);
+    });
+    if (!rows.length) results.appendChild(el("p", { "class": "loading", style: "padding:12px" }, "No declarations match."));
+    else if (rows.length > 150) results.appendChild(el("p", { "class": "loading", style: "padding:12px" }, "Showing 150 of " + fmt(rows.length) + ". Refine the search to see more."));
+  }
+
+  function linkList(names) {
+    var box = el("div", { "class": "links" });
+    if (!names.length) box.appendChild(el("span", { "class": "loading" }, "none found"));
+    names.forEach(function (n) {
+      var b = el("button", { type: "button" }, n);
+      b.addEventListener("click", function () { select(n, false); });
+      box.appendChild(b);
+    });
+    return box;
+  }
+
+  function select(name, scroll) {
+    var d = byName[name];
+    if (!d) return;
+    current = name;
+    var card = document.getElementById("detail");
+    card.innerHTML = "";
+    card.appendChild(el("h3", null, d.n));
+    var meta = el("div", { "class": "meta" });
+    meta.appendChild(el("span", null, d.k + ", " + d.len + " lines"));
+    meta.appendChild(areaChip(d.a));
+    if (d.kr) meta.appendChild(el("span", { "class": "chip known" }, "Known result"));
+    meta.appendChild(sourceLink(d.f, d.l));
+    card.appendChild(meta);
+    card.appendChild(el("p", { "class": "doc" }, d.d || "No docstring."));
+    if (d.dom) card.appendChild(el("p", { "class": "meta" }, "On the spine: " + fmt(d.dom) + " declarations depend on the main theorem only through this one."));
+    card.appendChild(el("div", { "class": "k" }, "Uses"));
+    card.appendChild(linkList(d.u));
+    card.appendChild(el("div", { "class": "k" }, "Used by (" + d.ub + ")"));
+    card.appendChild(linkList(d.by));
+    search();
+    if (scroll) document.getElementById("explore").scrollIntoView({ behavior: "smooth" });
+  }
+
+  document.getElementById("q").addEventListener("input", search);
+  document.getElementById("clear-filter").addEventListener("click", function () {
+    areaFilter = null;
+    Array.prototype.forEach.call(document.getElementById("region-list").children, function (b) { b.setAttribute("aria-pressed", "false"); });
+    search();
+  });
+
+  fetch("atlas-data.json").then(function (r) { return r.json(); }).then(function (data) {
+    atlas = data;
+    data.index.forEach(function (d) { byName[d.n] = d; });
+    document.getElementById("f-lines").textContent = fmt(data.stats.lines);
+    document.getElementById("f-decls").textContent = fmt(data.stats.declarations);
+    document.getElementById("f-support").textContent = fmt(data.stats.support);
+    renderSpine();
+    renderRegions();
+    search();
+    select(data.spine[2] ? data.spine[2].name : data.main, false);
+  }).catch(function () {
+    document.getElementById("spine").innerHTML = "";
+    document.getElementById("spine").appendChild(el("p", { "class": "loading" }, "The map data could not be loaded. Regenerate it with lean_map.py --json atlas-data.json."));
+  });
+})();
+</script>

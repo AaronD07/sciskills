@@ -41,6 +41,23 @@ Most scientists who write code with an AI agent aren't software engineers, and a
 | astro | [astro-pitfalls](packs/astro/skills/astro-pitfalls/SKILL.md) | Catalogs, coordinates, photometry, time scales, cosmology |
 | climate | [climate-pitfalls](packs/climate/skills/climate-pitfalls/SKILL.md) | Averaging or converting gridded climate and Earth-science data |
 | chem | [chem-pitfalls](packs/chem/skills/chem-pitfalls/SKILL.md) | Molecules, energies, concentrations and chemical datasets |
+| understanding | [proof-atlas](packs/understanding/skills/proof-atlas/SKILL.md) | Understanding a large Lean proof you did not write |
+| understanding | [decision-ledger](packs/understanding/skills/decision-ledger/SKILL.md) | Which choices a result rests on, and whether it survives alternatives |
+| understanding | [trace-a-number](packs/understanding/skills/trace-a-number/SKILL.md) | Where a number in a result came from |
+| understanding | [teach-back](packs/understanding/skills/teach-back/SKILL.md) | Checking a researcher can predict what their code does |
+| understanding | [code-to-methods](packs/understanding/skills/code-to-methods/SKILL.md) | Writing or checking a methods section against the code |
+
+## Understanding what you built
+
+Correctness checks will be absorbed into better models. The need to understand what a piece of code or a proof actually does will not. A correct proof that nobody can follow teaches nothing, and an analysis nobody can explain cannot be defended. The understanding pack makes AI-built work legible to the people who sign it:
+
+- **Proof Atlas** (`proof-atlas`): maps a Lean proof from its source in seconds. On the 113,650-line Riemann Hypothesis proof it finds the spine every route to the theorem passes through (`New.grh` → `star_inequality` → `integral_forms_long` → …). This matches the authors' own outline, and `site/proof-atlas/` is an explorable page built from it.
+- **Decision ledger and multiverse** (`decision-ledger`): lists every analytic choice in a script, records whether a person or the AI made it, and reruns the analysis across reasonable alternatives. In the example, the reported effect ranges from 3.5% to 8.3% depending on one cutoff.
+- **Trace a number** (`trace-a-number`): the recipe behind any printed value, covering its files, fields, parameters and the lines in execution order.
+- **Teach-back** (`teach-back`): the researcher predicts what the code does on probing cases before seeing it. In the example, the first case revealed a real bug: one spike deletes three readings.
+- **Code to methods** (`code-to-methods`): a methods section written from, and checked against, what the code actually does.
+
+See [examples/understanding](examples/understanding/).
 
 ## The Lean pack
 
@@ -110,7 +127,8 @@ To add a skill, see [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
 ### Done
 
-- [x] Twenty-six skills in ten packs (core, compute-env, lean, numerics, data-stats, testing, bio, astro, climate, chem), including the router
+- [x] Thirty-one skills in eleven packs (core, compute-env, lean, numerics, data-stats, testing, bio, astro, climate, chem, understanding), including the router
+- [x] Understanding pack: Proof Atlas of the RH proof, decision ledger and multiverse, number tracing, teach-back, methods fact sheets
 - [x] Field packs for astronomy (`astro_scan.py`), climate (`climate_scan.py`) and chemistry; profiles for biology, astronomy, earth-science, chemistry, simulation, experimental and math
 - [x] Lean hooks: scan each edited `.lean` file; block "verified" claims without a fresh passing audit (`install.py --hooks`)
 - [x] Bio pack: `genomics_check.py` for 0- vs 1-based coordinates, chr naming, hg19/hg38 build mix-ups, bad intervals and strands

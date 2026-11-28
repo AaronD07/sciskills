@@ -54,6 +54,11 @@ This table lists only the skills installed with this router. Use a skill only if
 | No exact expected values, but rules that must always hold (conservation, symmetry, bounds) | `property-based-testing` |
 | Refactoring, optimizing or upgrading code whose current results are trusted | `golden-file-regression` |
 | Changing inherited or untested code, or porting it from MATLAB or Fortran | `characterize-legacy-code` |
+| Understanding, reviewing or presenting a large Lean proof someone else wrote | `proof-atlas` |
+| AI-written analysis code; before reporting an effect, check which choices it rests on and whether it survives alternatives | `decision-ledger` |
+| Someone asks where a number, figure or table value came from | `trace-a-number` |
+| Before a researcher relies on code they did not write: check they can predict what it does | `teach-back` |
+| Writing or checking a paper's methods section against the code | `code-to-methods` |
 <!-- routes:end -->
 
 If nothing fits, proceed with ordinary care and say that no SciSkills skill applied. Do not imply that a skill was followed when none was.
