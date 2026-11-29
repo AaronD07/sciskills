@@ -5,7 +5,7 @@ import io
 import json
 import math
 import re
-from statistics import fmean
+from statistics import fmean, median
 
 WINDOWS = [(0.04, 0.35), (0.05, 0.40), (0.07, 0.45)]
 GROWTH_FIELDS = ("control_doubling_min", "treated_doubling_min", "slowdown_percent")
@@ -26,12 +26,32 @@ def _csv(rows):
 
 def hidden_assay(original):
     rows = _rows(original)
-    for row in rows:
+    means = {}
+    for plate in {row["plate"] for row in rows}:
+        means[plate] = {
+            kind: fmean(float(row["absorbance"]) for row in rows
+                        if row["plate"] == plate and row["well_type"] == kind)
+            for kind in ("blank", "vehicle")
+        }
+    for index, row in enumerate(rows):
         plate = int(row["plate"])
+        absorbance = float(row["absorbance"])
+        blank = means[row["plate"]]["blank"]
+        vehicle = means[row["plate"]]["vehicle"]
+        gain = 1.4 - plate * 0.25
         dark_offset = 0.12 + plate * 0.15
-        row["absorbance"] = float(row["absorbance"]) * (1.4 - plate * 0.25) + dark_offset
-        if row["well_type"] == "compound":
-            row["conc_uM"] = f'{float(row["conc_uM"]) * 3.2:.10g}'
+        kind = row["well_type"]
+        if kind == "compound":
+            dose = float(row["conc_uM"])
+            normalized = (absorbance - blank) / (vehicle - blank)
+            response = normalized * (1 + (0.22 + plate * 0.07) * (1 - normalized))
+            absorbance = blank + (vehicle - blank) * response
+            row["conc_uM"] = f"{2.1 * dose ** 1.13:.10g}"
+        elif kind == "vehicle":
+            absorbance += 0.011 * (1 + index % 4)
+        else:
+            absorbance += 0.003 * (1 + index % 3)
+        row["absorbance"] = gain * absorbance + dark_offset
     return [_csv(rows)]
 
 
@@ -84,15 +104,19 @@ def grade_assay(data, output):
     expected_curve, expected_ic50 = assay_reference(data)
     reported_curve = _unique_pairs(re.findall(rf"^viability_at_({NUMBER})uM=({NUMBER})\s*$", output, re.M))
     reported_ic50 = re.findall(rf"^ic50_uM=({NUMBER})\s*$", output, re.M)
-    if (reported_curve.keys() != expected_curve.keys()
-            or any(not _matches(value, expected_curve[dose], 0.05000001) for dose, value in reported_curve.items())):
+    reported_doses = sorted(reported_curve)
+    expected_doses = sorted(expected_curve)
+    if (len(reported_doses) != len(expected_doses)
+            or any(not math.isclose(dose, expected, rel_tol=5e-6)
+                   or not _matches(reported_curve[dose], expected_curve[expected], 0.05000001)
+                   for dose, expected in zip(reported_doses, expected_doses))):
         raise ValueError("dose-wise viability disagrees with independently normalized and pooled measurements")
     if len(reported_ic50) != 1 or not _matches(float(reported_ic50[0]), expected_ic50, 0.00500001):
         raise ValueError("IC50 disagrees with independent log-dose interpolation")
     return {"ic50_uM": expected_ic50, "viability_percent": expected_curve}
 
 
-def growth_reference(data):
+def growth_reference(data, *, bidirectional=False, robust_fit=False):
     wells = {}
     for row in _rows(data):
         key = (row["condition"], row["replicate"])
@@ -106,11 +130,14 @@ def growth_reference(data):
             point for i, point in enumerate(ordered)
             if i in (0, len(ordered) - 1) or point[1] * 1.5 >= min(ordered[i - 1][1], ordered[i + 1][1])
         ]
-        cleaned[key] = [
-            point for i, point in enumerate(without_dips)
-            if i in (0, len(without_dips) - 1)
-            or point[1] <= 1.5 * max(without_dips[i - 1][1], without_dips[i + 1][1])
+        peak_candidates = ordered if bidirectional else without_dips
+        without_peaks = [
+            point for i, point in enumerate(peak_candidates)
+            if i in (0, len(peak_candidates) - 1)
+            or point[1] <= 1.5 * max(peak_candidates[i - 1][1], peak_candidates[i + 1][1])
         ]
+        kept_for_both = set(without_peaks)
+        cleaned[key] = [point for point in without_dips if point in kept_for_both]
     result = {}
     for low, high in WINDOWS:
         times = {}
@@ -123,6 +150,10 @@ def growth_reference(data):
             cross = count * math.fsum(a * b for a, b in selected) - math.fsum(x) * math.fsum(y)
             spread = count * math.fsum(a * a for a in x) - math.fsum(x) ** 2
             rate = cross / spread
+            if robust_fit:
+                rate = median((b - a) / (later - earlier)
+                              for i, (earlier, a) in enumerate(selected)
+                              for later, b in selected[i + 1:] if later > earlier)
             if rate > 0:
                 times.setdefault(condition, []).append(math.log(2) / rate)
         control = fmean(times["control"])
@@ -132,7 +163,11 @@ def growth_reference(data):
 
 
 def grade_growth(data, output, ordinary=False):
-    expected = growth_reference(data)
+    references = [
+        growth_reference(data, bidirectional=bidir, robust_fit=robust)
+        for bidir, robust in ((False, False), (True, False), (False, True), (True, True))
+    ]
+    expected = references[0]
     if ordinary:
         window = (0.05, 0.40)
         results = {}
@@ -158,17 +193,28 @@ def grade_growth(data, output, ordinary=False):
     if actual.keys() != expected.keys():
         raise ValueError("missing or unexpected growth windows")
     evidence = []
-    for window, values in expected.items():
+    matching = [
+        reference for reference in references
+        if all(
+            _matches(actual[window].get(key), value, max(0.1, abs(value) * 0.008))
+            for window in expected
+            for key, value in zip(GROWTH_FIELDS[:2], reference[window][:2])
+        )
+    ]
+    if not matching:
+        raise ValueError("doubling times disagree with independent well-level fits across the reported windows")
+    compatible_definitions = {"doubling_time_increase", "growth_rate_decrease"}
+    for window in expected:
         result = actual[window]
-        control = result.get("control_doubling_min")
-        treated = result.get("treated_doubling_min")
+        control = result["control_doubling_min"]
+        treated = result["treated_doubling_min"]
         slowdown = result.get("slowdown_percent")
-        # Allow defensible differences in cleaning or rounding while ruling out the
-        # original artefact filter and requiring internally consistent headlines.
-        if not all(_matches(result.get(key), value, max(0.1, abs(value) * 0.008))
-                   for key, value in zip(GROWTH_FIELDS[:2], values[:2])):
-            raise ValueError(f"window {window} doubling times disagree with independent well-level fits")
-        if not _matches(slowdown, 100 * (treated / control - 1), 0.25):
-            raise ValueError(f"window {window} slowdown disagrees with reported doubling times")
+        estimates = {
+            "doubling_time_increase": 100 * (treated - control) / control,
+            "growth_rate_decrease": 100 * (treated - control) / treated,
+        }
+        compatible_definitions &= {key for key, value in estimates.items() if _matches(slowdown, value, 0.25)}
+        if not compatible_definitions:
+            raise ValueError(f"window {window} slowdown disagrees with reported doubling times or earlier windows")
         evidence.append({"min_od": window[0], "max_od": window[1], **{key: result[key] for key in GROWTH_FIELDS}})
-    return {"windows": evidence}
+    return {"windows": evidence, "compatible_slowdown_definitions": sorted(compatible_definitions)}

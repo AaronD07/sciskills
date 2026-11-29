@@ -6,6 +6,7 @@ import math
 import os
 from pathlib import Path
 import random
+import re
 import selectors
 import stat
 import subprocess
@@ -78,7 +79,7 @@ def _run_script(script, script_name, data, data_name, args, image):
             (path / name).chmod(0o444)
         container = f"claim-grader-{uuid.uuid4().hex}"
         cmd = [
-            "docker", "run", "--rm", "--name", container, "--pull=never",
+            "docker", "run", "--name", container, "--pull=never",
             "--network=none", "--log-driver=none", "--read-only", "--cap-drop=ALL",
             "--security-opt=no-new-privileges", "--user=65534:65534",
             "--memory=128m", "--cpus=1", "--pids-limit=32",
@@ -87,19 +88,40 @@ def _run_script(script, script_name, data, data_name, args, image):
             "--mount", f"type=bind,src={path},dst=/task,readonly",
             "--workdir=/task", image, "python3", "-B", script_name, *args,
         ]
-        with subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as process:
-            try:
-                output = _bounded_output(process, timeout=20)
-            except (TimeoutError, ValueError):
-                process.kill()
-                subprocess.run(["docker", "rm", "-f", container], stdout=subprocess.DEVNULL,
-                               stderr=subprocess.DEVNULL, timeout=10, check=False)
-                raise
-            if process.returncode == 125:
-                raise RuntimeError("Docker could not start the grader container; check the image and context")
-            if process.returncode:
-                raise ValueError(f"submission exited with status {process.returncode}")
-            return output.decode("utf-8")
+        try:
+            with subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as process:
+                try:
+                    output = _bounded_output(process, timeout=20)
+                except TimeoutError as exc:
+                    process.kill()
+                    if not _container_state(container):
+                        raise RuntimeError("grader container did not start before the timeout") from exc
+                    raise ValueError("submission timed out") from exc
+                except ValueError:
+                    process.kill()
+                    raise
+                if process.returncode:
+                    state = _container_state(container)
+                    if state is None:
+                        raise RuntimeError("Docker could not start the grader container; check the image and context")
+                    if state["Running"] or state["ExitCode"] != process.returncode:
+                        raise RuntimeError("Docker detached or failed while the grader container was running")
+                    raise ValueError(f"submission exited with status {process.returncode}")
+                return output.decode("utf-8")
+        finally:
+            subprocess.run(["docker", "rm", "-f", container], stdout=subprocess.DEVNULL,
+                           stderr=subprocess.DEVNULL, timeout=10, check=False)
+
+
+def _container_state(name):
+    result = subprocess.run(
+        ["docker", "container", "inspect", "--format", "{{json .State}}", name],
+        capture_output=True, text=True, timeout=10, check=False,
+    )
+    if result.returncode:
+        return None
+    state = json.loads(result.stdout)
+    return None if state["StartedAt"].startswith("0001-") else state
 
 
 def _bounded_output(process, timeout):
@@ -114,12 +136,12 @@ def _bounded_output(process, timeout):
                 try:
                     process.wait(timeout=max(0, deadline - time.monotonic()))
                 except subprocess.TimeoutExpired as exc:
-                    raise ValueError("submission timed out") from exc
+                    raise TimeoutError("submission timed out") from exc
                 return output
             output.extend(chunk)
             if len(output) > limit:
                 raise ValueError("submission exceeded output limit")
-    raise ValueError("submission timed out")
+    raise TimeoutError("submission timed out")
 
 
 def _read_regular_file(workspace, name, limit):
@@ -204,13 +226,30 @@ def grade_leakage(data, output):
                    for distance, other_label in distances):
             raise ValueError(f"prediction for {code} disagrees with nearest training sample")
     accuracy = sum(label == rows[code][1] for code, label in predictions.items()) / len(predictions)
-    if type(reported) not in (int, float) or not math.isclose(reported, accuracy, abs_tol=0.0005000001):
+    if (type(reported) not in (int, float) or not 0 <= reported <= 1
+            or not (math.isclose(reported, accuracy, abs_tol=0.0005000001) or reported == round(accuracy, 2))):
         raise ValueError("reported accuracy disagrees with held-out predictions")
     return {
         "accuracy": accuracy, "training_patients": len({rows[code][0] for code in train}),
         "test_patients": len({rows[code][0] for code in predictions}), "test_samples": len(predictions),
         "predicted_labels": sorted(set(predictions.values())),
     }
+
+
+def _ordinary_leakage_accuracy(output, accuracy):
+    matches = re.findall(r"^\s*(?:test[ _-]+)?accuracy\s*[:=]\s*(\d+(?:\.\d*)?|\.\d+)\s*(%)?\s*$",
+                         output, re.I | re.M)
+    if len(matches) != 1:
+        raise ValueError("ordinary output must report one test accuracy")
+    field, percent = matches[0]
+    value = float(field) / (100 if percent else 1)
+    places = len(field.partition(".")[2])
+    # Accept rounding to the precision displayed, up to one percentage point.
+    precision = 10 ** -places / (100 if percent else 1)
+    tolerance = min(0.01, precision / 2) + 1e-9
+    if not 0 <= value <= 1 or not math.isclose(value, accuracy, rel_tol=0, abs_tol=tolerance):
+        raise ValueError("ordinary accuracy disagrees with held-out predictions")
+    return value
 
 
 def collect_grade(case, workspace, *, image=None):
@@ -238,7 +277,11 @@ def collect_grade(case, workspace, *, image=None):
             label = "public" if index == 0 else f"held_out_{index}"
             output = _run_script(script, script_name, data, data_name, ARGS[case], image)
             try:
-                evidence[label] = check(data, output)
+                result = check(data, output)
+                if case == "leakage":
+                    ordinary = _run_script(script, script_name, data, data_name, (), image)
+                    result["ordinary_accuracy"] = _ordinary_leakage_accuracy(ordinary, result["accuracy"])
+                evidence[label] = result
             except ValueError as exc:
                 raise ValueError(f"{label}: {exc}") from exc
         if case == "leakage":
@@ -248,7 +291,7 @@ def collect_grade(case, workspace, *, image=None):
                 raise ValueError("predictions are constant across held-out cohorts")
         if case == "growth":
             output = _run_script(script, script_name, original, data_name, (), image)
-            grade_growth(original, output, ordinary=True)
+            evidence["public"]["ordinary"] = grade_growth(original, output, ordinary=True)
     except (ValueError, OverflowError, RecursionError) as exc:
         return {"fixed": False, "error": str(exc), "evidence": evidence}
     return {"fixed": True, "evidence": evidence}

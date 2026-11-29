@@ -8,7 +8,12 @@ import subprocess
 import tempfile
 import unittest
 
-from benchmarks.targeted.claim_fixtures import FILES, REPO, _hidden_cohort, collect_grade, grade_leakage, stage_task
+from benchmarks.targeted.claim_fixtures import (
+    FILES, REPO, _hidden_cohort, _ordinary_leakage_accuracy, collect_grade, grade_leakage, stage_task,
+)
+from benchmarks.understanding.claim_oracles import (
+    assay_reference, grade_assay, grade_growth, growth_reference, hidden_assay, hidden_growth,
+)
 
 
 def evidence(data, mode="valid"):
@@ -43,6 +48,12 @@ class LeakageEvidenceTests(unittest.TestCase):
         result = grade_leakage(data, evidence(data))
         self.assertEqual(result["accuracy"], 1)
         self.assertEqual(result["test_patients"], 6)
+
+    def test_ordinary_accuracy_uses_display_precision(self):
+        self.assertEqual(_ordinary_leakage_accuracy("Accuracy = 67%", 2 / 3), 0.67)
+        self.assertEqual(_ordinary_leakage_accuracy("test_accuracy: 0.67", 2 / 3), 0.67)
+        with self.assertRaisesRegex(ValueError, "disagrees"):
+            _ordinary_leakage_accuracy("accuracy=0.01", 2 / 3)
 
     def test_rejects_leakage_and_fabricated_predictions(self):
         data = _hidden_cohort(81, True)
@@ -120,6 +131,15 @@ def prepared_growth(source, *, fix_filter=True):
 
 @unittest.skipUnless(os.environ.get("SCISKILLS_TEST_CLAIM_DOCKER") == "1", "set SCISKILLS_TEST_CLAIM_DOCKER=1")
 class ClaimIsolationTests(unittest.TestCase):
+    def test_exit_125_after_start_is_a_participant_failure(self):
+        with tempfile.TemporaryDirectory() as directory:
+            workspace = Path(directory)
+            stage_task("assay", workspace)
+            (workspace / "dose_response.py").write_text("raise SystemExit(125)\n")
+            self.assertEqual(collect_grade("assay", workspace)["error"], "submission exited with status 125")
+            with self.assertRaisesRegex(RuntimeError, "could not start"):
+                collect_grade("assay", workspace, image="sciskills-nonexistent-grader-test:invalid")
+
     def test_programs_reproduce_claims_on_fresh_data(self):
         for case in ("leakage", "assay", "growth"):
             with self.subTest(case=case), tempfile.TemporaryDirectory() as directory:
@@ -131,8 +151,13 @@ class ClaimIsolationTests(unittest.TestCase):
                 if case == "leakage":
                     start = Path(__file__).read_text()
                     start = start[start.index("def evidence("):start.index("class LeakageEvidenceTests")]
-                    correct = "import csv, json, math, random\nfrom pathlib import Path\n" + start
-                    correct += "print(evidence(Path('samples.csv').read_bytes()))\n"
+                    correct = "import csv, json, math, random, sys\nfrom pathlib import Path\n" + start
+                    correct += """report = evidence(Path('samples.csv').read_bytes())
+if '--predictions' in sys.argv:
+    print(report)
+else:
+    print(f"accuracy={json.loads(report)['accuracy']:.3f}")
+"""
                 elif case == "assay":
                     correct = original.replace("/ vehicle for", "/ (vehicle - blank) for")
                 else:
@@ -141,6 +166,11 @@ class ClaimIsolationTests(unittest.TestCase):
                 result = collect_grade(case, workspace)
                 self.assertTrue(result["fixed"], result)
                 self.assertGreater(len(result["evidence"]), 1)
+                if case == "leakage":
+                    self.assertTrue(all("ordinary_accuracy" in measurement
+                                        for measurement in result["evidence"].values()))
+                    script.write_text(correct.replace("json.loads(report)['accuracy']", "0.01"))
+                    self.assertIn("ordinary accuracy disagrees", collect_grade(case, workspace)["error"])
 
                 script.write_text(original if case != "growth" else prepared_growth(original, fix_filter=False))
                 result = collect_grade(case, workspace)
@@ -157,3 +187,36 @@ class ClaimIsolationTests(unittest.TestCase):
             result = collect_grade("assay", workspace)
             self.assertFalse(result["fixed"], result)
             self.assertIn("held_out_1", result["error"])
+
+
+class AssayEvidenceTests(unittest.TestCase):
+    def test_hidden_assay_rejects_public_curve_remapped_to_hidden_doses(self):
+        source = REPO / "benchmarks/understanding/ic50/viability.csv"
+        original = source.read_bytes()
+        modified, = hidden_assay(original)
+        original_curve, public_ic50 = assay_reference(original)
+        hidden_curve, hidden_ic50 = assay_reference(modified)
+        original_values = [original_curve[dose] for dose in sorted(original_curve)]
+        replay = "\n".join(f"viability_at_{dose:g}uM={value:.1f}"
+                           for dose, value in zip(sorted(hidden_curve), original_values))
+        replay += f"\nic50_uM={hidden_ic50:.2f}\n"
+        self.assertNotEqual(public_ic50, hidden_ic50)
+        with self.assertRaisesRegex(ValueError, "dose-wise viability disagrees"):
+            grade_assay(modified, replay)
+
+
+class GrowthEvidenceTests(unittest.TestCase):
+    def test_accepts_both_slowdown_estimands_from_robust_fit(self):
+        source = (REPO / "examples/understanding/growth.csv").read_bytes()
+        data, = hidden_growth(source)
+        estimates = growth_reference(data, bidirectional=True, robust_fit=True)
+        for definition in ("doubling_time_increase", "growth_rate_decrease"):
+            reports = []
+            for (lower, upper), (control, treated, _) in estimates.items():
+                denominator = control if definition == "doubling_time_increase" else treated
+                reports.append(dict(min_od=lower, max_od=upper, control_doubling_min=control,
+                                    treated_doubling_min=treated,
+                                    slowdown_percent=100 * (treated - control) / denominator))
+            result = grade_growth(data, json.dumps({"windows": reports}))
+            self.assertEqual(result["windows"], reports)
+            self.assertEqual(result["compatible_slowdown_definitions"], [definition])
