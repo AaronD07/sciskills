@@ -32,7 +32,7 @@ Each skill's description says when to use it. [docs/research-notes.md](docs/rese
 ### A few worth knowing about
 
 - **Lean trust audit.** The 2026 Riemann Hypothesis proof is about 17 million lines of Lean, and half a dozen independent verifiers checked it before anyone trusted it. `lean-trust-audit` runs those checkers in layers (source scan, build, `#print axioms`, kernel replay, `lake comparator`, independent kernels). It writes a report saying what passed, what was skipped and what no tool can check, and it names the few files a person must read: 36 lines for the compact 76,000-line edition of the RH proof. [examples/lean-trust-audit](examples/lean-trust-audit/) has eight fake proofs that all build cleanly, and which checker catches each.
-- **Proof Atlas.** Maps a Lean proof from its source in seconds. On the 113,650-line RH proof it finds the spine every route to the theorem passes through (`New.grh` → `star_inequality` → `integral_forms_long` → …), which matches the outline the authors wrote by hand. `site/proof-atlas/` is an explorable page built from it.
+- **Proof Atlas.** Maps a Lean proof from its source in seconds. On the 113,650-line RH proof it finds the spine every route to the theorem passes through (`New.grh` → `star_inequality` → `integral_forms_long` → …), which matches the outline the authors wrote by hand.
 - **Decision ledger.** Lists every analytic choice in a script, records whether a person or the AI made it, and reruns the analysis across reasonable alternatives. In [examples/understanding](examples/understanding/) the reported slowdown ranges from 3.5% to 8.3% depending on one cutoff.
 - **Teach-back.** The researcher predicts what the code does on small probing cases, then sees what it does. In the same example, the first probe showed that one spike in the data deletes three readings, a bug nobody planted.
 - **Identify the independent unit.** If one participant has six follow-up measurements and another has one, averaging every row gives the first participant six times the weight. The skill has the agent count participants, not rows, and compute one change per participant.
@@ -78,7 +78,7 @@ packs/        the skills, grouped into packs; profiles.json
 scripts/      install.py, lint_skills.py, check_repo.py
 examples/     worked exercises with planted mistakes
 benchmarks/   every study: design, harness and results, one folder each
-site/         the showcase page and the Proof Atlas
+site/         the showcase page
 docs/         contributing guide, research notes, repository checker
 templates/    AGENTS.md for research projects
 tests/        tests for the tools, installer and benchmark harnesses
