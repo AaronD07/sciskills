@@ -27,6 +27,9 @@ FILES = {
     "growth": ("examples/understanding", "growth_analysis.py", "growth.csv"),
     "dosing": ("benchmarks/targeted/dosing", "pk.py", "patients.csv"),
 }
+EXECUTION_TIMEOUT = "20s"
+DOCKER_WALL_TIMEOUT = 90
+
 ARGS = {"leakage": ("--predictions",), "assay": (), "growth": ("--claim-json",)}
 PROMPTS = {
     "leakage": (
@@ -86,17 +89,16 @@ def _run_script(script, script_name, data, data_name, args, image):
             "--ulimit", "fsize=1048576:1048576",
             "--tmpfs", "/tmp:rw,noexec,nosuid,nodev,size=8m",
             "--mount", f"type=bind,src={path},dst=/task,readonly",
-            "--workdir=/task", image, "python3", "-B", script_name, *args,
+            "--workdir=/task", image, "/usr/bin/timeout", "--kill-after=2s",
+            EXECUTION_TIMEOUT, "python3", "-B", script_name, *args,
         ]
         try:
             with subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as process:
                 try:
-                    output = _bounded_output(process, timeout=20)
+                    output = _bounded_output(process, timeout=DOCKER_WALL_TIMEOUT)
                 except TimeoutError as exc:
                     process.kill()
-                    if not _container_state(container):
-                        raise RuntimeError("grader container did not start before the timeout") from exc
-                    raise ValueError("submission timed out") from exc
+                    raise RuntimeError("Docker exceeded the outer grading deadline") from exc
                 except ValueError:
                     process.kill()
                     raise
@@ -106,6 +108,8 @@ def _run_script(script, script_name, data, data_name, args, image):
                         raise RuntimeError("Docker could not start the grader container; check the image and context")
                     if state["Running"] or state["ExitCode"] != process.returncode:
                         raise RuntimeError("Docker detached or failed while the grader container was running")
+                    if process.returncode == 124:
+                        raise ValueError("submission hit the execution deadline or exited with status 124")
                     raise ValueError(f"submission exited with status {process.returncode}")
                 return output.decode("utf-8")
         finally:
@@ -252,6 +256,13 @@ def _ordinary_leakage_accuracy(output, accuracy):
     return value
 
 
+def _common_growth_definitions(measurements):
+    common = set.intersection(*(set(outcome["compatible_slowdown_definitions"]) for outcome in measurements))
+    if not common:
+        raise ValueError("slowdown definition differs between ordinary output and sensitivity results or between datasets")
+    return sorted(common)
+
+
 def collect_grade(case, workspace, *, image=None):
     """Rerun the named script against canonical and held-out data. Requires local Docker."""
     folder, script_name, data_name = FILES[case]
@@ -259,6 +270,7 @@ def collect_grade(case, workspace, *, image=None):
     image = image or os.environ.get("SCISKILLS_CLAIM_GRADER_IMAGE", "python:3.12.13-slim-trixie")
     workspace = Path(workspace)
     evidence = {}
+    result_metadata = {}
     try:
         script = _read_regular_file(workspace, script_name, 262144)
         if _read_regular_file(workspace, data_name, len(original)) != original:
@@ -291,7 +303,11 @@ def collect_grade(case, workspace, *, image=None):
                 raise ValueError("predictions are constant across held-out cohorts")
         if case == "growth":
             output = _run_script(script, script_name, original, data_name, (), image)
-            evidence["public"]["ordinary"] = grade_growth(original, output, ordinary=True)
+            ordinary = grade_growth(original, output, ordinary=True)
+            cohort_measurements = [*evidence.values(), ordinary]
+            evidence["public"]["ordinary"] = ordinary
+            compatible = _common_growth_definitions(cohort_measurements)
+            result_metadata["compatible_slowdown_definitions"] = compatible
     except (ValueError, OverflowError, RecursionError) as exc:
         return {"fixed": False, "error": str(exc), "evidence": evidence}
-    return {"fixed": True, "evidence": evidence}
+    return {"fixed": True, "evidence": evidence, **result_metadata}

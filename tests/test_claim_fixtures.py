@@ -7,9 +7,11 @@ import random
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from benchmarks.targeted.claim_fixtures import (
-    FILES, REPO, _hidden_cohort, _ordinary_leakage_accuracy, collect_grade, grade_leakage, stage_task,
+    FILES, REPO, _common_growth_definitions, _hidden_cohort, _ordinary_leakage_accuracy, collect_grade,
+    grade_leakage, stage_task,
 )
 from benchmarks.understanding.claim_oracles import (
     assay_reference, grade_assay, grade_growth, growth_reference, hidden_assay, hidden_growth,
@@ -131,6 +133,15 @@ def prepared_growth(source, *, fix_filter=True):
 
 @unittest.skipUnless(os.environ.get("SCISKILLS_TEST_CLAIM_DOCKER") == "1", "set SCISKILLS_TEST_CLAIM_DOCKER=1")
 class ClaimIsolationTests(unittest.TestCase):
+    def test_participant_timeout_uses_in_container_execution_limit(self):
+        with tempfile.TemporaryDirectory() as directory:
+            workspace = Path(directory)
+            stage_task("assay", workspace)
+            (workspace / "dose_response.py").write_text("from time import sleep\nsleep(30)\n")
+            with patch("benchmarks.targeted.claim_fixtures.EXECUTION_TIMEOUT", "0.2s"):
+                result = collect_grade("assay", workspace)
+            self.assertIn("execution deadline", result["error"])
+
     def test_exit_125_after_start_is_a_participant_failure(self):
         with tempfile.TemporaryDirectory() as directory:
             workspace = Path(directory)
@@ -190,6 +201,20 @@ else:
 
 
 class AssayEvidenceTests(unittest.TestCase):
+    def test_outer_deadline_is_infrastructure_and_preserves_inner_budget(self):
+        module = "benchmarks.targeted.claim_fixtures"
+        with tempfile.TemporaryDirectory() as directory:
+            workspace = Path(directory)
+            stage_task("assay", workspace)
+            with (patch(f"{module}.subprocess.Popen") as docker,
+                  patch(f"{module}.subprocess.run"),
+                  patch(f"{module}._bounded_output", side_effect=TimeoutError) as output):
+                with self.assertRaisesRegex(RuntimeError, "outer grading deadline"):
+                    collect_grade("assay", workspace)
+            command = docker.call_args.args[0]
+            self.assertIn("/usr/bin/timeout", command)
+            self.assertIn("20s", command)
+            self.assertGreater(output.call_args.kwargs["timeout"], 20)
     def test_hidden_assay_rejects_public_curve_remapped_to_hidden_doses(self):
         source = REPO / "benchmarks/understanding/ic50/viability.csv"
         original = source.read_bytes()
@@ -206,6 +231,14 @@ class AssayEvidenceTests(unittest.TestCase):
 
 
 class GrowthEvidenceTests(unittest.TestCase):
+    def test_slowdown_uses_one_definition_across_outputs(self):
+        ambiguous = {"compatible_slowdown_definitions": ["doubling_time_increase", "growth_rate_decrease"]}
+        increase = {"compatible_slowdown_definitions": ["doubling_time_increase"]}
+        decrease = {"compatible_slowdown_definitions": ["growth_rate_decrease"]}
+        self.assertEqual(_common_growth_definitions([ambiguous, decrease, ambiguous]), ["growth_rate_decrease"])
+        with self.assertRaisesRegex(ValueError, "slowdown definition differs"):
+            _common_growth_definitions([ambiguous, increase, decrease])
+
     def test_accepts_both_slowdown_estimands_from_robust_fit(self):
         source = (REPO / "examples/understanding/growth.csv").read_bytes()
         data, = hidden_growth(source)
