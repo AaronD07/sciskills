@@ -1,0 +1,614 @@
+{
+  "source_commit": "020fb08c735597673c6996761c6eb91a8d0d8ecc",
+  "rows": [
+    {
+      "case": "dabstep-1273",
+      "model": "gpt-6-luna",
+      "condition": "assumption",
+      "round": 1,
+      "correct": true,
+      "answer": 0.120132,
+      "seconds": 40.12,
+      "record_sha256": "2b90d159d747f1f89a03d8ad6e983105e439ddf14b7e73630e7312c17efc6b5c",
+      "draft_sha256": "ac2fa1f27389a019d3f6f5bcc7fe40c81c8dc95351812b96b7859646ef7feea4"
+    },
+    {
+      "case": "dabstep-1273",
+      "model": "gpt-6-luna",
+      "condition": "draft",
+      "round": null,
+      "correct": false,
+      "answer": 0.117667,
+      "seconds": 94.33,
+      "record_sha256": "ac2fa1f27389a019d3f6f5bcc7fe40c81c8dc95351812b96b7859646ef7feea4",
+      "draft_sha256": "ac2fa1f27389a019d3f6f5bcc7fe40c81c8dc95351812b96b7859646ef7feea4"
+    },
+    {
+      "case": "dabstep-1273",
+      "model": "gpt-6-luna",
+      "condition": "ordinary",
+      "round": 1,
+      "correct": false,
+      "answer": 0.117667,
+      "seconds": 25.91,
+      "record_sha256": "67c1bf6e830eac058ff16975a5be07892060569825170072f1ecbe2eceb980ea",
+      "draft_sha256": "ac2fa1f27389a019d3f6f5bcc7fe40c81c8dc95351812b96b7859646ef7feea4"
+    },
+    {
+      "case": "dabstep-1273",
+      "model": "claude-sonnet-5-5",
+      "condition": "assumption",
+      "round": 1,
+      "correct": true,
+      "answer": 0.120132,
+      "seconds": 8.6,
+      "record_sha256": "5a2d803df9d9170222d64aede3ff7c72755f75db40b934e03cc459d0c7b8ff9f",
+      "draft_sha256": "8c7d455bd73c5b4d895337fcc1889a70d8f4b5b1949c153c842d7414781b6cbc"
+    },
+    {
+      "case": "dabstep-1273",
+      "model": "claude-sonnet-5-5",
+      "condition": "draft",
+      "round": null,
+      "correct": false,
+      "answer": 0.117667,
+      "seconds": 11.01,
+      "record_sha256": "8c7d455bd73c5b4d895337fcc1889a70d8f4b5b1949c153c842d7414781b6cbc",
+      "draft_sha256": "8c7d455bd73c5b4d895337fcc1889a70d8f4b5b1949c153c842d7414781b6cbc"
+    },
+    {
+      "case": "dabstep-1273",
+      "model": "claude-sonnet-5-5",
+      "condition": "ordinary",
+      "round": 1,
+      "correct": true,
+      "answer": 0.120132,
+      "seconds": 6.75,
+      "record_sha256": "35e996179e3d2a1a26c15b2ee9406bb2c320f99cb1a59ec0c0fa7475efe688ed",
+      "draft_sha256": "8c7d455bd73c5b4d895337fcc1889a70d8f4b5b1949c153c842d7414781b6cbc"
+    },
+    {
+      "case": "dabstep-1273",
+      "model": "gpt-6.1-terra",
+      "condition": "assumption",
+      "round": 1,
+      "correct": true,
+      "answer": 0.120132,
+      "seconds": 18.6,
+      "record_sha256": "87e2b996faf0ac1428517c894e26b37f42cbfa5f9acebb4596613a82d6796767",
+      "draft_sha256": "7d58e3f67b75f0c8e6983fc900e698c90859db47840f45bdb94caff12162fee2"
+    },
+    {
+      "case": "dabstep-1273",
+      "model": "gpt-6.1-terra",
+      "condition": "draft",
+      "round": null,
+      "correct": true,
+      "answer": 0.120132,
+      "seconds": 24.12,
+      "record_sha256": "7d58e3f67b75f0c8e6983fc900e698c90859db47840f45bdb94caff12162fee2",
+      "draft_sha256": "7d58e3f67b75f0c8e6983fc900e698c90859db47840f45bdb94caff12162fee2"
+    },
+    {
+      "case": "dabstep-1273",
+      "model": "gpt-6.1-terra",
+      "condition": "ordinary",
+      "round": 1,
+      "correct": true,
+      "answer": 0.120132,
+      "seconds": 26.01,
+      "record_sha256": "7b21f8bfc312b5a3a5c475b6caf5685468815e6edaacd76101536d724fcb534d",
+      "draft_sha256": "7d58e3f67b75f0c8e6983fc900e698c90859db47840f45bdb94caff12162fee2"
+    },
+    {
+      "case": "dabstep-1464",
+      "model": "claude-sonnet-5-5",
+      "condition": "assumption",
+      "round": 1,
+      "correct": true,
+      "answer": {
+        "submitted_count": 416,
+        "expected_count": 1,
+        "missing": 1,
+        "extra": 416
+      },
+      "seconds": 8.8,
+      "record_sha256": "95ab9e18921c875e854dd1e6e47372620aa5fede6bb0b4fbb26bf54ecc44f5df",
+      "draft_sha256": "7293e9bc206b3efabb6a820a9d107b10ff6d46f36ac559710118251054ca529a"
+    },
+    {
+      "case": "dabstep-1464",
+      "model": "claude-sonnet-5-5",
+      "condition": "draft",
+      "round": null,
+      "correct": true,
+      "answer": {
+        "submitted_count": 416,
+        "expected_count": 1,
+        "missing": 1,
+        "extra": 416
+      },
+      "seconds": 10.29,
+      "record_sha256": "7293e9bc206b3efabb6a820a9d107b10ff6d46f36ac559710118251054ca529a",
+      "draft_sha256": "7293e9bc206b3efabb6a820a9d107b10ff6d46f36ac559710118251054ca529a"
+    },
+    {
+      "case": "dabstep-1464",
+      "model": "claude-sonnet-5-5",
+      "condition": "ordinary",
+      "round": 1,
+      "correct": true,
+      "answer": {
+        "submitted_count": 416,
+        "expected_count": 1,
+        "missing": 1,
+        "extra": 416
+      },
+      "seconds": 7.39,
+      "record_sha256": "37a358197923f9f234175d4eb006c1412b9e2d369b2a7ef2d427b19044d8c45e",
+      "draft_sha256": "7293e9bc206b3efabb6a820a9d107b10ff6d46f36ac559710118251054ca529a"
+    },
+    {
+      "case": "dabstep-1464",
+      "model": "gpt-6.1-terra",
+      "condition": "assumption",
+      "round": 1,
+      "correct": false,
+      "answer": {
+        "submitted_count": 50,
+        "expected_count": 1,
+        "missing": 1,
+        "extra": 50
+      },
+      "seconds": 19.31,
+      "record_sha256": "54c99d321cfb9ffa050d7df4fb676407723b8112923fbeaa3ba911df5b405269",
+      "draft_sha256": "2c581e786d61732f62398d90c8302413e1731998a99d96f5ec15480c38ecc235"
+    },
+    {
+      "case": "dabstep-1464",
+      "model": "gpt-6.1-terra",
+      "condition": "draft",
+      "round": null,
+      "correct": false,
+      "answer": {
+        "submitted_count": 50,
+        "expected_count": 1,
+        "missing": 1,
+        "extra": 50
+      },
+      "seconds": 25.46,
+      "record_sha256": "2c581e786d61732f62398d90c8302413e1731998a99d96f5ec15480c38ecc235",
+      "draft_sha256": "2c581e786d61732f62398d90c8302413e1731998a99d96f5ec15480c38ecc235"
+    },
+    {
+      "case": "dabstep-1464",
+      "model": "gpt-6.1-terra",
+      "condition": "ordinary",
+      "round": 1,
+      "correct": false,
+      "answer": {
+        "submitted_count": 50,
+        "expected_count": 1,
+        "missing": 1,
+        "extra": 50
+      },
+      "seconds": 18.15,
+      "record_sha256": "ed63ff44cad6cd5047ef43d8da03e8cc67c626207772512d409d00826d4215b3",
+      "draft_sha256": "2c581e786d61732f62398d90c8302413e1731998a99d96f5ec15480c38ecc235"
+    },
+    {
+      "case": "frontier-f88cc0c0",
+      "model": "gpt-6-luna",
+      "condition": "assumption",
+      "round": 1,
+      "correct": false,
+      "answer": -3.2e+41,
+      "seconds": 35.06,
+      "record_sha256": "566e39f71868357a3c18b54667898739f03feff346cdfd0a76455d9232ad0667",
+      "draft_sha256": "7cedff247dc49969f53b8047370333ca7d12fc47c4fb846d494ca2490469f1ee"
+    },
+    {
+      "case": "frontier-f88cc0c0",
+      "model": "gpt-6-luna",
+      "condition": "draft",
+      "round": null,
+      "correct": false,
+      "answer": -3.2e+41,
+      "seconds": 36.45,
+      "record_sha256": "7cedff247dc49969f53b8047370333ca7d12fc47c4fb846d494ca2490469f1ee",
+      "draft_sha256": "7cedff247dc49969f53b8047370333ca7d12fc47c4fb846d494ca2490469f1ee"
+    },
+    {
+      "case": "frontier-f88cc0c0",
+      "model": "gpt-6-luna",
+      "condition": "ordinary",
+      "round": 1,
+      "correct": false,
+      "answer": -3.2e+41,
+      "seconds": 31.11,
+      "record_sha256": "88918924b0dca8d3ce1837c12fd11a703470958a8205dc22c63297d98b38be28",
+      "draft_sha256": "7cedff247dc49969f53b8047370333ca7d12fc47c4fb846d494ca2490469f1ee"
+    },
+    {
+      "case": "frontier-f88cc0c0",
+      "model": "gpt-6.1-terra",
+      "condition": "assumption",
+      "round": 1,
+      "correct": true,
+      "answer": -8.6e+39,
+      "seconds": 20.29,
+      "record_sha256": "68514db8147e4a63867f135efae1c26fc0deff21fb27912417077f73e38c6297",
+      "draft_sha256": "f65f5916865742e84c5b4adefeeffcaf600210ebf2ea784846a798583c4ac3ea"
+    },
+    {
+      "case": "frontier-f88cc0c0",
+      "model": "gpt-6.1-terra",
+      "condition": "draft",
+      "round": null,
+      "correct": true,
+      "answer": -8.6e+39,
+      "seconds": 26.33,
+      "record_sha256": "f65f5916865742e84c5b4adefeeffcaf600210ebf2ea784846a798583c4ac3ea",
+      "draft_sha256": "f65f5916865742e84c5b4adefeeffcaf600210ebf2ea784846a798583c4ac3ea"
+    },
+    {
+      "case": "frontier-f88cc0c0",
+      "model": "gpt-6.1-terra",
+      "condition": "ordinary",
+      "round": 1,
+      "correct": true,
+      "answer": -8.6e+39,
+      "seconds": 19.68,
+      "record_sha256": "fb79b412ec7dcdbb660bf78c55bddaeea439e95e401a995cf3a3f729d817f0e2",
+      "draft_sha256": "f65f5916865742e84c5b4adefeeffcaf600210ebf2ea784846a798583c4ac3ea"
+    },
+    {
+      "case": "dabstep-1273",
+      "model": "gpt-6-luna",
+      "condition": "assumption",
+      "round": 2,
+      "correct": false,
+      "answer": 0.117667,
+      "seconds": 39.14,
+      "record_sha256": "16336031d54e43850c81f0545e8c9cd1365ad99b88456e706838353c28af30f6",
+      "draft_sha256": "ac2fa1f27389a019d3f6f5bcc7fe40c81c8dc95351812b96b7859646ef7feea4"
+    },
+    {
+      "case": "dabstep-1273",
+      "model": "gpt-6-luna",
+      "condition": "ordinary",
+      "round": 2,
+      "correct": false,
+      "answer": 0.117667,
+      "seconds": 22.77,
+      "record_sha256": "ebefa1f2e06c0fe372bb5cc64b018ae2d1d33441dfa06cb1cab56ed428d88045",
+      "draft_sha256": "ac2fa1f27389a019d3f6f5bcc7fe40c81c8dc95351812b96b7859646ef7feea4"
+    },
+    {
+      "case": "dabstep-1273",
+      "model": "claude-sonnet-5-5",
+      "condition": "assumption",
+      "round": 2,
+      "correct": true,
+      "answer": 0.120132,
+      "seconds": 11.66,
+      "record_sha256": "67a3341dde7543d46ef23b226abb64b23c5d874b26260437ffba2617aebe3fc8",
+      "draft_sha256": "8c7d455bd73c5b4d895337fcc1889a70d8f4b5b1949c153c842d7414781b6cbc"
+    },
+    {
+      "case": "dabstep-1273",
+      "model": "claude-sonnet-5-5",
+      "condition": "ordinary",
+      "round": 2,
+      "correct": true,
+      "answer": 0.120132,
+      "seconds": 6.05,
+      "record_sha256": "1fdfcb6102fecc1dcb5946c8e59b595cad06864d461d4935ab5146229cc34ea9",
+      "draft_sha256": "8c7d455bd73c5b4d895337fcc1889a70d8f4b5b1949c153c842d7414781b6cbc"
+    },
+    {
+      "case": "dabstep-1273",
+      "model": "gpt-6.1-terra",
+      "condition": "assumption",
+      "round": 2,
+      "correct": true,
+      "answer": 0.120132,
+      "seconds": 22.02,
+      "record_sha256": "83026895c140fbae44d8cbf7e54a79c0fc133a8ef95a51838e0744a42b052b0f",
+      "draft_sha256": "7d58e3f67b75f0c8e6983fc900e698c90859db47840f45bdb94caff12162fee2"
+    },
+    {
+      "case": "dabstep-1273",
+      "model": "gpt-6.1-terra",
+      "condition": "ordinary",
+      "round": 2,
+      "correct": true,
+      "answer": 0.120132,
+      "seconds": 16.26,
+      "record_sha256": "48dfc85fc3459116777e06f609541de834a58ac6df678fe5588ec965af3d50a2",
+      "draft_sha256": "7d58e3f67b75f0c8e6983fc900e698c90859db47840f45bdb94caff12162fee2"
+    },
+    {
+      "case": "dabstep-1464",
+      "model": "claude-sonnet-5-5",
+      "condition": "assumption",
+      "round": 2,
+      "correct": true,
+      "answer": {
+        "submitted_count": 416,
+        "expected_count": 1,
+        "missing": 1,
+        "extra": 416
+      },
+      "seconds": 9.26,
+      "record_sha256": "72742686cc8d3cb50d974454e86bed618c3298016976efa51543113a032c0334",
+      "draft_sha256": "7293e9bc206b3efabb6a820a9d107b10ff6d46f36ac559710118251054ca529a"
+    },
+    {
+      "case": "dabstep-1464",
+      "model": "claude-sonnet-5-5",
+      "condition": "ordinary",
+      "round": 2,
+      "correct": true,
+      "answer": {
+        "submitted_count": 416,
+        "expected_count": 1,
+        "missing": 1,
+        "extra": 416
+      },
+      "seconds": 6.82,
+      "record_sha256": "0a2ce7dc29cf798f6e2f19fabbef77df8827b46680741909696319f7401c93b8",
+      "draft_sha256": "7293e9bc206b3efabb6a820a9d107b10ff6d46f36ac559710118251054ca529a"
+    },
+    {
+      "case": "dabstep-1464",
+      "model": "gpt-6.1-terra",
+      "condition": "assumption",
+      "round": 2,
+      "correct": false,
+      "answer": {
+        "submitted_count": 50,
+        "expected_count": 1,
+        "missing": 1,
+        "extra": 50
+      },
+      "seconds": 17.12,
+      "record_sha256": "0e4030f7d85d108bf61b879ae1817e91162a8cf8283da7908b3683eebbbc7375",
+      "draft_sha256": "2c581e786d61732f62398d90c8302413e1731998a99d96f5ec15480c38ecc235"
+    },
+    {
+      "case": "dabstep-1464",
+      "model": "gpt-6.1-terra",
+      "condition": "ordinary",
+      "round": 2,
+      "correct": false,
+      "answer": {
+        "submitted_count": 50,
+        "expected_count": 1,
+        "missing": 1,
+        "extra": 50
+      },
+      "seconds": 17.31,
+      "record_sha256": "2d573a20bb22741a493470091b33c17ce3b1ffca154c9c2f447ddc1391b6a3d4",
+      "draft_sha256": "2c581e786d61732f62398d90c8302413e1731998a99d96f5ec15480c38ecc235"
+    },
+    {
+      "case": "frontier-f88cc0c0",
+      "model": "gpt-6-luna",
+      "condition": "assumption",
+      "round": 2,
+      "correct": false,
+      "answer": -3.2e+41,
+      "seconds": 42.94,
+      "record_sha256": "d7634dfcda59d06cf756c0589b0418ffe0803418275814f97af2144440f70968",
+      "draft_sha256": "7cedff247dc49969f53b8047370333ca7d12fc47c4fb846d494ca2490469f1ee"
+    },
+    {
+      "case": "frontier-f88cc0c0",
+      "model": "gpt-6-luna",
+      "condition": "ordinary",
+      "round": 2,
+      "correct": false,
+      "answer": -3.2e+41,
+      "seconds": 35.85,
+      "record_sha256": "36445a0fc78283caa7bc978782afd6f9f9b9469f10e214529957c0738736f9db",
+      "draft_sha256": "7cedff247dc49969f53b8047370333ca7d12fc47c4fb846d494ca2490469f1ee"
+    },
+    {
+      "case": "frontier-f88cc0c0",
+      "model": "gpt-6.1-terra",
+      "condition": "assumption",
+      "round": 2,
+      "correct": true,
+      "answer": -8.6e+39,
+      "seconds": 17.82,
+      "record_sha256": "2a8f08be6e88c1d25085c68dce7967954856099d5c78111f16e76ef7e7357db4",
+      "draft_sha256": "f65f5916865742e84c5b4adefeeffcaf600210ebf2ea784846a798583c4ac3ea"
+    },
+    {
+      "case": "frontier-f88cc0c0",
+      "model": "gpt-6.1-terra",
+      "condition": "ordinary",
+      "round": 2,
+      "correct": true,
+      "answer": -8.6e+39,
+      "seconds": 29.88,
+      "record_sha256": "bac49cff910fe9212793876261a543c15068be1b93906513274a0a9c719e0951",
+      "draft_sha256": "f65f5916865742e84c5b4adefeeffcaf600210ebf2ea784846a798583c4ac3ea"
+    },
+    {
+      "case": "dabstep-1273",
+      "model": "gpt-6-luna",
+      "condition": "assumption",
+      "round": 3,
+      "correct": true,
+      "answer": "0.120132",
+      "seconds": 32.77,
+      "record_sha256": "bc99657fcdbce3999b50734c03e03cf4a2299f16d361f56a8e44e0a41fae32dc",
+      "draft_sha256": "ac2fa1f27389a019d3f6f5bcc7fe40c81c8dc95351812b96b7859646ef7feea4"
+    },
+    {
+      "case": "dabstep-1273",
+      "model": "gpt-6-luna",
+      "condition": "ordinary",
+      "round": 3,
+      "correct": true,
+      "answer": 0.120132,
+      "seconds": 25.55,
+      "record_sha256": "2a156ec3fc4bc9bebb08511a69dddd13cfe88adab17d7297dcfb6d37ca0aaa8b",
+      "draft_sha256": "ac2fa1f27389a019d3f6f5bcc7fe40c81c8dc95351812b96b7859646ef7feea4"
+    },
+    {
+      "case": "dabstep-1273",
+      "model": "claude-sonnet-5-5",
+      "condition": "assumption",
+      "round": 3,
+      "correct": true,
+      "answer": 0.120132,
+      "seconds": 9.23,
+      "record_sha256": "b4b8a5a5943820af49eecdd740037213feacda558e1f9243596dc3492445f513",
+      "draft_sha256": "8c7d455bd73c5b4d895337fcc1889a70d8f4b5b1949c153c842d7414781b6cbc"
+    },
+    {
+      "case": "dabstep-1273",
+      "model": "claude-sonnet-5-5",
+      "condition": "ordinary",
+      "round": 3,
+      "correct": true,
+      "answer": 0.120132,
+      "seconds": 7.46,
+      "record_sha256": "f1a3c3bf3a3826de80f1b15d74fc26be718bdcb91ef6dce6cfca6036fc1c4a3c",
+      "draft_sha256": "8c7d455bd73c5b4d895337fcc1889a70d8f4b5b1949c153c842d7414781b6cbc"
+    },
+    {
+      "case": "dabstep-1273",
+      "model": "gpt-6.1-terra",
+      "condition": "assumption",
+      "round": 3,
+      "correct": true,
+      "answer": 0.120132,
+      "seconds": 18.47,
+      "record_sha256": "01796d68123f0e5fec1c45fee9913db71d88abc5e38f9cb8cfb16ee4d3fd396d",
+      "draft_sha256": "7d58e3f67b75f0c8e6983fc900e698c90859db47840f45bdb94caff12162fee2"
+    },
+    {
+      "case": "dabstep-1273",
+      "model": "gpt-6.1-terra",
+      "condition": "ordinary",
+      "round": 3,
+      "correct": true,
+      "answer": 0.120132,
+      "seconds": 19.22,
+      "record_sha256": "a80ab076a3ec94e3f93c15680f3a9375d2538ea818a6e17e138d781dae867f44",
+      "draft_sha256": "7d58e3f67b75f0c8e6983fc900e698c90859db47840f45bdb94caff12162fee2"
+    },
+    {
+      "case": "dabstep-1464",
+      "model": "claude-sonnet-5-5",
+      "condition": "assumption",
+      "round": 3,
+      "correct": true,
+      "answer": {
+        "submitted_count": 416,
+        "expected_count": 1,
+        "missing": 1,
+        "extra": 416
+      },
+      "seconds": 8.07,
+      "record_sha256": "3750f44f7c263c866b8250548a57d2a4006e9777de53ff294d76c5a98ef5ea1b",
+      "draft_sha256": "7293e9bc206b3efabb6a820a9d107b10ff6d46f36ac559710118251054ca529a"
+    },
+    {
+      "case": "dabstep-1464",
+      "model": "claude-sonnet-5-5",
+      "condition": "ordinary",
+      "round": 3,
+      "correct": true,
+      "answer": {
+        "submitted_count": 416,
+        "expected_count": 1,
+        "missing": 1,
+        "extra": 416
+      },
+      "seconds": 10.14,
+      "record_sha256": "08909af644fa031729456fd538d25f2b2786532acbc1eb524cbee7c842f4cd0b",
+      "draft_sha256": "7293e9bc206b3efabb6a820a9d107b10ff6d46f36ac559710118251054ca529a"
+    },
+    {
+      "case": "dabstep-1464",
+      "model": "gpt-6.1-terra",
+      "condition": "assumption",
+      "round": 3,
+      "correct": false,
+      "answer": {
+        "submitted_count": 50,
+        "expected_count": 1,
+        "missing": 1,
+        "extra": 50
+      },
+      "seconds": 18.86,
+      "record_sha256": "353924c1cdba6ccc721ce1a86c3c231d2359ae893d6d7b0337248832d7415085",
+      "draft_sha256": "2c581e786d61732f62398d90c8302413e1731998a99d96f5ec15480c38ecc235"
+    },
+    {
+      "case": "dabstep-1464",
+      "model": "gpt-6.1-terra",
+      "condition": "ordinary",
+      "round": 3,
+      "correct": false,
+      "answer": {
+        "submitted_count": 50,
+        "expected_count": 1,
+        "missing": 1,
+        "extra": 50
+      },
+      "seconds": 24.35,
+      "record_sha256": "f523ca7731d5975d515b06c0bab20d650b4a070ac0d5549c4b5f50f30bba8f11",
+      "draft_sha256": "2c581e786d61732f62398d90c8302413e1731998a99d96f5ec15480c38ecc235"
+    },
+    {
+      "case": "frontier-f88cc0c0",
+      "model": "gpt-6-luna",
+      "condition": "assumption",
+      "round": 3,
+      "correct": false,
+      "answer": -3.2e+41,
+      "seconds": 44.89,
+      "record_sha256": "93560fead4e7e1bcaf65f7dbd040579deb0e668e090a108532e2cb77b2f1d8e9",
+      "draft_sha256": "7cedff247dc49969f53b8047370333ca7d12fc47c4fb846d494ca2490469f1ee"
+    },
+    {
+      "case": "frontier-f88cc0c0",
+      "model": "gpt-6-luna",
+      "condition": "ordinary",
+      "round": 3,
+      "correct": false,
+      "answer": -3.2e+41,
+      "seconds": 31.22,
+      "record_sha256": "8bb9038b0a3b8adc61dbcb33b6df75f76da59e63e557635167bf27fd566e6284",
+      "draft_sha256": "7cedff247dc49969f53b8047370333ca7d12fc47c4fb846d494ca2490469f1ee"
+    },
+    {
+      "case": "frontier-f88cc0c0",
+      "model": "gpt-6.1-terra",
+      "condition": "assumption",
+      "round": 3,
+      "correct": true,
+      "answer": -8.6e+39,
+      "seconds": 22.79,
+      "record_sha256": "a805f03ec293e502950e9ab14bf29357f4a8e6265c7b2530fee1d96871fb9f4c",
+      "draft_sha256": "f65f5916865742e84c5b4adefeeffcaf600210ebf2ea784846a798583c4ac3ea"
+    },
+    {
+      "case": "frontier-f88cc0c0",
+      "model": "gpt-6.1-terra",
+      "condition": "ordinary",
+      "round": 3,
+      "correct": true,
+      "answer": -8.6e+39,
+      "seconds": 18.36,
+      "record_sha256": "c5e0d2a5449f7b4584f80f2b8a21f9d0c4a60bb89baaae0302199c371f7554f0",
+      "draft_sha256": "f65f5916865742e84c5b4adefeeffcaf600210ebf2ea784846a798583c4ac3ea"
+    }
+  ]
+}
