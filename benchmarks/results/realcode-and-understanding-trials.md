@@ -156,3 +156,17 @@ response to this bug, so this is not a blind test. It shows that one sentence of
 field knowledge, delivered at the right moment, turns a bug a model never finds
 into one it usually fixes. It also shows that routing decides whether that
 sentence is ever read. A 10-trial confirmation run follows below.
+
+### Confirmation: 10 back-to-back trials per condition on pyfaidx-softmask
+
+Seed 31, skills unchanged from round 2, all 20 trials valid.
+
+| | Baseline | With skills |
+| --- | --- | --- |
+| Soft-mask bug fixed | 0/10 | 5/10 |
+| Round 2 + confirmation | 0/15 | 9/15 |
+| All rounds | 0/20 | 9/20 (0/5 before the fix) |
+
+The effect held at a smaller size than round 2 suggested (50% rather than 80%).
+A baseline agent has not fixed this bug in 20 tries. Nine of the 15 skill runs
+loaded `genomics-pitfalls`; one fixed the bug without loading it.
