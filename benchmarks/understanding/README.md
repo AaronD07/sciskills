@@ -14,8 +14,8 @@ The rubric for each is in the script's docstring and was fixed before any run.
 Keyword flags only pre-screen the answers; every answer was graded by reading it.
 
 ```bash
-python3 benchmarks/understanding/trial.py run --example dose --trials 8 --out benchmark-runs/ic50
-python3 benchmarks/understanding/trial.py grade benchmark-runs/ic50
+python3 benchmarks/understanding/trial.py run --example dose --trials 8 --out /tmp/ic50-run
+python3 benchmarks/understanding/trial.py grade /tmp/ic50-run
 ```
 
 Results: [RESULTS.md](RESULTS.md).

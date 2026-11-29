@@ -62,11 +62,12 @@ Also copy [templates/research-project/AGENTS.md](templates/research-project/) in
 
 We tested it with paired trials: the same task in fresh agent sessions, with and without the skills. Every study is in [benchmarks/](benchmarks/).
 
-The short version is that it depends on the model and the task. With strong models on tasks where the first draft was usually right already, skills added little. In our pilot, Sonnet 5.5 and a GPT model together passed 30 of 36 tasks either way, and reviews of hard public benchmarks (LiveCodeBench, DABstep, FrontierScience) repaired about as many drafts with a skill as without. The skills made a clear difference when the model was weaker, the code was bigger, or the task needed knowledge the model didn't bring:
+Skills don't make a model smarter. On short tasks that state the problem plainly, even Claude Haiku 4.5 does as well without them. They help when the code is bigger, the bug needs knowledge the model doesn't bring, or the job is to check a result rather than produce one:
 
 - **Fake Lean proofs.** Claude Haiku 4.5 with the Lean pack caught 13 of 14 and accepted the honest proof 6 of 7 times. Without it, it caught 1 of 17 and accepted the honest proof once in 8.
 - **Real libraries.** Haiku reviewed vendored copies of `astral` and `pyfaidx` with one planted bug, graded automatically against the untouched library. A soft-masking bug was fixed 9 of 15 times with the skills and never in 20 tries without.
 - **Checking an analysis before publication.** Without skills, Haiku mostly read the code and listed generic caveats. With them, it ran the analysis 29 of 32 times (13 without) and measured how much a choice moved the result 12 times (never without). On an IC50 analysis, it found the flaw 4 of 8 times (2 without) and gave the corrected value 3 times (never without).
+- **A leaky evaluation.** A classifier scored 88% only because samples from the same patient were on both sides of the train/test split. Every agent noticed. With the skills, 8 of 8 then measured the real accuracy, about 47%; without them, 1 of 8 did.
 
 ## Repository layout
 
@@ -101,13 +102,13 @@ The linter checks each skill's frontmatter, required sections and the paths it m
 - [x] Understanding pack, including the Proof Atlas of the RH proof
 - [x] Review pack and research-design skills (from the v2 branch), each with an exercise
 - [x] `science-reviewer` subagent and the `CLAUDE.md` pointer
-- [x] Eleven benchmark studies with results, from small repair tasks to frontier-science reviews
+- [x] Paired agent trials on fake proofs, real libraries, pre-publication analysis checks, a leaky evaluation and a dosing model
 - [x] Showcase page (`site/showcase/`)
 
 ### Planned
 
 - [ ] Run the full Lean audit on the compact RH proof, on a Linux machine with 24 GB or more
-- [ ] Rerun the null studies with a weaker model, to see whether the review skills help where Sonnet didn't need them
+- [ ] A harder dosing case, with a unit error that leaves the numbers plausible
 - [ ] An interference test: does installing more packs make routing worse?
 - [ ] A same-length "be careful" prompt as a placebo condition
 
