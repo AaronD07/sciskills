@@ -2,7 +2,8 @@
 
 Pass --legacy pointing to a separate checkout of the revision below. The pinned
 physics and payments adapters verify their local data caches and fetch missing
-source files. The check command uses no model sessions. For run, follow the
+source files. The check command regrades one round. Export regrades all three
+rounds and writes archive-results.json. Both run without model calls. For run, follow the
 macOS environment and subscription setup in the legacy external_review README.
 """
 
@@ -177,8 +178,7 @@ def load_inputs(trial, protocol):
     return inputs
 
 
-def check_outputs(trial, out, inputs, skill):
-    counts = {arm: Counter() for arm in ARMS}
+def checked_records(trial, out, inputs, skill):
     for case, draft, review in inputs:
         original = trial.record(
             out, case["mode"], "dev", case, draft["client"], "draft"
@@ -187,6 +187,7 @@ def check_outputs(trial, out, inputs, skill):
             original.is_file() and trial.read(original) == draft,
             f"Missing or changed draft: {original}",
         )
+        yield case, draft, draft
         for arm in ARMS:
             path = trial.record(out, case["mode"], "dev", case, draft["client"], arm)
             require(path.is_file(), f"Missing review: {path}")
@@ -200,22 +201,96 @@ def check_outputs(trial, out, inputs, skill):
                 f"Review identity differs: {path}",
             )
             status = record["status"]
-            counts[arm][status] += 1
             if status == "submitted":
                 packet = (
                     {**review, "SKILL.md": skill} if arm == "assumption" else review
                 )
                 score = trial.grade(case, apply_record(packet, record))
                 require(score == record["score"], f"Review did not regrade: {path}")
-                if draft["score"]["correct"]:
-                    counts[arm]["retained" if score["correct"] else "regressed"] += 1
-                else:
-                    counts[arm]["repaired" if score["correct"] else "still_wrong"] += 1
             else:
                 require(
                     record["score"] is None, f"Unexpected score for {status}: {path}"
                 )
+            yield case, draft, record
+
+
+def check_outputs(trial, out, inputs, skill):
+    counts = {arm: Counter() for arm in ARMS}
+    for _, draft, record in checked_records(trial, out, inputs, skill):
+        arm = record["arm"]
+        if arm == "draft":
+            continue
+        counts[arm][record["status"]] += 1
+        if record["status"] == "submitted":
+            correct = record["score"]["correct"]
+            if draft["score"]["correct"]:
+                counts[arm]["retained" if correct else "regressed"] += 1
+            else:
+                counts[arm]["repaired" if correct else "still_wrong"] += 1
     print(json.dumps(counts, sort_keys=True))
+
+
+def public_answer(case, score):
+    if not score or "answer" not in score:
+        return None
+    answer = score["answer"]
+    if case["kind"] != "set":
+        return answer
+    values = answer.split(",") if isinstance(answer, str) else answer
+    if not isinstance(values, list):
+        return answer
+    submitted = {str(value).strip() for value in values}
+    expected = set(case["gold"]["answer"])
+    if case["id"] == "dabstep-1464":
+        require(
+            len(expected) == 416,
+            "The pinned eligibility reference must contain 416 IDs",
+        )
+    missing, extra = len(expected - submitted), len(submitted - expected)
+    require(
+        score["correct"] == (score["valid"] and missing == extra == 0),
+        "Eligibility membership counts disagree with the pinned grader",
+    )
+    return {
+        "submitted_count": len(submitted),
+        "expected_count": len(expected),
+        "missing": missing,
+        "extra": extra,
+    }
+
+
+def round_path(base, number):
+    return base / ("archive" if number == 1 else f"archive-repeat-{number}")
+
+
+def export(trial, base, inputs, skill, output):
+    rows = []
+    for number in SEEDS:
+        records = checked_records(trial, round_path(base, number), inputs, skill)
+        for case, draft, record in sorted(
+            records, key=lambda item: (item[0]["id"], item[2]["client"], item[2]["arm"])
+        ):
+            arm = record["arm"]
+            if arm == "draft" and number > 1:
+                continue
+            score = record["score"]
+            row = {
+                "case": case["id"],
+                "model": record["model"],
+                "condition": arm,
+                "round": None if arm == "draft" else number,
+                "correct": score["correct"] if score is not None else None,
+                "answer": public_answer(case, score),
+                "seconds": record["elapsed_seconds"],
+                "record_sha256": trial.digest(trial.encode(record)),
+                "draft_sha256": trial.digest(trial.encode(draft)),
+            }
+            if record["status"] != "submitted":
+                row["status"] = record["status"]
+            rows.append(row)
+    output.write_text(
+        json.dumps({"source_commit": REVISION, "rows": rows}, indent=2) + "\n"
+    )
 
 
 def run(trial, out, inputs, skill, seed):
@@ -254,28 +329,43 @@ def run(trial, out, inputs, skill, seed):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("check", "run"))
+    parser.add_argument("action", choices=("check", "run", "export"))
     parser.add_argument(
         "--legacy", required=True, type=Path, help="pinned legacy checkout"
     )
-    parser.add_argument("--round", type=int, choices=SEEDS, default=1)
+    parser.add_argument("--round", type=int, choices=SEEDS)
     parser.add_argument(
         "--out",
         type=Path,
         default=DEFAULT_OUT,
         help="parent of the three round directories",
     )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        help="public JSON destination for export (default: archive-results.json beside this driver)",
+    )
     args = parser.parse_args()
-    out = args.out / ("archive" if args.round == 1 else f"archive-repeat-{args.round}")
+    if args.action == "export" and args.round is not None:
+        parser.error("export includes all three rounds")
+    if args.output is not None and args.action != "export":
+        parser.error("--output applies only to export")
     check_file(HERE / "skill.md", SKILL_SHA)
     skill = (HERE / "skill.md").read_text()
     trial, protocol = load_trial(args.legacy.resolve())
     inputs = load_inputs(trial, protocol)
+    if args.action == "export":
+        export(
+            trial, args.out, inputs, skill, args.output or HERE / "archive-results.json"
+        )
+        return
+    number = args.round or 1
+    out = round_path(args.out, number)
     if args.action == "run":
         out.mkdir(parents=True, exist_ok=True)
         with (out / ".run.lock").open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            run(trial, out, inputs, skill, SEEDS[args.round])
+            run(trial, out, inputs, skill, SEEDS[number])
     check_outputs(trial, out, inputs, skill)
 
 

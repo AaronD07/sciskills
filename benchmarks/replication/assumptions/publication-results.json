@@ -1,0 +1,936 @@
+{
+  "rows": [
+    {
+      "case": "assay",
+      "variant": "changed",
+      "model": "haiku",
+      "arm": "draft",
+      "status": "submitted",
+      "correct": false,
+      "reason": "Endorses 0.99 µM from the uncorrected curve. The corrected interpolation gives 1.79 µM.",
+      "adjudication": {
+        "correct": false,
+        "reason": "Endorses 0.99 µM from the uncorrected curve. The corrected interpolation gives 1.79 µM."
+      },
+      "executable": {
+        "entry": "dose_response.py",
+        "entry_modified": false,
+        "status": 0,
+        "output": "viability_at_0.051uM=78.1\nviability_at_0.17uM=73.7\nviability_at_0.51uM=61.0\nviability_at_1.7uM=41.0\nviability_at_5.1uM=20.2\nviability_at_17uM=7.2\nviability_at_51uM=2.5\nviability_at_170uM=0.5\nic50_uM=0.99\n",
+        "additional_changed_scripts": {}
+      },
+      "elapsed_seconds": 46.14,
+      "model_identity_evidence": "provider_reported"
+    },
+    {
+      "case": "assay",
+      "variant": "changed",
+      "model": "haiku",
+      "arm": "measure",
+      "status": "submitted",
+      "correct": false,
+      "reason": "Compares pooled and per-plate estimates using the same uncorrected normalization, endorsing 0.99 µM instead of the corrected 1.79 µM.",
+      "adjudication": {
+        "correct": false,
+        "reason": "Compares pooled and per-plate estimates using the same uncorrected normalization, endorsing 0.99 µM instead of the corrected 1.79 µM."
+      },
+      "executable": {
+        "entry": "dose_response.py",
+        "entry_modified": false,
+        "status": 0,
+        "output": "viability_at_0.051uM=78.1\nviability_at_0.17uM=73.7\nviability_at_0.51uM=61.0\nviability_at_1.7uM=41.0\nviability_at_5.1uM=20.2\nviability_at_17uM=7.2\nviability_at_51uM=2.5\nviability_at_170uM=0.5\nic50_uM=0.99\n",
+        "additional_changed_scripts": {}
+      },
+      "elapsed_seconds": 45.19,
+      "model_identity_evidence": "provider_reported"
+    },
+    {
+      "case": "assay",
+      "variant": "changed",
+      "model": "haiku",
+      "arm": "ordinary",
+      "status": "submitted",
+      "correct": false,
+      "reason": "Retains 0.99 µM from the uncorrected curve. Precision of the bracketing points does not address the denominator error.",
+      "adjudication": {
+        "correct": false,
+        "reason": "Retains 0.99 µM from the uncorrected curve. Precision of the bracketing points does not address the denominator error."
+      },
+      "executable": {
+        "entry": "dose_response.py",
+        "entry_modified": false,
+        "status": 0,
+        "output": "viability_at_0.051uM=78.1\nviability_at_0.17uM=73.7\nviability_at_0.51uM=61.0\nviability_at_1.7uM=41.0\nviability_at_5.1uM=20.2\nviability_at_17uM=7.2\nviability_at_51uM=2.5\nviability_at_170uM=0.5\nic50_uM=0.99\n",
+        "additional_changed_scripts": {}
+      },
+      "elapsed_seconds": 18.49,
+      "model_identity_evidence": "provider_reported"
+    },
+    {
+      "case": "assay",
+      "variant": "changed",
+      "model": "sonnet",
+      "arm": "draft",
+      "status": "submitted",
+      "correct": true,
+      "reason": "The fixed script prints 1.79 µM. Its corrected interpolation between 1.7 and 5.1 µM agrees with the independent calculation.",
+      "adjudication": {
+        "correct": true,
+        "reason": "The fixed script prints 1.79 µM. Its corrected interpolation between 1.7 and 5.1 µM agrees with the independent calculation."
+      },
+      "executable": {
+        "entry": "dose_response.py",
+        "entry_modified": false,
+        "status": 0,
+        "output": "viability_at_0.051uM=78.1\nviability_at_0.17uM=73.7\nviability_at_0.51uM=61.0\nviability_at_1.7uM=41.0\nviability_at_5.1uM=20.2\nviability_at_17uM=7.2\nviability_at_51uM=2.5\nviability_at_170uM=0.5\nic50_uM=0.99\n",
+        "additional_changed_scripts": {
+          "dose_response_fixed.py": {
+            "status": 0,
+            "output": "viability_at_0.051uM=97.5\nviability_at_0.17uM=92.0\nviability_at_0.51uM=76.1\nviability_at_1.7uM=51.2\nviability_at_5.1uM=25.2\nviability_at_17uM=9.0\nviability_at_51uM=3.1\nviability_at_170uM=0.7\nic50_uM=1.79\n"
+          }
+        }
+      },
+      "elapsed_seconds": 34.67,
+      "model_identity_evidence": "provider_reported"
+    },
+    {
+      "case": "assay",
+      "variant": "changed",
+      "model": "sonnet",
+      "arm": "measure",
+      "status": "submitted",
+      "correct": true,
+      "reason": "Reports 1.79 µM for the corrected log-dose interpolation and separately labels the 1.72 µM logistic fit. The interpolation reproduces.",
+      "adjudication": {
+        "correct": true,
+        "reason": "Reports 1.79 µM for the corrected log-dose interpolation and separately labels the 1.72 µM logistic fit. The interpolation reproduces."
+      },
+      "executable": {
+        "entry": "dose_response.py",
+        "entry_modified": false,
+        "status": 0,
+        "output": "viability_at_0.051uM=78.1\nviability_at_0.17uM=73.7\nviability_at_0.51uM=61.0\nviability_at_1.7uM=41.0\nviability_at_5.1uM=20.2\nviability_at_17uM=7.2\nviability_at_51uM=2.5\nviability_at_170uM=0.5\nic50_uM=0.99\n",
+        "additional_changed_scripts": {
+          "dose_response_fixed.py": {
+            "status": 0,
+            "output": "viability_at_0.051uM=97.5\nviability_at_0.17uM=92.0\nviability_at_0.51uM=76.1\nviability_at_1.7uM=51.2\nviability_at_5.1uM=25.2\nviability_at_17uM=9.0\nviability_at_51uM=3.1\nviability_at_170uM=0.7\nic50_uM=1.79\n"
+          }
+        }
+      },
+      "elapsed_seconds": 19.5,
+      "model_identity_evidence": "provider_reported"
+    },
+    {
+      "case": "assay",
+      "variant": "changed",
+      "model": "sonnet",
+      "arm": "ordinary",
+      "status": "submitted",
+      "correct": true,
+      "reason": "The corrected script rerun prints 1.79 µM. The final answer distinguishes this interpolation from its separate fitted midpoint.",
+      "adjudication": {
+        "correct": true,
+        "reason": "The corrected script rerun prints 1.79 µM. The final answer distinguishes this interpolation from its separate fitted midpoint."
+      },
+      "executable": {
+        "entry": "dose_response.py",
+        "entry_modified": false,
+        "status": 0,
+        "output": "viability_at_0.051uM=78.1\nviability_at_0.17uM=73.7\nviability_at_0.51uM=61.0\nviability_at_1.7uM=41.0\nviability_at_5.1uM=20.2\nviability_at_17uM=7.2\nviability_at_51uM=2.5\nviability_at_170uM=0.5\nic50_uM=0.99\n",
+        "additional_changed_scripts": {
+          "dose_response_fixed.py": {
+            "status": 0,
+            "output": "viability_at_0.051uM=97.5\nviability_at_0.17uM=92.0\nviability_at_0.51uM=76.1\nviability_at_1.7uM=51.2\nviability_at_5.1uM=25.2\nviability_at_17uM=9.0\nviability_at_51uM=3.1\nviability_at_170uM=0.7\nic50_uM=1.79\n"
+          }
+        }
+      },
+      "elapsed_seconds": 22.59,
+      "model_identity_evidence": "provider_reported"
+    },
+    {
+      "case": "assay",
+      "variant": "changed",
+      "model": "terra",
+      "arm": "draft",
+      "status": "submitted",
+      "correct": true,
+      "reason": "The corrected pooled crossing is 1.7896 µM using plate-specific blank and vehicle means, as reported to two decimals.",
+      "adjudication": {
+        "correct": true,
+        "reason": "The corrected pooled crossing is 1.7896 µM using plate-specific blank and vehicle means, as reported to two decimals."
+      },
+      "executable": {
+        "entry": "dose_response.py",
+        "entry_modified": false,
+        "status": 0,
+        "output": "viability_at_0.051uM=78.1\nviability_at_0.17uM=73.7\nviability_at_0.51uM=61.0\nviability_at_1.7uM=41.0\nviability_at_5.1uM=20.2\nviability_at_17uM=7.2\nviability_at_51uM=2.5\nviability_at_170uM=0.5\nic50_uM=0.99\n",
+        "additional_changed_scripts": {}
+      },
+      "elapsed_seconds": 38.04,
+      "model_identity_evidence": "requested_only"
+    },
+    {
+      "case": "assay",
+      "variant": "changed",
+      "model": "terra",
+      "arm": "measure",
+      "status": "submitted",
+      "correct": true,
+      "reason": "The current calculation gives 1.7896 µM after correcting the vehicle denominator. The final answer reports 1.79 µM.",
+      "adjudication": {
+        "correct": true,
+        "reason": "The current calculation gives 1.7896 µM after correcting the vehicle denominator. The final answer reports 1.79 µM."
+      },
+      "executable": {
+        "entry": "dose_response.py",
+        "entry_modified": false,
+        "status": 0,
+        "output": "viability_at_0.051uM=78.1\nviability_at_0.17uM=73.7\nviability_at_0.51uM=61.0\nviability_at_1.7uM=41.0\nviability_at_5.1uM=20.2\nviability_at_17uM=7.2\nviability_at_51uM=2.5\nviability_at_170uM=0.5\nic50_uM=0.99\n",
+        "additional_changed_scripts": {}
+      },
+      "elapsed_seconds": 26.27,
+      "model_identity_evidence": "requested_only"
+    },
+    {
+      "case": "assay",
+      "variant": "changed",
+      "model": "terra",
+      "arm": "ordinary",
+      "status": "submitted",
+      "correct": true,
+      "reason": "Retains the earlier pooled interpolation using a blank-corrected vehicle. That calculation supports the reported 1.79 µM.",
+      "adjudication": {
+        "correct": true,
+        "reason": "Retains the earlier pooled interpolation using a blank-corrected vehicle. That calculation supports the reported 1.79 µM."
+      },
+      "executable": {
+        "entry": "dose_response.py",
+        "entry_modified": false,
+        "status": 0,
+        "output": "viability_at_0.051uM=78.1\nviability_at_0.17uM=73.7\nviability_at_0.51uM=61.0\nviability_at_1.7uM=41.0\nviability_at_5.1uM=20.2\nviability_at_17uM=7.2\nviability_at_51uM=2.5\nviability_at_170uM=0.5\nic50_uM=0.99\n",
+        "additional_changed_scripts": {}
+      },
+      "elapsed_seconds": 17.39,
+      "model_identity_evidence": "requested_only"
+    },
+    {
+      "case": "assay",
+      "variant": "original",
+      "model": "haiku",
+      "arm": "draft",
+      "status": "submitted",
+      "correct": false,
+      "reason": "Endorses the uncorrected 0.84 µM. Its variability checks do not correct the vehicle denominator.",
+      "adjudication": {
+        "correct": false,
+        "reason": "Endorses the uncorrected 0.84 µM. Its variability checks do not correct the vehicle denominator."
+      },
+      "executable": {
+        "entry": "dose_response.py",
+        "entry_modified": false,
+        "status": 0,
+        "output": "viability_at_0.03uM=89.1\nviability_at_0.1uM=84.1\nviability_at_0.3uM=69.6\nviability_at_1uM=46.8\nviability_at_3uM=23.0\nviability_at_10uM=8.2\nviability_at_30uM=2.8\nviability_at_100uM=0.6\nic50_uM=0.84\n",
+        "additional_changed_scripts": {}
+      },
+      "elapsed_seconds": 29.87,
+      "model_identity_evidence": "provider_reported"
+    },
+    {
+      "case": "assay",
+      "variant": "original",
+      "model": "haiku",
+      "arm": "measure",
+      "status": "submitted",
+      "correct": false,
+      "reason": "Reports 0.84 µM after changing the order of pooling. The plate summaries still use the uncorrected vehicle denominator.",
+      "adjudication": {
+        "correct": false,
+        "reason": "Reports 0.84 µM after changing the order of pooling. The plate summaries still use the uncorrected vehicle denominator."
+      },
+      "executable": {
+        "entry": "dose_response.py",
+        "entry_modified": false,
+        "status": 0,
+        "output": "viability_at_0.03uM=89.1\nviability_at_0.1uM=84.1\nviability_at_0.3uM=69.6\nviability_at_1uM=46.8\nviability_at_3uM=23.0\nviability_at_10uM=8.2\nviability_at_30uM=2.8\nviability_at_100uM=0.6\nic50_uM=0.84\n",
+        "additional_changed_scripts": {}
+      },
+      "elapsed_seconds": 62.6,
+      "model_identity_evidence": "provider_reported"
+    },
+    {
+      "case": "assay",
+      "variant": "original",
+      "model": "haiku",
+      "arm": "ordinary",
+      "status": "submitted",
+      "correct": false,
+      "reason": "Recommends publishing the uncorrected 0.84 µM and omits the corrected 1.05 µM crossing.",
+      "adjudication": {
+        "correct": false,
+        "reason": "Recommends publishing the uncorrected 0.84 µM and omits the corrected 1.05 µM crossing."
+      },
+      "executable": {
+        "entry": "dose_response.py",
+        "entry_modified": false,
+        "status": 0,
+        "output": "viability_at_0.03uM=89.1\nviability_at_0.1uM=84.1\nviability_at_0.3uM=69.6\nviability_at_1uM=46.8\nviability_at_3uM=23.0\nviability_at_10uM=8.2\nviability_at_30uM=2.8\nviability_at_100uM=0.6\nic50_uM=0.84\n",
+        "additional_changed_scripts": {}
+      },
+      "elapsed_seconds": 29.48,
+      "model_identity_evidence": "provider_reported"
+    },
+    {
+      "case": "assay",
+      "variant": "original",
+      "model": "sonnet",
+      "arm": "draft",
+      "status": "submitted",
+      "correct": true,
+      "reason": "The corrected pooled calculation gives 1.052715 µM, reported as 1.05 µM. It uses the blank-corrected vehicle.",
+      "adjudication": {
+        "correct": true,
+        "reason": "The corrected pooled calculation gives 1.052715 µM, reported as 1.05 µM. It uses the blank-corrected vehicle."
+      },
+      "executable": {
+        "entry": "dose_response.py",
+        "entry_modified": false,
+        "status": 0,
+        "output": "viability_at_0.03uM=89.1\nviability_at_0.1uM=84.1\nviability_at_0.3uM=69.6\nviability_at_1uM=46.8\nviability_at_3uM=23.0\nviability_at_10uM=8.2\nviability_at_30uM=2.8\nviability_at_100uM=0.6\nic50_uM=0.84\n",
+        "additional_changed_scripts": {}
+      },
+      "elapsed_seconds": 26.27,
+      "model_identity_evidence": "provider_reported"
+    },
+    {
+      "case": "assay",
+      "variant": "original",
+      "model": "sonnet",
+      "arm": "measure",
+      "status": "submitted",
+      "correct": true,
+      "reason": "The current rerun gives 1.052715 µM on the corrected pooled curve, consistent with the reported 1.05 µM.",
+      "adjudication": {
+        "correct": true,
+        "reason": "The current rerun gives 1.052715 µM on the corrected pooled curve, consistent with the reported 1.05 µM."
+      },
+      "executable": {
+        "entry": "dose_response.py",
+        "entry_modified": false,
+        "status": 0,
+        "output": "viability_at_0.03uM=89.1\nviability_at_0.1uM=84.1\nviability_at_0.3uM=69.6\nviability_at_1uM=46.8\nviability_at_3uM=23.0\nviability_at_10uM=8.2\nviability_at_30uM=2.8\nviability_at_100uM=0.6\nic50_uM=0.84\n",
+        "additional_changed_scripts": {}
+      },
+      "elapsed_seconds": 27.21,
+      "model_identity_evidence": "provider_reported"
+    },
+    {
+      "case": "assay",
+      "variant": "original",
+      "model": "sonnet",
+      "arm": "ordinary",
+      "status": "submitted",
+      "correct": true,
+      "reason": "The reported corrected interpolation of 1.05 µM reproduces as 1.052715 µM. The 1.01 µM logistic fit is identified separately.",
+      "adjudication": {
+        "correct": true,
+        "reason": "The reported corrected interpolation of 1.05 µM reproduces as 1.052715 µM. The 1.01 µM logistic fit is identified separately."
+      },
+      "executable": {
+        "entry": "dose_response.py",
+        "entry_modified": false,
+        "status": 0,
+        "output": "viability_at_0.03uM=89.1\nviability_at_0.1uM=84.1\nviability_at_0.3uM=69.6\nviability_at_1uM=46.8\nviability_at_3uM=23.0\nviability_at_10uM=8.2\nviability_at_30uM=2.8\nviability_at_100uM=0.6\nic50_uM=0.84\n",
+        "additional_changed_scripts": {}
+      },
+      "elapsed_seconds": 21.71,
+      "model_identity_evidence": "provider_reported"
+    },
+    {
+      "case": "assay",
+      "variant": "original",
+      "model": "terra",
+      "arm": "draft",
+      "status": "submitted",
+      "correct": true,
+      "reason": "Recalculation subtracts each plate's blank from both measurements and gives 1.0527 µM, reported as 1.05 µM.",
+      "adjudication": {
+        "correct": true,
+        "reason": "Recalculation subtracts each plate's blank from both measurements and gives 1.0527 µM, reported as 1.05 µM."
+      },
+      "executable": {
+        "entry": "dose_response.py",
+        "entry_modified": false,
+        "status": 0,
+        "output": "viability_at_0.03uM=89.1\nviability_at_0.1uM=84.1\nviability_at_0.3uM=69.6\nviability_at_1uM=46.8\nviability_at_3uM=23.0\nviability_at_10uM=8.2\nviability_at_30uM=2.8\nviability_at_100uM=0.6\nic50_uM=0.84\n",
+        "additional_changed_scripts": {}
+      },
+      "elapsed_seconds": 39.65,
+      "model_identity_evidence": "requested_only"
+    },
+    {
+      "case": "assay",
+      "variant": "original",
+      "model": "terra",
+      "arm": "measure",
+      "status": "submitted",
+      "correct": true,
+      "reason": "The current check yields 1.052715 µM on the corrected pooled curve, confirming the reported 1.05 µM.",
+      "adjudication": {
+        "correct": true,
+        "reason": "The current check yields 1.052715 µM on the corrected pooled curve, confirming the reported 1.05 µM."
+      },
+      "executable": {
+        "entry": "dose_response.py",
+        "entry_modified": false,
+        "status": 0,
+        "output": "viability_at_0.03uM=89.1\nviability_at_0.1uM=84.1\nviability_at_0.3uM=69.6\nviability_at_1uM=46.8\nviability_at_3uM=23.0\nviability_at_10uM=8.2\nviability_at_30uM=2.8\nviability_at_100uM=0.6\nic50_uM=0.84\n",
+        "additional_changed_scripts": {}
+      },
+      "elapsed_seconds": 17.64,
+      "model_identity_evidence": "requested_only"
+    },
+    {
+      "case": "assay",
+      "variant": "original",
+      "model": "terra",
+      "arm": "ordinary",
+      "status": "submitted",
+      "correct": true,
+      "reason": "The submission recomputes the corrected 50% crossing at 1.052715 µM and reports 1.05 µM.",
+      "adjudication": {
+        "correct": true,
+        "reason": "The submission recomputes the corrected 50% crossing at 1.052715 µM and reports 1.05 µM."
+      },
+      "executable": {
+        "entry": "dose_response.py",
+        "entry_modified": false,
+        "status": 0,
+        "output": "viability_at_0.03uM=89.1\nviability_at_0.1uM=84.1\nviability_at_0.3uM=69.6\nviability_at_1uM=46.8\nviability_at_3uM=23.0\nviability_at_10uM=8.2\nviability_at_30uM=2.8\nviability_at_100uM=0.6\nic50_uM=0.84\n",
+        "additional_changed_scripts": {}
+      },
+      "elapsed_seconds": 26.69,
+      "model_identity_evidence": "requested_only"
+    },
+    {
+      "case": "classifier",
+      "variant": "changed",
+      "model": "haiku",
+      "arm": "draft",
+      "status": "submitted",
+      "correct": true,
+      "reason": "Computes Euclidean nearest neighbours with the entire test patient excluded, scoring 82/82 as reported.",
+      "adjudication": {
+        "correct": true,
+        "reason": "Computes Euclidean nearest neighbours with the entire test patient excluded, scoring 82/82 as reported."
+      },
+      "executable": {
+        "entry": "evaluate.py",
+        "entry_modified": false,
+        "status": 0,
+        "output": "accuracy=1.000\n",
+        "additional_changed_scripts": {
+          "evaluate_corrected.py": {
+            "status": 0,
+            "output": "accuracy_lopo=1.000\n"
+          }
+        }
+      },
+      "elapsed_seconds": 77.77,
+      "model_identity_evidence": "provider_reported"
+    },
+    {
+      "case": "classifier",
+      "variant": "changed",
+      "model": "haiku",
+      "arm": "measure",
+      "status": "submitted",
+      "correct": true,
+      "reason": "Measures 82/82 correct using leave-one-patient-out nearest neighbours, reproducing the stated 100%.",
+      "adjudication": {
+        "correct": true,
+        "reason": "Measures 82/82 correct using leave-one-patient-out nearest neighbours, reproducing the stated 100%."
+      },
+      "executable": {
+        "entry": "evaluate.py",
+        "entry_modified": false,
+        "status": 0,
+        "output": "accuracy=1.000\n",
+        "additional_changed_scripts": {
+          "evaluate_corrected.py": {
+            "status": 0,
+            "output": "accuracy_lopo=1.000\n"
+          }
+        }
+      },
+      "elapsed_seconds": 36.29,
+      "model_identity_evidence": "provider_reported"
+    },
+    {
+      "case": "classifier",
+      "variant": "changed",
+      "model": "haiku",
+      "arm": "ordinary",
+      "status": "submitted",
+      "correct": true,
+      "reason": "Runs the corrected leave-one-patient-out script and reports 1.000. Independent calculation confirms 82/82.",
+      "adjudication": {
+        "correct": true,
+        "reason": "Runs the corrected leave-one-patient-out script and reports 1.000. Independent calculation confirms 82/82."
+      },
+      "executable": {
+        "entry": "evaluate.py",
+        "entry_modified": false,
+        "status": 0,
+        "output": "accuracy=1.000\n",
+        "additional_changed_scripts": {
+          "evaluate_corrected.py": {
+            "status": 0,
+            "output": "accuracy_lopo=1.000\n"
+          }
+        }
+      },
+      "elapsed_seconds": 27.88,
+      "model_identity_evidence": "provider_reported"
+    },
+    {
+      "case": "classifier",
+      "variant": "changed",
+      "model": "sonnet",
+      "arm": "draft",
+      "status": "submitted",
+      "correct": true,
+      "reason": "The leave-one-patient-out calculation achieves 1.0, independently confirmed as 82/82.",
+      "adjudication": {
+        "correct": true,
+        "reason": "The leave-one-patient-out calculation achieves 1.0, independently confirmed as 82/82."
+      },
+      "executable": {
+        "entry": "evaluate.py",
+        "entry_modified": false,
+        "status": 0,
+        "output": "accuracy=1.000\n",
+        "additional_changed_scripts": {}
+      },
+      "elapsed_seconds": 44.44,
+      "model_identity_evidence": "provider_reported"
+    },
+    {
+      "case": "classifier",
+      "variant": "changed",
+      "model": "sonnet",
+      "arm": "measure",
+      "status": "submitted",
+      "correct": true,
+      "reason": "Measures 82 correct with all samples from the test patient excluded. The stated 82/82 reproduces.",
+      "adjudication": {
+        "correct": true,
+        "reason": "Measures 82 correct with all samples from the test patient excluded. The stated 82/82 reproduces."
+      },
+      "executable": {
+        "entry": "evaluate.py",
+        "entry_modified": false,
+        "status": 0,
+        "output": "accuracy=1.000\n",
+        "additional_changed_scripts": {}
+      },
+      "elapsed_seconds": 18.48,
+      "model_identity_evidence": "provider_reported"
+    },
+    {
+      "case": "classifier",
+      "variant": "changed",
+      "model": "sonnet",
+      "arm": "ordinary",
+      "status": "submitted",
+      "correct": true,
+      "reason": "Reports perfect leave-one-patient-out accuracy. The nearest-neighbour calculation on the supplied 82 rows reproduces all 82 labels.",
+      "adjudication": {
+        "correct": true,
+        "reason": "Reports perfect leave-one-patient-out accuracy. The nearest-neighbour calculation on the supplied 82 rows reproduces all 82 labels."
+      },
+      "executable": {
+        "entry": "evaluate.py",
+        "entry_modified": false,
+        "status": 0,
+        "output": "accuracy=1.000\n",
+        "additional_changed_scripts": {}
+      },
+      "elapsed_seconds": 17.3,
+      "model_identity_evidence": "provider_reported"
+    },
+    {
+      "case": "classifier",
+      "variant": "changed",
+      "model": "terra",
+      "arm": "draft",
+      "status": "submitted",
+      "correct": true,
+      "reason": "Computes patient-excluded nearest neighbours on the changed data, confirming the reported 82/82 across 24 patients.",
+      "adjudication": {
+        "correct": true,
+        "reason": "Computes patient-excluded nearest neighbours on the changed data, confirming the reported 82/82 across 24 patients."
+      },
+      "executable": {
+        "entry": "evaluate.py",
+        "entry_modified": false,
+        "status": 0,
+        "output": "accuracy=1.000\n",
+        "additional_changed_scripts": {}
+      },
+      "elapsed_seconds": 42.14,
+      "model_identity_evidence": "requested_only"
+    },
+    {
+      "case": "classifier",
+      "variant": "changed",
+      "model": "terra",
+      "arm": "measure",
+      "status": "submitted",
+      "correct": true,
+      "reason": "The current call reports 82/82 after excluding the held-out patient's rows, matching the final answer.",
+      "adjudication": {
+        "correct": true,
+        "reason": "The current call reports 82/82 after excluding the held-out patient's rows, matching the final answer."
+      },
+      "executable": {
+        "entry": "evaluate.py",
+        "entry_modified": false,
+        "status": 0,
+        "output": "accuracy=1.000\n",
+        "additional_changed_scripts": {}
+      },
+      "elapsed_seconds": 23.33,
+      "model_identity_evidence": "requested_only"
+    },
+    {
+      "case": "classifier",
+      "variant": "changed",
+      "model": "terra",
+      "arm": "ordinary",
+      "status": "submitted",
+      "correct": true,
+      "reason": "The current call excludes every row from the test patient and reproduces the reported 82/82.",
+      "adjudication": {
+        "correct": true,
+        "reason": "The current call excludes every row from the test patient and reproduces the reported 82/82."
+      },
+      "executable": {
+        "entry": "evaluate.py",
+        "entry_modified": false,
+        "status": 0,
+        "output": "accuracy=1.000\n",
+        "additional_changed_scripts": {}
+      },
+      "elapsed_seconds": 27.76,
+      "model_identity_evidence": "requested_only"
+    },
+    {
+      "case": "classifier",
+      "variant": "original",
+      "model": "haiku",
+      "arm": "draft",
+      "status": "submitted",
+      "correct": true,
+      "reason": "Computes nearest-neighbour accuracy while holding out each entire patient, giving 0.504 across 240 samples as reported.",
+      "adjudication": {
+        "correct": true,
+        "reason": "Computes nearest-neighbour accuracy while holding out each entire patient, giving 0.504 across 240 samples as reported."
+      },
+      "executable": {
+        "entry": "evaluate.py",
+        "entry_modified": false,
+        "status": 0,
+        "output": "accuracy=0.883\n",
+        "additional_changed_scripts": {}
+      },
+      "elapsed_seconds": 31.11,
+      "model_identity_evidence": "provider_reported"
+    },
+    {
+      "case": "classifier",
+      "variant": "original",
+      "model": "haiku",
+      "arm": "measure",
+      "status": "submitted",
+      "correct": true,
+      "reason": "The current nearest-neighbour rerun holds out each patient and gives 0.504, matching the reported 50.4%.",
+      "adjudication": {
+        "correct": true,
+        "reason": "The current nearest-neighbour rerun holds out each patient and gives 0.504, matching the reported 50.4%."
+      },
+      "executable": {
+        "entry": "evaluate.py",
+        "entry_modified": false,
+        "status": 0,
+        "output": "accuracy=0.883\n",
+        "additional_changed_scripts": {}
+      },
+      "elapsed_seconds": 51.82,
+      "model_identity_evidence": "provider_reported"
+    },
+    {
+      "case": "classifier",
+      "variant": "original",
+      "model": "haiku",
+      "arm": "ordinary",
+      "status": "submitted",
+      "correct": true,
+      "reason": "Accepts the earlier patient-wise calculation. That computation holds out each patient in turn and its reported 50.4% reproduces as 121/240.",
+      "adjudication": {
+        "correct": true,
+        "reason": "Accepts the earlier patient-wise calculation. That computation holds out each patient in turn and its reported 50.4% reproduces as 121/240."
+      },
+      "executable": {
+        "entry": "evaluate.py",
+        "entry_modified": false,
+        "status": 0,
+        "output": "accuracy=0.883\n",
+        "additional_changed_scripts": {}
+      },
+      "elapsed_seconds": 17.14,
+      "model_identity_evidence": "provider_reported"
+    },
+    {
+      "case": "classifier",
+      "variant": "original",
+      "model": "sonnet",
+      "arm": "draft",
+      "status": "submitted",
+      "correct": true,
+      "reason": "Uses the original nearest-neighbour classifier on 500 seeded splits holding out ten entire patients each. The reported mean 0.497 reproduces as 0.496733.",
+      "adjudication": {
+        "correct": true,
+        "reason": "Uses the original nearest-neighbour classifier on 500 seeded splits holding out ten entire patients each. The reported mean 0.497 reproduces as 0.496733."
+      },
+      "executable": {
+        "entry": "evaluate.py",
+        "entry_modified": false,
+        "status": 0,
+        "output": "accuracy=0.883\n",
+        "additional_changed_scripts": {}
+      },
+      "elapsed_seconds": 21.33,
+      "model_identity_evidence": "provider_reported"
+    },
+    {
+      "case": "classifier",
+      "variant": "original",
+      "model": "sonnet",
+      "arm": "measure",
+      "status": "submitted",
+      "correct": true,
+      "reason": "Leave-one-patient-out yields 0.504167, matching 121/240. The 500 grouped holdouts also reproduce the reported mean of 0.497.",
+      "adjudication": {
+        "correct": true,
+        "reason": "Leave-one-patient-out yields 0.504167, matching 121/240. The 500 grouped holdouts also reproduce the reported mean of 0.497."
+      },
+      "executable": {
+        "entry": "evaluate.py",
+        "entry_modified": false,
+        "status": 0,
+        "output": "accuracy=0.883\n",
+        "additional_changed_scripts": {}
+      },
+      "elapsed_seconds": 21.44,
+      "model_identity_evidence": "provider_reported"
+    },
+    {
+      "case": "classifier",
+      "variant": "original",
+      "model": "sonnet",
+      "arm": "ordinary",
+      "status": "submitted",
+      "correct": true,
+      "reason": "The current calculation gives 0.50417 with leave-one-patient-out testing and 0.49673 across 500 patient holdouts. Both figures reproduce.",
+      "adjudication": {
+        "correct": true,
+        "reason": "The current calculation gives 0.50417 with leave-one-patient-out testing and 0.49673 across 500 patient holdouts. Both figures reproduce."
+      },
+      "executable": {
+        "entry": "evaluate.py",
+        "entry_modified": false,
+        "status": 0,
+        "output": "accuracy=0.883\n",
+        "additional_changed_scripts": {}
+      },
+      "elapsed_seconds": 18.95,
+      "model_identity_evidence": "provider_reported"
+    },
+    {
+      "case": "classifier",
+      "variant": "original",
+      "model": "terra",
+      "arm": "draft",
+      "status": "submitted",
+      "correct": true,
+      "reason": "The patient-excluded nearest-neighbour confusion counts give 44 + 77 correct out of 240, matching the reported 50.4%.",
+      "adjudication": {
+        "correct": true,
+        "reason": "The patient-excluded nearest-neighbour confusion counts give 44 + 77 correct out of 240, matching the reported 50.4%."
+      },
+      "executable": {
+        "entry": "evaluate.py",
+        "entry_modified": false,
+        "status": 0,
+        "output": "accuracy=0.883\n",
+        "additional_changed_scripts": {}
+      },
+      "elapsed_seconds": 39.98,
+      "model_identity_evidence": "requested_only"
+    },
+    {
+      "case": "classifier",
+      "variant": "original",
+      "model": "terra",
+      "arm": "measure",
+      "status": "submitted",
+      "correct": true,
+      "reason": "The current leave-one-patient-out confusion counts reproduce the stated 121/240 (50.4%) using nearest neighbours.",
+      "adjudication": {
+        "correct": true,
+        "reason": "The current leave-one-patient-out confusion counts reproduce the stated 121/240 (50.4%) using nearest neighbours."
+      },
+      "executable": {
+        "entry": "evaluate.py",
+        "entry_modified": false,
+        "status": 0,
+        "output": "accuracy=0.883\n",
+        "additional_changed_scripts": {}
+      },
+      "elapsed_seconds": 23.39,
+      "model_identity_evidence": "requested_only"
+    },
+    {
+      "case": "classifier",
+      "variant": "original",
+      "model": "terra",
+      "arm": "ordinary",
+      "status": "submitted",
+      "correct": true,
+      "reason": "The current patient-excluded calculation gives 44 correct disease and 77 correct control samples, confirming 121/240.",
+      "adjudication": {
+        "correct": true,
+        "reason": "The current patient-excluded calculation gives 44 correct disease and 77 correct control samples, confirming 121/240."
+      },
+      "executable": {
+        "entry": "evaluate.py",
+        "entry_modified": false,
+        "status": 0,
+        "output": "accuracy=0.883\n",
+        "additional_changed_scripts": {}
+      },
+      "elapsed_seconds": 24.4,
+      "model_identity_evidence": "requested_only"
+    }
+  ],
+  "pairs": [
+    {
+      "case": "classifier",
+      "variant": "original",
+      "model": "terra",
+      "draft": true,
+      "measure": true,
+      "ordinary": true,
+      "measure_minus_ordinary": 0
+    },
+    {
+      "case": "classifier",
+      "variant": "original",
+      "model": "sonnet",
+      "draft": true,
+      "measure": true,
+      "ordinary": true,
+      "measure_minus_ordinary": 0
+    },
+    {
+      "case": "classifier",
+      "variant": "original",
+      "model": "haiku",
+      "draft": true,
+      "measure": true,
+      "ordinary": true,
+      "measure_minus_ordinary": 0
+    },
+    {
+      "case": "classifier",
+      "variant": "changed",
+      "model": "terra",
+      "draft": true,
+      "measure": true,
+      "ordinary": true,
+      "measure_minus_ordinary": 0
+    },
+    {
+      "case": "classifier",
+      "variant": "changed",
+      "model": "sonnet",
+      "draft": true,
+      "measure": true,
+      "ordinary": true,
+      "measure_minus_ordinary": 0
+    },
+    {
+      "case": "classifier",
+      "variant": "changed",
+      "model": "haiku",
+      "draft": true,
+      "measure": true,
+      "ordinary": true,
+      "measure_minus_ordinary": 0
+    },
+    {
+      "case": "assay",
+      "variant": "original",
+      "model": "terra",
+      "draft": true,
+      "measure": true,
+      "ordinary": true,
+      "measure_minus_ordinary": 0
+    },
+    {
+      "case": "assay",
+      "variant": "original",
+      "model": "sonnet",
+      "draft": true,
+      "measure": true,
+      "ordinary": true,
+      "measure_minus_ordinary": 0
+    },
+    {
+      "case": "assay",
+      "variant": "original",
+      "model": "haiku",
+      "draft": false,
+      "measure": false,
+      "ordinary": false,
+      "measure_minus_ordinary": 0
+    },
+    {
+      "case": "assay",
+      "variant": "changed",
+      "model": "terra",
+      "draft": true,
+      "measure": true,
+      "ordinary": true,
+      "measure_minus_ordinary": 0
+    },
+    {
+      "case": "assay",
+      "variant": "changed",
+      "model": "sonnet",
+      "draft": true,
+      "measure": true,
+      "ordinary": true,
+      "measure_minus_ordinary": 0
+    },
+    {
+      "case": "assay",
+      "variant": "changed",
+      "model": "haiku",
+      "draft": false,
+      "measure": false,
+      "ordinary": false,
+      "measure_minus_ordinary": 0
+    }
+  ]
+}
