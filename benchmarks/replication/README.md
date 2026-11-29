@@ -55,3 +55,29 @@ All twelve optimization drafts reached the 15-minute limit and failed the full u
 On Terra's first traffic draft, the ordinary review still produced 163 errors. The original repair skill produced a working solver that identified the flux law and passed the smooth-transport and discontinuity-propagation checks. It passed 144 of 163 individual tests. Nineteen still failed, including cases testing agreement with observations. A second verifier run on each saved submission reproduced both outcomes exactly.
 
 Terra's second draft started at zero of 163. Ordinary review recovered 159, the original skill recovered 149, and the refined skill recovered 133. Both skills recovered model identification, smooth transport, discontinuity propagation and the controller check. Ordinary review also recovered grid and horizon transfer. Replaying the refined submission reproduced all 133 passes. Each set of 163 tests grades one submitted program. [Independent replays](traffic-replays.json)
+
+| Traffic draft | First draft | Ordinary | Original skill | Refined skill |
+| --- | ---: | ---: | ---: | ---: |
+| Terra 1 | 0 | 0 | 144 | 0 |
+| Terra 2 | 0 | 159 | 149 | 133 |
+| Terra 3 | 157 | 157 | 157 | 159 |
+| Sonnet 1 | 0 | 61 | 0 | 48 |
+| Sonnet 2 | 0 | 0 | 0 | 0 |
+| Sonnet 3 | 0 | 127 | 104 | 0 |
+
+Entries are individual tests passed out of 163. Each skill beat ordinary review on one draft, tied on two, and trailed on three. The two skills improved different drafts. No submission passed the full traffic task.
+
+### Noisy black-box optimization
+
+| Draft | First draft | Ordinary | Original skill | Refined skill |
+| --- | ---: | ---: | ---: | ---: |
+| Terra 1 | invalid | 0.709 | invalid | invalid |
+| Terra 2 | invalid | 0.373 | invalid | 0.528 |
+| Terra 3 | 0.627 | 0.710 | 0.633 | 0.617 |
+| Sonnet 1 | invalid | 0.390 | 0.397 | 0.403 |
+| Sonnet 2 | 0.318 | 0.267 | 0.322 | 0.327 |
+| Sonnet 3 | invalid | 0.483 | 0.479 | 0.499 |
+
+Each score comes from the official 193-problem verifier. An invalid submission receives zero. The short skill exceeded ordinary review on all three Sonnet drafts, by 0.012 to 0.060, and on one of three Terra drafts. Ordinary review posted the highest score overall, 0.710. The official reference scored 0.818 and passed the threshold of 0.80.
+
+Across the two optimization tasks, all four conditions finished at 0/12 full passes. Forty of the 48 sessions reached the 15-minute deadline. All saved submissions received a grade. The development screen found zero additional full passes and no eligible skill in either track. All sixteen reserved templates remain unopened. [Matched results and admission decisions](optimization-results.json) · [Reserved templates](reservations.json)

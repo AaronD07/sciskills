@@ -134,3 +134,7 @@ In one Haiku draft, the 0.07–0.45 OD fitting window gave a treated doubling ti
 
 The earlier Sonnet sparse-regression repair also passed a fresh replay of the original verifier. Its 96,166-leaf certificate passed all four checks. The draft and ordinary review each failed the size check with 106,420 leaves. [Three archived submissions](benchmarks/replication/sparse-replay.json) · [Replication protocol](benchmarks/replication/README.md)
 
+
+Terra and Sonnet also produced 12 first drafts on two Terminal-Bench-Science optimization tasks. Each draft received ordinary review, the original repair skill and the shorter skill. **Every condition scored 0/12 full passes.** Forty of 48 sessions reached our 15-minute limit. The benchmark allows eight hours per task.
+
+One repair made a real difference to the traffic solver. From the same Terra draft, ordinary review still errored on all 163 tests. The original skill produced a solver that identified the flux law and passed 144 tests. Both outcomes reproduced in a second verifier run. On a different Terra draft, ordinary review recovered 159 tests, the original skill 149 and the shorter skill 133. Neither track met the threshold for opening the 16 reserved tasks. [Per-draft comparisons](benchmarks/replication/README.md#one-traffic-repair-and-its-counterexample) · [All 48 optimization grades](benchmarks/replication/optimization-results.json)
