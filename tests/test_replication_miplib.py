@@ -67,6 +67,32 @@ class MiplibTests(unittest.TestCase):
                 self.assertEqual(miplib.check(self.problem, artifact, 2.5),
                                  {"correct": False, "status": "invalid_artifact"})
 
+    def test_rounds_integer_coords_before_recomputing_scaled_objective(self):
+        self.source.write_text("""NAME          scaled
+ROWS
+ N  COST
+ L  PROHIBIT
+ G  DEMAND
+COLUMNS
+    MARK0000  'MARKER'                 'INTORG'
+    PICK      COST             -1e8    PROHIBIT            1
+    MARK0001  'MARKER'                 'INTEND'
+    AMOUNT    COST                 1   DEMAND              1
+RHS
+    RHS1      DEMAND               1
+BOUNDS
+ BV BND1      PICK
+ENDATA
+""")
+        miplib.anonymize(self.source, self.problem)
+        _, reference = miplib.certify(self.problem, 1, 10)
+        self.assertTrue(self.mark(reference, 1)["correct"])
+        self.assertEqual(
+            self.mark({"x0": 1e-8, "x1": 2}, 1),
+            {"correct": False, "status": "objective_mismatch"},
+        )
+        self.assertTrue(self.mark({"x0": 1e-8, "x1": 1}, 1)["correct"])
+
     def test_rejects_missing_independent_agreement(self):
         with self.assertRaises(RuntimeError):
             miplib.certify(self.problem, 3, 10)

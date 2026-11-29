@@ -204,9 +204,12 @@ def check(problem, artifact, optimum):
     except (ValueError, OverflowError, RecursionError):
         return _result(False, "invalid_artifact")
     integer = np.array([kind == highspy.HighsVarType.kInteger for kind in _mip_types(lp)])
-    if not _within(x, lp.col_lower_, lp.col_upper_) or np.any(
-        np.abs(x[integer] - np.rint(x[integer])) > FEAS_TOL
-    ):
+    rounded = np.rint(x[integer])
+    if np.any(np.abs(x[integer] - rounded) > FEAS_TOL):
+        return _result(False, "infeasible")
+    # Use the actual integer incumbent in every subsequent numerical calculation.
+    x[integer] = rounded
+    if not _within(x, lp.col_lower_, lp.col_upper_):
         return _result(False, "infeasible")
     with np.errstate(over="ignore", invalid="ignore"):
         cols, rows, coefficients = _matrix(lp)
