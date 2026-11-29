@@ -1,47 +1,80 @@
-# Data and statistics exercise
+# Data and statistics example: an analysis that finds what it wants to find
 
-An analysis script and a notebook with planted problems. The scanners read the
-files without running them, so no scientific packages need to be installed.
+## The situation
 
-## Statistics
+A lab compares gene activity in treated and untreated samples. Two files hold
+the work:
+
+- `expression_analysis.py` tests every gene for a difference between the two
+  groups, trains a simple model to tell treated from untreated samples, and
+  computes error bars for a figure.
+- `exploration.ipynb` is a Jupyter notebook, the interactive document many
+  scientists work in, where code is split into cells that can be run one at a
+  time and in any order.
+
+Both look like normal lab code. Both contain mistakes that make results look
+stronger or more certain than they are. These are among the most common
+problems in published data analysis.
+
+## What is wrong in the analysis script
+
+**Testing thousands of genes, one at a time.** The script runs a separate
+statistical test on each gene and calls any gene with p < 0.05 "different".
+That threshold means a 1 in 20 chance of a false alarm per test. Across 20,000
+genes, about 1,000 would look significant even if the treatment did nothing at
+all. The standard fix is a correction for testing many things at once, and the
+script doesn't apply one.
+
+**The model peeks at the test.** To judge a predictive model fairly, you hide
+some samples, train on the rest, and test on the hidden ones. Here the data
+are rescaled using averages computed from all the samples, hidden ones
+included, before the split. The model has indirectly seen the test data, so its
+accuracy is overstated. This is called leakage.
+
+**Error bars from the wrong formula.** The error bars use the formula for an
+entire population rather than for a small sample. With three or four replicates
+this makes them noticeably too small, and the figure doesn't say which kind of
+error bar it shows.
+
+The statistics checker found all three by reading the code, without running it.
+It also has a limit worth knowing: it can't see the design of the experiment.
+If several samples come from the same patient or the same plate, they aren't
+independent, and no amount of code checking will reveal that. The skill tells
+the agent to ask.
+
+## What is wrong in the notebook
+
+The notebook checker found five problems. The most serious: one cell divides
+by a value called `baseline` that is calculated in the cell *below* it. It only
+worked because the author happened to run the cells out of order. Anyone who
+opens the notebook and runs it from top to bottom gets an error. So the numbers
+saved in the notebook came from a sequence of steps nobody wrote down and nobody
+can repeat.
+
+The others: cells run out of order in general, a file path that only exists on
+the author's computer, an error message saved in the output, and random numbers
+drawn without fixing the starting point, so every run gives different results.
+
+## Why it matters
+
+Each of these mistakes pushes in the same direction: more "significant" genes,
+a better-looking classifier, tighter error bars, results that can't be checked.
+None produces an error message. An AI assistant asked to "analyse this data"
+can write any of them, and a reviewer reading the paper can't see them. The
+checks take seconds and point to the exact line.
+
+## Try it yourself
+
+From the top folder of this repository (the checkers only read the files, so no
+scientific packages are needed):
 
 ```bash
 python3 packs/data-stats/skills/stats-sanity/scripts/stats_scan.py examples/data-stats
-```
-
-```
-expression_analysis.py:17 [multiple-tests, warning] ttest_ind inside a loop with no multiple-comparison correction ...
-expression_analysis.py:26 [fit-before-split, warning] scaler is fitted before the train/test split on line 27 ...
-expression_analysis.py:34 [ddof, info] np.std without ddof uses the population formula (ddof=0) ...
-```
-
-- **Multiple tests.** One t-test per gene at α = 0.05. With 20,000 genes and no real effect, about 1,000 would be called significant. Fix: collect the p-values and apply Benjamini–Hochberg (`multipletests(p, method="fdr_bh")`).
-- **Leakage.** The scaler learns the mean and SD of all samples, the test samples included, before the split. Fix: split first, or put the scaler and the model in one `Pipeline` and cross-validate it.
-- **ddof.** `np.std` gives the population SD. Error bars over a few replicates usually want the sample SD (`ddof=1`), and the figure should say whether it shows SD or SEM.
-
-The scanner cannot see design problems. Before trusting the classifier, ask whether
-several samples come from the same patient or plate. If they do, split by group
-(`GroupKFold`).
-
-## Notebook
-
-```bash
 python3 packs/data-stats/skills/notebook-hygiene/scripts/nb_check.py examples/data-stats
 ```
 
-```
-exploration.ipynb [out-of-order, warning] cells ran out of order (execution counts in page order: [1, 2, 6, 5, 7, 8]) ...
-exploration.ipynb cell 4 [use-before-def, error] reads `baseline`, which is first assigned in cell 5 ...
-exploration.ipynb cell 3 [absolute-path, warning] hard-coded path into a home directory ...
-exploration.ipynb cell 7 [error-output, error] saved output contains an error: KeyError
-exploration.ipynb [no-seed, warning] draws random numbers but never sets a seed ...
-```
-
-The normalization cell divides by `baseline`, which is computed in the cell below it.
-It worked only because the author ran the cells out of order. Run top to bottom,
-the notebook fails, so the saved numbers came from a state nobody can recreate.
-
-## Provenance
+A third tool records exactly which data, code version and software produced a
+result, and later tells you if any of them changed:
 
 ```bash
 python3 packs/data-stats/skills/data-provenance/scripts/provenance.py record \
@@ -49,5 +82,7 @@ python3 packs/data-stats/skills/data-provenance/scripts/provenance.py record \
 python3 packs/data-stats/skills/data-provenance/scripts/provenance.py verify /tmp/demo/provenance.json
 ```
 
-`record` stores the input's hash, the git commit and the environment. `verify`
-reports any input that has changed since.
+The fixes, for reference: correct the p-values with Benjamini–Hochberg
+(`multipletests(p, method="fdr_bh")`), split the data before rescaling (or put
+both steps in one scikit-learn `Pipeline`), use `np.std(values, ddof=1)`, and
+restart the notebook and run it top to bottom.

@@ -1,9 +1,26 @@
-# Auditing the compact Riemann Hypothesis proof
+# Auditing the real Riemann Hypothesis proof
 
-The compact edition of the 2026 Riemann Hypothesis proof (github.com/lsernau/grh-lean,
-folder `grh-compact/`, about 76,000 lines, Apache 2.0) uses the same
-`comparator.json` format as the practice project, so `lean_audit.py` runs on
-it unchanged.
+In November 2026 a Lean proof of the Riemann Hypothesis, one of the most famous
+open problems in mathematics, was published. The full proof is about 17
+million lines. A compact edition is about 76,000 lines (github.com/lsernau/grh-lean,
+folder `grh-compact/`, Apache 2.0 licence). Nobody can read that much. So the
+practical question is: which parts *must* a person read before trusting the
+computer's verdict, and have the right checks been run on the rest?
+
+This page shows how to point the same audit used in the practice project at
+the real proof. It is written for someone running it, so it is more technical
+than the [practice project's README](README.md).
+
+## The short answer
+
+The quick audit takes seconds on any laptop. It found that trusting the whole
+proof comes down to reading **36 lines**: the 20-line challenge file and a
+16-line file of definitions, plus trusting Mathlib, the standard shared
+library of formalised mathematics. Everything else is the proof itself, which
+the checkers verify. It also scanned all 796 files and found none of the
+outright red flags from the practice fakes. It did mark 373 lines of one kind
+for a closer look; those only matter if a later check rejects a theorem. The full audit, which rebuilds and re-checks the entire
+proof, needs a bigger machine than a laptop; the steps are below.
 
 ## On any machine: quick audit (seconds, no build)
 

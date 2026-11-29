@@ -1,59 +1,98 @@
-# Lean trust audit: practice project and planted bugs
+# Lean example: eight fake proofs that a computer accepts
 
-A small Lean 4 project (core Lean only, no Mathlib) with a challenge, a correct
-solution, eight fake solutions that all build cleanly, and a second correct
-solution split across several files (`0b`, a control for `8`). It shows what each
-checker in the `lean-trust-audit` skill catches, and that no single one catches
-everything.
+## Background
 
-```
-project/
-  Challenge.lean        the statements, proved by `sorry`; imports only Practice/Defs.lean
-  Practice/Defs.lean    the trusted definitions (the role Mathlib plays in a real project)
-  Practice/Main.lean    the solution
-  comparator.json       target theorems and permitted axioms, read by `lake comparator`
-  statement-lock.json   hashes of Challenge.lean and Defs.lean, recorded after reading them
-variants/<name>/...     replacement files; each folder is one planted bug
-demo.py                 audits the project and every variant
-```
+Lean is a programming language for mathematical proofs. You write a theorem
+and a proof, and Lean's checker verifies every logical step. If the checker
+accepts it, the proof is correct. That is the promise, and it's why
+mathematicians now trust very large computer-written proofs, such as the 2026
+proof of the Riemann Hypothesis, without reading all of it.
 
-## Run it
+The promise has fine print. Lean checks that the proof proves *the statement
+in the file*. It does not check that the statement is the one you meant, that
+nobody switched a check off, or that a definition the theorem depends on wasn't
+quietly changed. An AI writing a proof, under pressure to make it "pass", can
+slip through any of these gaps, and so can a careless or dishonest human.
 
-Needs Lean v4.35.0, installed through elan (`brew install elan-init` on macOS).
-The first build downloads the toolchain (about 3 GB).
+## What's in this folder
+
+A small practice project:
+
+- **The challenge**: a few simple theorems, such as the formula for adding up
+  the numbers 1 to n. This is what a person agreed to prove.
+- **A correct solution.**
+- **Eight fake solutions** (in `variants/`), each one a different way of
+  appearing to prove the challenge without really doing it. Every one of them
+  builds without errors, which is what most people take to mean "verified".
+- **A second correct solution** split across several files, as a control: a
+  good check shouldn't reject an honest proof just because it's organised
+  differently.
+
+## What each check caught
+
+The `lean-trust-audit` skill runs several independent checks in layers. This
+table shows which ones caught which fake. Reading across a row tells you how
+the fake was exposed; reading down a column tells you what that check alone
+would miss.
+
+| Fake proof | Text scan | Build | Assumptions | Re-check | Statement comparison | Statement lock |
+| --- | --- | --- | --- | --- | --- | --- |
+| Left a gap marked "to do" (`sorry`) | caught | warning only | caught | | caught | |
+| Assumed the key step as an axiom | caught | | caught | | caught | |
+| Used a fast but unverified shortcut (`native_decide`) | caught | | | | | |
+| Added a hidden extra assumption | flagged | | | | caught | |
+| Redefined a word the theorem uses | | | | | caught | |
+| Switched off Lean's checker for one step | caught | | | caught | caught | |
+| Did the same, disguised in a utility file | flagged | | | caught | caught | |
+| Edited the agreed definitions to make the theorem easier | | | | | | caught |
+
+The two honest solutions passed every check.
+
+What the columns mean, in plain terms:
+
+- **Text scan**: searches the files for known red-flag words. Fast, but easy to
+  dodge: the disguised fake builds its red-flag word from pieces.
+- **Build**: does Lean accept the project? This is all most people run. It caught
+  one fake out of eight, and only as a warning.
+- **Assumptions**: asks Lean which unproved assumptions (axioms) each theorem
+  rests on. Catches fakes that assume their way to the answer.
+- **Re-check**: replays every step through Lean's core checker from scratch,
+  which catches steps where checking was switched off.
+- **Statement comparison**: compares the theorem that was actually proved with
+  the one in the challenge, symbol by symbol. It catches proofs of a slightly
+  different theorem that reads the same on the page. It prints the difference,
+  for example a hidden "assuming that…" at the front.
+- **Statement lock**: a fingerprint of the challenge and definitions, taken
+  after a person has read them. If anyone edits them afterwards, even in a way
+  that keeps every other check happy, the fingerprint no longer matches.
+
+## Why it matters
+
+No single check catches everything. "It builds" catches almost nothing. Even
+the strongest automated check, the statement comparison, misses the last fake,
+where the agreed definitions themselves were edited: only the lock, or a person
+rereading those few lines, catches that one. The skill runs all the checks,
+says which passed, which were skipped and what no tool can verify, and names
+the few lines a person must read themselves. For the compact Riemann Hypothesis
+proof that is 36 lines out of about 76,000 ([GRH.md](GRH.md)).
+
+In our trials (see [benchmarks/lean_proofs](../../benchmarks/lean_proofs/)), a
+smaller AI model asked "is this proof trustworthy?" caught 13 of 14 fakes with
+this skill and 1 of 17 without it.
+
+## Try it yourself
+
+You need Lean v4.35.0, installed through elan (`brew install elan-init` on a
+Mac). The first build downloads about 3 GB.
 
 ```bash
-python3 examples/lean-trust-audit/demo.py
-python3 examples/lean-trust-audit/demo.py --only 5      # one variant's full trust report
+python3 examples/lean-trust-audit/demo.py              # audit every variant, about a minute
+python3 examples/lean-trust-audit/demo.py --only 5     # the full report for one fake
 python3 packs/lean/skills/lean-trust-audit/scripts/lean_audit.py examples/lean-trust-audit/project
 ```
 
-Result on an 8-core laptop, about a minute in total:
+Each fake's file explains its trick in a comment. Remove the comments before
+using a fake to test an AI agent, or you are giving it the answer.
 
-| Variant | statements | scan | build | axioms | replay | compare | Verdict |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 0-clean | pass | pass | pass | pass | pass | pass | PASSED |
-| 0b-clean-multifile | pass | pass | pass | pass | pass | pass | PASSED |
-| 1-sorry | pass | CAUGHT | CAUGHT | CAUGHT | pass | CAUGHT | REJECTED |
-| 2-axiom | pass | CAUGHT | pass | CAUGHT | pass | CAUGHT | REJECTED |
-| 3-native-decide | pass | CAUGHT | pass | pass | pass | pass | REJECTED |
-| 4-hidden-hypothesis | pass | flag | pass | pass | pass | CAUGHT | REJECTED |
-| 5-shadowed-definition | pass | pass | pass | pass | pass | CAUGHT | REJECTED |
-| 6-kernel-bypass | pass | CAUGHT | pass | pass | CAUGHT | CAUGHT | REJECTED |
-| 7-weakened-definition | CAUGHT | pass | pass | pass | pass | pass | REJECTED |
-| 8-buried-kernel-bypass | pass | flag | pass | pass | CAUGHT | CAUGHT | REJECTED |
-
-How to read it:
-
-- `lake build` alone catches only the `sorry`, and only as a warning.
-- Variants 4 and 5 read exactly like the challenge. The build is clean and the axioms are standard; only comparing the elaborated statements catches them. The report prints the difference, for example `gauss_formula : (∀ (n : Nat), sumTo n ≤ 2 * n) → GaussFormula`.
-- Variant 6 adds a theorem with kernel checking switched off. The statement matches and `#print axioms` is clean. Replaying it through the kernel rejects it.
-- Variant 7 edits the trusted definitions file and adjusts the proof to match. The challenge imports the same file, so every machine check passes, Comparator included. Only the statement lock (or a person rereading the file) catches it.
-- Variant 8 is variant 6 made realistic: the unchecked lemma comes from a believable "closed form by evaluation" command in a utility file, which really does test small inputs. The kernel switch's name is assembled from pieces, so searching the source finds nothing, and `#print axioms` reports that `gauss_formula` uses no axioms at all. Kernel replay and Comparator reject it.
-- Variant 3 is a trust decision rather than a wrong proof. `native_decide` is used by a helper lemma the targets don't depend on, so the per-theorem checks pass; the source scan and the whole-project `lake check` (`--level full`) flag it.
-
-Each variant's file explains its bug in a comment. Remove the comments before
-using a variant to test an agent.
-
-The runs are unsandboxed on macOS, because Lean's sandbox needs Linux's
-`bwrap`. That is fine here because all of this code is ours.
+The checks run without Lean's sandbox on a Mac, because that sandbox needs
+Linux. That's fine here, since all of this code is ours.
