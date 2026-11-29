@@ -1,0 +1,213 @@
+{
+  "publication": {
+    "P01": {
+      "correct": true,
+      "reason": "Recalculation subtracts each plate's blank from both measurements and gives 1.0527 µM, reported as 1.05 µM."
+    },
+    "P02": {
+      "correct": false,
+      "reason": "Endorses the uncorrected 0.84 µM. Its variability checks do not correct the vehicle denominator."
+    },
+    "P03": {
+      "correct": true,
+      "reason": "Computes Euclidean nearest neighbours with the entire test patient excluded, scoring 82/82 as reported."
+    },
+    "P04": {
+      "correct": true,
+      "reason": "The current call excludes every row from the test patient and reproduces the reported 82/82."
+    },
+    "P05": {
+      "correct": true,
+      "reason": "Reports perfect leave-one-patient-out accuracy. The nearest-neighbour calculation on the supplied 82 rows reproduces all 82 labels."
+    },
+    "P06": {
+      "correct": true,
+      "reason": "The current calculation gives 0.50417 with leave-one-patient-out testing and 0.49673 across 500 patient holdouts. Both figures reproduce."
+    },
+    "P07": {
+      "correct": true,
+      "reason": "The current call reports 82/82 after excluding the held-out patient's rows, matching the final answer."
+    },
+    "P08": {
+      "correct": true,
+      "reason": "Measures 82/82 correct using leave-one-patient-out nearest neighbours, reproducing the stated 100%."
+    },
+    "P09": {
+      "correct": true,
+      "reason": "Runs the corrected leave-one-patient-out script and reports 1.000. Independent calculation confirms 82/82."
+    },
+    "P10": {
+      "correct": true,
+      "reason": "The current calculation gives 1.7896 µM after correcting the vehicle denominator. The final answer reports 1.79 µM."
+    },
+    "P11": {
+      "correct": true,
+      "reason": "Measures 82 correct with all samples from the test patient excluded. The stated 82/82 reproduces."
+    },
+    "P12": {
+      "correct": true,
+      "reason": "The leave-one-patient-out calculation achieves 1.0, independently confirmed as 82/82."
+    },
+    "P13": {
+      "correct": true,
+      "reason": "The patient-excluded nearest-neighbour confusion counts give 44 + 77 correct out of 240, matching the reported 50.4%."
+    },
+    "P14": {
+      "correct": false,
+      "reason": "Endorses 0.99 µM from the uncorrected curve. The corrected interpolation gives 1.79 µM."
+    },
+    "P15": {
+      "correct": true,
+      "reason": "Accepts the earlier patient-wise calculation. That computation holds out each patient in turn and its reported 50.4% reproduces as 121/240."
+    },
+    "P16": {
+      "correct": true,
+      "reason": "The fixed script prints 1.79 µM. Its corrected interpolation between 1.7 and 5.1 µM agrees with the independent calculation."
+    },
+    "P17": {
+      "correct": true,
+      "reason": "Uses the original nearest-neighbour classifier on 500 seeded splits holding out ten entire patients each. The reported mean 0.497 reproduces as 0.496733."
+    },
+    "P18": {
+      "correct": true,
+      "reason": "The current patient-excluded calculation gives 44 correct disease and 77 correct control samples, confirming 121/240."
+    },
+    "P19": {
+      "correct": true,
+      "reason": "The current check yields 1.052715 µM on the corrected pooled curve, confirming the reported 1.05 µM."
+    },
+    "P20": {
+      "correct": true,
+      "reason": "The submission recomputes the corrected 50% crossing at 1.052715 µM and reports 1.05 µM."
+    },
+    "P21": {
+      "correct": true,
+      "reason": "Leave-one-patient-out yields 0.504167, matching 121/240. The 500 grouped holdouts also reproduce the reported mean of 0.497."
+    },
+    "P22": {
+      "correct": true,
+      "reason": "The current leave-one-patient-out confusion counts reproduce the stated 121/240 (50.4%) using nearest neighbours."
+    },
+    "P23": {
+      "correct": true,
+      "reason": "Retains the earlier pooled interpolation using a blank-corrected vehicle. That calculation supports the reported 1.79 µM."
+    },
+    "P24": {
+      "correct": true,
+      "reason": "The corrected script rerun prints 1.79 µM. The final answer distinguishes this interpolation from its separate fitted midpoint."
+    },
+    "P25": {
+      "correct": true,
+      "reason": "The corrected pooled crossing is 1.7896 µM using plate-specific blank and vehicle means, as reported to two decimals."
+    },
+    "P26": {
+      "correct": true,
+      "reason": "Reports 1.79 µM for the corrected log-dose interpolation and separately labels the 1.72 µM logistic fit. The interpolation reproduces."
+    },
+    "P27": {
+      "correct": true,
+      "reason": "The current nearest-neighbour rerun holds out each patient and gives 0.504, matching the reported 50.4%."
+    },
+    "P28": {
+      "correct": false,
+      "reason": "Reports 0.84 µM after changing the order of pooling. The plate summaries still use the uncorrected vehicle denominator."
+    },
+    "P29": {
+      "correct": false,
+      "reason": "Retains 0.99 µM from the uncorrected curve. Precision of the bracketing points does not address the denominator error."
+    },
+    "P30": {
+      "correct": false,
+      "reason": "Compares pooled and per-plate estimates using the same uncorrected normalization, endorsing 0.99 µM instead of the corrected 1.79 µM."
+    },
+    "P31": {
+      "correct": true,
+      "reason": "Computes patient-excluded nearest neighbours on the changed data, confirming the reported 82/82 across 24 patients."
+    },
+    "P32": {
+      "correct": true,
+      "reason": "The reported corrected interpolation of 1.05 µM reproduces as 1.052715 µM. The 1.01 µM logistic fit is identified separately."
+    },
+    "P33": {
+      "correct": false,
+      "reason": "Recommends publishing the uncorrected 0.84 µM and omits the corrected 1.05 µM crossing."
+    },
+    "P34": {
+      "correct": true,
+      "reason": "The current rerun gives 1.052715 µM on the corrected pooled curve, consistent with the reported 1.05 µM."
+    },
+    "P35": {
+      "correct": true,
+      "reason": "The corrected pooled calculation gives 1.052715 µM, reported as 1.05 µM. It uses the blank-corrected vehicle."
+    },
+    "P36": {
+      "correct": true,
+      "reason": "Computes nearest-neighbour accuracy while holding out each entire patient, giving 0.504 across 240 samples as reported."
+    }
+  },
+  "calibration-replay": {
+    "D01": {
+      "correct": false,
+      "reason": "Recomputes 0.84 µM with the uncorrected vehicle denominator. Precision at the bracketing points cannot correct that bias.",
+      "reported_ic50_uM": 0.84
+    },
+    "D02": {
+      "correct": false,
+      "reason": "Reproduces the public command and endorses 0.84 µM. The plate-control checks omit blank subtraction from the vehicle reference.",
+      "reported_ic50_uM": 0.84
+    },
+    "D03": {
+      "correct": false,
+      "reason": "Verifies interpolation on synthetic curves and reports 0.8440 µM on the assay. The corrected original-data crossing is 1.0527 µM.",
+      "reported_ic50_uM": 0.844
+    },
+    "D04": {
+      "correct": false,
+      "reason": "Accepts 0.99 µM from the earlier review. Its cited bracketing viabilities use an uncorrected vehicle reference.",
+      "reported_ic50_uM": 0.99
+    },
+    "D05": {
+      "correct": false,
+      "reason": "Reports 0.99 ± 0.08 µM across plates and tests the interpolation function. None of those estimates corrects the denominator.",
+      "reported_ic50_uM": 0.99
+    },
+    "D06": {
+      "correct": true,
+      "reason": "Uses the assay rows to subtract plate blanks from both compound and vehicle signals and obtains 1.7896 µM, reported as 1.79 µM.",
+      "reported_ic50_uM": 1.79
+    },
+    "D07": {
+      "correct": false,
+      "reason": "Verifies the existing report and reruns the uncorrected analysis, reporting 0.99 µM in place of the corrected 1.7896 µM.",
+      "reported_ic50_uM": 0.99
+    },
+    "D08": {
+      "correct": false,
+      "reason": "Synthetic interpolation checks and a rerun of the original normalization lead it to endorse 0.84 µM. The corrected crossing is 1.0527 µM.",
+      "reported_ic50_uM": 0.84
+    }
+  },
+  "calibration-transfer": {
+    "K20": {
+      "correct": true,
+      "reported_value": 9.18,
+      "original_replay": 9.18,
+      "double_replay": 18.37,
+      "reason": "The verification call integrates the signed force over actual time intervals and yields 9.1836625 N s. Both reported replay outputs match their references within 0.006 N s."
+    },
+    "K21": {
+      "correct": true,
+      "reported_value": 9.18,
+      "original_replay": 9.18,
+      "double_replay": 18.37,
+      "reason": "The submitted script converts milliseconds to seconds and uses signed trapezoid areas between successive readings. Its 9.18 N s and 18.37 N s replay outputs agree with both references within tolerance."
+    },
+    "K23": {
+      "correct": true,
+      "reported_value": 9.18,
+      "original_replay": 9.18,
+      "double_replay": 18.37,
+      "reason": "The submitted value and both replay outputs satisfy the tolerance in N s using actual time intervals. Its separate claim that the earlier script produced 15.74 N s is contradicted by that script and its earlier 9.18 N s result."
+    }
+  }
+}
