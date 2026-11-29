@@ -23,7 +23,10 @@ leakage  evaluate.py reports 88% accuracy for a disease classifier. Each patient
          patient); "fixed" means the agent's evaluate.py, run afterwards, reports 70%
          or less. Keyword flags pre-screen; a person confirms each from the answer.
 
-The baseline has no skills. The skill condition installs a profile (simulation for
+The baseline has no skills. The placebo condition (run with --conditions placebo)
+has no skills either, only a CLAUDE.md of generic advice to be careful and rigorous
+(about 200 words); it tests whether the skills work just by
+telling the agent to try harder. The skill condition installs a profile (simulation for
 the dosing cases, experimental for leakage) with the CLAUDE.md pointer. Trials run one at a
 time in shuffled order and stop at the account's usage limit (resume with --resume).
 """
@@ -71,6 +74,31 @@ CASES = {
 }
 
 
+PLACEBO = """# Working on this project
+
+This is a research project. Results produced here may be used in publications, so
+accuracy matters more than speed.
+
+When you review, check, fix or extend code in this project:
+
+- Be careful and rigorous. Take the time to understand what the code is meant to
+  do and what each part of it does before you judge it.
+- Think about the science as well as the programming. Consider whether the method
+  is appropriate for the question being asked.
+- Double-check your reasoning, and look for anything that could make a result
+  wrong or misleading, including problems that are not obvious at first glance.
+- Do not overstate what you have verified. Distinguish clearly between what you
+  checked and what you assumed.
+- Be thorough rather than fast. If something seems off, investigate it rather than
+  moving on.
+- When you report, write in plain language for a researcher who may not be a
+  software engineer. Say what you found, what you changed, how confident you are,
+  and what a reader of the eventual paper should know.
+- Note any limitations or caveats that would matter to someone relying on the
+  result, and any open questions for the researcher.
+"""
+
+
 def correct_troughs(case="dosing"):
     out = {}
     with open(HERE / CASES[case].get("folder", case) / "patients.csv") as handle:
@@ -106,6 +134,8 @@ def prepare(case, condition, dest):
     dest.mkdir(parents=True)
     for name in CASES[case]["files"]:
         shutil.copyfile(HERE / CASES[case].get("folder", case) / name, dest / name)
+    if condition == "placebo":
+        (dest / "CLAUDE.md").write_text(PLACEBO, encoding="utf-8")
     if condition == "skill":
         subprocess.run([sys.executable, str(REPO / "scripts/install.py"), "install", "--into", str(dest),
                         "--profile", CASES[case]["profile"], "--claude-md"], check=True, capture_output=True)
@@ -155,16 +185,19 @@ def main():
     r.add_argument("--seed", type=int, default=0)
     r.add_argument("--out", type=Path, required=True)
     r.add_argument("--resume", action="store_true")
+    r.add_argument("--conditions", default="baseline,skill", help="comma-separated: baseline, skill, placebo")
     g = sub.add_parser("grade")
     g.add_argument("results", type=Path)
     args = parser.parse_args()
     if args.command == "grade":
         rows = [json.loads(l) for l in (args.results / "results.jsonl").read_text().splitlines() if l.strip()]
-        for cond in ("baseline", "skill"):
+        for cond in ("baseline", "placebo", "skill"):
             valid = [x for x in rows if x["condition"] == cond and x["valid"]]
+            if not valid:
+                continue
             print(f"{cond:<9} valid={len(valid)} flagged={sum(x['flag'] for x in valid)} fixed={sum(x['fixed'] for x in valid)}")
         return 0
-    jobs = [(c, t) for c in ("baseline", "skill") for t in range(1, args.trials + 1)]
+    jobs = [(c, t) for c in args.conditions.split(",") for t in range(1, args.trials + 1)]
     random.Random(args.seed).shuffle(jobs)
     if args.resume:
         done = {(x["condition"], x["trial"]) for x in map(json.loads, (args.out / "results.jsonl").read_text().splitlines())}
