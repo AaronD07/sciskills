@@ -422,13 +422,15 @@ def _run_controls(entry, folder, receipt):
     with tempfile.TemporaryDirectory(prefix="sciskills-mip-reference-") as tmp:
         artifact = Path(tmp) / "solution.json"
         artifact.write_text(json.dumps(reference, allow_nan=False))
-        with _control_container(image) as container:
-            _docker("cp", str(artifact), container + ":/work/solution.json", check=True)
-            snapshot = _docker("commit", container, check=True).stdout.decode().strip()
+        snapshot = None
         try:
+            with _control_container(image) as container:
+                _docker("cp", str(artifact), container + ":/work/solution.json", check=True)
+                snapshot = _docker("commit", container, check=True).stdout.decode().strip()
             receipt["positive"] = _grade_image(problem, optimum, snapshot)
         finally:
-            _docker("image", "rm", snapshot, check=True)
+            if snapshot:
+                _docker("image", "rm", snapshot, check=True)
     if receipt["positive"]["correct"] is not True:
         raise RuntimeError("Positive control did not produce a full pass")
 
