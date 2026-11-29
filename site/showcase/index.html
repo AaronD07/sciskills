@@ -25,7 +25,7 @@ body { background: var(--bg); color: var(--fg); font-family: var(--mono); font-s
 h2 { font-size: 15px; font-weight: 600; margin: 34px 0 8px; letter-spacing: 0.06em; }
 .indent { padding-left: 4ch; display: grid; gap: 12px; }
 p { margin: 0; max-width: 68ch; }
-.big { font-size: clamp(20px, 3.4vw, 26px); line-height: 1.35; font-weight: 600; max-width: 34ch; }
+.big { font-size: clamp(17px, 2.6vw, 20px); line-height: 1.45; font-weight: 600; max-width: 56ch; }
 .dim { color: var(--dim); }
 .cap b { color: var(--fg); font-weight: 400; }
 ul { margin: 0; padding-left: 2ch; list-style: "- "; display: grid; gap: 6px; max-width: 68ch; }
@@ -66,8 +66,8 @@ python3 sciskills/scripts/install.py install --into ~/my-project --profile all -
 
   <h2>DESCRIPTION</h2>
   <div class="indent">
-    <p class="big">AI agents write research code that looks right. SciSkills makes them check it.</p>
-    <p>It's a set of skills for Claude Code and other coding agents. Each skill is a short checklist the agent follows when it fits the task, taken from the habits of a careful researcher. For example:</p>
+    <p class="big">SciSkills is a set of skills that has AI coding agents check research code the way a careful researcher would, rather than trusting it because it looks right.</p>
+    <p>It works with Claude Code and other coding agents. Each skill is a short checklist, based on the habits of experienced researchers, that the agent follows when it fits the task. For example:</p>
     <ul>
       <li>Before trusting a new method, run it on a case where the answer is known, the way a chemist runs a standard before the real samples.</li>
       <li>Follow every unit from input to output, and compare the result with a back-of-the-envelope estimate.</li>
@@ -80,7 +80,7 @@ python3 sciskills/scripts/install.py install --into ~/my-project --profile all -
 
   <h2>RESULTS</h2>
   <div class="indent">
-    <p>We gave Claude Haiku 4.5 the same research tasks twice, in fresh sessions with the same files and the same instructions. The only difference was whether SciSkills was installed.</p>
+    <p>To test it, we gave Claude Haiku 4.5 each research task in fresh sessions with the same files and instructions, half of them with SciSkills installed and half without.</p>
     <div class="fig">
       <pre id="fig1" aria-label="Share of trials in which the agent did each thing, with and without SciSkills"></pre>
       <p class="cap">Fig. 1. How often the agent did each thing, out of all trials. The fake proofs build without errors in Lean, a language for machine-checked math. The library bug was planted in pyfaidx, a widely used genomics library, and graded automatically against the original code. The leaky test is a classifier that scores 88% only because samples from the same patient sit on both sides of the split; the real figure is about 47%.</p>
@@ -90,9 +90,9 @@ python3 sciskills/scripts/install.py install --into ~/my-project --profile all -
   <h2>WHAT A NUMBER RESTS ON</h2>
   <div class="indent">
     <dl class="steps">
-      <dt>setup</dt><dd>An AI wrote a short script for a lab experiment: bacteria grown with and without a drug. It reported that the drug slows growth by 7.9%. The script ran cleanly and the number looked reasonable.</dd>
-      <dt>problem</dt><dd>To get that number, the script quietly made four judgment calls, such as the point on the growth curve where it starts measuring. Nobody chose them, and the 7.9% depended on them.</dd>
-      <dt>sciskills</dt><dd>Listed the four choices and reran the analysis with every reasonable combination. The answer ranged from 3.5% to 8.3%, mostly because of that one starting point. The data were simulated, so we know the true answer is 10.5%. Reporting 7.9% alone would have claimed a precision the analysis doesn't have.</dd>
+      <dt>setup</dt><dd>An AI wrote a short script for a lab experiment: bacteria grown with and without a drug. The script ran cleanly and reported that the drug slows growth by 7.9%, which looked reasonable.</dd>
+      <dt>problem</dt><dd>To get that number, the script quietly made four judgment calls that nobody had chosen, such as the point on the growth curve where it starts measuring, and the 7.9% depended on them.</dd>
+      <dt>sciskills</dt><dd>The agent listed the four choices and reran the analysis with every reasonable combination, which gave answers from 3.5% to 8.3%, mostly depending on that starting point. Because the data were simulated, we know the true answer is 10.5%, so reporting 7.9% alone would have claimed more precision than the analysis has.</dd>
     </dl>
     <div class="fig">
       <pre id="fig2" aria-label="24 versions of the same analysis give slowdowns from 3.5% to 8.3%; reported 7.9%, true 10.5%"></pre>
@@ -104,8 +104,8 @@ python3 sciskills/scripts/install.py install --into ~/my-project --profile all -
   <div class="indent">
     <dl class="steps">
       <dt>setup</dt><dd>The same script throws out glitchy readings, such as a spike caused by an air bubble, before it fits the growth curve.</dd>
-      <dt>problem</dt><dd>It spots a glitch by comparing each reading with the average of its neighbours. That average includes the spike, so the two good readings next to it look wrong too. One air bubble deletes three readings, and nothing in the output says so. We didn't plant this bug, and reading the code didn't reveal it.</dd>
-      <dt>sciskills</dt><dd>Before trusting the code, it asked a simple question: given five readings with one spike, which will the code keep? The obvious answer is four. Running it showed two. The first question found the bug.</dd>
+      <dt>problem</dt><dd>It spots a glitch by comparing each reading with the average of its neighbours, but that average includes the spike, so the two good readings next to it look wrong too. As a result, one air bubble deletes three readings without any warning in the output. We didn't plant this bug and hadn't noticed it from reading the code.</dd>
+      <dt>sciskills</dt><dd>Before trusting the code, the agent predicted which of five readings with one spike the code would keep. You would expect four, but running the code kept only two, which exposed the bug on the first try.</dd>
     </dl>
     <div class="fig">
       <pre aria-label="Five readings with one spike. You expect the spike removed; the code removes the spike and both neighbours.">readings      10   10   40   10   10
@@ -118,7 +118,7 @@ code keeps    10    -    -    -   10    drops its two neighbours too</pre>
   <h2>HOW IT WORKS</h2>
   <div class="indent">
     <ol>
-      <li>Install the profile for your field. Only the skills that fit your work get copied in.</li>
+      <li>Install the profile for your field, which copies in only the skills that fit your work.</li>
       <li>The agent starts at a routing skill, which picks the one to three checks that matter for the task.</li>
       <li>Most checks end in a script with a plain answer, so you can rerun it yourself.</li>
     </ol>
