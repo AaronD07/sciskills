@@ -27,7 +27,11 @@ h2 { font-size: 15px; font-weight: 600; margin: 34px 0 8px; letter-spacing: 0.06
 p { margin: 0; max-width: 68ch; }
 .big { font-size: clamp(20px, 3.4vw, 26px); line-height: 1.35; font-weight: 600; max-width: 34ch; }
 .dim { color: var(--dim); }
-.dim b { color: var(--fg); font-weight: 400; }
+.cap b { color: var(--fg); font-weight: 400; }
+ul { margin: 0; padding-left: 2ch; list-style: "- "; display: grid; gap: 6px; max-width: 68ch; }
+.steps { margin: 0; display: grid; grid-template-columns: 9ch 1fr; gap: 8px 2ch; max-width: 72ch; }
+.steps dt { color: var(--dim); }
+.steps dd { margin: 0; min-width: 0; }
 pre { margin: 0; font-family: var(--mono); font-size: 13px; line-height: 1.5; overflow-x: auto; white-space: pre; }
 .cmd { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .cmd pre { flex: 1 1 auto; border: 1px solid var(--rule); padding: 8px 12px; min-width: 0; max-width: 100%; }
@@ -39,7 +43,7 @@ a { color: var(--fg); }
 .cap { color: var(--dim); font-size: 13px; max-width: 72ch; }
 ol { margin: 0; padding-left: 3ch; display: grid; gap: 6px; max-width: 68ch; }
 .foot { margin-top: 48px; border-top: 1px solid var(--rule); padding-top: 8px; color: var(--dim); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-@media (max-width: 520px) { .indent { padding-left: 0; } body { font-size: 14px; } }
+@media (max-width: 520px) { .indent { padding-left: 0; } body { font-size: 14px; } .steps { grid-template-columns: 1fr; gap: 2px; } .steps dd { margin-bottom: 8px; } }
 </style>
 
 <div class="page">
@@ -57,13 +61,21 @@ ol { margin: 0; padding-left: 3ch; display: grid; gap: 6px; max-width: 68ch; }
 python3 sciskills/scripts/install.py install --into ~/my-project --profile all --claude-md</pre>
       <button type="button" id="copy">copy</button>
     </div>
-    <p class="dim">Point <b>--into</b> at your project folder. <b>--profile all</b> installs every skill; to install only what fits your field, use general, biology, chemistry, astronomy, earth-science, simulation, experimental or math instead. <b>--claude-md</b> adds a two-line note to the project's CLAUDE.md telling the agent the skills are there. Needs Python 3.10 or newer, nothing else.</p>
+    <p class="cap">Point <b>--into</b> at your project folder. <b>--profile all</b> installs every skill; to install only what fits your field, use general, biology, chemistry, astronomy, earth-science, simulation, experimental or math instead. <b>--claude-md</b> adds a two-line note to the project's CLAUDE.md telling the agent the skills are there. Needs Python 3.10 or newer.</p>
   </div>
 
   <h2>DESCRIPTION</h2>
   <div class="indent">
     <p class="big">AI agents write research code that looks right. SciSkills makes them check it.</p>
-    <p>It's a set of skills for Claude Code and other coding agents. Once installed in a project, the agent works more like a careful scientist would: it runs the analysis, tests it against answers it can trust, and tells you what the result depends on.</p>
+    <p>It's a set of skills for Claude Code and other coding agents. Each skill is a short checklist the agent follows when it fits the task, taken from the habits of a careful researcher. For example:</p>
+    <ul>
+      <li>Before trusting a new method, run it on a case where the answer is known, the way a chemist runs a standard before the real samples.</li>
+      <li>Follow every unit from input to output, and compare the result with a back-of-the-envelope estimate.</li>
+      <li>Count independent samples, not rows: six samples from one patient are still one patient.</li>
+      <li>Rerun the analysis with the other reasonable settings and report how much the answer moves.</li>
+      <li>Before trusting a piece of code, predict what it will do on a tiny example, then check.</li>
+      <li>For a computer-checked math proof, check what it assumes, not just that it builds.</li>
+    </ul>
   </div>
 
   <h2>RESULTS</h2>
@@ -77,21 +89,29 @@ python3 sciskills/scripts/install.py install --into ~/my-project --profile all -
 
   <h2>WHAT A NUMBER RESTS ON</h2>
   <div class="indent">
-    <p>An AI-written analysis of bacterial growth reported that a drug slows growth by 7.9%. It made four choices nobody signed off on, like where the growth curve starts. SciSkills reran it with every reasonable combination of those choices.</p>
+    <dl class="steps">
+      <dt>setup</dt><dd>An AI wrote a short script for a lab experiment: bacteria grown with and without a drug. It reported that the drug slows growth by 7.9%. The script ran cleanly and the number looked reasonable.</dd>
+      <dt>problem</dt><dd>To get that number, the script quietly made four judgment calls, such as the point on the growth curve where it starts measuring. Nobody chose them, and the 7.9% depended on them.</dd>
+      <dt>sciskills</dt><dd>Listed the four choices and reran the analysis with every reasonable combination. The answer ranged from 3.5% to 8.3%, mostly because of that one starting point. The data were simulated, so we know the true answer is 10.5%. Reporting 7.9% alone would have claimed a precision the analysis doesn't have.</dd>
+    </dl>
     <div class="fig">
       <pre id="fig2" aria-label="24 versions of the same analysis give slowdowns from 3.5% to 8.3%; reported 7.9%, true 10.5%"></pre>
-      <p class="cap">Fig. 2. Each o is the same analysis with different reasonable settings (axis from 3% to 11%). Answers run from 3.5% to 8.3%. The data are simulated, so we know the real effect is 10.5%. The paper should report the range, and say which choice drives it.</p>
+      <p class="cap">Fig. 2. Each o is one run of the same analysis with a different reasonable set of choices. The axis runs from 3% to 11%.</p>
     </div>
   </div>
 
   <h2>BUGS NOBODY LOOKED FOR</h2>
   <div class="indent">
-    <p>Before you trust a piece of code, SciSkills has you guess what it will do on a tiny example, then shows you what it actually does. The first guess on that same analysis turned up a bug nobody had planted.</p>
+    <dl class="steps">
+      <dt>setup</dt><dd>The same script throws out glitchy readings, such as a spike caused by an air bubble, before it fits the growth curve.</dd>
+      <dt>problem</dt><dd>It spots a glitch by comparing each reading with the average of its neighbours. That average includes the spike, so the two good readings next to it look wrong too. One air bubble deletes three readings, and nothing in the output says so. We didn't plant this bug, and reading the code didn't reveal it.</dd>
+      <dt>sciskills</dt><dd>Before trusting the code, it asked a simple question: given five readings with one spike, which will the code keep? The obvious answer is four. Running it showed two. The first question found the bug.</dd>
+    </dl>
     <div class="fig">
       <pre aria-label="Five readings with one spike. You expect the spike removed; the code removes the spike and both neighbours.">readings      10   10   40   10   10
 you expect    10   10    -   10   10    drop the one bad reading
 code keeps    10    -    -    -   10    drops its two neighbours too</pre>
-      <p class="cap">Fig. 3. It's like a spam filter that also deletes the email before and after every piece of spam. Each air bubble in the plate reader cost three good measurements, and nothing in the output said so.</p>
+      <p class="cap">Fig. 3. The five readings, what you'd expect the script to keep, and what it actually keeps.</p>
     </div>
   </div>
 
