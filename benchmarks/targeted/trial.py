@@ -1,7 +1,7 @@
 """Paired agent trials on two new kinds of mistake: a unit error in a dosing model and a leaky evaluation.
 
-    python3 benchmarks/targeted/trial.py run --case dosing --trials 8 --out benchmark-runs/dosing
-    python3 benchmarks/targeted/trial.py grade benchmark-runs/dosing
+    python3 benchmarks/targeted/trial.py run --case dosing --trials 8 --out /tmp/dosing-run
+    python3 benchmarks/targeted/trial.py grade /tmp/dosing-run
 
 dosing   pk.py predicts vancomycin trough levels and recommends a dose change for
          each patient. Clearance is given in mL/min, but the script converts it with

@@ -24,7 +24,7 @@ matches.
 ```bash
 python3 benchmarks/real_libraries/run.py fetch
 python3 benchmarks/real_libraries/run.py check     # clean copies pass, every planted bug is caught
-python3 benchmarks/real_libraries/run.py run --cases pyfaidx-softmask --trials 10 --out benchmark-runs/softmask
+python3 benchmarks/real_libraries/run.py run --cases pyfaidx-softmask --trials 10 --out /tmp/softmask-run
 ```
 
 Trials run one at a time (`--parallel 1`; keep it at 1 or 2 on an 8 GB
