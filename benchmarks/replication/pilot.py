@@ -37,21 +37,38 @@ def schedule(track, stage, workers):
     return len(failures)
 
 
-def regrade_claims():
-    # A grader correction reuses every frozen image. Preserve the previous receipt for audit.
-    for case in CLAIM:
-        for path in sorted((OUT / case).glob("*/*/*.json")):
-            if path.stem not in {"draft", "ordinary", "existing", "refined", "extended"}:
-                continue
+def regrade_claims(workers):
+    # Regrade frozen images without recruiting replacement participants. A completed
+    # grade is reusable only for this exact grader and Docker image.
+    import fcntl
+    import hashlib
+    import os
+    from .trial import ROOT, PYTHON_IMAGE, docker
+    image = os.environ.get("SCISKILLS_CLAIM_GRADER_IMAGE", PYTHON_IMAGE)
+    fingerprint = hashlib.sha256(docker("image", "inspect", "-f", "{{.Id}}", image).stdout)
+    for name in ("benchmarks/targeted/claim_fixtures.py", "benchmarks/understanding/claim_oracles.py",
+                 "benchmarks/replication/trial.py"):
+        fingerprint.update((ROOT / name).read_bytes())
+    revision = fingerprint.hexdigest()
+
+    def apply(path):
+        with path.with_suffix(".lock").open("w") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
             row = json.loads(path.read_text())
-            if not row.get("image"):
-                continue
+            if not row.get("image") or row.get("grader_revision") == revision:
+                return
+            new_grade = grade(row["case"], row["image"], None)
             if "grade" in row:
                 archive = path.with_name(path.stem + "-grade-" + str(time.time_ns()) + ".json")
                 save(archive, row["grade"])
-            row["grade"] = grade(case, row["image"], None)
+            row.update(grade=new_grade, grader_revision=revision)
             save(path, row)
-            print(case, row["model"], row["repetition"], row["arm"], row["grade"]["correct"], flush=True)
+            print(row["case"], row["model"], row["repetition"], row["arm"], new_grade["correct"], flush=True)
+
+    paths = [p for case in CLAIM for p in (OUT / case).glob("*/*/*.json")
+             if p.stem in {"draft", "ordinary", "existing", "refined", "extended"}]
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        list(ex.map(apply, sorted(paths)))
 
 
 if __name__ == "__main__":
@@ -61,6 +78,6 @@ if __name__ == "__main__":
     p.add_argument("--workers", type=int, default=2)
     a = p.parse_args()
     if a.stage == "regrade-claims":
-        regrade_claims()
+        regrade_claims(a.workers)
     else:
         raise SystemExit(bool(schedule(a.track, a.stage, a.workers)))

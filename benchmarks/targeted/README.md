@@ -14,6 +14,8 @@ python3 benchmarks/targeted/trial.py grade /tmp/leakage-run
 Write the output outside this repository; the installer refuses to install skills
 inside it.
 
+The tables below describe the original study at [commit bfc7f69](https://github.com/AaronD07/sciskills/tree/bfc7f69/benchmarks/targeted). For new leakage runs the script now requests the executable evaluation and per-sample prediction evidence. Its grader reruns the submission against fresh cohorts. The original study measured whether the researcher received a corrected figure in the answer. The two endpoints are reported separately. [Replication protocol](../replication/README.md)
+
 ## Leaky evaluation (`leakage/`)
 
 `evaluate.py` reports that a nearest-neighbour classifier tells disease from
