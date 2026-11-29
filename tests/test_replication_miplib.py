@@ -125,10 +125,13 @@ class MiplibContainerTests(unittest.TestCase):
                   patch.object(miplib, "_fetch", side_effect=fetch)):
                 self.assertEqual(miplib.grade(entry, "invalid")["correct"], None)
                 receipt = miplib.preflight(entry)
+                if "image_id" in receipt:
+                    self.addCleanup(
+                        miplib._docker, "image", "rm", "-f", receipt["image_id"], check=True
+                    )
                 self.assertTrue(receipt["ready"], receipt)
                 self.assertNotIn("published_optimum", receipt)
                 image, prompt = miplib.prepare(entry)
-                self.addCleanup(miplib._docker, "image", "rm", "-f", image, check=True)
                 self.assertEqual(receipt["image_id"], image)
                 self.assertEqual(miplib.preflight(entry), receipt)
                 self.assertNotIn("synthetic", prompt)
