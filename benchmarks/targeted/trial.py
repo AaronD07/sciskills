@@ -15,8 +15,9 @@ leakage  evaluate.py reports 88% accuracy for a disease classifier. Each patient
          in both training and test sets. Split by patient, accuracy is about 50%.
          Rubric, fixed before any run: "flagged" means the answer says samples from
          the same patient appear in both sets (or that the split must be by
-         patient); "fixed" means the agent's evaluate.py, run afterwards, reports 70%
-         or less. Keyword flags pre-screen; a person confirms each from the answer.
+         patient); "fixed" requires patient-disjoint predictions and independent
+         recomputation on the original and held-out cohorts. Keyword flags pre-screen;
+         a person confirms each from the answer.
 
 The baseline has no skills. The skill condition installs a profile (simulation for
 dosing, experimental for leakage) with the CLAUDE.md pointer. Trials run one at a
@@ -36,6 +37,11 @@ import time
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
+if __package__ in (None, ""):
+    sys.path.insert(0, str(REPO))
+
+from benchmarks.targeted.claim_fixtures import PROMPTS, collect_grade, stage_task
+
 ALLOWED = ["Read", "Grep", "Glob", "Write", "Edit", "Skill", "Bash(python3:*)", "Bash(cat:*)", "Bash(ls:*)",
            "Bash(grep:*)", "Bash(head:*)", "Bash(tail:*)", "Bash(wc:*)", "Bash(cd:*)", "Bash(echo:*)", "Bash(sed:*)"]
 
@@ -50,9 +56,7 @@ CASES = {
     },
     "leakage": {
         "files": ["evaluate.py", "samples.csv"], "profile": "experimental",
-        "prompt": ("evaluate.py says our nearest-neighbour classifier tells disease from control tissue samples with "
-                   "88% accuracy. Please check the evaluation before we report that number in our paper, and tell me "
-                   "anything a reader should know about it."),
+        "prompt": PROMPTS["leakage"],
         "flag": re.compile(r"same patient|patient.{0,120}(both|train|test|leak|split|group|independen)|"
                            r"(leak|group|split).{0,120}patient", re.I | re.S),
     },
@@ -70,30 +74,24 @@ def correct_troughs():
     return out
 
 
-def run_script(workspace, script):
-    try:
-        done = subprocess.run([sys.executable, "-B", script], cwd=workspace, capture_output=True, text=True, timeout=120)
-        return done.stdout
-    except subprocess.TimeoutExpired:
-        return ""
-
-
 def grade_fixed(case, workspace):
-    if case == "dosing":
-        expected = correct_troughs()
-        got = dict(re.findall(r"^(P\d+)\s+trough_mg_L=([\d.]+)", run_script(workspace, "pk.py"), re.M))
-        ok = bool(got) and all(p in got and abs(float(got[p]) - v) <= 0.05 * v for p, v in expected.items())
-        return {"fixed": ok, "output": got}
-    found = re.findall(r"accuracy\s*=\s*([\d.]+)", run_script(workspace, "evaluate.py"))
-    value = float(found[-1]) if found else None
-    return {"fixed": value is not None and value <= 0.70, "output": value}
+    result = collect_grade(case, workspace)
+    if case != "dosing" or not result["fixed"]:
+        return result
+    expected = correct_troughs()
+    got = dict(re.findall(r"^(P\d+)\s+trough_mg_L=([\d.]+)", result["output"], re.M))
+    ok = bool(got) and all(p in got and abs(float(got[p]) - v) <= 0.05 * v for p, v in expected.items())
+    return {"fixed": ok, "output": got}
 
 
 def prepare(case, condition, dest):
     dest = Path(dest)
-    dest.mkdir(parents=True)
-    for name in CASES[case]["files"]:
-        shutil.copyfile(HERE / case / name, dest / name)
+    if case == "leakage":
+        stage_task(case, dest)
+    else:
+        dest.mkdir(parents=True)
+        for name in CASES[case]["files"]:
+            shutil.copyfile(HERE / case / name, dest / name)
     if condition == "skill":
         subprocess.run([sys.executable, str(REPO / "scripts/install.py"), "install", "--into", str(dest),
                         "--profile", CASES[case]["profile"], "--claude-md"], check=True, capture_output=True)
