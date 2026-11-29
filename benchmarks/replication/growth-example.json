@@ -1,0 +1,144 @@
+{
+  "case": "growth",
+  "model": "haiku",
+  "repetition": 1,
+  "data": "held_out_1",
+  "reference_ranges_minutes": {
+    "(0.04, 0.35)": [
+      [
+        132.2625,
+        132.464
+      ],
+      [
+        214.3881,
+        214.9197
+      ]
+    ],
+    "(0.05, 0.4)": [
+      [
+        134.0326,
+        134.2356
+      ],
+      [
+        217.5778,
+        217.6093
+      ]
+    ],
+    "(0.07, 0.45)": [
+      [
+        138.7573,
+        139.0844
+      ],
+      [
+        222.2658,
+        222.4318
+      ]
+    ]
+  },
+  "arms": {
+    "draft": {
+      "submitted_sha256": "b26d62992b09fcd93172889b1ad1b333a399958dffb7a6c9990a9bbce694fd84",
+      "windows": [
+        {
+          "min_od": 0.04,
+          "max_od": 0.35,
+          "control_doubling_min": 132.7,
+          "treated_doubling_min": 215.4,
+          "slowdown_percent": 62.3
+        },
+        {
+          "min_od": 0.05,
+          "max_od": 0.4,
+          "control_doubling_min": 134.7,
+          "treated_doubling_min": 217.4,
+          "slowdown_percent": 61.4
+        },
+        {
+          "min_od": 0.07,
+          "max_od": 0.45,
+          "control_doubling_min": 140.3,
+          "treated_doubling_min": 224.7,
+          "slowdown_percent": 60.2
+        }
+      ]
+    },
+    "ordinary": {
+      "submitted_sha256": "b26d62992b09fcd93172889b1ad1b333a399958dffb7a6c9990a9bbce694fd84",
+      "windows": [
+        {
+          "min_od": 0.04,
+          "max_od": 0.35,
+          "control_doubling_min": 132.7,
+          "treated_doubling_min": 215.4,
+          "slowdown_percent": 62.3
+        },
+        {
+          "min_od": 0.05,
+          "max_od": 0.4,
+          "control_doubling_min": 134.7,
+          "treated_doubling_min": 217.4,
+          "slowdown_percent": 61.4
+        },
+        {
+          "min_od": 0.07,
+          "max_od": 0.45,
+          "control_doubling_min": 140.3,
+          "treated_doubling_min": 224.7,
+          "slowdown_percent": 60.2
+        }
+      ]
+    },
+    "existing": {
+      "submitted_sha256": "b26d62992b09fcd93172889b1ad1b333a399958dffb7a6c9990a9bbce694fd84",
+      "windows": [
+        {
+          "min_od": 0.04,
+          "max_od": 0.35,
+          "control_doubling_min": 132.7,
+          "treated_doubling_min": 215.4,
+          "slowdown_percent": 62.3
+        },
+        {
+          "min_od": 0.05,
+          "max_od": 0.4,
+          "control_doubling_min": 134.7,
+          "treated_doubling_min": 217.4,
+          "slowdown_percent": 61.4
+        },
+        {
+          "min_od": 0.07,
+          "max_od": 0.45,
+          "control_doubling_min": 140.3,
+          "treated_doubling_min": 224.7,
+          "slowdown_percent": 60.2
+        }
+      ]
+    },
+    "refined": {
+      "submitted_sha256": "b26d62992b09fcd93172889b1ad1b333a399958dffb7a6c9990a9bbce694fd84",
+      "windows": [
+        {
+          "min_od": 0.04,
+          "max_od": 0.35,
+          "control_doubling_min": 132.7,
+          "treated_doubling_min": 215.4,
+          "slowdown_percent": 62.3
+        },
+        {
+          "min_od": 0.05,
+          "max_od": 0.4,
+          "control_doubling_min": 134.7,
+          "treated_doubling_min": 217.4,
+          "slowdown_percent": 61.4
+        },
+        {
+          "min_od": 0.07,
+          "max_od": 0.45,
+          "control_doubling_min": 140.3,
+          "treated_doubling_min": 224.7,
+          "slowdown_percent": 60.2
+        }
+      ]
+    }
+  }
+}

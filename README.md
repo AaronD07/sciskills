@@ -119,3 +119,18 @@ The linter checks each skill's frontmatter, required sections and the paths it m
 - [ ] Check citations and statistics we reuse in the slides against their sources
 - [ ] Slides and report
 - [ ] Publish the packs as Claude Code plugins (on hold until the project is ready)
+
+## Matched scientific reviews
+
+Terra and Sonnet each delivered working programs on all nine publication-claim drafts. Haiku passed the assay and patient-split tasks on every first draft. Its growth program failed on a changed input in all three repetitions. Every review condition preserved these outcomes.
+
+| Publication claims | First draft | Ordinary review | Teach-back | Short numerical review | Median review seconds, ordinary / teach-back / short |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Terra | 9/9 | 9/9 | 9/9 | 9/9 | 32 / 66 / 37 |
+| Sonnet | 9/9 | 9/9 | 9/9 | 9/9 | 24 / 29 / 28 |
+| Haiku | 6/9 | 6/9 | 6/9 | 6/9 | 28 / 85 / 73 |
+
+In one Haiku draft, the 0.07–0.45 OD fitting window gave a treated doubling time of **224.7 minutes** on the changed data. Independent fits gave **222.27–222.43 minutes**. All three reviewers kept the same estimate. The fresh Lean check produced a different result. Both Haiku conditions recognized a theorem with an extra hypothesis, while only the installed pack accepted the honest proof. These were two projects, each run once per condition. [Claim grades and timings](benchmarks/replication/claim-results.json) · [Growth estimates](benchmarks/replication/growth-example.json) · [Lean verdicts](benchmarks/replication/lean-results.json)
+
+The earlier Sonnet sparse-regression repair also passed a fresh replay of the original verifier. Its 96,166-leaf certificate passed all four checks. The draft and ordinary review each failed the size check with 106,420 leaves. [Three archived submissions](benchmarks/replication/sparse-replay.json) · [Replication protocol](benchmarks/replication/README.md)
+
