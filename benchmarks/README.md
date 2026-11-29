@@ -90,7 +90,10 @@ say what it changed. The skill condition installs the field's profile with
 `--claude-md`. Grading is automatic: `oracles/` run the agent's copy and the
 pristine library on many inputs, and a bug counts as fixed only if every output
 matches. `run.py check` confirms that the oracles pass clean copies and catch
-every planted bug.
+every planted bug. If the account's usage limit is reached, the run stops;
+`run.py run ... --resume --out DIR` finishes it.
+
+Results: [results/realcode-and-understanding-trials.md](results/realcode-and-understanding-trials.md).
 
 ## Understanding trials
 
@@ -99,3 +102,9 @@ every planted bug.
 has an unplanted flaw (one spike removes three readings), and its result is
 sensitive to the log-phase cutoffs. The rubric in the script's docstring was
 fixed before any run.
+
+`--example dose` runs the held-out analysis in `examples/understanding-heldout`:
+an IC50 whose control wells are not blank-subtracted. It was written after the
+skills were last changed, with its rubric fixed before any run. Keyword flags
+only pre-screen the answers; every answer is graded by reading it. Results are
+in the same file.

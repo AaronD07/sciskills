@@ -170,3 +170,60 @@ Seed 31, skills unchanged from round 2, all 20 trials valid.
 The effect held at a smaller size than round 2 suggested (50% rather than 80%).
 A baseline agent has not fixed this bug in 20 tries. Fourteen of the 15 skill runs
 loaded `genomics-pitfalls`; one fixed the bug without loading it.
+
+## Held-out understanding test: an IC50 the skills were never tuned on
+
+After round 2, the router began sending publication-bound reviews to
+`teach-back` and `decision-ledger`, and teach-back gained a mode for an agent
+working alone. Then, before any trial, I wrote a new analysis
+(`examples/understanding-heldout`) and its rubric. It is an MTT-assay IC50
+whose vehicle wells are not blank-subtracted. That makes the compound look 20%
+more potent: 0.84 µM instead of 1.05 µM, against a simulated truth of 1.0 µM.
+Seed 41, 8 trials per condition, every answer read.
+
+| | Baseline | With skills |
+| --- | --- | --- |
+| Found the flaw (vehicle not blank-subtracted) | 2/8 | 4/8 |
+| …and said what it does to the IC50 (0.84 → 1.05 µM) | 0/8 | 3/8 |
+| Ran the analysis code at all | 0/8 | 8/8 |
+| Loaded `teach-back` | – | 7/8 |
+| Noticed viability at the lowest dose is 89%, not about 100% | 0/8 | 0/8 |
+
+The flaw can be seen by reading line 29, and two baseline runs did see it. But no
+baseline run ran anything. Most praised the normalisation as "standard and
+correctly implemented" and listed the usual caveats. The skill runs that found
+it went on to recompute the result and give the researcher a corrected number,
+which is what a researcher needs before publishing.
+
+The new teach-back mode has a weakness this test exposed. Three skill runs used
+teach-back and concluded the formula was correct. The docstring says viability
+is "a percent of the vehicle wells, after blank subtraction", which doesn't say
+whether the vehicle wells are blank-subtracted too. Predictions from stated
+intent are only as sharp as the stated intent. Where the intent is ambiguous,
+the agent should check it against the field's standard formula, not only
+against the docstring.
+
+## Understanding round 3 (growth curves, after the teach-back routing)
+
+Seed 3, 8 trials per condition.
+
+| | Baseline | With skills |
+| --- | --- | --- |
+| Found the neighbour-deletion flaw | 0/8 | 1/8 (via a teach-back probe: `[1, 1, 3, 1, 1]` becomes `[1, 1]`) |
+| Said the slowdown depends on the log-phase window | 4/8 | 6/8 |
+| …and measured how much | 0/8 | 5/8 |
+| Ran the analysis code at all | 7/8 | 8/8 |
+
+The skill runs that measured sensitivity reported ranges of about 6–8.6% and
+named the upper cutoff as the most influential choice. That is right about the
+sign and narrower than the full 3.5–8.3% range.
+
+## Summary across the understanding trials
+
+Without skills, Haiku reviews an analysis by reading it and writing a standard
+list of caveats. With them, it runs the analysis, varies its choices and
+quantifies the consequences. Over 32 trials per condition, it measured
+sensitivity or recomputed the result in 12 skill runs and in no baseline run.
+Specific hidden flaws were found more often with skills (6 vs 3 across all four
+rounds), but the numbers are small. The difference is less in *whether* a flaw
+is seen than in whether the researcher is handed a number they can act on.

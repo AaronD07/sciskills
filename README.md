@@ -127,7 +127,13 @@ To add a skill, see [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
 ## Benchmarks
 
-`benchmarks/` has three small synthetic repair tasks (decay kinetics, an assay summary, a held-out prediction) and a scorer with 24 hidden checks. You can prepare an isolated workspace with or without a skill, have an agent repair the code, then score the result. The tests confirm the harness works: planted bugs fail, reference fixes pass, and answers never reach the agent's workspace. **We haven't measured whether the skills help a real agent yet.** The tasks are also probably too easy to show a difference. The protocol is in [benchmarks/README.md](benchmarks/README.md); the larger benchmark we plan to build is under Planned below.
+We ran paired trials: fresh headless Claude Code sessions on identical projects, with and without SciSkills, one at a time. Every round is reported, including the null ones.
+
+- **Lean proofs** ([results](benchmarks/results/lean-agent-trials.md)): Sonnet found the planted fakes either way. Claude Haiku 4.5 with the Lean pack caught 13 of 14 fakes and accepted the honest proof 6 of 7 times. Without it, Haiku caught 1 of 17 fakes and accepted the honest proof 1 of 8 times.
+- **Real libraries** ([results](benchmarks/results/realcode-and-understanding-trials.md)): Haiku reviewed vendored copies of `astral` and `pyfaidx` with one planted bug, graded automatically against the untouched library. Round 1 showed no difference (9 of 20 either way) and exposed a routing gap. After the fix, a soft-masking bug was fixed 9 of 15 times with SciSkills and never in 20 tries without. That check was written in response to round 1, so this result is not blind.
+- **Understanding** (same file): asked to check an analysis before publication, Haiku without skills mostly read the code and listed standard caveats. With them, it ran the analysis 29 of 32 times (13 without) and measured how a choice moved the result 12 times (never without). On a held-out IC50 analysis written after the last skill change, it found the flaw 4 of 8 times (2 without) and gave a corrected value 3 times (never without).
+
+Samples are small and one model family was used. The harnesses are `benchmarks/lean_agent_trial.py`, `benchmarks/realcode/run.py` and `benchmarks/understanding_trial.py`. `benchmarks/` also has three small synthetic repair tasks with a hidden-check scorer; see [benchmarks/README.md](benchmarks/README.md).
 
 ## Status
 
@@ -147,7 +153,9 @@ To add a skill, see [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 - [x] Data-stats pack: statistics scanner, notebook checker, provenance recorder; worked exercise
 - [x] Testing pack: property catalog and Hypothesis template, `golden.py` record/check/diff with tolerances, legacy-code workflow
 - [x] `AGENTS.md` template for research projects
-- [x] Synthetic benchmark tasks and scorer (harness validated, no agent trials yet)
+- [x] Synthetic benchmark tasks and scorer
+- [x] Paired agent trials: Lean (5 rounds), real libraries with an oracle grader (2 rounds plus a 20-run confirmation), understanding (3 rounds plus a held-out analysis); results in `benchmarks/results/`
+- [x] Showcase page (`site/showcase/`) and a 20-minute talk outline (`docs/presentation-outline.md`)
 
 ### Planned
 
@@ -163,7 +171,7 @@ To add a skill, see [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
 ### Still to do for the final presentation
 
-- [ ] Run the benchmark trials and report every result, including failures
+- [ ] Second-reader grading of the understanding trials (one person graded them)
 - [ ] Optional small pilot with classmates who don't use AI tools much
 - [ ] Verify any citations and statistics we reuse in the slides against their original sources
 - [ ] Slides and report
