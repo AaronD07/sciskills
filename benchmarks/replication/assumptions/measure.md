@@ -1,0 +1,1 @@
+Find the number the reader will rely on. Trace how the analysis got it, then rerun it with one defensible change to an assumption or convention. Report both measured values, say which one answers the original question, and explain why. Leave the result alone if the evidence supports it.
