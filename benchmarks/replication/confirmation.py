@@ -44,6 +44,10 @@ def results(root):
             continue
         summary = {
             "n": len(pairs),
+            "repaired_wrong_drafts": {
+                a: sum(not r["correct"]["draft"] and r["correct"][a] for r in pairs)
+                for a in ARMS[1:]
+            },
             "passes": {a: sum(r["correct"][a] for r in pairs) for a in ARMS},
             "median_seconds": {a: median(r["seconds"][a] for r in pairs) for a in ARMS},
             "calls": {a: sum(r["calls"][a] for r in pairs) for a in ARMS},
@@ -75,6 +79,23 @@ def results(root):
                 task_bootstrap_95=[draws[124], draws[4874]] if len(means) > 1 else None,
             )
         comparisons[model] = summary
+    reserved = json.loads(Path(__file__).with_name("reservations.json").read_text())
+    qualifications = {}
+    for entry in reserved["tracks"][design["track"]]:
+        case = entry["id"]
+        path = root / case / "control.json"
+        receipt = json.loads(path.read_text()) if path.exists() else {}
+        observed = {(r["model"], r["rep"]) for r in rows if r["case"] == case}
+        qualifications[case] = {
+            "ready": receipt.get("ready"),
+            "status": receipt.get("status"),
+            "missing": [
+                (m, n)
+                for m in design["models"]
+                for n in (1, 2)
+                if (m, n) not in observed
+            ],
+        }
     complete = len(rows) == 32
     meets_target = complete and all(
         comparisons["pooled"][c]["net"] >= 2
@@ -83,6 +104,7 @@ def results(root):
     )
     return {
         "expected": 32,
+        "qualifications": qualifications,
         "complete": len(rows),
         "met_target": meets_target,
         "comparisons": comparisons,

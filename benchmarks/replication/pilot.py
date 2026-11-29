@@ -31,8 +31,7 @@ def schedule(track, stage, workers):
         if arm != "draft" and not path.is_file():
             return "awaiting draft"
         try:
-            run(*job)
-            return None
+            return None if run(*job) else "unscored assignment"
         except (RuntimeError, OSError, ValueError) as error:
             print("unscored", job, str(error), flush=True)
             return str(error)
@@ -46,21 +45,9 @@ def regrade_claims(workers):
     # Regrade frozen images without recruiting replacement participants. A completed
     # grade is reusable only for this exact grader and Docker image.
     import fcntl
-    import hashlib
-    import os
-    from .trial import ROOT, PYTHON_IMAGE, docker
+    from .trial import claim_provenance
 
-    image = os.environ.get("SCISKILLS_CLAIM_GRADER_IMAGE", PYTHON_IMAGE)
-    fingerprint = hashlib.sha256(
-        docker("image", "inspect", "-f", "{{.Id}}", image).stdout
-    )
-    for name in (
-        "benchmarks/targeted/claim_fixtures.py",
-        "benchmarks/understanding/claim_oracles.py",
-        "benchmarks/replication/trial.py",
-    ):
-        fingerprint.update((ROOT / name).read_bytes())
-    revision = fingerprint.hexdigest()
+    image, revision = claim_provenance()
 
     def apply(path):
         with path.with_suffix(".lock").open("w") as lock:
@@ -68,7 +55,7 @@ def regrade_claims(workers):
             row = json.loads(path.read_text())
             if not row.get("image") or row.get("grader_revision") == revision:
                 return
-            new_grade = grade(row["case"], row["image"], None)
+            new_grade = grade(row["case"], row["image"], None, grader_image=image)
             if "grade" in row:
                 archive = path.with_name(
                     path.stem + "-grade-" + str(time.time_ns()) + ".json"

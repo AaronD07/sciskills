@@ -39,6 +39,7 @@ def public_rows(out):
                                 image=data["image"],
                                 parent=data["parent_image"],
                                 correct=grade.get("correct"),
+                                grader_revision=data.get("grader_revision"),
                                 grade_status=grade.get("status"),
                                 endpoint_error=grade.get("evidence", {}).get("error"),
                                 checks=grade.get("checks"),

@@ -12,11 +12,32 @@ from uuid import uuid4
 
 from .decision import MODELS, TASKS, public_rows, screen
 from . import routing
-from .trial import HERE, OUT, client, docker, frontier, save, sha, skill
+from .trial import (
+    HERE,
+    OUT,
+    claim_provenance,
+    client,
+    docker,
+    frontier,
+    save,
+    sha,
+    skill,
+)
 
 
 def admit(audit):
     rows = public_rows(OUT)
+    _, revision = claim_provenance()
+    for r in rows:
+        if r["track"] == "claim" and r["grader_revision"] != revision:
+            raise ValueError(
+                "Regrade all claim submissions with the current grader before admission"
+            )
+        text = skill(r["case"], r["arm"])
+        if (sha(text) if text else None) != r["skill"]:
+            raise ValueError(
+                "Development treatment differs from the proposed holdout skill"
+            )
     signatures = {
         (r["case"], r["model"], r["repetition"]): r["signature"] for r in audit
     }
@@ -273,7 +294,7 @@ def main():
                 "git_tree"
             ] or not frontier.live_control(task, controls):
                 controls = frontier.preflight(task, from_source=True)
-            base = None
+            base = controls.get("environment_image")
             evaluator = partial(frontier.grade, task)
         save(folder / "control.json", controls)
         if not controls["ready"]:

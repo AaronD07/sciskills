@@ -5,6 +5,8 @@ from contextlib import contextmanager
 import fcntl
 import hashlib
 import json
+import inspect
+import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -106,7 +108,23 @@ def workspace(case, parent):
             docker("rm", "-f", container)
 
 
-def grade(case, snapshot, task):
+def claim_provenance():
+    from benchmarks.targeted import claim_fixtures
+    from benchmarks.understanding import claim_oracles
+
+    tag = os.environ.get("SCISKILLS_CLAIM_GRADER_IMAGE", PYTHON_IMAGE)
+    image = docker("image", "inspect", "-f", "{{.Id}}", tag).stdout.decode().strip()
+    fingerprint = hashlib.sha256(image.encode())
+    for module in (claim_fixtures, claim_oracles):
+        fingerprint.update(Path(module.__file__).read_bytes())
+    fingerprint.update(inspect.getsource(grade).encode())
+    for case in sorted(CLAIM):
+        folder, _, csv = claim_fixtures.FILES[case]
+        fingerprint.update((ROOT / folder / csv).read_bytes())
+    return image, fingerprint.hexdigest()
+
+
+def grade(case, snapshot, task, *, grader_image=None):
     if task:
         return frontier.grade(task, snapshot)
     from benchmarks.targeted.claim_fixtures import collect_grade, FILES
@@ -143,7 +161,7 @@ def grade(case, snapshot, task):
             if result.returncode or len(result.stdout) > limit:
                 return {"correct": False, "status": "invalid_artifact", "file": name}
             (Path(tmp) / name).write_bytes(result.stdout)
-        evidence = collect_grade(case, Path(tmp))
+        evidence = collect_grade(case, Path(tmp), image=grader_image)
         return {"correct": evidence["fixed"], "evidence": evidence}
 
 
@@ -210,7 +228,14 @@ def run(case, model, rep, arm):
                 if case in OPT
                 else None
             )
-            row["grade"] = grade(case, row["image"], task)
+            if task:
+                row["grade"] = grade(case, row["image"], task)
+            else:
+                grader_image, revision = claim_provenance()
+                row["grade"] = grade(
+                    case, row["image"], task, grader_image=grader_image
+                )
+                row["grader_revision"] = revision
             save(path, row)
         print(
             case,
@@ -222,6 +247,8 @@ def run(case, model, rep, arm):
             flush=True,
         )
 
+        return type(row.get("grade", {}).get("correct")) is bool
+
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
@@ -232,4 +259,4 @@ if __name__ == "__main__":
         "arm", choices=("draft", "ordinary", "existing", "refined", "extended")
     )
     a = p.parse_args()
-    run(a.case, a.model, a.rep, a.arm)
+    raise SystemExit(0 if run(a.case, a.model, a.rep, a.arm) else 1)
