@@ -89,5 +89,22 @@
       "review",
       "understanding"
     ]
+  },
+  "all": {
+    "description": "Every pack. Larger, but nothing to choose.",
+    "packs": [
+      "core",
+      "review",
+      "understanding",
+      "compute-env",
+      "numerics",
+      "data-stats",
+      "testing",
+      "lean",
+      "bio",
+      "astro",
+      "climate",
+      "chem"
+    ]
   }
 }

@@ -27,9 +27,10 @@ h2 { font-size: 15px; font-weight: 600; margin: 34px 0 8px; letter-spacing: 0.06
 p { margin: 0; max-width: 68ch; }
 .big { font-size: clamp(20px, 3.4vw, 26px); line-height: 1.35; font-weight: 600; max-width: 34ch; }
 .dim { color: var(--dim); }
+.dim b { color: var(--fg); font-weight: 400; }
 pre { margin: 0; font-family: var(--mono); font-size: 13px; line-height: 1.5; overflow-x: auto; white-space: pre; }
 .cmd { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-.cmd pre { border: 1px solid var(--rule); padding: 8px 12px; min-width: 0; max-width: 100%; }
+.cmd pre { flex: 1 1 auto; border: 1px solid var(--rule); padding: 8px 12px; min-width: 0; max-width: 100%; }
 button { font: inherit; font-size: 13px; color: var(--fg); background: var(--bg); border: 1px solid var(--fg); padding: 6px 12px; cursor: pointer; }
 button:hover { background: var(--fg); color: var(--bg); }
 button:focus-visible, a:focus-visible { outline: 2px dashed var(--fg); outline-offset: 3px; }
@@ -49,12 +50,14 @@ ol { margin: 0; padding-left: 3ch; display: grid; gap: 6px; max-width: 68ch; }
     <p>make an AI coding agent check research code before you trust it</p>
   </header>
 
-  <h2>SYNOPSIS</h2>
+  <h2>INSTALL</h2>
   <div class="indent">
     <div class="cmd">
-      <pre id="cmd">python3 scripts/install.py install --into my-project --profile biology --claude-md</pre>
+      <pre id="cmd">git clone https://github.com/AaronD07/sciskills
+python3 sciskills/scripts/install.py install --into ~/my-project --profile all --claude-md</pre>
       <button type="button" id="copy">copy</button>
     </div>
+    <p class="dim">Point <b>--into</b> at your project folder. <b>--profile all</b> installs every skill; to install only what fits your field, use general, biology, chemistry, astronomy, earth-science, simulation, experimental or math instead. <b>--claude-md</b> adds a two-line note to the project's CLAUDE.md telling the agent the skills are there. Needs Python 3.10 or newer, nothing else.</p>
   </div>
 
   <h2>DESCRIPTION</h2>

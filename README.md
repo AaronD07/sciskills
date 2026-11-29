@@ -48,7 +48,7 @@ python3 scripts/install.py install --into ~/my-project --profile general --claud
 
 This copies the skills into `~/my-project/.claude/skills`, where Claude Code finds them. For another agent, pass `--skills-dir` with the folder it reads skills from. Options:
 
-- `--profile` picks a set of packs: minimal, general, simulation, experimental, biology, astronomy, earth-science, chemistry or math. `--packs core,review` names packs directly.
+- `--profile` picks a set of packs: minimal, general, simulation, experimental, biology, astronomy, earth-science, chemistry, math, or all for every pack. `--packs core,review` names packs directly.
 - `--claude-md` adds a two-line, clearly marked pointer to the router in the project's `CLAUDE.md`. In our trials, Claude Haiku never loaded an installed skill without it.
 - `--agents` installs the `science-reviewer` subagent, a reviewer that starts from a fresh context.
 - `--hooks` installs the packs' Claude Code hooks into `.claude/settings.json`. The Lean hooks scan every edited `.lean` file and stop the agent from calling a proof verified without a fresh passing audit. Your own settings are kept.
