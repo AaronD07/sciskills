@@ -90,7 +90,7 @@ def lint_skill(skill_dir, repo_root):
         # `<name>` and `*` mark placeholders for paths in the user's project, not this repo.
         if any(ch in target for ch in "<*{"):
             continue
-        if target.startswith(REPO_PREFIXES) and not (repo_root / target).exists():
+        if target.startswith(REPO_PREFIXES) and not ((repo_root / target).exists() or (skill_dir / target).exists()):
             errors.append(f"{rel}: referenced path `{target}` does not exist")
     for target in LINK_RE.findall(body):
         if "://" in target or target.startswith(("#", "mailto:")):

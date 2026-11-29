@@ -19,6 +19,7 @@ sys.path.insert(0, str(PAIRED))
 from grading import equivalent, parse_object  # noqa: E402
 from runner import MODELS, authenticate, review_files, run_session  # noqa: E402
 from study import digest, materialize, packed, write_atomic  # noqa: E402
+from benchmarks.skill_files import skill_md  # noqa: E402
 
 FAMILIES = ("coverage", "measurement", "deployment")
 CARDS = {
@@ -330,12 +331,7 @@ def collect(args, cases, out):
             ),
         }
         cards = {
-            a: (
-                REPO
-                / "skills"
-                / CARDS["general" if a == "general" else args.mode]
-                / "SKILL.md"
-            ).read_text()
+            a: skill_md(CARDS["general" if a == "general" else args.mode]).read_text()
             for a in ("general", "specialist")
         }
     private = result_dir(args.private.resolve(), args.mode, args.phase)

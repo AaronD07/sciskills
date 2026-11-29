@@ -1,5 +1,6 @@
 """Regression controls for substantive repairs, invalid artifacts and reference exposure."""
 
+import importlib.util
 import json
 import unittest
 
@@ -18,6 +19,7 @@ class ExternalReviewTests(unittest.TestCase):
         self.assertTrue(result["valid"])
         self.assertFalse(result["correct"])
 
+    @unittest.skipUnless(importlib.util.find_spec("scipy"), "needs SciPy (see benchmarks/external_review/requirements.txt)")
     def test_malformed_numeric_submission_cannot_abort_export(self):
         case = statistics.cases("dev")[0]
         for raw in (
@@ -28,6 +30,7 @@ class ExternalReviewTests(unittest.TestCase):
         ):
             self.assertFalse(trial.grade(case, {"answer.json": raw})["valid"])
 
+    @unittest.skipUnless(importlib.util.find_spec("scipy"), "needs SciPy (see benchmarks/external_review/requirements.txt)")
     def test_stats_packets_separate_data_and_answer(self):
         dev = statistics.cases("dev")
         held = statistics.cases("holdout")

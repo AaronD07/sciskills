@@ -15,8 +15,10 @@ def interpreter():
 
 
 def profile(workspace):
+    # The interpreter's own installation must be readable: Homebrew Python lives under
+    # /opt/homebrew, but a python.org build lives under /Library/Frameworks.
     readable = ("/System", "/usr", "/Library/Apple", "/opt/homebrew/Cellar", "/opt/homebrew/opt",
-                "/private/etc", "/dev", str(workspace))
+                str(Path(sys.base_prefix).resolve()), "/private/etc", "/dev", str(workspace))
     reads = " ".join(f"(subpath {json.dumps(p)})" for p in readable)
     return f"""(version 1)
 (allow default)

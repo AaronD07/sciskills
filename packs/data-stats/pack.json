@@ -13,6 +13,22 @@
     {
       "name": "data-provenance",
       "route": "Producing results or figures to share; tracing which data and code made a result"
+    },
+    {
+      "name": "identify-the-independent-unit",
+      "route": "Repeated measurements, pairs, replicates or clusters: deciding what counts as one independent observation"
+    },
+    {
+      "name": "compare-experiments-fairly",
+      "route": "Comparing two methods or conditions when runs failed, were retried or are missing"
+    },
+    {
+      "name": "reconstruct-a-vintage",
+      "route": "Records get revised or withdrawn, and a report must use the data as of a cutoff date"
+    },
+    {
+      "name": "test-the-deployment-claim",
+      "route": "Validating a predictive model for use on new patients, sites or future data"
     }
   ]
 }

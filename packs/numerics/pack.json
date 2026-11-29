@@ -17,6 +17,10 @@
     {
       "name": "convergence-testing",
       "route": "A result depends on a step size, grid or sample count; claiming a simulation is converged"
+    },
+    {
+      "name": "check-a-local-optimum",
+      "route": "A fit or optimisation may have stopped at a local optimum"
     }
   ]
 }

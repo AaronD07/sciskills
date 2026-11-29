@@ -18,6 +18,8 @@ import time
 
 STUDY = Path(__file__).resolve().parent
 BENCH = STUDY.parent
+sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo root
+from benchmarks.skill_files import skill_md  # noqa: E402
 TASKS = {
     "contract": "preserve-the-research-question",
     "subjects": "identify-the-independent-unit",
@@ -63,7 +65,7 @@ def prompt(task, condition):
     if condition == "skill":
         # Reproduce the measured wording when a live skill has since changed.
         snapshot = BENCH / "original-skills" / (TASKS[task] + ".md")
-        path = snapshot if snapshot.is_file() else BENCH.parent / "skills" / TASKS[task] / "SKILL.md"
+        path = snapshot if snapshot.is_file() else skill_md(TASKS[task])
         body += "\nSKILL.md:\n" + path.read_text()
     return HEADER + "\n\nTASK.md:\n" + body
 

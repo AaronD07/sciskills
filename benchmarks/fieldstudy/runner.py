@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 import hashlib
 import inspect
 import json
+import sys
 import math
 import os
 from pathlib import Path
@@ -18,6 +19,8 @@ import time
 
 import comparisons
 import records
+sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo root
+from benchmarks.skill_files import skill_md  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent
 FAMILIES = {"comparisons": comparisons.make, "records": records.make}
@@ -128,7 +131,7 @@ def prompt(family, split, condition):
     body, expected = FAMILIES[family](split)
     text = HEADER + "\n\n" + body
     if condition == "skill":
-        path = ROOT.parent.parent / "skills" / SKILLS[family] / "SKILL.md"
+        path = skill_md(SKILLS[family])
         text += "\n\nWorkflow:\n" + path.read_text().strip()
     return text, expected
 

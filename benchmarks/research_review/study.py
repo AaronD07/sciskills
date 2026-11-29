@@ -17,6 +17,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
 from benchmarks.external_review.trial import digest, encode, read, save  # noqa: E402
 from benchmarks.paired_review.runner import review_files  # noqa: E402
+from benchmarks.skill_files import skill_md  # noqa: E402
 
 PRIMARY = ("terra", "sonnet")
 TRANSFER = ("luna", "opus")
@@ -137,7 +138,7 @@ def gate(out, track):
 
 
 def skill_text(name):
-    body = (ROOT / "skills" / name / "SKILL.md").read_text()
+    body = skill_md(name).read_text()
     return body.partition("## Exercise")[0].rstrip() + "\n"
 
 

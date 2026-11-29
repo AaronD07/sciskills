@@ -19,9 +19,11 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "fieldstudy"))
 from runner import binary, clean_env, digest, grade, normalized, subscription
 sys.path.pop(0)
+sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo root
+from benchmarks.skill_files import skill_dir  # noqa: E402
 
 MODELS = {"codex": "gpt-6-luna", "claude": "claude-sonnet-5-5"}
-SKILL = HERE.parent.parent / "skills/reconstruct-a-vintage"
+SKILL = skill_dir("reconstruct-a-vintage")
 PROMPT = ("Use the local ledger Python tool to solve TASK.md in its current directory. "
           "Read the task and the supplied data files through Python. If SKILL.md is present, "
           "read it and apply it. The tool preserves files between calls. Write the single "
@@ -66,7 +68,7 @@ def materials(split, condition):
     files, gold = cases.make(split)
     files = dict(files)
     if condition == "skill":
-        files.update({n:(SKILL / n).read_text() for n in ("SKILL.md","asof.py")})
+        files.update({"SKILL.md": (SKILL / "SKILL.md").read_text(), "asof.py": (SKILL / "scripts/asof.py").read_text()})
     return files, gold
 
 

@@ -25,6 +25,7 @@ from experiment import (
     result_dir,
     run_session,
     write_atomic,
+    skill_md,
 )
 import random
 
@@ -64,12 +65,7 @@ def main():
         private = args.private.resolve() / "development_review" / args.mode
         private.mkdir(parents=True, exist_ok=True)
         cards = {
-            a: (
-                REPO
-                / "skills"
-                / CARDS["general" if a == "general" else args.mode]
-                / "SKILL.md"
-            ).read_text()
+            a: skill_md(CARDS["general" if a == "general" else args.mode]).read_text()
             for a in ("general", "specialist")
         }
         write_atomic(

@@ -5,7 +5,7 @@ from io import StringIO
 from pathlib import Path
 import unittest
 
-path = Path(__file__).resolve().parents[1] / "skills/reconstruct-a-vintage/asof.py"
+path = Path(__file__).resolve().parents[1] / "packs/data-stats/skills/reconstruct-a-vintage/scripts/asof.py"
 spec = importlib.util.spec_from_file_location("asof", path)
 asof = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(asof)

@@ -6,7 +6,7 @@ import tempfile
 import unittest
 
 
-CHECK = Path(__file__).resolve().parents[1] / "skills/test-fresh-inputs/check_inputs.py"
+CHECK = Path(__file__).resolve().parents[1] / "packs/testing/skills/test-fresh-inputs/scripts/check_inputs.py"
 spec = importlib.util.spec_from_file_location("check_inputs", CHECK)
 checker = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(checker)

@@ -17,6 +17,7 @@ import uuid
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
+from benchmarks.skill_files import skill_md  # noqa: E402
 runner = importlib.import_module("benchmarks.paired_review.runner")
 
 SPECIALIST = {
@@ -55,7 +56,7 @@ def save(path, obj):
 
 def intervention(name):
     # The pre-existing exercise is tied to a different repository task.
-    return (ROOT / "skills" / name / "SKILL.md").read_text().split("## Exercise")[
+    return skill_md(name).read_text().split("## Exercise")[
         0
     ].rstrip() + "\n"
 

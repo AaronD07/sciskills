@@ -3,6 +3,7 @@
     "description": "The router and the core checks only.",
     "packs": [
       "core",
+      "review",
       "understanding"
     ]
   },
@@ -11,6 +12,7 @@
     "packs": [
       "core",
       "compute-env",
+      "review",
       "understanding"
     ]
   },
@@ -28,6 +30,7 @@
       "numerics",
       "testing",
       "compute-env",
+      "review",
       "understanding"
     ]
   },
@@ -37,6 +40,7 @@
       "core",
       "data-stats",
       "compute-env",
+      "review",
       "understanding"
     ]
   },
@@ -47,6 +51,7 @@
       "data-stats",
       "compute-env",
       "bio",
+      "review",
       "understanding"
     ]
   },
@@ -57,6 +62,7 @@
       "numerics",
       "compute-env",
       "astro",
+      "review",
       "understanding"
     ]
   },
@@ -68,6 +74,7 @@
       "data-stats",
       "compute-env",
       "climate",
+      "review",
       "understanding"
     ]
   },
@@ -79,6 +86,7 @@
       "data-stats",
       "compute-env",
       "chem",
+      "review",
       "understanding"
     ]
   }

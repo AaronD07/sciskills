@@ -21,6 +21,10 @@
     {
       "name": "adversarial-review",
       "route": "Asking for a review of an analysis, a code change or AI-written code; results look too good"
+    },
+    {
+      "name": "preserve-the-research-question",
+      "route": "A request could be read as two different analyses, or the data may not cover the population or period asked about"
     }
   ],
   "agents": [

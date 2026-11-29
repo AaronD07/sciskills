@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[1] / "skills/test-fresh-inputs"))
+sys.path.insert(0, str(HERE.parents[1] / "packs/testing/skills/test-fresh-inputs/scripts"))
 from check_inputs import find_overwrites
 
 

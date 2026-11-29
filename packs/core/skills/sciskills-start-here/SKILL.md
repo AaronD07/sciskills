@@ -34,6 +34,7 @@ This table lists only the skills installed with this router. Use a skill only if
 | Handling measurements, unit conversions, missing values, NaN or aggregates | `check-the-numbers` |
 | Implementing or checking a method from a paper or written protocol | `paper-to-code-consistency` |
 | Asking for a review of an analysis, a code change or AI-written code; results look too good | `adversarial-review` |
+| A request could be read as two different analyses, or the data may not cover the population or period asked about | `preserve-the-research-question` |
 | Working with catalogs, coordinates, photometry, spectra, light curves or cosmological distances | `astro-pitfalls` |
 | Working with BED, VCF, GTF/GFF, BAM, FASTA or gene tables; extracting sequences; joining or overlapping genomic files | `genomics-pitfalls` |
 | Working with molecules, quantum chemistry or MD output, kinetics, thermodynamics or chemical datasets | `chem-pitfalls` |
@@ -45,6 +46,10 @@ This table lists only the skills installed with this router. Use a skill only if
 | Running hypothesis tests, computing error bars, or evaluating a model; reporting a significant result | `stats-sanity` |
 | Sharing or rerunning a Jupyter notebook; a notebook's results cannot be reproduced | `notebook-hygiene` |
 | Producing results or figures to share; tracing which data and code made a result | `data-provenance` |
+| Repeated measurements, pairs, replicates or clusters: deciding what counts as one independent observation | `identify-the-independent-unit` |
+| Comparing two methods or conditions when runs failed, were retried or are missing | `compare-experiments-fairly` |
+| Records get revised or withdrawn, and a report must use the data as of a cutoff date | `reconstruct-a-vintage` |
+| Validating a predictive model for use on new patients, sites or future data | `test-the-deployment-claim` |
 | Stating a theorem in Lean, writing a challenge file, or checking a Lean statement means what was intended | `lean-formalization` |
 | Writing or fixing Lean proofs, or setting up a Lean and Mathlib project | `lean-proving` |
 | Deciding whether a Lean proof can be trusted, before saying it is proved, or choosing which Lean checkers to run | `lean-trust-audit` |
@@ -52,9 +57,20 @@ This table lists only the skills installed with this router. Use a skill only if
 | About to trust or report a computed physical number; a result looks off | `order-of-magnitude` |
 | Comparing, summing or subtracting floats; overflow, NaN, or results that differ between machines | `floating-point-hygiene` |
 | A result depends on a step size, grid or sample count; claiming a simulation is converged | `convergence-testing` |
+| A fit or optimisation may have stopped at a local optimum | `check-a-local-optimum` |
+| A drafted number someone will rely on: recompute it from the source by another route | `review-a-numerical-result` |
+| Delivered code others will run on their own data: test it through its real entry point | `review-an-analysis-program` |
+| Records were included or excluded under a protocol rule, or a result was declared undeterminable | `review-a-protocol-decision` |
+| A finished result rests on an assumption nobody tested: try to falsify it, then repair it | `challenge-the-scientific-result` |
+| Several explanations, models or solutions could fit the same evidence | `test-a-competing-explanation` |
+| Checking the figures in a results paragraph or research note against their sources | `trace-claims-to-evidence` |
+| Checking that every promised experiment was actually run and reported | `verify-experimental-coverage` |
+| A decision rests on a reported measurement: trace it to valid observations | `verify-measurement-provenance` |
+| Signing off a conclusion someone will act on, when no more specific review fits | `audit-a-scientific-claim` |
 | No exact expected values, but rules that must always hold (conservation, symmetry, bounds) | `property-based-testing` |
 | Refactoring, optimizing or upgrading code whose current results are trusted | `golden-file-regression` |
 | Changing inherited or untested code, or porting it from MATLAB or Fortran | `characterize-legacy-code` |
+| Code written or tested against example data: checking it uses the caller's real inputs | `test-fresh-inputs` |
 | Understanding, reviewing or presenting a large Lean proof someone else wrote | `proof-atlas` |
 | AI-written analysis code; before reporting an effect, check which choices it rests on and whether it survives alternatives | `decision-ledger` |
 | Someone asks where a number, figure or table value came from | `trace-a-number` |

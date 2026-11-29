@@ -13,6 +13,10 @@
     {
       "name": "characterize-legacy-code",
       "route": "Changing inherited or untested code, or porting it from MATLAB or Fortran"
+    },
+    {
+      "name": "test-fresh-inputs",
+      "route": "Code written or tested against example data: checking it uses the caller's real inputs"
     }
   ]
 }

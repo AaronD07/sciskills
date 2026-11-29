@@ -1,0 +1,42 @@
+{
+  "name": "review",
+  "description": "Signing off a finished result: recompute it independently, test the decision that sets its value, and check that the evidence covers what is claimed.",
+  "skills": [
+    {
+      "name": "review-a-numerical-result",
+      "route": "A drafted number someone will rely on: recompute it from the source by another route"
+    },
+    {
+      "name": "review-an-analysis-program",
+      "route": "Delivered code others will run on their own data: test it through its real entry point"
+    },
+    {
+      "name": "review-a-protocol-decision",
+      "route": "Records were included or excluded under a protocol rule, or a result was declared undeterminable"
+    },
+    {
+      "name": "challenge-the-scientific-result",
+      "route": "A finished result rests on an assumption nobody tested: try to falsify it, then repair it"
+    },
+    {
+      "name": "test-a-competing-explanation",
+      "route": "Several explanations, models or solutions could fit the same evidence"
+    },
+    {
+      "name": "trace-claims-to-evidence",
+      "route": "Checking the figures in a results paragraph or research note against their sources"
+    },
+    {
+      "name": "verify-experimental-coverage",
+      "route": "Checking that every promised experiment was actually run and reported"
+    },
+    {
+      "name": "verify-measurement-provenance",
+      "route": "A decision rests on a reported measurement: trace it to valid observations"
+    },
+    {
+      "name": "audit-a-scientific-claim",
+      "route": "Signing off a conclusion someone will act on, when no more specific review fits"
+    }
+  ]
+}

@@ -4,11 +4,14 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
 import json
+import sys
 import fcntl
 from pathlib import Path
 import random
 
 from grading import evaluate
+sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo root
+from benchmarks.skill_files import skill_md  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 MODELS = ("luna", "terra", "sonnet")
@@ -73,7 +76,7 @@ def dependencies():
 def frozen_inputs(phase, cases):
     skills = (
         {
-            route: (HERE.parents[1] / "skills" / name / "SKILL.md").read_text()
+            route: skill_md(name).read_text()
             for route, name in ROUTES.items()
         }
         if phase == "holdout"
