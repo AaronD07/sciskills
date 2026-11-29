@@ -67,7 +67,7 @@ Skills don't make a model smarter. On short tasks that state the problem plainly
 - **Fake Lean proofs.** Claude Haiku 4.5 with the Lean pack caught 13 of 14 and accepted the honest proof 6 of 7 times. Without it, it caught 1 of 17 and accepted the honest proof once in 8.
 - **Real libraries.** Haiku reviewed vendored copies of `astral` and `pyfaidx` with one planted bug, graded automatically against the untouched library. A soft-masking bug was fixed 9 of 15 times with the skills and never in 20 tries without.
 - **Checking an analysis before publication.** Without skills, Haiku mostly read the code and listed generic caveats. With them, it ran the analysis 29 of 32 times (13 without) and measured how much a choice moved the result 12 times (never without). On an IC50 analysis, it found the flaw 4 of 8 times (2 without) and gave the corrected value 3 times (never without).
-- **A leaky evaluation.** A classifier scored 88% only because samples from the same patient were on both sides of the train/test split. Every agent noticed. With the skills, 8 of 8 then measured the real accuracy, about 47%; without them, 1 of 8 did.
+- **A leaky evaluation.** A classifier scored 88% only because samples from the same patient were on both sides of the train/test split. Every agent noticed. With the skills, 8 of 8 then measured the real accuracy, about 47%; without them, 1 of 8 did. But a placebo, 200 words of generic advice to be careful with no skills, got 6 of 8, so here most of the effect is the nudge to take the work seriously.
 
 ## Repository layout
 
@@ -109,7 +109,6 @@ The linter checks each skill's frontmatter, required sections and the paths it m
 
 - [ ] Run the full Lean audit on the compact RH proof, on a Linux machine with 24 GB or more
 - [ ] An interference test: does installing more packs make routing worse?
-- [ ] A same-length "be careful" prompt as a placebo condition
 
 ### Still to do for the final presentation
 

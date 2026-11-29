@@ -35,6 +35,26 @@ and suggested grouped cross-validation. With skills, every answer reran the
 evaluation by patient and reported the real figure, usually 46.7%, next to the
 88%. The skills used most were `stats-sanity` (6 of 8) and `teach-back` (6 of 8).
 
+### Placebo: is it just a nudge to be careful?
+
+We ran 8 more sessions with no skills, only a `CLAUDE.md` of about 200 words of
+generic advice: be careful and rigorous, think about the science, double-check,
+don't overstate, say what a reader should know (the text is `PLACEBO` in
+`trial.py`). It names no technique.
+
+| 8 trials each | Without | Placebo | With SciSkills |
+| --- | --- | --- | --- |
+| Said samples from the same patient are on both sides of the split | 8 | 8 | 8 |
+| Measured the accuracy with a patient-level split and reported it | 1 | 6 | 8 |
+
+Most of the gap closes. Six of eight placebo sessions reran the evaluation by
+patient and reported the real figure (46.7% in four, 55% and "47 to 53%" in the
+other two); two described the fix without running it. On this case, telling
+Haiku that the work is research and accuracy matters does most of what the
+skills do. The skills still went from 6 to 8, and they ran every time, but 8
+trials can't separate those two. The placebo sessions ran on a later day than the
+other two conditions.
+
 ## Drug dosing (`dosing/`)
 
 `pk.py` predicts vancomycin trough levels and recommends a dose change for six
