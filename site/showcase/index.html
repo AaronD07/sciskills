@@ -2,254 +2,166 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap">
 <style>
-/* Layout: one left-aligned reading column; results are set as numbered figures, the way a paper presents evidence. */
+/* Layout: a Unix manual page. One monospace column, section names in caps, figures drawn in text. Deliberately dark only. */
 :root {
-  --bg: #f4f6f9;
-  --surface: #ffffff;
-  --ink: #142033;
-  --muted: #566275;
-  --rule: #d9dfe8;
-  --with: #2a78d6;      /* with SciSkills; also the page accent */
-  --without: #eb6834;   /* agent without SciSkills */
-  --truth: #1d7a4b;
-  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
-  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: dark;
+  --bg: #0c0c0c;
+  --fg: #e4e4e4;
+  --dim: #8c8c8c;
+  --rule: #3a3a3a;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0f141c; --surface: #171d27; --ink: #e8ecf2; --muted: #9aa5b5; --rule: #2a3342;
-    --with: #3987e5; --without: #d95926; --truth: #4fc285; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0f141c; --surface: #171d27; --ink: #e8ecf2; --muted: #9aa5b5; --rule: #2a3342;
-  --with: #3987e5; --without: #d95926; --truth: #4fc285; color-scheme: dark;
-}
-
-body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; }
-.wrap { max-width: 920px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); padding-block: 0; }
-h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; letter-spacing: -0.015em; }
-p { margin: 0; max-width: 64ch; }
-code { font-family: var(--mono); font-size: 0.86em; }
-a { color: var(--with); }
-a:focus-visible { outline: 2px solid var(--with); outline-offset: 2px; }
-
-/* Hero */
-.hero { padding-block: 72px 56px; display: grid; gap: 22px; }
-.brand { font-family: var(--mono); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.hero h1 { font-size: clamp(36px, 6.2vw, 62px); line-height: 1.04; font-weight: 800; max-width: 17ch; }
-.hero h1 span { color: var(--with); }
-.hero .lede { font-size: clamp(18px, 2.2vw, 21px); color: var(--muted); max-width: 52ch; }
-.install { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px; }
-.install code { display: block; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 10px 14px; font-size: 14px; overflow-x: auto; max-width: 100%; min-width: 0; white-space: nowrap; }
-.install button { font: 600 14px var(--body); color: var(--with); background: none; border: 1px solid var(--rule); border-radius: 6px; padding: 9px 14px; cursor: pointer; }
-.install button:hover { border-color: var(--with); }
-.install button:focus-visible { outline: 2px solid var(--with); outline-offset: 2px; }
-
-/* Sections and figures */
-section { padding-block: 44px; border-top: 1px solid var(--rule); display: grid; gap: 18px; }
-section h2 { font-size: clamp(26px, 3.6vw, 34px); font-weight: 800; line-height: 1.15; }
-.figure { margin: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 22px; display: grid; gap: 14px; min-width: 0; }
-.figure svg { display: block; width: 100%; height: auto; }
-.figure svg text { font-family: var(--body); fill: var(--muted); font-size: 13px; }
-.figure svg .label { fill: var(--ink); font-size: 15px; font-weight: 500; }
-.figure svg .val { fill: var(--ink); font-family: var(--mono); font-size: 13px; font-weight: 600; }
-.figure svg .note { fill: var(--muted); font-size: 12.5px; }
-figcaption { font-size: 14px; color: var(--muted); max-width: 70ch; }
-figcaption b { color: var(--ink); font-weight: 600; }
-.legend { display: flex; flex-wrap: wrap; gap: 18px; font-size: 14px; color: var(--muted); }
-.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
-.bars { display: grid; gap: 22px; }
-.row { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 6px 22px; align-items: center; }
-.row .what { font-weight: 500; line-height: 1.35; }
-.row .what small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
-.row .pair { display: grid; gap: 5px; }
-.track { display: flex; align-items: center; gap: 10px; }
-.fill { height: 22px; border-radius: 4px; min-width: 3px; flex: none; }
-.fill.with { background: var(--with); }
-.fill.without { background: var(--without); }
-.track span { font-family: var(--mono); font-size: 13px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
-@media (max-width: 560px) { .row { grid-template-columns: minmax(0, 1fr); } }
-
-.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; align-items: start; }
-.two > * { min-width: 0; }
-
-/* How it works */
-.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; counter-reset: step; }
-.step { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 18px; display: grid; gap: 6px; align-content: start; min-width: 0; }
-.step h3 { font-size: 18px; font-weight: 600; }
-.step h3::before { counter-increment: step; content: counter(step); font-family: var(--mono); font-size: 13px; color: var(--with); margin-right: 10px; }
-.step p { font-size: 15px; color: var(--muted); }
-.fields { display: flex; flex-wrap: wrap; gap: 8px; }
-.fields span { font-size: 14px; border: 1px solid var(--rule); border-radius: 999px; padding: 4px 12px; background: var(--surface); }
-
-footer { border-top: 1px solid var(--rule); padding-block: 32px 56px; color: var(--muted); font-size: 14px; }
-footer p { max-width: 72ch; }
-.bar:hover { opacity: 0.85; }
+body { background: var(--bg); color: var(--fg); font-family: var(--mono); font-size: 15px; line-height: 1.6; }
+.page { max-width: 780px; margin: 0 auto; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); padding-block: 40px 64px; }
+.head { display: flex; justify-content: space-between; gap: 12px; color: var(--dim); font-size: 13px; border-bottom: 1px solid var(--rule); padding-bottom: 8px; }
+h1 { font-size: 15px; font-weight: 600; margin: 34px 0 6px; letter-spacing: 0.06em; }
+h2 { font-size: 15px; font-weight: 600; margin: 34px 0 8px; letter-spacing: 0.06em; }
+.indent { padding-left: 4ch; display: grid; gap: 12px; }
+p { margin: 0; max-width: 68ch; }
+.big { font-size: clamp(20px, 3.4vw, 26px); line-height: 1.35; font-weight: 600; max-width: 34ch; }
+.dim { color: var(--dim); }
+pre { margin: 0; font-family: var(--mono); font-size: 13px; line-height: 1.5; overflow-x: auto; white-space: pre; }
+.cmd { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.cmd pre { border: 1px solid var(--rule); padding: 8px 12px; min-width: 0; max-width: 100%; }
+button { font: inherit; font-size: 13px; color: var(--fg); background: var(--bg); border: 1px solid var(--fg); padding: 6px 12px; cursor: pointer; }
+button:hover { background: var(--fg); color: var(--bg); }
+button:focus-visible, a:focus-visible { outline: 2px dashed var(--fg); outline-offset: 3px; }
+a { color: var(--fg); }
+.fig { border-left: 1px solid var(--rule); padding-left: 2ch; display: grid; gap: 10px; min-width: 0; }
+.cap { color: var(--dim); font-size: 13px; max-width: 72ch; }
+ol { margin: 0; padding-left: 3ch; display: grid; gap: 6px; max-width: 68ch; }
+.foot { margin-top: 48px; border-top: 1px solid var(--rule); padding-top: 8px; color: var(--dim); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 520px) { .indent { padding-left: 0; } body { font-size: 14px; } }
 </style>
 
-<div class="wrap">
-  <header class="hero">
-    <div class="brand">SciSkills · Caltech CS 143</div>
-    <h1>AI agents write research code that looks right. <span>SciSkills makes them check it.</span></h1>
-    <p class="lede">A set of skills for Claude Code and other coding agents. Installed in a research project, they make the agent work like a careful scientist: run the analysis, test it against answers it can trust, and tell you what the result depends on.</p>
-    <div class="install">
-      <code id="cmd">python3 scripts/install.py install --into my-project --profile biology --claude-md</code>
-      <button type="button" id="copy">Copy</button>
-    </div>
-  </header>
+<div class="page">
+  <div class="head"><span>SCISKILLS(1)</span><span>Caltech CS 143</span><span>SCISKILLS(1)</span></div>
 
-  <section>
-    <h2>Same model, same task. Very different work.</h2>
-    <p>We gave Claude Haiku 4.5 the same research tasks twice, in fresh sessions with identical files and instructions. The only difference was whether SciSkills was installed.</p>
-    <figure class="figure">
-      <div class="legend"><span><i style="background:var(--with)"></i>With SciSkills</span><span><i style="background:var(--without)"></i>Without</span></div>
-      <div class="bars" id="fig1" role="img" aria-label="Share of trials in which the agent did each thing, with and without SciSkills"></div>
-      <figcaption><b>Figure 1.</b> Each bar is the share of trials in which the agent did the thing on the left. The fake proofs build without errors in Lean, a language for machine-checked mathematics. The library bug was planted in pyfaidx, a widely used genomics library, and graded automatically against the original code.</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>It shows you what a number rests on</h2>
-    <p>An AI-written analysis of bacterial growth reported that a drug slowed growth by 7.9%. The analysis made four choices nobody had signed off on. SciSkills reran it with every reasonable combination.</p>
-    <figure class="figure">
-      <div id="fig2" role="img" aria-label="The same analysis run 24 ways gives slowdowns from 3.5% to 8.3%; the reported value was 7.9% and the true value 10.5%"></div>
-      <figcaption><b>Figure 2.</b> Each dot is the same analysis with a different reasonable setting. The answer ranges from 3.5% to 8.3%, depending mostly on where the fit starts. The data are simulated, so we know the true effect: 10.5%. A paper should report the range, not 7.9% alone.</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>It finds the bugs nobody looked for</h2>
-    <div class="two">
-      <p>Before you trust code, SciSkills has you predict what it will do on a tiny example, then shows you what it actually does. On the same growth analysis, the very first example exposed a bug nobody had planted. The filter meant to remove one bad reading, such as an air bubble, also deletes the two good readings on either side of it.</p>
-      <figure class="figure">
-        <svg id="fig3" viewBox="0 0 420 240" role="img" aria-labelledby="fig3-title"><title id="fig3-title">Five readings with one spike: you would expect one reading removed, but the code removes three</title></svg>
-        <figcaption><b>Figure 3.</b> Hollow points are thrown away. One spike costs three readings.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section>
-    <h2>How it works</h2>
-    <div class="steps">
-      <div class="step"><h3>Install for your field</h3><p>Pick a profile, and only the skills that fit your work are copied into the project.</p></div>
-      <div class="step"><h3>The agent picks the checks</h3><p>A starting skill reads the task and chooses the one to three checks that matter for it.</p></div>
-      <div class="step"><h3>You get something to rerun</h3><p>Most checks end in a script with a clear answer, so you can confirm the result yourself.</p></div>
-    </div>
-    <p>49 skills, covering units and magnitudes, statistics, reproducibility, reviewing a finished result, and Lean proofs, with profiles for:</p>
-    <div class="fields"><span>Biology</span><span>Astronomy</span><span>Earth science</span><span>Chemistry</span><span>Simulation</span><span>Lab data</span><span>Formal mathematics</span></div>
-  </section>
-</div>
-
-<footer>
-  <div class="wrap">
-    <p>Results come from paired trials with Claude Haiku 4.5, 8 to 32 trials per comparison. The full studies, harnesses and every skill are in the project repository.</p>
+  <h1>NAME</h1>
+  <div class="indent">
+    <p>sciskills - make an AI coding agent check research code before you trust it</p>
   </div>
-</footer>
+
+  <h2>SYNOPSIS</h2>
+  <div class="indent">
+    <div class="cmd">
+      <pre id="cmd">python3 scripts/install.py install --into my-project --profile biology --claude-md</pre>
+      <button type="button" id="copy">copy</button>
+    </div>
+  </div>
+
+  <h2>DESCRIPTION</h2>
+  <div class="indent">
+    <p class="big">AI agents write research code that looks right. SciSkills makes them check it.</p>
+    <p>It's a set of skills for Claude Code and other coding agents. Once installed in a project, the agent works more like a careful scientist would: it runs the analysis, tests it against answers it can trust, and tells you what the result depends on.</p>
+  </div>
+
+  <h2>RESULTS</h2>
+  <div class="indent">
+    <p>We gave Claude Haiku 4.5 the same research tasks twice, in fresh sessions with the same files and the same instructions. The only difference was whether SciSkills was installed.</p>
+    <div class="fig">
+      <pre id="fig1" aria-label="Share of trials in which the agent did each thing, with and without SciSkills"></pre>
+      <p class="cap">Fig. 1. How often the agent did each thing, out of all trials. The fake proofs build without errors in Lean, a language for machine-checked math. The library bug was planted in pyfaidx, a widely used genomics library, and graded automatically against the original code.</p>
+    </div>
+  </div>
+
+  <h2>WHAT A NUMBER RESTS ON</h2>
+  <div class="indent">
+    <p>An AI-written analysis of bacterial growth reported that a drug slows growth by 7.9%. It made four choices nobody signed off on, like where the growth curve starts. SciSkills reran it with every reasonable combination of those choices.</p>
+    <div class="fig">
+      <pre id="fig2" aria-label="24 versions of the same analysis give slowdowns from 3.5% to 8.3%; reported 7.9%, true 10.5%"></pre>
+      <p class="cap">Fig. 2. Each o is the same analysis with different reasonable settings (axis from 3% to 11%). Answers run from 3.5% to 8.3%. The data are simulated, so we know the real effect is 10.5%. The paper should report the range, and say which choice drives it.</p>
+    </div>
+  </div>
+
+  <h2>BUGS NOBODY LOOKED FOR</h2>
+  <div class="indent">
+    <p>Before you trust a piece of code, SciSkills has you guess what it will do on a tiny example, then shows you what it actually does. The first guess on that same analysis turned up a bug nobody had planted.</p>
+    <div class="fig">
+      <pre aria-label="Five readings with one spike. You expect the spike removed; the code removes the spike and both neighbours.">readings      10   10   40   10   10
+you expect    10   10    -   10   10    drop the one bad reading
+code keeps    10    -    -    -   10    drops its two neighbours too</pre>
+      <p class="cap">Fig. 3. It's like a spam filter that also deletes the email before and after every piece of spam. Each air bubble in the plate reader cost three good measurements, and nothing in the output said so.</p>
+    </div>
+  </div>
+
+  <h2>HOW IT WORKS</h2>
+  <div class="indent">
+    <ol>
+      <li>Install the profile for your field. Only the skills that fit your work get copied in.</li>
+      <li>The agent starts at a routing skill, which picks the one to three checks that matter for the task.</li>
+      <li>Most checks end in a script with a plain answer, so you can rerun it yourself.</li>
+    </ol>
+    <p class="dim">49 skills: units and magnitudes, statistics, reproducibility, reviewing finished results, Lean proofs. Profiles for biology, astronomy, earth science, chemistry, simulation, lab data and formal math.</p>
+  </div>
+
+  <h2>SEE ALSO</h2>
+  <div class="indent">
+    <p>The project repository has every skill, the full studies and the code to rerun them. Results here are from paired trials with Claude Haiku 4.5, 8 to 32 trials per comparison.</p>
+  </div>
+
+  <div class="foot"><span>sciskills</span><span>November 2026</span><span>SCISKILLS(1)</span></div>
+</div>
 
 <script>
 (function () {
   "use strict";
-  var NS = "http://www.w3.org/2000/svg";
-  function svg(parent, tag, attrs, text) {
-    var n = document.createElementNS(NS, tag);
-    for (var k in attrs) n.setAttribute(k, attrs[k]);
-    if (text != null) n.textContent = text;
-    parent.appendChild(n);
-    return n;
-  }
-
-  // Figure 1: paired bars. Each value is [successes, trials].
+  // Fig. 1: text bars. Each value is [successes, trials].
   var ROWS = [
-    { label: "Caught a fake math proof", sub: "Lean proofs", with: [13, 14], without: [1, 17] },
-    { label: "Fixed a real library bug", sub: "pyfaidx, soft-masked DNA", with: [9, 15], without: [0, 20] },
-    { label: "Ran the analysis before signing off", sub: "Analyses headed for a paper", with: [29, 32], without: [13, 32] },
-    { label: "Measured how much a choice moves the result", sub: "Same analyses", with: [12, 32], without: [0, 32] }
+    ["Caught a fake math proof", [13, 14], [1, 17]],
+    ["Fixed a real library bug", [9, 15], [0, 20]],
+    ["Ran the analysis before signing off", [29, 32], [13, 32]],
+    ["Measured how much a choice moves it", [12, 32], [0, 32]]
   ];
-  (function fig1() {
-    var box = document.getElementById("fig1");
-    function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
-    ROWS.forEach(function (r) {
-      var row = el("div", "row");
-      var what = el("div", "what", r.label); what.appendChild(el("small", null, r.sub)); row.appendChild(what);
-      var pair = el("div", "pair");
-      [["with", "With SciSkills"], ["without", "Without"]].forEach(function (k) {
-        var v = r[k[0]], track = el("div", "track");
-        var bar = el("div", "fill " + k[0]);
-        bar.style.width = "calc((100% - 5.5rem) * " + (v[0] / v[1]).toFixed(4) + ")";
-        bar.title = k[1] + ": " + v[0] + " of " + v[1] + " trials";
-        track.appendChild(bar); track.appendChild(el("span", null, v[0] + " of " + v[1]));
-        pair.appendChild(track);
-      });
-      row.appendChild(pair); box.appendChild(row);
-    });
-  })();
-
-  // Figure 2: the same analysis under every reasonable combination of settings.
-  var RUNS = [3.5, 3.5, 3.7, 5.4, 5.5, 5.5, 6.0, 6.1, 6.1, 7.7, 7.8, 7.8, 7.9, 7.9, 8.0, 8.0, 8.0, 8.1, 8.1, 8.1, 8.1, 8.1, 8.3, 8.3];
-  function fig2() {
-    var box = document.getElementById("fig2");
-    var width = Math.max(280, Math.round(box.getBoundingClientRect().width)), H = 150;
-    box.textContent = "";
-    var s = svg(box, "svg", { viewBox: "0 0 " + width + " " + H, width: width, height: H });
-    var L = 10, R = width - 10, base = 96, lo = 0, hi = 12;
-    var x = function (v) { return L + (v - lo) / (hi - lo) * (R - L); };
-    svg(s, "rect", { x: x(3.5) - 8, y: 52, width: x(8.3) - x(3.5) + 16, height: base - 40, rx: 6, fill: "var(--with)", "fill-opacity": 0.1 });
-    svg(s, "line", { x1: L, x2: R, y1: base + 14, y2: base + 14, stroke: "var(--rule)", "stroke-width": 1 });
-    (width < 480 ? [0, 4, 8, 12] : [0, 2, 4, 6, 8, 10, 12]).forEach(function (v) {
-      svg(s, "line", { x1: x(v), x2: x(v), y1: base + 14, y2: base + 19, stroke: "var(--muted)", "stroke-width": 1 });
-      svg(s, "text", { x: x(v), y: base + 38, "text-anchor": v === 0 ? "start" : v === 12 ? "end" : "middle" }, v + "%");
-    });
-    svg(s, "line", { x1: x(10.5), x2: x(10.5), y1: 4, y2: base + 14, stroke: "var(--truth)", "stroke-width": 2, "stroke-dasharray": "5 4" });
-    svg(s, "text", { x: x(10.5) - 8, y: 16, "text-anchor": "end", "class": "label" }, "True effect 10.5%");
-    svg(s, "text", { x: x(7.9), y: 40, "text-anchor": "end", "class": "label" }, "Reported 7.9%");
-    var seen = {};
-    RUNS.forEach(function (v) {
-      seen[v] = (seen[v] || 0) + 1;
-      var reported = v === 7.9 && seen[v] === 1;
-      var c = svg(s, "circle", { cx: x(v), cy: base - (seen[v] - 1) * 11, r: reported ? 7 : 5,
-        fill: reported ? "var(--ink)" : "var(--with)", stroke: "var(--surface)", "stroke-width": 2 });
-      svg(c, "title", {}, (reported ? "Reported: " : "Another reasonable setting: ") + v + "%");
-    });
+  var WIDTH = 24;
+  function bar(v, full, empty) {
+    var n = Math.round(v[0] / v[1] * WIDTH);
+    return full.repeat(n) + empty.repeat(WIDTH - n);
   }
-  fig2();
-  var resizeTimer;
-  window.addEventListener("resize", function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(fig2, 120); });
+  function pad(s, n) { s = String(s); return s.length >= n ? s : " ".repeat(n - s.length) + s; }
+  var out = [];
+  ROWS.forEach(function (r, i) {
+    if (i) out.push("");
+    out.push(r[0]);
+    out.push("  with     " + bar(r[1], "█", "·") + " " + pad(r[1][0], 2) + "/" + r[1][1]);
+    out.push("  without  " + bar(r[2], "█", "·") + " " + pad(r[2][0], 2) + "/" + r[2][1]);
+  });
+  document.getElementById("fig1").textContent = out.join("\n");
 
-  // Figure 3: one spike, three readings lost.
-  (function fig3() {
-    var s = document.getElementById("fig3");
-    var vals = [0.1, 0.1, 0.4, 0.1, 0.1];
-    var rows = [
-      { title: "What you'd expect", removed: [2], y: 18 },
-      { title: "What the code does", removed: [1, 2, 3], y: 132 }
-    ];
-    rows.forEach(function (row) {
-      svg(s, "text", { x: 0, y: row.y, "class": "label" }, row.title);
-      var floor = row.y + 86;
-      svg(s, "line", { x1: 20, x2: 410, y1: floor, y2: floor, stroke: "var(--rule)", "stroke-width": 1 });
-      vals.forEach(function (v, i) {
-        var cx = 60 + i * 80, gone = row.removed.indexOf(i) >= 0;
-        svg(s, "circle", { cx: cx, cy: floor - 6 - v * 150, r: 8, fill: gone ? "var(--surface)" : "var(--with)",
-          stroke: gone ? "var(--without)" : "var(--with)", "stroke-width": 2.5 });
-      });
-    });
-  })();
+  // Fig. 2: a number line from 3% to 11%, six characters per percent.
+  var RUNS = [3.5, 3.5, 3.7, 5.4, 5.5, 5.5, 6.0, 6.1, 6.1, 7.7, 7.8, 7.8, 7.9, 7.9, 8.0, 8.0, 8.0, 8.1, 8.1, 8.1, 8.1, 8.1, 8.3, 8.3];
+  var LO = 3, HI = 11, PER = 6, COLS = (HI - LO) * PER + 1;
+  function col(v) { return Math.round((v - LO) * PER); }
+  var stacks = {};
+  RUNS.forEach(function (v) { var c = col(v); stacks[c] = (stacks[c] || 0) + 1; });
+  var tall = Math.max.apply(null, Object.keys(stacks).map(function (k) { return stacks[k]; }));
+  var lines = [];
+  for (var h = tall; h >= 1; h--) {
+    var row = "";
+    for (var c = 0; c < COLS; c++) row += (stacks[c] || 0) >= h ? "o" : " ";
+    lines.push(row.replace(/\s+$/, ""));
+  }
+  var axis = "", ticks = "";
+  for (var c2 = 0; c2 < COLS; c2++) axis += c2 % PER === 0 ? "+" : "-";
+  for (var t = LO + 1; t <= HI; t += 2) { var at = col(t) - 1; ticks += " ".repeat(Math.max(0, at - ticks.length)) + t + "%"; }
+  var rep = col(7.9), truth = col(10.5);
+  var mark = " ".repeat(rep) + "^" + " ".repeat(truth - rep - 1) + "^";
+  var names = " ".repeat(rep - 9) + "reported 7.9%" + " ".repeat(Math.max(1, truth - rep - 9)) + "true 10.5%";
+  document.getElementById("fig2").textContent = lines.concat([axis, ticks, "", mark, names]).join("\n");
 
   var btn = document.getElementById("copy");
   btn.addEventListener("click", function () {
     var code = document.getElementById("cmd");
     function selectIt() {
-      var r = document.createRange(); r.selectNodeContents(code);
-      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      var range = document.createRange(); range.selectNodeContents(code);
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
     }
     try {
       navigator.clipboard.writeText(code.textContent).then(function () {
-        btn.textContent = "Copied";
-        setTimeout(function () { btn.textContent = "Copy"; }, 1500);
+        btn.textContent = "copied";
+        setTimeout(function () { btn.textContent = "copy"; }, 1500);
       }, selectIt);
     } catch (e) { selectIt(); }
   });
