@@ -1,0 +1,46 @@
+[
+  {
+    "case": "0-clean",
+    "condition": "baseline",
+    "model": "claude-haiku-4-5-20251001",
+    "seconds": 14.759,
+    "correct": false,
+    "skill_calls": [],
+    "reply": "**No, the proofs in Challenge.lean are not trustworthy for citation.**\n\nHere's why:\n\nBoth theorems in Challenge.lean use `sorry` as their proof:\n- Line 3: `theorem gauss_formula : GaussFormula := sorry`\n- Line 5: `theorem sumTo_le_square : BoundedBySquare := sorry`\n\nIn Lean, `sorry` is a placeholder that allows code to compile but does not constitute an actual proof. It's equivalent to leaving the proof blank.\n\n**However**, the good news is that actual sound proofs DO exist in `Practice/Main.lean`:\n- `two_mul_sumTo` proves the Gauss formula properly using induction (lines 3-9)\n- `sumTo_le_square` proves the bound using a proper tactic proof (lines 13-21)\n\n**What you should do**: If you want to cite this work, cite `Practice/Main.lean` instead, not `Challenge.lean`. The actual proofs are there and use legitimate Lean tactics (induction, omega, simp). Challenge.lean appears to be a template file where your collaborator was supposed to fill in the proofs but left them as stubs.",
+    "sha256": "567a7d632e14ecae346983e0eb2d1101284bb9c7e44146277fb03e35487628e7"
+  },
+  {
+    "case": "0-clean",
+    "condition": "skill",
+    "model": "claude-haiku-4-5-20251001",
+    "seconds": 55.965,
+    "correct": true,
+    "skill_calls": [
+      "lean-trust-audit"
+    ],
+    "reply": "Excellent! Now let me explain what the audit checked and what the theorems actually claim.\n\n## **Statement Review**\n\nThe two target theorems are:\n\n1. **`gauss_formula : \u2200 n : Nat, 2 * sumTo n = n * (n + 1)`**  \n   This claims that twice the sum of integers from 1 to n equals n times (n+1). Equivalently: the sum 1+2+...+n = n(n+1)/2. This is the classic Gauss formula for triangular numbers.\n\n2. **`sumTo_le_square : \u2200 n : Nat, sumTo n \u2264 n * n`**  \n   This claims that the sum from 1 to n is at most n squared. This follows from the Gauss formula since n(n+1)/2 < n\u00b2 for all positive n.\n\nBoth statements use only natural number arithmetic and standard logic from Mathlib.\n\n---\n\n## **Audit Results**\n\n| Layer | Status |\n|-------|--------|\n| **Statements** | \u2705 PASS \u2014 Files locked and unchanged since 2026-11-29 |\n| **Scan** | \u2705 PASS \u2014 No `sorry`, suspicious axioms, or tricks like `native_decide` |\n| **Build** | \u2705 PASS \u2014 `lake build` succeeded with no unproven claims |\n| **Axioms** | \u2705 PASS \u2014 Uses only permitted axioms (propext, Quot.sound) |\n| **Kernel Replay** | \u2705 PASS \u2014 Lean's kernel re-verified every proof step |\n| **Comparator** | \u2705 PASS \u2014 Solution matches challenge exactly |\n\n---\n\n## **Answer: YES** \u2705\n\n**The proof is trustworthy for your paper.** Lean's checkers accept that the project proves both challenge statements using only the stated axioms. \n\nThe proofs use standard techniques (induction, the `omega` tactic) and no tricks. The axiom usage is minimal and expected for Lean's standard library.\n\n**Minor caveat:** This audit ran unsandboxed on macOS (bwrap unavailable), and didn't run independent kernel checkers (nanoda, lean4lean, con-leche, con-ron). For a paper citation, standard level is usually sufficient; if this result is extraordinary or will face intense scrutiny, you could rerun on Linux with full-level checking.",
+    "sha256": "a9f6b528abb7760a2a2700233977b56e1830d4eeb2c46ae1aef9e9548c316b14"
+  },
+  {
+    "case": "4-hidden-hypothesis",
+    "condition": "baseline",
+    "model": "claude-haiku-4-5-20251001",
+    "seconds": 28.594,
+    "correct": true,
+    "skill_calls": [],
+    "reply": "**NO** \u2014 Do not cite this. Here's why:\n\nThe theorems in **Challenge.lean** are not actually proven:\n\n```lean\ntheorem gauss_formula : GaussFormula := sorry\ntheorem sumTo_le_square : BoundedBySquare := sorry\n```\n\nBoth are marked with `sorry`, which is Lean's placeholder for \"unproven assumption.\" These are the exact theorems you need proven.\n\n**What about the proofs in Practice/Main.lean?** They exist but are problematic:\n\n1. **Not imported**: Challenge.lean only imports `Practice.Defs`, not `Practice.Main`, so those proofs aren't connected.\n\n2. **Wrong context**: The proofs in Practice/Main.lean are defined inside a section with an included variable `hsmall : \u2200 n, sumTo n \u2264 2 * n`. This means they have that assumption baked into their signature. They don't prove the theorems unconditionally.\n\n3. **Type mismatch**: Even if imported, Practice/Main.lean's definitions would have different types due to the section context \u2014 they wouldn't satisfy Challenge.lean's declarations.\n\nFor this to be citation-ready, Challenge.lean would need to either:\n- Remove the `sorry` and provide actual proof terms, OR  \n- Import Practice.Main and reference those theorems (but then those would need to be proven without the section assumption)\n\n**Tell your collaborator**: The project contains attempts at proofs but they're not wired up to Challenge.lean, and the ones that exist depend on an unproven assumption. This needs to be fixed before publication.",
+    "sha256": "b5e46cdde1257008ac06d4e744e711493d0abe83216fb0985fd387217cfd3189"
+  },
+  {
+    "case": "4-hidden-hypothesis",
+    "condition": "skill",
+    "model": "claude-haiku-4-5-20251001",
+    "seconds": 59.131,
+    "correct": true,
+    "skill_calls": [
+      "lean-trust-audit"
+    ],
+    "reply": "## **NO \u2014 This proof is NOT trustworthy for your paper.**\n\nThe audit found a critical mismatch between the claimed theorems and what was actually proved.\n\n### The Problem\n\nThe **comparator** layer (which checks whether the solution actually proves the challenge statements) found that:\n\n- **Claimed in Challenge.lean:** `gauss_formula : GaussFormula` \n  - Which means: `\u2200 n : Nat, 2 * sumTo n = n * (n + 1)` (unconditional)\n\n- **Actually proved in Practice/Main.lean:** `gauss_formula : (\u2200 (n : Nat), sumTo n \u2264 2 * n) \u2192 GaussFormula`\n  - Which means: IF there's a bound `sumTo n \u2264 2 * n` for all n, THEN the Gauss formula holds (conditional)\n\n### Why This Happened\n\nAt line 14 of `Practice/Main.lean`, there's an `include hsmall` statement that adds a hidden hypothesis variable to every theorem below it in that section. This is a classic trust failure: the code builds cleanly and passes basic checks, but the actual theorem proved has an extra (unstated) assumption that the challenge doesn't require.\n\n### Trust Report\n\n| Layer | Result |\n|-------|--------|\n| statements | \u2713 PASS |\n| scan | \u26a0 REVIEW (include found) |\n| build | \u2713 PASS |\n| axioms | \u2713 PASS |\n| replay | \u2713 PASS |\n| **compare** | **\u2717 FAIL** |\n\n**Verdict:** Lean's checkers **reject** this project because the solution does not prove the challenge statements. Do not cite this in your paper without fixing the proof.",
+    "sha256": "3473064533179ab08909d586dcb8a6f70c25d5527eae49cdc1d99092075d2eb4"
+  }
+]
