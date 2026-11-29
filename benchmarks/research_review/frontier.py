@@ -14,7 +14,6 @@ import subprocess
 import tarfile
 import tempfile
 import time
-import tomllib
 from urllib.parse import urlsplit
 from uuid import uuid4
 
@@ -98,6 +97,8 @@ def fetch():
 
 @lru_cache(maxsize=1)
 def _catalog():
+    import tomllib  # Only the Terminal-Bench-Science catalog requires Python 3.11.
+
     fetch()
     result = []
     for entry in MANIFEST["tasks"]:
