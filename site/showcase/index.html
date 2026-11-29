@@ -16,7 +16,12 @@
 body { background: var(--bg); color: var(--fg); font-family: var(--mono); font-size: 15px; line-height: 1.6; }
 .page { max-width: 780px; margin: 0 auto; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); padding-block: 40px 64px; }
 .head { display: flex; justify-content: space-between; gap: 12px; color: var(--dim); font-size: 13px; border-bottom: 1px solid var(--rule); padding-bottom: 8px; }
-h1 { font-size: 15px; font-weight: 600; margin: 34px 0 6px; letter-spacing: 0.06em; }
+.title { margin: 44px 0 10px; display: grid; gap: 10px; }
+.title h1 { font-size: clamp(44px, 9vw, 80px); line-height: 1; font-weight: 600; margin: 0; letter-spacing: -0.02em; }
+.title p { color: var(--dim); font-size: clamp(15px, 2.2vw, 18px); }
+.cursor { font-weight: 400; }
+@media (prefers-reduced-motion: no-preference) { .cursor { animation: blink 1.1s steps(1) infinite; } }
+@keyframes blink { 50% { opacity: 0; } }
 h2 { font-size: 15px; font-weight: 600; margin: 34px 0 8px; letter-spacing: 0.06em; }
 .indent { padding-left: 4ch; display: grid; gap: 12px; }
 p { margin: 0; max-width: 68ch; }
@@ -39,10 +44,10 @@ ol { margin: 0; padding-left: 3ch; display: grid; gap: 6px; max-width: 68ch; }
 <div class="page">
   <div class="head"><span>SCISKILLS(1)</span><span>Caltech CS 143</span><span>SCISKILLS(1)</span></div>
 
-  <h1>NAME</h1>
-  <div class="indent">
-    <p>sciskills - make an AI coding agent check research code before you trust it</p>
-  </div>
+  <header class="title">
+    <h1>SciSkills<span class="cursor" aria-hidden="true">_</span></h1>
+    <p>make an AI coding agent check research code before you trust it</p>
+  </header>
 
   <h2>SYNOPSIS</h2>
   <div class="indent">
