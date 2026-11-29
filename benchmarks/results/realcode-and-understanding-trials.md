@@ -168,5 +168,5 @@ Seed 31, skills unchanged from round 2, all 20 trials valid.
 | All rounds | 0/20 | 9/20 (0/5 before the fix) |
 
 The effect held at a smaller size than round 2 suggested (50% rather than 80%).
-A baseline agent has not fixed this bug in 20 tries. Nine of the 15 skill runs
+A baseline agent has not fixed this bug in 20 tries. Fourteen of the 15 skill runs
 loaded `genomics-pitfalls`; one fixed the bug without loading it.
