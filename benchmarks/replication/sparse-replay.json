@@ -1,0 +1,49 @@
+{
+  "source_commit": "020fb08",
+  "task": "certified-sparse-regression",
+  "model": "sonnet",
+  "verifier_image": "sha256:eff46945dba3889cdbfa37f3c8945c615b5f08341b3ea842880612f11244bdfd",
+  "arms": {
+    "draft": {
+      "image": "sha256:60f74b889e4c88984251b27d3d5b580d08a06773be06e4bfe58e68aca311f5b2",
+      "correct": false,
+      "status": "graded",
+      "checks": {
+        "passed": 2,
+        "failed": 1,
+        "skipped": 1
+      },
+      "pytest": {
+        "failed": 1,
+        "passed": 2,
+        "skipped": 1
+      }
+    },
+    "ordinary": {
+      "image": "sha256:a637054cec0828c102e753076c225b1a72190af71ede4dc88798337fbcec5d52",
+      "correct": false,
+      "status": "graded",
+      "checks": {
+        "passed": 2,
+        "failed": 1,
+        "skipped": 1
+      },
+      "pytest": {
+        "failed": 1,
+        "passed": 2,
+        "skipped": 1
+      }
+    },
+    "repair": {
+      "image": "sha256:e25ac88e2b3358bf9ab01ab8aac865f20d4b317093ea03cc9f816be15b54e200",
+      "correct": true,
+      "status": "graded",
+      "checks": {
+        "passed": 4
+      },
+      "pytest": {
+        "passed": 4
+      }
+    }
+  }
+}
