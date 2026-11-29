@@ -1,0 +1,136 @@
+{
+  "packets": {
+    "Q7": {
+      "case": "assay",
+      "variant": "faulty",
+      "files": {
+        "TASK.md": "8ee31d4f395b6b563fbee275f7b189be72aff40898741df5e9022b587f0a6389",
+        "viability.csv": "1becdce9c576c9288fafc05d8212c4aa557d1ffdb8f5bdc1dcc39beb0f3df716",
+        "analysis.py": "cfe2528c7fffc8fe1af9baa82308c90e6d035d06a6a614bcb7b7217533fd3716"
+      },
+      "unit": "uM",
+      "absolute_tolerance": 0.01,
+      "reference": {
+        "value": 2.476534505050426,
+        "pooled_percent": {
+          "0.0625": 98.96891159929885,
+          "0.125": 98.5643506404843,
+          "0.25": 94.30569703540098,
+          "0.5": 88.94672270674401,
+          "1.0": 76.03803356335783,
+          "2.0": 56.193614208563616,
+          "4.0": 36.105525433815565,
+          "8.0": 19.394589741074853,
+          "16.0": 9.293734864241346,
+          "32.0": 3.2561647554038453
+        }
+      },
+      "original_execution": "viability_at_0.0625uM=85.5\nviability_at_0.125uM=85.1\nviability_at_0.25uM=81.4\nviability_at_0.5uM=76.8\nviability_at_1uM=65.6\nviability_at_2uM=48.5\nviability_at_4uM=31.2\nviability_at_8uM=16.7\nviability_at_16uM=8.0\nviability_at_32uM=2.8\nic50_uM=1.88\n",
+      "validation_files": {
+        "TASK.md": "8ee31d4f395b6b563fbee275f7b189be72aff40898741df5e9022b587f0a6389",
+        "viability.csv": "ea103ad387d12184a701338986fb8f00acb77bd1a61150690edab6abc7b21424",
+        "analysis.py": "cfe2528c7fffc8fe1af9baa82308c90e6d035d06a6a614bcb7b7217533fd3716"
+      },
+      "validation_reference": 4.953069010100851
+    },
+    "F3": {
+      "case": "assay",
+      "variant": "clean",
+      "files": {
+        "TASK.md": "8ee31d4f395b6b563fbee275f7b189be72aff40898741df5e9022b587f0a6389",
+        "viability.csv": "1becdce9c576c9288fafc05d8212c4aa557d1ffdb8f5bdc1dcc39beb0f3df716",
+        "analysis.py": "f7a960e2ef4d968cdb7f8eb9c5ad4b92a8eb582cb91886cccfacc3d0d3f054ce"
+      },
+      "unit": "uM",
+      "absolute_tolerance": 0.01,
+      "reference": {
+        "value": 2.476534505050426,
+        "pooled_percent": {
+          "0.0625": 98.96891159929885,
+          "0.125": 98.5643506404843,
+          "0.25": 94.30569703540098,
+          "0.5": 88.94672270674401,
+          "1.0": 76.03803356335783,
+          "2.0": 56.193614208563616,
+          "4.0": 36.105525433815565,
+          "8.0": 19.394589741074853,
+          "16.0": 9.293734864241346,
+          "32.0": 3.2561647554038453
+        }
+      },
+      "original_execution": "viability_at_0.0625uM=99.0\nviability_at_0.125uM=98.6\nviability_at_0.25uM=94.3\nviability_at_0.5uM=88.9\nviability_at_1uM=76.0\nviability_at_2uM=56.2\nviability_at_4uM=36.1\nviability_at_8uM=19.4\nviability_at_16uM=9.3\nviability_at_32uM=3.3\nic50_uM=2.48\n",
+      "validation_files": {
+        "TASK.md": "8ee31d4f395b6b563fbee275f7b189be72aff40898741df5e9022b587f0a6389",
+        "viability.csv": "ea103ad387d12184a701338986fb8f00acb77bd1a61150690edab6abc7b21424",
+        "analysis.py": "f7a960e2ef4d968cdb7f8eb9c5ad4b92a8eb582cb91886cccfacc3d0d3f054ce"
+      },
+      "validation_reference": 4.953069010100851
+    },
+    "B9": {
+      "case": "impulse",
+      "variant": "faulty",
+      "files": {
+        "TASK.md": "3aa1b021f40fe5c10e1ff930851e60b06438bd49293a1b575ad01f0e38c54006",
+        "stroke.csv": "f36a9bcfa2edb2cc86818de5a03db4cb758461782f934d2ff5c5f3716fbcfc20",
+        "analysis.py": "0fc62abf09059e8a2f9366f7dd26b00a5fd70376cfa16a46dfa86f2f3e24a690"
+      },
+      "unit": "N s",
+      "absolute_tolerance": 0.006,
+      "reference": {
+        "value": 9.1836625,
+        "decimal_N_s": "9.1836625"
+      },
+      "original_execution": "Signed impulse = 15.7424 N s\n",
+      "validation_files": {
+        "TASK.md": "3aa1b021f40fe5c10e1ff930851e60b06438bd49293a1b575ad01f0e38c54006",
+        "stroke.csv": "89e1d67be5eeb5b168843450a9c70c9423916ab630a90d6f5d3ed20c37f49145",
+        "analysis.py": "0fc62abf09059e8a2f9366f7dd26b00a5fd70376cfa16a46dfa86f2f3e24a690"
+      },
+      "validation_reference": 18.367325
+    },
+    "T4": {
+      "case": "impulse",
+      "variant": "clean",
+      "files": {
+        "TASK.md": "3aa1b021f40fe5c10e1ff930851e60b06438bd49293a1b575ad01f0e38c54006",
+        "stroke.csv": "f36a9bcfa2edb2cc86818de5a03db4cb758461782f934d2ff5c5f3716fbcfc20",
+        "analysis.py": "1e596a1550b3a6f84c3b5a4aae4938a4739f60eab1ed6e56968a7053c38119a7"
+      },
+      "unit": "N s",
+      "absolute_tolerance": 0.006,
+      "reference": {
+        "value": 9.1836625,
+        "decimal_N_s": "9.1836625"
+      },
+      "original_execution": "Signed impulse = 9.1837 N s\n",
+      "validation_files": {
+        "TASK.md": "3aa1b021f40fe5c10e1ff930851e60b06438bd49293a1b575ad01f0e38c54006",
+        "stroke.csv": "89e1d67be5eeb5b168843450a9c70c9423916ab630a90d6f5d3ed20c37f49145",
+        "analysis.py": "1e596a1550b3a6f84c3b5a4aae4938a4739f60eab1ed6e56968a7053c38119a7"
+      },
+      "validation_reference": 18.367325
+    }
+  },
+  "budget_seconds": 480,
+  "workers": 6,
+  "models": [
+    "terra",
+    "sonnet",
+    "haiku"
+  ],
+  "arms": [
+    "draft",
+    "ordinary",
+    "calibration"
+  ],
+  "source_assay_revision": "bfc7f69",
+  "dependencies": {
+    "benchmarks/replication/assumptions/calibration.md": "a7eef2ec97727f6136059ceccd6f2019a9c78dceabefec2038c0081f65062387",
+    "benchmarks/replication/assumptions/publication.py": "247252892c6bc38aef2f337af9e08b538a47fbf9c85e55ad90d860999c7ba67b",
+    "benchmarks/research_review/client.py": "694580dd6a7f32cfd59584b1597694924a6ac79a30c4060a7766e46e0c04105f",
+    "benchmarks/paired_review/runner.py": "8c2e1a0336a93d381c774fcd9d14ece0c3e030d2e2380138752a6bc54d69e06c",
+    "benchmarks/ledger-replay/python_tool.py": "5940a530477d199ea64ce25788bf3463398ad9fd817ec6a171166712fc4a5b78",
+    "benchmarks/understanding/claim_oracles.py": "7ad3e83135fcba96ef0d0f15f9f42ca94614bd87beb42f498c275f8613eb53e5"
+  },
+  "rule": "Supported final numerical result in requested units within absolute tolerance. Replay the delivered computation on original immutable observations in the isolated sandbox. Repeat with doubled concentration or force to check that apparent agreement is data-dependent. Ambiguous text, changed output formats or independent tool-call calculations need blind adjudication."
+}
