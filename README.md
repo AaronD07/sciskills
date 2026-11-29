@@ -79,7 +79,7 @@ scripts/      install.py, lint_skills.py, check_repo.py
 examples/     worked exercises with planted mistakes
 benchmarks/   every study: design, harness and results, one folder each
 site/         the showcase page and the Proof Atlas
-docs/         contributing guide, research notes, talk outline
+docs/         contributing guide, research notes, repository checker
 templates/    AGENTS.md for research projects
 tests/        tests for the tools, installer and benchmark harnesses
 ```
@@ -105,7 +105,7 @@ The linter checks each skill's frontmatter, required sections and the paths it m
 - [x] Review pack and research-design skills (from the v2 branch), each with an exercise
 - [x] `science-reviewer` subagent and the `CLAUDE.md` pointer
 - [x] Eleven benchmark studies with results, from small repair tasks to frontier-science reviews
-- [x] Showcase page (`site/showcase/`) and a 20-minute talk outline (`docs/presentation-outline.md`)
+- [x] Showcase page (`site/showcase/`)
 
 ### Planned
 
