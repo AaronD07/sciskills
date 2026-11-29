@@ -1,0 +1,1 @@
+Pick one assumption that could change the result someone would use. Make a small example where the plausible interpretations give different answers. Predict the outcome from the source or the physical meaning, then run the delivered calculation. If they disagree, fix the cause and recheck the original result. If the evidence agrees, leave it alone.
