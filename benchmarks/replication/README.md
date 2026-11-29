@@ -45,3 +45,7 @@ PYREPLAY
 ```
 
 For MIPLIB qualification the verifier environment uses Python 3.12, highspy 1.12.0 and NumPy 2.2.6. Released objectives stay in the evaluator cache. The public participant image contains the anonymized model and numerical optimization tools.
+
+## What the optimization drafts delivered
+
+All twelve optimization drafts reached the 15-minute limit and failed the full upstream verifier. Both tasks ordinarily allow eight hours. Five traffic drafts lacked a working required interface. The sixth, from Terra, identified the flux law and passed 157 of 163 individual tests. Its remaining failures spanned grid transfer and agreement with observations. On black-box optimization two drafts produced valid scores of 0.3183 and 0.6269. The required score is greater than 0.80. The other four were invalidated. An independent inspection found no shared cause across the two tasks that met the admission rule. Both upstream reference submissions passed on this machine during the study, and both untouched starters failed. [Draft audit](optimization-draft-audit.json) · [Verifier controls](optimization-controls.json)
