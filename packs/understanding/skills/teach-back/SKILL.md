@@ -22,11 +22,12 @@ Use when code is about to be trusted by someone who did not write it. With AI wr
 5. **Resolve every surprise.** Decide together whether the prediction or the code was wrong:
    - **The prediction was wrong:** explain the behaviour, and record why in a comment or the docs.
    - **The code was wrong:** fix it, add the case as a test (`known-answers-first`), and rerun any affected results.
+   **With no researcher at the keyboard** (a review you were asked to do on your own, or before you show the quiz to anyone), run the same check against the code's stated intent. Before reading the function body, write down what its docstring, comments, parameter names, the README or the paper say it should return for each case. Save those predictions as JSON, labelled as yours, then run `check`. Every surprise is a gap between what the code says it does and what it does. Report each one to the researcher as a likely bug or a missing explanation.
 6. **Keep the record.** Save the record (`--record teachback.md`) with the analysis. It is evidence that a person understood the code that produced the results.
 
 ## Guardrails
 
-- Never fill in predictions on the researcher's behalf, and never present the quiz as a test of the person. It tests the code and the shared understanding of it.
+- Never fill in predictions on the researcher's behalf, and never present the quiz as a test of the person. Predictions you make from stated intent are a check on the code, labelled as yours; they do not replace the researcher's own teach-back. It tests the code and the shared understanding of it.
 - Choose cases from the science, not from the code's own branches only. A case the code handles "correctly" may still be scientifically wrong.
 - A matched quiz does not prove the code correct. It shows the researcher's understanding and the code agree on these cases.
 
@@ -34,7 +35,7 @@ Use when code is about to be trusted by someone who did not write it. With AI wr
 
 - [ ] Functions chosen from what the headline results depend on
 - [ ] Probing cases written, each with a note
-- [ ] Researcher predicted before seeing answers
+- [ ] Researcher predicted before seeing answers (or, working alone, predictions written from the stated intent before reading the implementation)
 - [ ] Every surprise resolved as a misunderstanding (documented) or a bug (fixed and tested)
 - [ ] Record saved with the analysis
 

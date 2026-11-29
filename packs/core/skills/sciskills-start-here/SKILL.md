@@ -18,7 +18,7 @@ Use at the start of scientific coding work, or whenever a researcher asks "is th
    - which paper or protocol the code should match, and which version
 
    Put the open questions at the end of your report, in plain language and at most three, so the researcher can confirm or correct your assumptions. Stop early only when the task cannot start at all without an answer. A report that is only questions has failed the researcher.
-4. **Pick skills from the routing table.** Usually choose one to three skills. Read each chosen `SKILL.md` in full before acting on it. Do not load every skill by default.
+4. **Pick skills from the routing table.** Usually choose one to three skills. Read each chosen `SKILL.md` in full before acting on it. Do not load every skill by default. When a result is headed for a paper, thesis or decision, a review should also test the code against what it claims to do: include `teach-back` and `decision-ledger` if they are in the table.
 5. **Order the work.** Use the environment first (so results can be reproduced), then known answers (so there is a test to trust), then the numbers and method checks, then review. Skip steps that clearly do not apply and say so.
 6. **Explain the plan in two or three sentences** before making large changes: which checks you will run and what a pass would and would not show.
 7. **Report at the end** in plain language: skills used, checks actually executed with their results, what was changed, and what remains unverified.
@@ -58,7 +58,7 @@ This table lists only the skills installed with this router. Use a skill only if
 | Understanding, reviewing or presenting a large Lean proof someone else wrote | `proof-atlas` |
 | AI-written analysis code; before reporting an effect, check which choices it rests on and whether it survives alternatives | `decision-ledger` |
 | Someone asks where a number, figure or table value came from | `trace-a-number` |
-| Before a researcher relies on code they did not write: check they can predict what it does | `teach-back` |
+| Before a result goes into a paper, or someone relies on code they did not write: check that what it does matches what it says it does | `teach-back` |
 | Writing or checking a paper's methods section against the code | `code-to-methods` |
 | Someone is leaving a project, or you are inheriting a codebase from someone else | `lab-handoff` |
 | Reviewing changes to analysis code (often by an AI): what changed scientifically and how much results moved | `explain-a-change` |

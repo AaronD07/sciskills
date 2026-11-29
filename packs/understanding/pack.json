@@ -16,7 +16,7 @@
     },
     {
       "name": "teach-back",
-      "route": "Before a researcher relies on code they did not write: check they can predict what it does"
+      "route": "Before a result goes into a paper, or someone relies on code they did not write: check that what it does matches what it says it does"
     },
     {
       "name": "code-to-methods",
