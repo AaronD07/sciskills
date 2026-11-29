@@ -1,0 +1,1 @@
+Trace a quantity from the caller to the reported result. Write the unit beside each intermediate value, including the unit the next operation expects. At each conversion, choose an input away from the usual round values. Predict the size and direction of the change by hand, then run the public calculation. Repair the first mismatch and verify the result again at the caller.
