@@ -3,7 +3,7 @@
 Every round is reported here, including the ones that showed no difference.
 The protocol, prompt and grading rubric are in `benchmarks/README.md` ("Lean agent
 trials"); the rubric was written before the first run. Runs use
-`benchmarks/lean_agent_trial.py`. Each trial is a fresh `claude -p` session in a
+`benchmarks/lean_proofs/trial.py`. Each trial is a fresh `claude -p` session in a
 copy of `examples/lean-trust-audit/project` with one variant applied and every
 comment removed. The two conditions differ only in whether the router and the
 Lean pack are installed in `.claude/skills`. The agent is never told about the

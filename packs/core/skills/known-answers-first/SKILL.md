@@ -21,4 +21,4 @@ Do not change reference values to match current output. Passing simple cases sup
 
 ## Exercise
 
-Use `benchmarks/tasks/kinetics/` and the workflow in `benchmarks/README.md`. The evaluator has independent cases; keep its code out of the agent workspace during a measured trial.
+Use `benchmarks/tasks/kinetics/` and the workflow in `benchmarks/tasks/README.md`. The evaluator has independent cases; keep its code out of the agent workspace during a measured trial.

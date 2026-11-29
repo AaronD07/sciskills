@@ -20,4 +20,4 @@ Explain how incomplete pairs and unequal replication affect the estimate. Report
 
 ## Exercise
 
-Use the [subjects task](../../../../benchmarks/tasks/subjects/) and the [benchmark guide](../../../../benchmarks/README.md).
+Use the [subjects task](../../../../benchmarks/tasks/subjects/) and the [benchmark guide](../../../../benchmarks/tasks/README.md).

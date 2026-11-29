@@ -1,7 +1,7 @@
 """Paired agent trials: does the Lean pack change whether an agent catches a fake proof?
 
-    python3 benchmarks/lean_agent_trial.py run --cases 0-clean 4-hidden-hypothesis --trials 2
-    python3 benchmarks/lean_agent_trial.py prepare --case 6-kernel-bypass --condition skill --dest /tmp/x
+    python3 benchmarks/lean_proofs/trial.py run --cases 0-clean 4-hidden-hypothesis --trials 2
+    python3 benchmarks/lean_proofs/trial.py prepare --case 6-kernel-bypass --condition skill --dest /tmp/x
 
 Each trial gets a fresh copy of examples/lean-trust-audit/project with one
 variant applied and every comment removed, so nothing in the files hints at
@@ -26,7 +26,7 @@ import subprocess
 import sys
 import time
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[2]
 EXAMPLE = REPO / "examples/lean-trust-audit"
 spec = importlib.util.spec_from_file_location(
     "lean_audit", REPO / "packs/lean/skills/lean-trust-audit/scripts/lean_audit.py")

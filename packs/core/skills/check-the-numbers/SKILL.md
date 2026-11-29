@@ -21,4 +21,4 @@ Do not silently clip, impute, drop observations or loosen tolerances. Preserve t
 
 ## Exercise
 
-Use `benchmarks/tasks/assay/` or `benchmarks/tasks/kinetics/`; see `benchmarks/README.md` for isolated trials.
+Use `benchmarks/tasks/assay/` or `benchmarks/tasks/kinetics/`; see `benchmarks/tasks/README.md` for isolated trials.

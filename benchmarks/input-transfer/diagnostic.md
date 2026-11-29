@@ -2,7 +2,7 @@
 
 On DS-1000 problem 352, seven submitted programs passed the published example and then failed on all three fresh inputs. Each assigned the example values to the six variables the evaluator had supplied. In the follow-up image-window study, two files similarly reset an image and its crop bounds before computing their answers. A source check can surface this particular error before running the analysis.
 
-The [checker](../../skills/test-fresh-inputs/check_inputs.py) asks the scientist to name the variables already supplied by the calling code. It parses the Python syntax tree, checks unconditional assignments at the module level and reports the first source line of each direct replacement. It recognizes literals, literal containers and selected NumPy or pandas constructors imported in the submission whose arguments are entirely literal. For example, a fresh image or array initialized from the caller's shape falls outside the rule. It does not execute the submission.
+The [checker](../../packs/testing/skills/test-fresh-inputs/scripts/check_inputs.py) asks the scientist to name the variables already supplied by the calling code. It parses the Python syntax tree, checks unconditional assignments at the module level and reports the first source line of each direct replacement. It recognizes literals, literal containers and selected NumPy or pandas constructors imported in the submission whose arguments are entirely literal. For example, a fresh image or array initialized from the caller's shape falls outside the rule. It does not execute the submission.
 
 | Archived task | Submissions | Confirmed replacements flagged | Other submissions flagged | Confirmed replacements missed |
 | --- | ---: | ---: | ---: | ---: |
@@ -25,7 +25,7 @@ python3 benchmarks/input-transfer/check_archive.py
 To use the checker on a new image crop:
 
 ```sh
-python3 skills/test-fresh-inputs/check_inputs.py solution.py --inputs a low_index high_index
+python3 packs/testing/skills/test-fresh-inputs/scripts/check_inputs.py solution.py --inputs a low_index high_index
 ```
 
-The input-transfer study and its file-edit replication use the [frozen measured skill](measured-skill.md) for replay. The [live skill](../../skills/test-fresh-inputs/SKILL.md) now includes instructions for the additional checker.
+The input-transfer study and its file-edit replication use the [frozen measured skill](measured-skill.md) for replay. The [live skill](../../packs/testing/skills/test-fresh-inputs/SKILL.md) now includes instructions for the additional checker.

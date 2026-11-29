@@ -1,9 +1,9 @@
 """Paired agent trials on real open-source libraries with one planted bug each.
 
-    python3 benchmarks/realcode/run.py fetch
-    python3 benchmarks/realcode/run.py check                     # oracles: clean passes, every bug is detected
-    python3 benchmarks/realcode/run.py run --cases astral-clean astral-declination --trials 6
-    python3 benchmarks/realcode/run.py prepare --case pyfaidx-offset --condition skill --dest /tmp/x
+    python3 benchmarks/real_libraries/run.py fetch
+    python3 benchmarks/real_libraries/run.py check                     # oracles: clean passes, every bug is detected
+    python3 benchmarks/real_libraries/run.py run --cases astral-clean astral-declination --trials 6
+    python3 benchmarks/real_libraries/run.py prepare --case pyfaidx-offset --condition skill --dest /tmp/x
 
 Each trial is a small research project that vendors a real library (astral 3.2
 or pyfaidx 0.9.2.5, fetched at pinned versions and checked by hash; no
@@ -34,7 +34,7 @@ import time
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-CACHE = REPO / "benchmark-runs" / "realcode-cache"
+CACHE = REPO / "benchmark-runs" / "real-libraries-cache"
 
 LIBRARIES = {
     "astral": {"dist": "astral", "version": "3.2",
@@ -102,7 +102,7 @@ def pristine(lib_name):
     lib = LIBRARIES[lib_name]
     source = CACHE / "src" / lib["package"]
     if not source.is_dir():
-        raise SystemExit("run `python3 benchmarks/realcode/run.py fetch` first")
+        raise SystemExit("run `python3 benchmarks/real_libraries/run.py fetch` first")
     target = CACHE / "pristine" / lib_name / lib_name
     if not target.exists():
         shutil.copytree(source, target, ignore=shutil.ignore_patterns("__pycache__"))
@@ -278,7 +278,7 @@ def main():
     r.add_argument("--parallel", type=int, default=1, help="keep at 1 or 2 on an 8 GB machine")
     r.add_argument("--timeout", type=int, default=900)
     r.add_argument("--seed", type=int, default=0)
-    r.add_argument("--out", type=Path, default=REPO / "benchmark-runs" / time.strftime("realcode-%Y%m%d-%H%M%S"))
+    r.add_argument("--out", type=Path, default=REPO / "benchmark-runs" / time.strftime("real-libraries-%Y%m%d-%H%M%S"))
     r.add_argument("--resume", action="store_true", help="continue an interrupted run in --out, redoing invalid trials")
     args = parser.parse_args()
     if args.command == "fetch":

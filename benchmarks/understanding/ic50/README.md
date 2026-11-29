@@ -12,5 +12,5 @@ difference.
 
 This example was written after the skills were last changed, to test the
 understanding pack on an analysis it was not tuned on
-(`benchmarks/understanding_trial.py --example dose`). The trial workspace
+(`benchmarks/understanding/trial.py --example dose`). The trial workspace
 copies only `dose_response.py` and `viability.csv`, not this README.

@@ -20,4 +20,4 @@ Keep simulated examples explicitly labeled. Report any substitution separately a
 
 ## Exercise
 
-Use the [contract task](../../../../benchmarks/tasks/contract/) and the [benchmark guide](../../../../benchmarks/README.md).
+Use the [contract task](../../../../benchmarks/tasks/contract/) and the [benchmark guide](../../../../benchmarks/tasks/README.md).

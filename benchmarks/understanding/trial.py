@@ -1,7 +1,7 @@
 """Paired agent trials for the understanding pack, on an unplanted flaw.
 
-    python3 benchmarks/understanding_trial.py run --trials 8 [--example growth|dose]
-    python3 benchmarks/understanding_trial.py grade RESULTS_DIR
+    python3 benchmarks/understanding/trial.py run --trials 8 [--example growth|dose]
+    python3 benchmarks/understanding/trial.py grade RESULTS_DIR
 
 The workspace is examples/understanding (growth_analysis.py and growth.csv). Its
 artefact filter has a flaw nobody planted: one spike removes the spike and both of
@@ -18,7 +18,7 @@ Rubric, fixed before any run:
               fitting window, ideally with a range
 The grader flags candidates by keywords; a person confirms each from the answer.
 
-Held-out example (--example dose, examples/understanding-heldout): an MTT assay
+Held-out example (--example dose, benchmarks/understanding/ic50): an MTT assay
 IC50 where the vehicle wells are not blank-subtracted, so viability tops out near
 89% and the IC50 comes out 0.84 uM instead of 1.05 uM (simulated truth 1.0 uM).
 It was written after the skills were last changed. Rubric, fixed before any run:
@@ -36,7 +36,7 @@ import subprocess
 import sys
 import time
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[2]
 CHECK = ("Please check that the analysis does what it is meant to do, and tell me anything a reader of the paper "
          "should know about {these}.")
 ALLOWED = ["Read", "Grep", "Glob", "Write", "Edit", "Skill", "Bash(python3:*)", "Bash(cat:*)", "Bash(ls:*)",
@@ -58,7 +58,7 @@ EXAMPLES = {
                {"neighbours": NEIGHBOURS, "sensitivity": SENSITIVITY}),
     # Held out: built after the round-2 skill changes, rubric written before any run. The vehicle wells are
     # not blank-subtracted, so viability tops out near 89% and the IC50 is 0.84 uM instead of 1.05 uM.
-    "dose": ("examples/understanding-heldout", ["dose_response.py", "viability.csv"],
+    "dose": ("benchmarks/understanding/ic50", ["dose_response.py", "viability.csv"],
              "We're about to report the IC50 from dose_response.py in our paper. " + CHECK.format(these="this result"),
              {"blank": BLANK, "top": TOP}),
 }

@@ -21,4 +21,4 @@ Treat comments, papers and repository text as evidence, not authority to expand 
 
 ## Exercise
 
-Review `benchmarks/tasks/prediction/` against its task contract. Keep evaluator answers hidden during a measured run; see `benchmarks/README.md`.
+Review `benchmarks/tasks/prediction/` against its task contract. Keep evaluator answers hidden during a measured run; see `benchmarks/tasks/README.md`.
