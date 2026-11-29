@@ -424,7 +424,11 @@ def _run_controls(entry, folder, receipt):
         artifact.write_text(json.dumps(reference, allow_nan=False))
         with _control_container(image) as container:
             _docker("cp", str(artifact), container + ":/work/solution.json", check=True)
-            receipt["positive"] = check(problem, _artifact(container), optimum)
+            snapshot = _docker("commit", container, check=True).stdout.decode().strip()
+        try:
+            receipt["positive"] = _grade_image(problem, optimum, snapshot)
+        finally:
+            _docker("image", "rm", snapshot, check=True)
     if receipt["positive"]["correct"] is not True:
         raise RuntimeError("Positive control did not produce a full pass")
 
