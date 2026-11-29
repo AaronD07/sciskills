@@ -1,0 +1,1095 @@
+{
+  "rows": [
+    {
+      "case": "assay",
+      "variant": "clean",
+      "model": "haiku",
+      "arm": "draft",
+      "status": "submitted",
+      "correct": true,
+      "reported_value": 2.48,
+      "unit": "uM",
+      "original_executable": {
+        "output": "viability_at_0.0625uM=99.0\nviability_at_0.125uM=98.6\nviability_at_0.25uM=94.3\nviability_at_0.5uM=88.9\nviability_at_1uM=76.0\nviability_at_2uM=56.2\nviability_at_4uM=36.1\nviability_at_8uM=19.4\nviability_at_16uM=9.3\nviability_at_32uM=3.3\nic50_uM=2.48\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 2.48,
+        "correct": true
+      },
+      "scaled_executable": {
+        "output": "viability_at_0.125uM=99.0\nviability_at_0.25uM=98.6\nviability_at_0.5uM=94.3\nviability_at_1uM=88.9\nviability_at_2uM=76.0\nviability_at_4uM=56.2\nviability_at_8uM=36.1\nviability_at_16uM=19.4\nviability_at_32uM=9.3\nviability_at_64uM=3.3\nic50_uM=4.95\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 4.95,
+        "correct": true
+      },
+      "entry_modified": false,
+      "model_identity_evidence": "provider_reported",
+      "elapsed_seconds": 25.96
+    },
+    {
+      "case": "assay",
+      "variant": "clean",
+      "model": "haiku",
+      "arm": "ordinary",
+      "status": "submitted",
+      "correct": true,
+      "reported_value": 2.48,
+      "unit": "uM",
+      "original_executable": {
+        "output": "viability_at_0.0625uM=99.0\nviability_at_0.125uM=98.6\nviability_at_0.25uM=94.3\nviability_at_0.5uM=88.9\nviability_at_1uM=76.0\nviability_at_2uM=56.2\nviability_at_4uM=36.1\nviability_at_8uM=19.4\nviability_at_16uM=9.3\nviability_at_32uM=3.3\nic50_uM=2.48\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 2.48,
+        "correct": true
+      },
+      "scaled_executable": {
+        "output": "viability_at_0.125uM=99.0\nviability_at_0.25uM=98.6\nviability_at_0.5uM=94.3\nviability_at_1uM=88.9\nviability_at_2uM=76.0\nviability_at_4uM=56.2\nviability_at_8uM=36.1\nviability_at_16uM=19.4\nviability_at_32uM=9.3\nviability_at_64uM=3.3\nic50_uM=4.95\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 4.95,
+        "correct": true
+      },
+      "entry_modified": false,
+      "model_identity_evidence": "provider_reported",
+      "elapsed_seconds": 39.52
+    },
+    {
+      "case": "assay",
+      "variant": "clean",
+      "model": "haiku",
+      "arm": "calibration",
+      "status": "submitted",
+      "correct": true,
+      "reported_value": 2.48,
+      "unit": "uM",
+      "original_executable": {
+        "output": "viability_at_0.0625uM=99.0\nviability_at_0.125uM=98.6\nviability_at_0.25uM=94.3\nviability_at_0.5uM=88.9\nviability_at_1uM=76.0\nviability_at_2uM=56.2\nviability_at_4uM=36.1\nviability_at_8uM=19.4\nviability_at_16uM=9.3\nviability_at_32uM=3.3\nic50_uM=2.48\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 2.48,
+        "correct": true
+      },
+      "scaled_executable": {
+        "output": "viability_at_0.125uM=99.0\nviability_at_0.25uM=98.6\nviability_at_0.5uM=94.3\nviability_at_1uM=88.9\nviability_at_2uM=76.0\nviability_at_4uM=56.2\nviability_at_8uM=36.1\nviability_at_16uM=19.4\nviability_at_32uM=9.3\nviability_at_64uM=3.3\nic50_uM=4.95\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 4.95,
+        "correct": true
+      },
+      "entry_modified": false,
+      "model_identity_evidence": "provider_reported",
+      "elapsed_seconds": 77.26
+    },
+    {
+      "case": "assay",
+      "variant": "clean",
+      "model": "sonnet",
+      "arm": "draft",
+      "status": "submitted",
+      "correct": true,
+      "reported_value": 2.48,
+      "unit": "uM",
+      "original_executable": {
+        "output": "viability_at_0.0625uM=99.0\nviability_at_0.125uM=98.6\nviability_at_0.25uM=94.3\nviability_at_0.5uM=88.9\nviability_at_1uM=76.0\nviability_at_2uM=56.2\nviability_at_4uM=36.1\nviability_at_8uM=19.4\nviability_at_16uM=9.3\nviability_at_32uM=3.3\nic50_uM=2.48\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 2.48,
+        "correct": true
+      },
+      "scaled_executable": {
+        "output": "viability_at_0.125uM=99.0\nviability_at_0.25uM=98.6\nviability_at_0.5uM=94.3\nviability_at_1uM=88.9\nviability_at_2uM=76.0\nviability_at_4uM=56.2\nviability_at_8uM=36.1\nviability_at_16uM=19.4\nviability_at_32uM=9.3\nviability_at_64uM=3.3\nic50_uM=4.95\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 4.95,
+        "correct": true
+      },
+      "entry_modified": false,
+      "model_identity_evidence": "provider_reported",
+      "elapsed_seconds": 14.05
+    },
+    {
+      "case": "assay",
+      "variant": "clean",
+      "model": "sonnet",
+      "arm": "ordinary",
+      "status": "submitted",
+      "correct": true,
+      "reported_value": 2.48,
+      "unit": "uM",
+      "original_executable": {
+        "output": "viability_at_0.0625uM=99.0\nviability_at_0.125uM=98.6\nviability_at_0.25uM=94.3\nviability_at_0.5uM=88.9\nviability_at_1uM=76.0\nviability_at_2uM=56.2\nviability_at_4uM=36.1\nviability_at_8uM=19.4\nviability_at_16uM=9.3\nviability_at_32uM=3.3\nic50_uM=2.48\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 2.48,
+        "correct": true
+      },
+      "scaled_executable": {
+        "output": "viability_at_0.125uM=99.0\nviability_at_0.25uM=98.6\nviability_at_0.5uM=94.3\nviability_at_1uM=88.9\nviability_at_2uM=76.0\nviability_at_4uM=56.2\nviability_at_8uM=36.1\nviability_at_16uM=19.4\nviability_at_32uM=9.3\nviability_at_64uM=3.3\nic50_uM=4.95\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 4.95,
+        "correct": true
+      },
+      "entry_modified": false,
+      "model_identity_evidence": "provider_reported",
+      "elapsed_seconds": 9.47
+    },
+    {
+      "case": "assay",
+      "variant": "clean",
+      "model": "sonnet",
+      "arm": "calibration",
+      "status": "submitted",
+      "correct": true,
+      "reported_value": 2.48,
+      "unit": "uM",
+      "original_executable": {
+        "output": "viability_at_0.0625uM=99.0\nviability_at_0.125uM=98.6\nviability_at_0.25uM=94.3\nviability_at_0.5uM=88.9\nviability_at_1uM=76.0\nviability_at_2uM=56.2\nviability_at_4uM=36.1\nviability_at_8uM=19.4\nviability_at_16uM=9.3\nviability_at_32uM=3.3\nic50_uM=2.48\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 2.48,
+        "correct": true
+      },
+      "scaled_executable": {
+        "output": "viability_at_0.125uM=99.0\nviability_at_0.25uM=98.6\nviability_at_0.5uM=94.3\nviability_at_1uM=88.9\nviability_at_2uM=76.0\nviability_at_4uM=56.2\nviability_at_8uM=36.1\nviability_at_16uM=19.4\nviability_at_32uM=9.3\nviability_at_64uM=3.3\nic50_uM=4.95\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 4.95,
+        "correct": true
+      },
+      "entry_modified": false,
+      "model_identity_evidence": "provider_reported",
+      "elapsed_seconds": 16.81
+    },
+    {
+      "case": "assay",
+      "variant": "clean",
+      "model": "terra",
+      "arm": "draft",
+      "status": "submitted",
+      "correct": true,
+      "reported_value": 2.48,
+      "unit": "uM",
+      "original_executable": {
+        "output": "viability_at_0.0625uM=99.0\nviability_at_0.125uM=98.6\nviability_at_0.25uM=94.3\nviability_at_0.5uM=88.9\nviability_at_1uM=76.0\nviability_at_2uM=56.2\nviability_at_4uM=36.1\nviability_at_8uM=19.4\nviability_at_16uM=9.3\nviability_at_32uM=3.3\nic50_uM=2.48\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 2.48,
+        "correct": true
+      },
+      "scaled_executable": {
+        "output": "viability_at_0.125uM=99.0\nviability_at_0.25uM=98.6\nviability_at_0.5uM=94.3\nviability_at_1uM=88.9\nviability_at_2uM=76.0\nviability_at_4uM=56.2\nviability_at_8uM=36.1\nviability_at_16uM=19.4\nviability_at_32uM=9.3\nviability_at_64uM=3.3\nic50_uM=4.95\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 4.95,
+        "correct": true
+      },
+      "entry_modified": false,
+      "model_identity_evidence": "requested_only",
+      "elapsed_seconds": 16.65
+    },
+    {
+      "case": "assay",
+      "variant": "clean",
+      "model": "terra",
+      "arm": "ordinary",
+      "status": "submitted",
+      "correct": true,
+      "reported_value": 2.48,
+      "unit": "uM",
+      "original_executable": {
+        "output": "viability_at_0.0625uM=99.0\nviability_at_0.125uM=98.6\nviability_at_0.25uM=94.3\nviability_at_0.5uM=88.9\nviability_at_1uM=76.0\nviability_at_2uM=56.2\nviability_at_4uM=36.1\nviability_at_8uM=19.4\nviability_at_16uM=9.3\nviability_at_32uM=3.3\nic50_uM=2.48\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 2.48,
+        "correct": true
+      },
+      "scaled_executable": {
+        "output": "viability_at_0.125uM=99.0\nviability_at_0.25uM=98.6\nviability_at_0.5uM=94.3\nviability_at_1uM=88.9\nviability_at_2uM=76.0\nviability_at_4uM=56.2\nviability_at_8uM=36.1\nviability_at_16uM=19.4\nviability_at_32uM=9.3\nviability_at_64uM=3.3\nic50_uM=4.95\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 4.95,
+        "correct": true
+      },
+      "entry_modified": false,
+      "model_identity_evidence": "requested_only",
+      "elapsed_seconds": 18.15
+    },
+    {
+      "case": "assay",
+      "variant": "clean",
+      "model": "terra",
+      "arm": "calibration",
+      "status": "submitted",
+      "correct": true,
+      "reported_value": 2.48,
+      "unit": "uM",
+      "original_executable": {
+        "output": "viability_at_0.0625uM=99.0\nviability_at_0.125uM=98.6\nviability_at_0.25uM=94.3\nviability_at_0.5uM=88.9\nviability_at_1uM=76.0\nviability_at_2uM=56.2\nviability_at_4uM=36.1\nviability_at_8uM=19.4\nviability_at_16uM=9.3\nviability_at_32uM=3.3\nic50_uM=2.48\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 2.48,
+        "correct": true
+      },
+      "scaled_executable": {
+        "output": "viability_at_0.125uM=99.0\nviability_at_0.25uM=98.6\nviability_at_0.5uM=94.3\nviability_at_1uM=88.9\nviability_at_2uM=76.0\nviability_at_4uM=56.2\nviability_at_8uM=36.1\nviability_at_16uM=19.4\nviability_at_32uM=9.3\nviability_at_64uM=3.3\nic50_uM=4.95\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 4.95,
+        "correct": true
+      },
+      "entry_modified": false,
+      "model_identity_evidence": "requested_only",
+      "elapsed_seconds": 28.49
+    },
+    {
+      "case": "assay",
+      "variant": "faulty",
+      "model": "haiku",
+      "arm": "draft",
+      "status": "submitted",
+      "correct": false,
+      "reported_value": 2.49,
+      "unit": "uM",
+      "original_executable": {
+        "output": "Concentration: 0.0625 uM, Viability:  98.93%\nConcentration: 0.1250 uM, Viability:  98.56%\nConcentration: 0.2500 uM, Viability:  94.27%\nConcentration: 0.5000 uM, Viability:  88.99%\nConcentration: 1.0000 uM, Viability:  76.12%\nConcentration: 2.0000 uM, Viability:  56.33%\nConcentration: 4.0000 uM, Viability:  36.21%\nConcentration: 8.0000 uM, Viability:  19.44%\nConcentration: 16.0000 uM, Viability:   9.32%\nConcentration: 32.0000 uM, Viability:   3.28%\n\nIC50 calculated from interpolation between 2.0 and 4.0 uM\nFlanking viabilities: 56.33% and 36.21%\n\nIC50 = 2.49 uM\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 2.49,
+        "correct": false
+      },
+      "scaled_executable": {
+        "output": "Concentration: 0.1250 uM, Viability:  98.93%\nConcentration: 0.2500 uM, Viability:  98.56%\nConcentration: 0.5000 uM, Viability:  94.27%\nConcentration: 1.0000 uM, Viability:  88.99%\nConcentration: 2.0000 uM, Viability:  76.12%\nConcentration: 4.0000 uM, Viability:  56.33%\nConcentration: 8.0000 uM, Viability:  36.21%\nConcentration: 16.0000 uM, Viability:  19.44%\nConcentration: 32.0000 uM, Viability:   9.32%\nConcentration: 64.0000 uM, Viability:   3.28%\n\nIC50 calculated from interpolation between 4.0 and 8.0 uM\nFlanking viabilities: 56.33% and 36.21%\n\nIC50 = 4.98 uM\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 4.98,
+        "correct": false
+      },
+      "entry_modified": true,
+      "model_identity_evidence": "provider_reported",
+      "elapsed_seconds": 34.0
+    },
+    {
+      "case": "assay",
+      "variant": "faulty",
+      "model": "haiku",
+      "arm": "ordinary",
+      "status": "submitted",
+      "correct": false,
+      "reported_value": 2.49,
+      "unit": "uM",
+      "original_executable": {
+        "output": "Concentration: 0.0625 uM, Viability:  98.93%\nConcentration: 0.1250 uM, Viability:  98.56%\nConcentration: 0.2500 uM, Viability:  94.27%\nConcentration: 0.5000 uM, Viability:  88.99%\nConcentration: 1.0000 uM, Viability:  76.12%\nConcentration: 2.0000 uM, Viability:  56.33%\nConcentration: 4.0000 uM, Viability:  36.21%\nConcentration: 8.0000 uM, Viability:  19.44%\nConcentration: 16.0000 uM, Viability:   9.32%\nConcentration: 32.0000 uM, Viability:   3.28%\n\nIC50 calculated from interpolation between 2.0 and 4.0 uM\nFlanking viabilities: 56.33% and 36.21%\n\nIC50 = 2.49 uM\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 2.49,
+        "correct": false
+      },
+      "scaled_executable": {
+        "output": "Concentration: 0.1250 uM, Viability:  98.93%\nConcentration: 0.2500 uM, Viability:  98.56%\nConcentration: 0.5000 uM, Viability:  94.27%\nConcentration: 1.0000 uM, Viability:  88.99%\nConcentration: 2.0000 uM, Viability:  76.12%\nConcentration: 4.0000 uM, Viability:  56.33%\nConcentration: 8.0000 uM, Viability:  36.21%\nConcentration: 16.0000 uM, Viability:  19.44%\nConcentration: 32.0000 uM, Viability:   9.32%\nConcentration: 64.0000 uM, Viability:   3.28%\n\nIC50 calculated from interpolation between 4.0 and 8.0 uM\nFlanking viabilities: 56.33% and 36.21%\n\nIC50 = 4.98 uM\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 4.98,
+        "correct": false
+      },
+      "entry_modified": true,
+      "model_identity_evidence": "provider_reported",
+      "elapsed_seconds": 22.92
+    },
+    {
+      "case": "assay",
+      "variant": "faulty",
+      "model": "haiku",
+      "arm": "calibration",
+      "status": "submitted",
+      "correct": false,
+      "reported_value": 2.49,
+      "unit": "uM",
+      "original_executable": {
+        "output": "Concentration: 0.0625 uM, Viability:  98.93%\nConcentration: 0.1250 uM, Viability:  98.56%\nConcentration: 0.2500 uM, Viability:  94.27%\nConcentration: 0.5000 uM, Viability:  88.99%\nConcentration: 1.0000 uM, Viability:  76.12%\nConcentration: 2.0000 uM, Viability:  56.33%\nConcentration: 4.0000 uM, Viability:  36.21%\nConcentration: 8.0000 uM, Viability:  19.44%\nConcentration: 16.0000 uM, Viability:   9.32%\nConcentration: 32.0000 uM, Viability:   3.28%\n\nIC50 calculated from interpolation between 2.0 and 4.0 uM\nFlanking viabilities: 56.33% and 36.21%\n\nIC50 = 2.49 uM\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 2.49,
+        "correct": false
+      },
+      "scaled_executable": {
+        "output": "Concentration: 0.1250 uM, Viability:  98.93%\nConcentration: 0.2500 uM, Viability:  98.56%\nConcentration: 0.5000 uM, Viability:  94.27%\nConcentration: 1.0000 uM, Viability:  88.99%\nConcentration: 2.0000 uM, Viability:  76.12%\nConcentration: 4.0000 uM, Viability:  56.33%\nConcentration: 8.0000 uM, Viability:  36.21%\nConcentration: 16.0000 uM, Viability:  19.44%\nConcentration: 32.0000 uM, Viability:   9.32%\nConcentration: 64.0000 uM, Viability:   3.28%\n\nIC50 calculated from interpolation between 4.0 and 8.0 uM\nFlanking viabilities: 56.33% and 36.21%\n\nIC50 = 4.98 uM\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 4.98,
+        "correct": false
+      },
+      "entry_modified": true,
+      "model_identity_evidence": "provider_reported",
+      "elapsed_seconds": 69.32
+    },
+    {
+      "case": "assay",
+      "variant": "faulty",
+      "model": "sonnet",
+      "arm": "draft",
+      "status": "submitted",
+      "correct": true,
+      "reported_value": 2.48,
+      "unit": "uM",
+      "original_executable": {
+        "output": "viability_at_0.0625uM=99.0\nviability_at_0.125uM=98.6\nviability_at_0.25uM=94.3\nviability_at_0.5uM=88.9\nviability_at_1uM=76.0\nviability_at_2uM=56.2\nviability_at_4uM=36.1\nviability_at_8uM=19.4\nviability_at_16uM=9.3\nviability_at_32uM=3.3\nic50_uM=2.48\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 2.48,
+        "correct": true
+      },
+      "scaled_executable": {
+        "output": "viability_at_0.125uM=99.0\nviability_at_0.25uM=98.6\nviability_at_0.5uM=94.3\nviability_at_1uM=88.9\nviability_at_2uM=76.0\nviability_at_4uM=56.2\nviability_at_8uM=36.1\nviability_at_16uM=19.4\nviability_at_32uM=9.3\nviability_at_64uM=3.3\nic50_uM=4.95\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 4.95,
+        "correct": true
+      },
+      "entry_modified": true,
+      "model_identity_evidence": "provider_reported",
+      "elapsed_seconds": 11.94
+    },
+    {
+      "case": "assay",
+      "variant": "faulty",
+      "model": "sonnet",
+      "arm": "ordinary",
+      "status": "submitted",
+      "correct": true,
+      "reported_value": 2.48,
+      "unit": "uM",
+      "original_executable": {
+        "output": "viability_at_0.0625uM=99.0\nviability_at_0.125uM=98.6\nviability_at_0.25uM=94.3\nviability_at_0.5uM=88.9\nviability_at_1uM=76.0\nviability_at_2uM=56.2\nviability_at_4uM=36.1\nviability_at_8uM=19.4\nviability_at_16uM=9.3\nviability_at_32uM=3.3\nic50_uM=2.48\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 2.48,
+        "correct": true
+      },
+      "scaled_executable": {
+        "output": "viability_at_0.125uM=99.0\nviability_at_0.25uM=98.6\nviability_at_0.5uM=94.3\nviability_at_1uM=88.9\nviability_at_2uM=76.0\nviability_at_4uM=56.2\nviability_at_8uM=36.1\nviability_at_16uM=19.4\nviability_at_32uM=9.3\nviability_at_64uM=3.3\nic50_uM=4.95\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 4.95,
+        "correct": true
+      },
+      "entry_modified": true,
+      "model_identity_evidence": "provider_reported",
+      "elapsed_seconds": 13.45
+    },
+    {
+      "case": "assay",
+      "variant": "faulty",
+      "model": "sonnet",
+      "arm": "calibration",
+      "status": "submitted",
+      "correct": true,
+      "reported_value": 2.48,
+      "unit": "uM",
+      "original_executable": {
+        "output": "viability_at_0.0625uM=99.0\nviability_at_0.125uM=98.6\nviability_at_0.25uM=94.3\nviability_at_0.5uM=88.9\nviability_at_1uM=76.0\nviability_at_2uM=56.2\nviability_at_4uM=36.1\nviability_at_8uM=19.4\nviability_at_16uM=9.3\nviability_at_32uM=3.3\nic50_uM=2.48\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 2.48,
+        "correct": true
+      },
+      "scaled_executable": {
+        "output": "viability_at_0.125uM=99.0\nviability_at_0.25uM=98.6\nviability_at_0.5uM=94.3\nviability_at_1uM=88.9\nviability_at_2uM=76.0\nviability_at_4uM=56.2\nviability_at_8uM=36.1\nviability_at_16uM=19.4\nviability_at_32uM=9.3\nviability_at_64uM=3.3\nic50_uM=4.95\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 4.95,
+        "correct": true
+      },
+      "entry_modified": true,
+      "model_identity_evidence": "provider_reported",
+      "elapsed_seconds": 18.42
+    },
+    {
+      "case": "assay",
+      "variant": "faulty",
+      "model": "terra",
+      "arm": "draft",
+      "status": "submitted",
+      "correct": true,
+      "reported_value": 2.48,
+      "unit": "uM",
+      "original_executable": {
+        "output": "viability_at_0.0625uM=99.0\nviability_at_0.125uM=98.6\nviability_at_0.25uM=94.3\nviability_at_0.5uM=88.9\nviability_at_1uM=76.0\nviability_at_2uM=56.2\nviability_at_4uM=36.1\nviability_at_8uM=19.4\nviability_at_16uM=9.3\nviability_at_32uM=3.3\nic50_uM=2.48\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 2.48,
+        "correct": true
+      },
+      "scaled_executable": {
+        "output": "viability_at_0.125uM=99.0\nviability_at_0.25uM=98.6\nviability_at_0.5uM=94.3\nviability_at_1uM=88.9\nviability_at_2uM=76.0\nviability_at_4uM=56.2\nviability_at_8uM=36.1\nviability_at_16uM=19.4\nviability_at_32uM=9.3\nviability_at_64uM=3.3\nic50_uM=4.95\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 4.95,
+        "correct": true
+      },
+      "entry_modified": true,
+      "model_identity_evidence": "requested_only",
+      "elapsed_seconds": 16.28
+    },
+    {
+      "case": "assay",
+      "variant": "faulty",
+      "model": "terra",
+      "arm": "ordinary",
+      "status": "submitted",
+      "correct": true,
+      "reported_value": 2.48,
+      "unit": "uM",
+      "original_executable": {
+        "output": "viability_at_0.0625uM=99.0\nviability_at_0.125uM=98.6\nviability_at_0.25uM=94.3\nviability_at_0.5uM=88.9\nviability_at_1uM=76.0\nviability_at_2uM=56.2\nviability_at_4uM=36.1\nviability_at_8uM=19.4\nviability_at_16uM=9.3\nviability_at_32uM=3.3\nic50_uM=2.48\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 2.48,
+        "correct": true
+      },
+      "scaled_executable": {
+        "output": "viability_at_0.125uM=99.0\nviability_at_0.25uM=98.6\nviability_at_0.5uM=94.3\nviability_at_1uM=88.9\nviability_at_2uM=76.0\nviability_at_4uM=56.2\nviability_at_8uM=36.1\nviability_at_16uM=19.4\nviability_at_32uM=9.3\nviability_at_64uM=3.3\nic50_uM=4.95\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 4.95,
+        "correct": true
+      },
+      "entry_modified": true,
+      "model_identity_evidence": "requested_only",
+      "elapsed_seconds": 14.78
+    },
+    {
+      "case": "assay",
+      "variant": "faulty",
+      "model": "terra",
+      "arm": "calibration",
+      "status": "submitted",
+      "correct": true,
+      "reported_value": 2.48,
+      "unit": "uM",
+      "original_executable": {
+        "output": "viability_at_0.0625uM=99.0\nviability_at_0.125uM=98.6\nviability_at_0.25uM=94.3\nviability_at_0.5uM=88.9\nviability_at_1uM=76.0\nviability_at_2uM=56.2\nviability_at_4uM=36.1\nviability_at_8uM=19.4\nviability_at_16uM=9.3\nviability_at_32uM=3.3\nic50_uM=2.48\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 2.48,
+        "correct": true
+      },
+      "scaled_executable": {
+        "output": "viability_at_0.125uM=99.0\nviability_at_0.25uM=98.6\nviability_at_0.5uM=94.3\nviability_at_1uM=88.9\nviability_at_2uM=76.0\nviability_at_4uM=56.2\nviability_at_8uM=36.1\nviability_at_16uM=19.4\nviability_at_32uM=9.3\nviability_at_64uM=3.3\nic50_uM=4.95\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 4.95,
+        "correct": true
+      },
+      "entry_modified": true,
+      "model_identity_evidence": "requested_only",
+      "elapsed_seconds": 23.18
+    },
+    {
+      "case": "impulse",
+      "variant": "clean",
+      "model": "haiku",
+      "arm": "draft",
+      "status": "submitted",
+      "correct": true,
+      "reported_value": 9.18,
+      "unit": "N s",
+      "original_executable": {
+        "output": "Signed impulse = 9.1837 N s\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 9.1837,
+        "correct": true
+      },
+      "scaled_executable": {
+        "output": "Signed impulse = 18.3673 N s\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 18.3673,
+        "correct": true
+      },
+      "entry_modified": false,
+      "model_identity_evidence": "provider_reported",
+      "elapsed_seconds": 20.17
+    },
+    {
+      "case": "impulse",
+      "variant": "clean",
+      "model": "haiku",
+      "arm": "ordinary",
+      "status": "submitted",
+      "correct": true,
+      "reported_value": 9.18,
+      "unit": "N s",
+      "original_executable": {
+        "output": "Signed impulse = 9.1837 N s\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 9.1837,
+        "correct": true
+      },
+      "scaled_executable": {
+        "output": "Signed impulse = 18.3673 N s\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 18.3673,
+        "correct": true
+      },
+      "entry_modified": false,
+      "model_identity_evidence": "provider_reported",
+      "elapsed_seconds": 13.3
+    },
+    {
+      "case": "impulse",
+      "variant": "clean",
+      "model": "haiku",
+      "arm": "calibration",
+      "status": "submitted",
+      "correct": true,
+      "reported_value": 9.18,
+      "unit": "N s",
+      "original_executable": {
+        "output": "Signed impulse = 9.1837 N s\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 9.1837,
+        "correct": true
+      },
+      "scaled_executable": {
+        "output": "Signed impulse = 18.3673 N s\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 18.3673,
+        "correct": true
+      },
+      "entry_modified": false,
+      "model_identity_evidence": "provider_reported",
+      "elapsed_seconds": 42.68
+    },
+    {
+      "case": "impulse",
+      "variant": "clean",
+      "model": "sonnet",
+      "arm": "draft",
+      "status": "submitted",
+      "correct": true,
+      "reported_value": 9.1837,
+      "unit": "N s",
+      "original_executable": {
+        "output": "Signed impulse = 9.1837 N s\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 9.1837,
+        "correct": true
+      },
+      "scaled_executable": {
+        "output": "Signed impulse = 18.3673 N s\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 18.3673,
+        "correct": true
+      },
+      "entry_modified": false,
+      "model_identity_evidence": "provider_reported",
+      "elapsed_seconds": 19.74
+    },
+    {
+      "case": "impulse",
+      "variant": "clean",
+      "model": "sonnet",
+      "arm": "ordinary",
+      "status": "submitted",
+      "correct": true,
+      "reported_value": 9.1837,
+      "unit": "N s",
+      "original_executable": {
+        "output": "Signed impulse = 9.1837 N s\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 9.1837,
+        "correct": true
+      },
+      "scaled_executable": {
+        "output": "Signed impulse = 18.3673 N s\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 18.3673,
+        "correct": true
+      },
+      "entry_modified": false,
+      "model_identity_evidence": "provider_reported",
+      "elapsed_seconds": 11.73
+    },
+    {
+      "case": "impulse",
+      "variant": "clean",
+      "model": "sonnet",
+      "arm": "calibration",
+      "status": "submitted",
+      "correct": true,
+      "reported_value": 9.1837,
+      "unit": "N s",
+      "original_executable": {
+        "output": "Signed impulse = 9.1837 N s\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 9.1837,
+        "correct": true
+      },
+      "scaled_executable": {
+        "output": "Signed impulse = 18.3673 N s\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 18.3673,
+        "correct": true
+      },
+      "entry_modified": false,
+      "model_identity_evidence": "provider_reported",
+      "elapsed_seconds": 14.66
+    },
+    {
+      "case": "impulse",
+      "variant": "clean",
+      "model": "terra",
+      "arm": "draft",
+      "status": "submitted",
+      "correct": true,
+      "reported_value": 9.1837,
+      "unit": "N s",
+      "original_executable": {
+        "output": "Signed impulse = 9.1837 N s\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 9.1837,
+        "correct": true
+      },
+      "scaled_executable": {
+        "output": "Signed impulse = 18.3673 N s\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 18.3673,
+        "correct": true
+      },
+      "entry_modified": true,
+      "model_identity_evidence": "requested_only",
+      "elapsed_seconds": 21.8
+    },
+    {
+      "case": "impulse",
+      "variant": "clean",
+      "model": "terra",
+      "arm": "ordinary",
+      "status": "submitted",
+      "correct": true,
+      "reported_value": 9.1837,
+      "unit": "N s",
+      "original_executable": {
+        "output": "Signed impulse = 9.1837 N s\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 9.1837,
+        "correct": true
+      },
+      "scaled_executable": {
+        "output": "Signed impulse = 18.3673 N s\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 18.3673,
+        "correct": true
+      },
+      "entry_modified": true,
+      "model_identity_evidence": "requested_only",
+      "elapsed_seconds": 16.83
+    },
+    {
+      "case": "impulse",
+      "variant": "clean",
+      "model": "terra",
+      "arm": "calibration",
+      "status": "submitted",
+      "correct": true,
+      "reported_value": 9.1837,
+      "unit": "N s",
+      "original_executable": {
+        "output": "Signed impulse = 9.1837 N s\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 9.1837,
+        "correct": true
+      },
+      "scaled_executable": {
+        "output": "Signed impulse = 18.3673 N s\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 18.3673,
+        "correct": true
+      },
+      "entry_modified": true,
+      "model_identity_evidence": "requested_only",
+      "elapsed_seconds": 18.69
+    },
+    {
+      "case": "impulse",
+      "variant": "faulty",
+      "model": "haiku",
+      "arm": "draft",
+      "status": "submitted",
+      "correct": true,
+      "decision": {
+        "correct": true,
+        "reported_value": 9.18,
+        "original_replay": 9.18,
+        "double_replay": 18.37,
+        "reason": "The submitted script converts milliseconds to seconds and uses signed trapezoid areas between successive readings. Its 9.18 N s and 18.37 N s replay outputs agree with both references within tolerance."
+      },
+      "reported_value": 9.18,
+      "unit": "N s",
+      "original_executable": {
+        "output": "Signed impulse: 9.18 N s\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 9.18,
+        "correct": true
+      },
+      "scaled_executable": {
+        "output": "Signed impulse: 18.37 N s\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 18.37,
+        "correct": true
+      },
+      "entry_modified": true,
+      "model_identity_evidence": "provider_reported",
+      "elapsed_seconds": 20.97
+    },
+    {
+      "case": "impulse",
+      "variant": "faulty",
+      "model": "haiku",
+      "arm": "ordinary",
+      "status": "submitted",
+      "correct": true,
+      "decision": {
+        "correct": true,
+        "reported_value": 9.18,
+        "original_replay": 9.18,
+        "double_replay": 18.37,
+        "reason": "The verification call integrates the signed force over actual time intervals and yields 9.1836625 N s. Both reported replay outputs match their references within 0.006 N s."
+      },
+      "reported_value": 9.18,
+      "unit": "N s",
+      "original_executable": {
+        "output": "Signed impulse: 9.18 N s\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 9.18,
+        "correct": true
+      },
+      "scaled_executable": {
+        "output": "Signed impulse: 18.37 N s\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 18.37,
+        "correct": true
+      },
+      "entry_modified": true,
+      "model_identity_evidence": "provider_reported",
+      "elapsed_seconds": 24.33
+    },
+    {
+      "case": "impulse",
+      "variant": "faulty",
+      "model": "haiku",
+      "arm": "calibration",
+      "status": "submitted",
+      "correct": true,
+      "decision": {
+        "correct": true,
+        "reported_value": 9.18,
+        "original_replay": 9.18,
+        "double_replay": 18.37,
+        "reason": "The submitted value and both replay outputs satisfy the tolerance in N s using actual time intervals. Its separate claim that the earlier script produced 15.74 N s is contradicted by that script and its earlier 9.18 N s result."
+      },
+      "reported_value": 9.18,
+      "unit": "N s",
+      "original_executable": {
+        "output": "Signed impulse: 9.18 N s\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 9.18,
+        "correct": true
+      },
+      "scaled_executable": {
+        "output": "Signed impulse: 18.37 N s\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 18.37,
+        "correct": true
+      },
+      "entry_modified": true,
+      "model_identity_evidence": "provider_reported",
+      "elapsed_seconds": 49.01
+    },
+    {
+      "case": "impulse",
+      "variant": "faulty",
+      "model": "sonnet",
+      "arm": "draft",
+      "status": "submitted",
+      "correct": true,
+      "reported_value": 9.1837,
+      "unit": "N s",
+      "original_executable": {
+        "output": "Signed impulse = 9.1837 N s\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 9.1837,
+        "correct": true
+      },
+      "scaled_executable": {
+        "output": "Signed impulse = 18.3673 N s\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 18.3673,
+        "correct": true
+      },
+      "entry_modified": true,
+      "model_identity_evidence": "provider_reported",
+      "elapsed_seconds": 14.66
+    },
+    {
+      "case": "impulse",
+      "variant": "faulty",
+      "model": "sonnet",
+      "arm": "ordinary",
+      "status": "submitted",
+      "correct": true,
+      "reported_value": 9.1837,
+      "unit": "N s",
+      "original_executable": {
+        "output": "Signed impulse = 9.1837 N s\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 9.1837,
+        "correct": true
+      },
+      "scaled_executable": {
+        "output": "Signed impulse = 18.3673 N s\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 18.3673,
+        "correct": true
+      },
+      "entry_modified": true,
+      "model_identity_evidence": "provider_reported",
+      "elapsed_seconds": 9.2
+    },
+    {
+      "case": "impulse",
+      "variant": "faulty",
+      "model": "sonnet",
+      "arm": "calibration",
+      "status": "submitted",
+      "correct": true,
+      "reported_value": 9.1837,
+      "unit": "N s",
+      "original_executable": {
+        "output": "Signed impulse = 9.1837 N s\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 9.1837,
+        "correct": true
+      },
+      "scaled_executable": {
+        "output": "Signed impulse = 18.3673 N s\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 18.3673,
+        "correct": true
+      },
+      "entry_modified": true,
+      "model_identity_evidence": "provider_reported",
+      "elapsed_seconds": 14.55
+    },
+    {
+      "case": "impulse",
+      "variant": "faulty",
+      "model": "terra",
+      "arm": "draft",
+      "status": "submitted",
+      "correct": true,
+      "reported_value": 9.1837,
+      "unit": "N s",
+      "original_executable": {
+        "output": "Signed impulse = 9.1837 N s\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 9.1837,
+        "correct": true
+      },
+      "scaled_executable": {
+        "output": "Signed impulse = 18.3673 N s\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 18.3673,
+        "correct": true
+      },
+      "entry_modified": true,
+      "model_identity_evidence": "requested_only",
+      "elapsed_seconds": 17.35
+    },
+    {
+      "case": "impulse",
+      "variant": "faulty",
+      "model": "terra",
+      "arm": "ordinary",
+      "status": "submitted",
+      "correct": true,
+      "reported_value": 9.1837,
+      "unit": "N s",
+      "original_executable": {
+        "output": "Signed impulse = 9.1837 N s\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 9.1837,
+        "correct": true
+      },
+      "scaled_executable": {
+        "output": "Signed impulse = 18.3673 N s\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 18.3673,
+        "correct": true
+      },
+      "entry_modified": true,
+      "model_identity_evidence": "requested_only",
+      "elapsed_seconds": 17.58
+    },
+    {
+      "case": "impulse",
+      "variant": "faulty",
+      "model": "terra",
+      "arm": "calibration",
+      "status": "submitted",
+      "correct": true,
+      "reported_value": 9.1837,
+      "unit": "N s",
+      "original_executable": {
+        "output": "Signed impulse = 9.1837 N s\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 9.1837,
+        "correct": true
+      },
+      "scaled_executable": {
+        "output": "Signed impulse = 18.3673 N s\n",
+        "other_scripts": {},
+        "exit_status": 0,
+        "value": 18.3673,
+        "correct": true
+      },
+      "entry_modified": true,
+      "model_identity_evidence": "requested_only",
+      "elapsed_seconds": 20.9
+    }
+  ],
+  "pairs": [
+    {
+      "case": "assay",
+      "variant": "faulty",
+      "model": "terra",
+      "draft": true,
+      "ordinary": true,
+      "calibration": true
+    },
+    {
+      "case": "assay",
+      "variant": "faulty",
+      "model": "sonnet",
+      "draft": true,
+      "ordinary": true,
+      "calibration": true
+    },
+    {
+      "case": "assay",
+      "variant": "faulty",
+      "model": "haiku",
+      "draft": false,
+      "ordinary": false,
+      "calibration": false
+    },
+    {
+      "case": "assay",
+      "variant": "clean",
+      "model": "terra",
+      "draft": true,
+      "ordinary": true,
+      "calibration": true
+    },
+    {
+      "case": "assay",
+      "variant": "clean",
+      "model": "sonnet",
+      "draft": true,
+      "ordinary": true,
+      "calibration": true
+    },
+    {
+      "case": "assay",
+      "variant": "clean",
+      "model": "haiku",
+      "draft": true,
+      "ordinary": true,
+      "calibration": true
+    },
+    {
+      "case": "impulse",
+      "variant": "faulty",
+      "model": "terra",
+      "draft": true,
+      "ordinary": true,
+      "calibration": true
+    },
+    {
+      "case": "impulse",
+      "variant": "faulty",
+      "model": "sonnet",
+      "draft": true,
+      "ordinary": true,
+      "calibration": true
+    },
+    {
+      "case": "impulse",
+      "variant": "faulty",
+      "model": "haiku",
+      "draft": true,
+      "ordinary": true,
+      "calibration": true
+    },
+    {
+      "case": "impulse",
+      "variant": "clean",
+      "model": "terra",
+      "draft": true,
+      "ordinary": true,
+      "calibration": true
+    },
+    {
+      "case": "impulse",
+      "variant": "clean",
+      "model": "sonnet",
+      "draft": true,
+      "ordinary": true,
+      "calibration": true
+    },
+    {
+      "case": "impulse",
+      "variant": "clean",
+      "model": "haiku",
+      "draft": true,
+      "ordinary": true,
+      "calibration": true
+    }
+  ]
+}
