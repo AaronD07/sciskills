@@ -1,6 +1,6 @@
 # SciSkills
 
-SciSkills is a set of skills for AI coding agents, aimed at the mistakes that hurt research code: a unit converted twice, zeros silently dropped as missing data, test data leaking into a fit, an environment nobody else can rebuild. We're building it for a Caltech CS 143 project.
+SciSkills is a set of skills for AI coding agents, aimed for scientific research development.
 
 Most scientists who write code with an AI agent aren't software engineers, and agent-written code usually looks right. The dangerous bugs are the ones that still print a reasonable number. Each skill is a short workflow the agent follows when it's relevant. For example: test against a hand-calculated answer before trusting a new method, trace units from input to output, or reproduce a suspected bug before reporting it. Where we can, a skill ends in a check you can rerun yourself without the agent.
 
