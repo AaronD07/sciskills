@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from . import report, study
+from . import artifacts, report, study
 
 
 class OutcomesTest(unittest.TestCase):
@@ -67,3 +67,47 @@ class OutcomesTest(unittest.TestCase):
             ],
             [0, 1, 1, 0, 1, 1],
         )
+
+    def test_public_replay_rejects_missing_or_reparented_reviews(self):
+        info = {
+            "families": {
+                "observation": [
+                    {
+                        "entry": {"id": "packet", "panel": "dev"},
+                        "packet_sha256": "packet-sha",
+                    }
+                ]
+            }
+        }
+        results = {
+            "families": {"observation": {"recurs": False, "fresh_run": False}},
+            "rows": [],
+        }
+        for rep in range(1, 4):
+            for arm in ("draft", "ordinary", "skill"):
+                results["rows"].append(
+                    dict(
+                        family="observation",
+                        case="packet",
+                        panel="dev",
+                        model="haiku",
+                        rep=rep,
+                        arm=arm,
+                        inputs="packet-sha",
+                        packet="packet-sha",
+                        shared="shared",
+                        submission=f"submission-{rep}",
+                        parent=None if arm == "draft" else f"submission-{rep}",
+                    )
+                )
+        with (
+            patch.object(study, "FAMILIES", ("observation",)),
+            patch.object(study, "MODELS", ("haiku",)),
+        ):
+            artifacts.check_assignments(info, results)
+            results["rows"][-1]["parent"] = "wrong-draft"
+            with self.assertRaisesRegex(ValueError, "lineage"):
+                artifacts.check_assignments(info, results)
+            results["rows"].pop()
+            with self.assertRaises((KeyError, ValueError)):
+                artifacts.check_assignments(info, results)

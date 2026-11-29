@@ -35,13 +35,13 @@ def run(info, workers):
             future.result()
 
 
-def append_results(info):
-    data = study.load(study.HERE / "results.json")
+def append_results(info, data):
     data["haiku_exploratory"] = {}
     for name in study.FAMILIES:
         if not supplemental(info, name):
             continue
         pairs = []
+        conditions = {}
         for row, model, rep in assignments(info, name):
             draft, ordinary, skill = [
                 study.checked(name, row, model, rep, arm)
@@ -60,6 +60,18 @@ def append_results(info):
                 ):
                     raise ValueError("Development grade differs on replay")
                 data["rows"].append(report.public_row(rec))
+            for field in draft["grade"]["essential"]:
+                rows = conditions.setdefault(field, [])
+                rows.append(
+                    {
+                        arm: rec["grade"]["essential"][field]
+                        for arm, rec in (
+                            ("draft", draft),
+                            ("ordinary", ordinary),
+                            ("skill", skill),
+                        )
+                    }
+                )
             pairs.append(
                 dict(
                     case=row["entry"]["id"],
@@ -81,13 +93,25 @@ def append_results(info):
             )
         data["haiku_exploratory"][name] = dict(
             total=report.outcomes(pairs),
+            essential_conditions={
+                k: {
+                    **{
+                        arm: sum(r[arm] for r in rows)
+                        for arm in ("draft", "ordinary", "skill")
+                    },
+                    "skill_only": sum(r["skill"] and not r["ordinary"] for r in rows),
+                    "ordinary_only": sum(
+                        r["ordinary"] and not r["skill"] for r in rows
+                    ),
+                }
+                for k, rows in conditions.items()
+            },
             completed=report.outcomes([p for p in pairs if p["completed"]]),
             by_case={
                 case: report.outcomes([p for p in pairs if p["case"] == case])
                 for case in sorted({p["case"] for p in pairs})
             },
         )
-    study.save(study.HERE / "results.json", data)
 
 
 if __name__ == "__main__":

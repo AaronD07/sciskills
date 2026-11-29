@@ -133,16 +133,13 @@ def write_report(info):
                     out["fresh_run"] = True
                     out["primary"] = assessment(pairs, study.PRIMARY)
                     out["haiku"] = assessment(pairs, ("haiku",))
-    study.save(
-        study.HERE / "results.json",
-        dict(
-            reservation=study.digest(info),
-            audit=study.digest(study.load(study.AUDIT)),
-            families=families,
-            rows=rows,
-        ),
-    )
-
     from .haiku import append_results
 
-    append_results(info)
+    data = dict(
+        reservation=study.digest(info),
+        audit=study.digest(study.load(study.AUDIT)),
+        families=families,
+        rows=rows,
+    )
+    append_results(info, data)
+    study.save(study.HERE / "results.json", data)

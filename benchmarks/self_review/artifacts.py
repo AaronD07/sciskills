@@ -14,6 +14,54 @@ FILENAMES = {
 ARCHIVE = study.HERE / "submissions.json.gz"
 
 
+def check_assignments(info, results):
+    rows = results["rows"]
+    fields = ("family", "case", "model", "rep", "arm")
+    records = {tuple(r[k] for k in fields): r for r in rows}
+    if len(records) != len(rows):
+        raise ValueError("Duplicate assignment in report")
+    expected = set()
+    for name in study.FAMILIES:
+        outcome = results["families"][name]
+        for phase in ("dev", "fresh"):
+            if phase == "fresh" and not outcome["fresh_run"]:
+                continue
+            for row, model, rep in study.assignments(info, name, phase):
+                arms = ["draft"]
+                if outcome["recurs"]:
+                    arms.extend(study.arms())
+                    if phase == "dev" and study.REVISION.exists():
+                        arms.extend(("ordinary", "skill"))
+                elif phase == "dev" and model == "haiku":
+                    arms.extend(("ordinary", "skill"))
+                base = (name, row["entry"]["id"], model, rep)
+                for arm in arms:
+                    key = (*base, arm)
+                    rec = records.get(key)
+                    if (
+                        not rec
+                        or rec["panel"] != row["entry"]["panel"]
+                        or rec["packet"] != row["packet_sha256"]
+                    ):
+                        raise ValueError(f"Missing or misassigned report entry {key}")
+                    expected.add(key)
+                    if arm == "draft":
+                        if rec["parent"] is not None or rec["inputs"] != rec["packet"]:
+                            raise ValueError("Draft lineage mismatch")
+                    else:
+                        if rec["parent"] != records[(*base, "draft")]["submission"]:
+                            raise ValueError("Review lineage mismatch")
+                        other = (
+                            arm.replace("ordinary", "skill")
+                            if arm.startswith("ordinary")
+                            else arm.replace("skill", "ordinary")
+                        )
+                        if rec["shared"] != records[(*base, other)]["shared"]:
+                            raise ValueError("Sibling input mismatch")
+    if set(records) != expected:
+        raise ValueError("Unexpected assignments in report")
+
+
 def process(export):
     results = study.load(study.HERE / "results.json")
     info = study.manifest()
@@ -24,6 +72,7 @@ def process(export):
         for family, rows in info["families"].items()
         for r in rows
     }
+    check_assignments(info, results)
     saved = {} if export else json.loads(gzip.decompress(ARCHIVE.read_bytes()))
     for result in results["rows"]:
         family, model, rep, arm = (result[k] for k in ("family", "model", "rep", "arm"))
