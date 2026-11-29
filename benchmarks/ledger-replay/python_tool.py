@@ -71,8 +71,8 @@ exec(compile(sys.stdin.read(), '<agent>', 'exec'), {{'__name__':'__main__'}})
         return status, output.read(12000).decode("utf-8", "replace"), observed
 
 
-def serve(workspace, receipts):
-    tool = {"name": "python", "description": "Execute Python in a fresh interpreter. The current directory holds task files and persists between calls. Use Python to inspect files, compute, and write answer.json. Import local helper modules if present. Shell subprocesses and network are unavailable.",
+def serve(workspace, receipts, *, description=None):
+    tool = {"name": "python", "description": description or "Execute Python in a fresh interpreter. The current directory holds task files and persists between calls. Use Python to inspect files, compute, and write answer.json. Import local helper modules if present. Shell subprocesses and network are unavailable.",
             "inputSchema": {"type": "object", "properties": {"code": {"type": "string"}},
                             "required": ["code"], "additionalProperties": False}}
     for line in sys.stdin:

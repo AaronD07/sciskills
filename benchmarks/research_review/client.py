@@ -49,10 +49,14 @@ def _launch(model, tool, workspace, receipts, seconds, deadline=None):
 
     agent = "claude" if model in ("sonnet", "opus", "haiku") else "codex"
     study.MODELS[agent] = MODELS[model]
+    scientific = tool == "scientific-python"
+    if scientific:
+        tool = "python"
+    python_tool_path = HERE.parent / "self_review/python_runtime.py" if scientific else LEDGER / "python_tool.py"
     mcp_args = (
         ["-I", str(HERE / "container_tool.py"), workspace, receipts, seconds]
         if tool == "shell"
-        else ["-I", str(LEDGER / "python_tool.py"), workspace, receipts]
+        else ["-I", str(python_tool_path), workspace, receipts]
     )
     if tool == "shell" and deadline is not None:
         mcp_args.append(deadline)
@@ -72,7 +76,7 @@ def _launch(model, tool, workspace, receipts, seconds, deadline=None):
                 "-c",
                 "mcp_servers.ledger.env.DOCKER_CONTEXT=" + json.dumps(context),
             ]
-        if tool == "shell":
+        if tool == "shell" or scientific:
             # The client directory is disposable. The authorized research workspace
             # lives inside Docker; a read-only system instruction conflicts with its writes.
             cmd[cmd.index("read-only")] = "workspace-write"
@@ -258,12 +262,13 @@ def _result(model, tool, stdout, stderr, returncode, *, deadline=False):
         return "invalid_cli_output", "", None
 
 
-def run_session(model, files, stage, scratch, *, timeout=480, container=None):
+def run_session(model, files, stage, scratch, *, timeout=480, container=None, scientific_python=False):
     """Run in a fresh client directory. The caller owns the isolated container and its snapshot."""
     if (
         model not in MODELS
         or stage not in runner.PROMPTS
         or "TASK.md" not in files
+        or (container and scientific_python)
         or timeout < 1
     ):
         raise ValueError("Unknown client, stage, task, or budget")
@@ -288,6 +293,9 @@ def run_session(model, files, stage, scratch, *, timeout=480, container=None):
     cutoff_image = None
     with tempfile.TemporaryDirectory() as tmp, context as history:
         prompt = _prompt(files, stage, tool, history)
+        if scientific_python:
+            prompt += (" The Python tool can create, edit, and reopen files in its task directory. "
+                       "NumPy and SciPy are available there. Follow the task's requested output filenames.")
         root = Path(tmp).resolve()
         work, cli_dir = root / "task", root / "client"
         cli_dir.mkdir()
@@ -302,7 +310,7 @@ def run_session(model, files, stage, scratch, *, timeout=480, container=None):
             "-I",
             str(HERE / "client.py"),
             model,
-            tool,
+            "scientific-python" if scientific_python else tool,
             container or str(work),
             str(receipts),
             str(int(timeout)),

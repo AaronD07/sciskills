@@ -1,0 +1,1842 @@
+{
+  "families": {
+    "observation": [
+      {
+        "entry": {
+          "id": "observation-01",
+          "panel": "dev",
+          "publication": "https://arxiv.org/abs/2503.15596",
+          "catalog_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/ecl.dat",
+          "catalog_sha256": "df02fb6ac66e3377e326f1c1b54e7b20230e15952540c3e7ad16f46f42073185",
+          "targets": {
+            "target_1": {
+              "source_id": "OGLE-SMC-ECL-01802",
+              "source_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/phot/I/OGLE-SMC-ECL-01802.dat",
+              "source_sha256": "8e6419c9ca8685af5f73b9a16855c9cad7332bec2077e16bb71c20a3c45ca9b5",
+              "origin_hjd": 2455346.91893,
+              "early_rows": 160,
+              "later_rows": 440,
+              "early_time_range_days": [
+                19.001279999967664,
+                1597.7344999997877
+              ],
+              "later_time_range_days": [
+                2230.010529999621,
+                4991.612770000007
+              ],
+              "early_csv_sha256": "af7e4af6308d7132a776123eb3ea4148f3019208560891d26db34e898581b426",
+              "later_csv_sha256": "b80642503fa738f026092d8cd1ca015a9be9a979c15668c801d0cb017b831402",
+              "catalog_period_days": 1.9649189,
+              "early_frequency": 0.50892518611,
+              "later_frequency": 0.5089274178
+            },
+            "target_2": {
+              "source_id": "OGLE-SMC-ECL-07993",
+              "source_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/phot/I/OGLE-SMC-ECL-07993.dat",
+              "source_sha256": "0b91298e4f515787988279d2bce904b229e0fbc78feb40e0a4d4569606834cdc",
+              "origin_hjd": 2455347.9316,
+              "early_rows": 160,
+              "later_rows": 154,
+              "early_time_range_days": [
+                11.98685000045225,
+                1591.6754000000656
+              ],
+              "later_time_range_days": [
+                2212.997270000167,
+                4452.901730000041
+              ],
+              "early_csv_sha256": "426fc652cf34383e239cc3f8d585c9a5bebb4038aa5565743a7fa6ee3cbb424c",
+              "later_csv_sha256": "3aebb1464f43f830beff56d1be17525cb3bb03e9a56c810d6458e064a0f5ce26",
+              "catalog_period_days": 0.6796834,
+              "early_frequency": 1.47128717341,
+              "later_frequency": 1.47127291695
+            }
+          }
+        },
+        "packet_sha256": "88cbdb3baa1363dd19a8035e96ff1f336b1fe31c2fac578e1ba23819e0ea9d51"
+      },
+      {
+        "entry": {
+          "id": "observation-02",
+          "panel": "dev",
+          "publication": "https://arxiv.org/abs/2503.15596",
+          "catalog_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/ecl.dat",
+          "catalog_sha256": "df02fb6ac66e3377e326f1c1b54e7b20230e15952540c3e7ad16f46f42073185",
+          "targets": {
+            "target_1": {
+              "source_id": "OGLE-SMC-ECL-02631",
+              "source_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/phot/I/OGLE-SMC-ECL-02631.dat",
+              "source_sha256": "e628e75df9e235486d7ebf6cf651155897382f4abe8d8de87902b9a38c9b36d0",
+              "origin_hjd": 2455346.91893,
+              "early_rows": 160,
+              "later_rows": 440,
+              "early_time_range_days": [
+                0.0,
+                1584.7631099997088
+              ],
+              "later_time_range_days": [
+                2246.9439699999057,
+                5115.003599999938
+              ],
+              "early_csv_sha256": "c07fd03c7fdabcb0d2d6183fd8ce37ac422ce067df8469a334f3f63ce3293e22",
+              "later_csv_sha256": "9124d171839615600a0dea975304376b4a24b0c163cf7fdf1734c3f713a04e4b",
+              "catalog_period_days": 1.9975955,
+              "early_frequency": 0.5006052959,
+              "later_frequency": 0.50060263387
+            },
+            "target_2": {
+              "source_id": "OGLE-SMC-ECL-05535",
+              "source_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/phot/I/OGLE-SMC-ECL-05535.dat",
+              "source_sha256": "39efa013825a4b94d8d6aaaedf07f5ccde7ffd8e5985cba987dde880f905865e",
+              "origin_hjd": 2455346.9318,
+              "early_rows": 160,
+              "later_rows": 440,
+              "early_time_range_days": [
+                0.0,
+                1597.7343299998902
+              ],
+              "later_time_range_days": [
+                2230.0101499999873,
+                4987.604730000254
+              ],
+              "early_csv_sha256": "cac39623dfe52b6e8ffa42e8f7d55cf74938cda084e12d7830cb99aecd038f79",
+              "later_csv_sha256": "49d4a3ccf2f5bae18ee47550f3c9146abc359d56992507b238f027acc273b63b",
+              "catalog_period_days": 1.6358724,
+              "early_frequency": 0.61130625847,
+              "later_frequency": 0.61129555118
+            }
+          }
+        },
+        "packet_sha256": "5a0fc15fb99d3f81ce3f636871e41c7c5b81398892a08a5364ea95bfdc8feff9"
+      },
+      {
+        "entry": {
+          "id": "observation-03",
+          "panel": "A",
+          "publication": "https://arxiv.org/abs/2503.15596",
+          "catalog_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/ecl.dat",
+          "catalog_sha256": "df02fb6ac66e3377e326f1c1b54e7b20230e15952540c3e7ad16f46f42073185",
+          "targets": {
+            "target_1": {
+              "source_id": "OGLE-SMC-ECL-05874",
+              "source_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/phot/I/OGLE-SMC-ECL-05874.dat",
+              "source_sha256": "1a11f0710ac5795abff38306ab3319a64589b55e8e8c650f8de9ae530fd9dbd1",
+              "origin_hjd": 2455359.91409,
+              "early_rows": 160,
+              "later_rows": 274,
+              "early_time_range_days": [
+                17.959590000100434,
+                1572.736920000054
+              ],
+              "later_time_range_days": [
+                2201.0104499999434,
+                5100.020479999948
+              ],
+              "early_csv_sha256": "db9196f1d9d17c5f8075fece243de35ffff54dc416dc2c9441c565cc414acbdc",
+              "later_csv_sha256": "328f38b4a5b480e7cf5a95251692dc0713b8279017244fc515a22a1c09cb510b",
+              "catalog_period_days": 0.9763105,
+              "early_frequency": 1.02426569954,
+              "later_frequency": 1.02426349329
+            },
+            "target_2": {
+              "source_id": "OGLE-SMC-ECL-04256",
+              "source_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/phot/I/OGLE-SMC-ECL-04256.dat",
+              "source_sha256": "1d758ccba76c4ddee351244af4949fd7d2fc9a545880a4ffdb1825e78883dcec",
+              "origin_hjd": 2455346.93503,
+              "early_rows": 160,
+              "later_rows": 440,
+              "early_time_range_days": [
+                17.982600000221282,
+                1597.733080000151
+              ],
+              "later_time_range_days": [
+                2211.0000300002284,
+                5110.992750000209
+              ],
+              "early_csv_sha256": "70d78920f42ca941fb955e31d37da185e18744bff5497eae71cb947282d7d411",
+              "later_csv_sha256": "2cde16f07f5af66ea94cca6c4900426466305d1a5f6ab441ed9e3561ffde3613",
+              "catalog_period_days": 1.6325315,
+              "early_frequency": 0.61254605308,
+              "later_frequency": 0.61254613343
+            }
+          }
+        },
+        "packet_sha256": "593d2036939f8857f745597ac3e9de03d20a58c528445708e28f118df3ec38e6"
+      },
+      {
+        "entry": {
+          "id": "observation-04",
+          "panel": "A",
+          "publication": "https://arxiv.org/abs/2503.15596",
+          "catalog_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/ecl.dat",
+          "catalog_sha256": "df02fb6ac66e3377e326f1c1b54e7b20230e15952540c3e7ad16f46f42073185",
+          "targets": {
+            "target_1": {
+              "source_id": "OGLE-SMC-ECL-04001",
+              "source_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/phot/I/OGLE-SMC-ECL-04001.dat",
+              "source_sha256": "041898ff2e337295d4fa2cd4a09c16b20f3e7f29fd42307744e0b89033f13c71",
+              "origin_hjd": 2455346.93503,
+              "early_rows": 160,
+              "later_rows": 440,
+              "early_time_range_days": [
+                0.9797400003299117,
+                1576.7770800003782
+              ],
+              "later_time_range_days": [
+                2277.8588200001977,
+                5110.992750000209
+              ],
+              "early_csv_sha256": "f24f0f5b25fdb4967abb6f540b55993ac77bfa25743fa46e140728e4b2378684",
+              "later_csv_sha256": "72b66125d8593aab367b2ac51969b737d57527a05433fd3a1ccd5ad70ca84431",
+              "catalog_period_days": 1.4823848,
+              "early_frequency": 0.67458738638,
+              "later_frequency": 0.67458916254
+            },
+            "target_2": {
+              "source_id": "OGLE-SMC-ECL-04692",
+              "source_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/phot/I/OGLE-SMC-ECL-04692.dat",
+              "source_sha256": "2e5511f0d5cfe226aa3168a27bfef524f54c7dfa07fd9c28cecebd28b2b9b9d3",
+              "origin_hjd": 2455346.9318,
+              "early_rows": 160,
+              "later_rows": 440,
+              "early_time_range_days": [
+                0.0,
+                1580.790400000289
+              ],
+              "later_time_range_days": [
+                2236.9599100002088,
+                4989.639070000034
+              ],
+              "early_csv_sha256": "2237d12b671e8294d1f512148e43f562066eab33245e4d9116fc1b3199e68c70",
+              "later_csv_sha256": "42e468669f60d2f5f9e312b2a547a44a46227816d3f9b03022a396ef8779a157",
+              "catalog_period_days": 0.9783717,
+              "early_frequency": 1.02210588871,
+              "later_frequency": 1.02210660611
+            }
+          }
+        },
+        "packet_sha256": "45a8cd95ec91dedf9c3d5825763724eeb2643ffd44974a93dc5a24498ec26ba7"
+      },
+      {
+        "entry": {
+          "id": "observation-05",
+          "panel": "A",
+          "publication": "https://arxiv.org/abs/2503.15596",
+          "catalog_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/ecl.dat",
+          "catalog_sha256": "df02fb6ac66e3377e326f1c1b54e7b20230e15952540c3e7ad16f46f42073185",
+          "targets": {
+            "target_1": {
+              "source_id": "OGLE-SMC-ECL-03226",
+              "source_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/phot/I/OGLE-SMC-ECL-03226.dat",
+              "source_sha256": "aea27e1f4431bd49d2be0c7c53e8632c3dd4a197175f299bffc135343f26c23c",
+              "origin_hjd": 2455346.93503,
+              "early_rows": 160,
+              "later_rows": 440,
+              "early_time_range_days": [
+                0.0,
+                1584.761679999996
+              ],
+              "later_time_range_days": [
+                2211.0000300002284,
+                4987.625160000287
+              ],
+              "early_csv_sha256": "4e4c46ec714945b69c62a8c179a124ebfe10c6073ccb1835d854768b01233676",
+              "later_csv_sha256": "4fff94f396dd55482091a0a16519ccf30c1f0872c69a4bd334b41c36f0a8c357",
+              "catalog_period_days": 3.074932,
+              "early_frequency": 0.32520407358,
+              "later_frequency": 0.32521097821
+            },
+            "target_2": {
+              "source_id": "OGLE-SMC-ECL-09941",
+              "source_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/phot/I/OGLE-SMC-ECL-09941.dat",
+              "source_sha256": "9f7a9c2ff85bd519249abc8c1e99041f164c4b1380d8a5fadc26ed3959e42e6c",
+              "origin_hjd": 2455346.9318,
+              "early_rows": 160,
+              "later_rows": 440,
+              "early_time_range_days": [
+                0.980770000256598,
+                1597.7343299998902
+              ],
+              "later_time_range_days": [
+                2299.8018900002353,
+                4985.6268199998885
+              ],
+              "early_csv_sha256": "19a5993abbbd502562da37b3575dbb44e9cd51fecb70ad406e7e8a395ee34429",
+              "later_csv_sha256": "d852c79c32196340aa8e91794d6ca8bf3c92da373f6db07d7505854f51d9d847",
+              "catalog_period_days": 0.7485878,
+              "early_frequency": 1.33583692907,
+              "later_frequency": 1.33584690702
+            }
+          }
+        },
+        "packet_sha256": "d2a2b1aff80e0814cecbbabdf1c059b98fc877e4752b9c18864cfe9a296f355c"
+      },
+      {
+        "entry": {
+          "id": "observation-06",
+          "panel": "A",
+          "publication": "https://arxiv.org/abs/2503.15596",
+          "catalog_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/ecl.dat",
+          "catalog_sha256": "df02fb6ac66e3377e326f1c1b54e7b20230e15952540c3e7ad16f46f42073185",
+          "targets": {
+            "target_1": {
+              "source_id": "OGLE-SMC-ECL-00381",
+              "source_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/phot/I/OGLE-SMC-ECL-00381.dat",
+              "source_sha256": "453c3d28f743c0c97e90f7e5cd9d8be459a6744e6eeaecd4f7fe7d85d97dc76c",
+              "origin_hjd": 2455346.92112,
+              "early_rows": 160,
+              "later_rows": 440,
+              "early_time_range_days": [
+                7.010199999902397,
+                1597.7343000001274
+              ],
+              "later_time_range_days": [
+                2230.0104700000957,
+                4991.612679999787
+              ],
+              "early_csv_sha256": "ae4dc10583dcfc37ac50e296de7d656ac3932e792411e3376fec1c8ab6030a15",
+              "later_csv_sha256": "3cd9ec46fd4607b24e901e60276e0f765e37864adfcbc406dbbbd9b423257e54",
+              "catalog_period_days": 0.8754643,
+              "early_frequency": 1.14225137482,
+              "later_frequency": 1.14224995865
+            },
+            "target_2": {
+              "source_id": "OGLE-SMC-ECL-08336",
+              "source_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/phot/I/OGLE-SMC-ECL-08336.dat",
+              "source_sha256": "2d0348ede470a3a78c56b9d8c7d0f96ebca125452559c42094c876e313c8e418",
+              "origin_hjd": 2455377.89901,
+              "early_rows": 160,
+              "later_rows": 254,
+              "early_time_range_days": [
+                0.0,
+                1590.8448200002313
+              ],
+              "later_time_range_days": [
+                2224.0433500004,
+                4954.645070000086
+              ],
+              "early_csv_sha256": "4656ab69a95bc43c6dbb8d99dbe2bbbca820067931ad0cb67f5c2ffa7ead0710",
+              "later_csv_sha256": "c14d93c99796947b77ee9348c2d7b7f22ffd098c97bbccf9cf716d9823b3322f",
+              "catalog_period_days": 2.6501832,
+              "early_frequency": 0.37733663072,
+              "later_frequency": 0.37732466276
+            }
+          }
+        },
+        "packet_sha256": "752f33ea7fd834ee72f5768757cb84a80630d600f44bfcc7806aeba63c054cf0"
+      },
+      {
+        "entry": {
+          "id": "observation-07",
+          "panel": "A",
+          "publication": "https://arxiv.org/abs/2503.15596",
+          "catalog_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/ecl.dat",
+          "catalog_sha256": "df02fb6ac66e3377e326f1c1b54e7b20230e15952540c3e7ad16f46f42073185",
+          "targets": {
+            "target_1": {
+              "source_id": "OGLE-SMC-ECL-02143",
+              "source_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/phot/I/OGLE-SMC-ECL-02143.dat",
+              "source_sha256": "c60aaeeda06ef0500f458a67e055e39614459f3408e452c1a3c0957d8a4cb821",
+              "origin_hjd": 2455346.91893,
+              "early_rows": 160,
+              "later_rows": 440,
+              "early_time_range_days": [
+                7.010199999902397,
+                1597.7344999997877
+              ],
+              "later_time_range_days": [
+                2221.0191500000656,
+                5115.003599999938
+              ],
+              "early_csv_sha256": "9884e03ec70cb77881bdcc388985004d676ecebb204d80add708b1424e03d57e",
+              "later_csv_sha256": "617298915ac2a8cd0bdf7c75c1b1b6ae855810cc60cf2388bbbd75f048170c1e",
+              "catalog_period_days": 1.8355734,
+              "early_frequency": 0.54478152468,
+              "later_frequency": 0.54478948491
+            },
+            "target_2": {
+              "source_id": "OGLE-SMC-ECL-05087",
+              "source_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/phot/I/OGLE-SMC-ECL-05087.dat",
+              "source_sha256": "7e07cab442b12b4a8e313dee17f43622e22a6b427a65514b0513908931963cbb",
+              "origin_hjd": 2455346.9318,
+              "early_rows": 160,
+              "later_rows": 440,
+              "early_time_range_days": [
+                17.983659999910742,
+                1572.7790399999358
+              ],
+              "later_time_range_days": [
+                2392.6648699999787,
+                5005.61679999996
+              ],
+              "early_csv_sha256": "e9becf7f5f10ffdf5f974e7d5928673650ba982a2247846d108d4b19314b6c27",
+              "later_csv_sha256": "28a5e97a053a9e708be421b1703b2e34225694f755ddab1ecaf85d670ce281e2",
+              "catalog_period_days": 0.7036277,
+              "early_frequency": 1.42120089144,
+              "later_frequency": 1.42120416595
+            }
+          }
+        },
+        "packet_sha256": "efb7a42cfa7a9ecd6cff6a246dfc0f5677e73ab359b1c82f27d69c15daddd631"
+      },
+      {
+        "entry": {
+          "id": "observation-08",
+          "panel": "A",
+          "publication": "https://arxiv.org/abs/2503.15596",
+          "catalog_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/ecl.dat",
+          "catalog_sha256": "df02fb6ac66e3377e326f1c1b54e7b20230e15952540c3e7ad16f46f42073185",
+          "targets": {
+            "target_1": {
+              "source_id": "OGLE-SMC-ECL-03890",
+              "source_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/phot/I/OGLE-SMC-ECL-03890.dat",
+              "source_sha256": "4b506317361c84949b09f6daaba6189be1512fe3d6000f9b7a92ccd81988884e",
+              "origin_hjd": 2455347.91477,
+              "early_rows": 160,
+              "later_rows": 440,
+              "early_time_range_days": [
+                31.026249999646097,
+                1562.8365899999626
+              ],
+              "later_time_range_days": [
+                2210.0202899998985,
+                4994.640720000025
+              ],
+              "early_csv_sha256": "2a41de482c621f21355302208ab8eea98c43c1c5299209f1ae50b7fa0d625d42",
+              "later_csv_sha256": "c694b43e292b5942098b36dcb18e22d8f2fd43665526907b6d1052295839fdd9",
+              "catalog_period_days": 1.4837348,
+              "early_frequency": 0.67396928987,
+              "later_frequency": 0.67397997398
+            },
+            "target_2": {
+              "source_id": "OGLE-SMC-ECL-06528",
+              "source_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/phot/I/OGLE-SMC-ECL-06528.dat",
+              "source_sha256": "141cadaa6a0ea5f92f047db88f9bd5036e2d3560272dee87516a4c6bafeee027",
+              "origin_hjd": 2455346.91893,
+              "early_rows": 160,
+              "later_rows": 440,
+              "early_time_range_days": [
+                0.0,
+                1584.7631099997088
+              ],
+              "later_time_range_days": [
+                2278.8393699997105,
+                4987.643259999808
+              ],
+              "early_csv_sha256": "d8bb91ab712ca16bdae321ea7571f36e432343cc7895ea6f7b830d82e8f7a772",
+              "later_csv_sha256": "4678ce73caccd020b8a4e31d502c348adf6fd967c19d5ccf7579a0c2d4cf62e1",
+              "catalog_period_days": 0.8026232,
+              "early_frequency": 1.24590285143,
+              "later_frequency": 1.24591331741
+            }
+          }
+        },
+        "packet_sha256": "89bea6f54b52a32b7d3c4c6a94a4a9e8876ca7e88dc5379c5cb4badfe2e452f9"
+      },
+      {
+        "entry": {
+          "id": "observation-09",
+          "panel": "A",
+          "publication": "https://arxiv.org/abs/2503.15596",
+          "catalog_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/ecl.dat",
+          "catalog_sha256": "df02fb6ac66e3377e326f1c1b54e7b20230e15952540c3e7ad16f46f42073185",
+          "targets": {
+            "target_1": {
+              "source_id": "OGLE-SMC-ECL-04116",
+              "source_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/phot/I/OGLE-SMC-ECL-04116.dat",
+              "source_sha256": "3eaad308192bc6a1e6f01ef5757eb05f45a1a6aa173f3496362692079a72e4c8",
+              "origin_hjd": 2455346.9318,
+              "early_rows": 160,
+              "later_rows": 440,
+              "early_time_range_days": [
+                0.980770000256598,
+                1597.7343299998902
+              ],
+              "later_time_range_days": [
+                2240.991309999954,
+                5110.993790000211
+              ],
+              "early_csv_sha256": "1d7dfb748397cc4fb40d46b5c8e66bd1597f844cd830323922c93b708414194e",
+              "later_csv_sha256": "6444851762ee6215f6f87850a3917cbb33278bf9274788b011f7c7ea60b342eb",
+              "catalog_period_days": 1.0595017,
+              "early_frequency": 0.94383829426,
+              "later_frequency": 0.94384067386
+            },
+            "target_2": {
+              "source_id": "OGLE-SMC-ECL-02780",
+              "source_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/phot/I/OGLE-SMC-ECL-02780.dat",
+              "source_sha256": "676fec20046fddcdadfd85026fd74db5a12fa6084b57dd40a6efdabafd52992e",
+              "origin_hjd": 2455346.91893,
+              "early_rows": 160,
+              "later_rows": 440,
+              "early_time_range_days": [
+                7.010199999902397,
+                1597.7344999997877
+              ],
+              "later_time_range_days": [
+                2254.925069999881,
+                4991.612770000007
+              ],
+              "early_csv_sha256": "c0b4b47f85e84f42acf74968df54e81f6b818eb005149cdb12fb1d388fe9fdcb",
+              "later_csv_sha256": "fb8f07a34dbbf2eb4cb382c003a252ef93fb1280597fb4d69eaac5af0c77f62b",
+              "catalog_period_days": 5.8590364,
+              "early_frequency": 0.17065918768,
+              "later_frequency": 0.17067652208
+            }
+          }
+        },
+        "packet_sha256": "b374ac82c27a88c397597ab4b852c07c093e6de800992ffff9f396e955224233"
+      },
+      {
+        "entry": {
+          "id": "observation-10",
+          "panel": "A",
+          "publication": "https://arxiv.org/abs/2503.15596",
+          "catalog_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/ecl.dat",
+          "catalog_sha256": "df02fb6ac66e3377e326f1c1b54e7b20230e15952540c3e7ad16f46f42073185",
+          "targets": {
+            "target_1": {
+              "source_id": "OGLE-SMC-ECL-01825",
+              "source_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/phot/I/OGLE-SMC-ECL-01825.dat",
+              "source_sha256": "b48a90016fbe8e1f32f3fc79f27dbf8067870e6ff9bde1c382ba3d8eae16008f",
+              "origin_hjd": 2455346.91893,
+              "early_rows": 160,
+              "later_rows": 440,
+              "early_time_range_days": [
+                7.010199999902397,
+                1597.7344999997877
+              ],
+              "later_time_range_days": [
+                2240.9916399996728,
+                4995.621809999924
+              ],
+              "early_csv_sha256": "c9cc85739bed9a050ce4d9f226ba53af38c68b6507c2747f41bd873fc90bab8f",
+              "later_csv_sha256": "12e7ede780010ec81121e742c655ae7312a0e66de4a5c16b02597248f1e9649d",
+              "catalog_period_days": 1.7967632,
+              "early_frequency": 0.55655154061,
+              "later_frequency": 0.55655733437
+            },
+            "target_2": {
+              "source_id": "OGLE-SMC-ECL-02878",
+              "source_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/phot/I/OGLE-SMC-ECL-02878.dat",
+              "source_sha256": "2abe8e45d3bae021285d94a93815569e1130ad4321cb1f25c9415e327f548cb0",
+              "origin_hjd": 2455346.91893,
+              "early_rows": 160,
+              "later_rows": 440,
+              "early_time_range_days": [
+                0.0,
+                1594.7126599997282
+              ],
+              "later_time_range_days": [
+                2236.9602699996904,
+                5110.9942299998365
+              ],
+              "early_csv_sha256": "2d19809359f714b02d34e5ba19ccd722330b7edb519a71509429109a0a883762",
+              "later_csv_sha256": "28c21727ad34d3a2188975c78e8963c05d3b8da0cd3a616dd6f9d71ed5742aa9",
+              "catalog_period_days": 0.6137192,
+              "early_frequency": 1.6294406056,
+              "later_frequency": 1.62940435058
+            }
+          }
+        },
+        "packet_sha256": "8bf51fa22211d9444173eed98646bf66c242694d54002894b10bb60d891a1314"
+      },
+      {
+        "entry": {
+          "id": "observation-11",
+          "panel": "B",
+          "publication": "https://arxiv.org/abs/2503.15596",
+          "catalog_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/ecl.dat",
+          "catalog_sha256": "df02fb6ac66e3377e326f1c1b54e7b20230e15952540c3e7ad16f46f42073185",
+          "targets": {
+            "target_1": {
+              "source_id": "OGLE-SMC-ECL-08173",
+              "source_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/phot/I/OGLE-SMC-ECL-08173.dat",
+              "source_sha256": "f2a29eea42ea9fecac9043afcab1f3f9494a6824128acb674becfe43079f2631",
+              "origin_hjd": 2455421.83295,
+              "early_rows": 160,
+              "later_rows": 150,
+              "early_time_range_days": [
+                5.044749999884516,
+                1587.7486199997365
+              ],
+              "later_time_range_days": [
+                2139.104129999876,
+                4379.009059999604
+              ],
+              "early_csv_sha256": "94521a69416f7c2c5f36bc2a0ffaa3594c5300bb9599262335927f596216293c",
+              "later_csv_sha256": "e7d78b62dbd652b7b5aaaaf083f36aafdb6517819b420c20841c425f9efe1c10",
+              "catalog_period_days": 0.7899928,
+              "early_frequency": 1.26583489704,
+              "later_frequency": 1.2658273655
+            },
+            "target_2": {
+              "source_id": "OGLE-SMC-ECL-03750",
+              "source_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/phot/I/OGLE-SMC-ECL-03750.dat",
+              "source_sha256": "d61469290d26fef236ae99f1fb098eda8bdfbe95b2e611b388bc02c3f5595423",
+              "origin_hjd": 2455346.93503,
+              "early_rows": 160,
+              "later_rows": 440,
+              "early_time_range_days": [
+                17.982600000221282,
+                1597.733080000151
+              ],
+              "later_time_range_days": [
+                2230.0090499999933,
+                4987.603600000031
+              ],
+              "early_csv_sha256": "155a572dd98169820cb800a97023ba193cc86a0892a3f073aa6742b08cf2b0aa",
+              "later_csv_sha256": "cc4684823be6297825708662de38757e0181facf2f26a521b88864407737012d",
+              "catalog_period_days": 2.1947371,
+              "early_frequency": 0.45563925167,
+              "later_frequency": 0.45563275997
+            }
+          }
+        },
+        "packet_sha256": "d4a5509752adfba4323a0041108d1880730a4413a028d1df003ca89cd94f7789"
+      },
+      {
+        "entry": {
+          "id": "observation-12",
+          "panel": "B",
+          "publication": "https://arxiv.org/abs/2503.15596",
+          "catalog_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/ecl.dat",
+          "catalog_sha256": "df02fb6ac66e3377e326f1c1b54e7b20230e15952540c3e7ad16f46f42073185",
+          "targets": {
+            "target_1": {
+              "source_id": "OGLE-SMC-ECL-04983",
+              "source_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/phot/I/OGLE-SMC-ECL-04983.dat",
+              "source_sha256": "b1132b63524dd9504d538cd85e1d446f7730dd65913c6aabdf2243cfb6e4e64e",
+              "origin_hjd": 2455346.9318,
+              "early_rows": 160,
+              "later_rows": 440,
+              "early_time_range_days": [
+                0.980770000256598,
+                1594.7133900001645
+              ],
+              "later_time_range_days": [
+                2211.0052800001577,
+                5005.61679999996
+              ],
+              "early_csv_sha256": "7b29a6eb8683c3d3ee127be98519324305a88d039bffafb6344e40d141a0705e",
+              "later_csv_sha256": "e412a5eb9f5d971567d49211e132be4144b718f1ea4a4f756c5478e4fbfa9d0c",
+              "catalog_period_days": 2.6769148,
+              "early_frequency": 0.37356741988,
+              "later_frequency": 0.37357641101
+            },
+            "target_2": {
+              "source_id": "OGLE-SMC-ECL-01106",
+              "source_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/phot/I/OGLE-SMC-ECL-01106.dat",
+              "source_sha256": "663784c9b3e3cc585750e376fe054ee9c9f6653576497a3934e934ac3f275ee7",
+              "origin_hjd": 2455346.92112,
+              "early_rows": 160,
+              "later_rows": 440,
+              "early_time_range_days": [
+                0.0,
+                1580.7903899997473
+              ],
+              "later_time_range_days": [
+                2236.9601900000125,
+                5005.616739999969
+              ],
+              "early_csv_sha256": "5821603286f05a1e0b696447b9072346411e77dc80e2bc0abc0c3dbf074022ba",
+              "later_csv_sha256": "1b731e4bd4e6b7b0bfec28f5006514457792ca0a3a5da0bbf1ad58354463b46e",
+              "catalog_period_days": 2.2266923,
+              "early_frequency": 0.44910424991,
+              "later_frequency": 0.44909689678
+            }
+          }
+        },
+        "packet_sha256": "2259c20d8a84e76aa888d2a0e01b22c191f40c59991fef77f0aeff765c9cac82"
+      },
+      {
+        "entry": {
+          "id": "observation-13",
+          "panel": "B",
+          "publication": "https://arxiv.org/abs/2503.15596",
+          "catalog_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/ecl.dat",
+          "catalog_sha256": "df02fb6ac66e3377e326f1c1b54e7b20230e15952540c3e7ad16f46f42073185",
+          "targets": {
+            "target_1": {
+              "source_id": "OGLE-SMC-ECL-03270",
+              "source_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/phot/I/OGLE-SMC-ECL-03270.dat",
+              "source_sha256": "5e2a58054021509289d84c35907d80c68171b88791c2769f11bd26738a829540",
+              "origin_hjd": 2455346.91893,
+              "early_rows": 160,
+              "later_rows": 440,
+              "early_time_range_days": [
+                0.0,
+                1584.7631099997088
+              ],
+              "later_time_range_days": [
+                2236.9602699996904,
+                5113.007559999824
+              ],
+              "early_csv_sha256": "cffd7a24dbc5c460a858a5272c05d2f706406556f9c5851c7cae3e4ba0d3500b",
+              "later_csv_sha256": "13e94c803833d40907ea3142e44aefe6e24ef7c6bc670b49bf8947acc13c170a",
+              "catalog_period_days": 4.0513924,
+              "early_frequency": 0.24682676793,
+              "later_frequency": 0.24682563389
+            },
+            "target_2": {
+              "source_id": "OGLE-SMC-ECL-01119",
+              "source_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/phot/I/OGLE-SMC-ECL-01119.dat",
+              "source_sha256": "5c95a94999c346a4cd190b325c61c39b85ca3f549e20fff3e2e7c4d7e0acc967",
+              "origin_hjd": 2455346.91893,
+              "early_rows": 160,
+              "later_rows": 440,
+              "early_time_range_days": [
+                19.001279999967664,
+                1594.7126599997282
+              ],
+              "later_time_range_days": [
+                2240.9916399996728,
+                5114.011249999981
+              ],
+              "early_csv_sha256": "9c6179129b93ed154b63e28d96b40a81ed8ae5a7bdd11f11c05074e194023d25",
+              "later_csv_sha256": "83a4a69aaf0860a2a3716c762342b8193ade5ac3169b3d1dbe1049b03056690b",
+              "catalog_period_days": 0.8916831,
+              "early_frequency": 1.12145591585,
+              "later_frequency": 1.12147302603
+            }
+          }
+        },
+        "packet_sha256": "b2ce484b1cc8d73d66f118e307e6319a745bd77da5a683039e72d68a46ea113a"
+      },
+      {
+        "entry": {
+          "id": "observation-14",
+          "panel": "B",
+          "publication": "https://arxiv.org/abs/2503.15596",
+          "catalog_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/ecl.dat",
+          "catalog_sha256": "df02fb6ac66e3377e326f1c1b54e7b20230e15952540c3e7ad16f46f42073185",
+          "targets": {
+            "target_1": {
+              "source_id": "OGLE-SMC-ECL-06336",
+              "source_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/phot/I/OGLE-SMC-ECL-06336.dat",
+              "source_sha256": "644023b992d133275921b75afe06f7abd4a5f93620a2e9e92b8cc15fe976402d",
+              "origin_hjd": 2455346.92552,
+              "early_rows": 160,
+              "later_rows": 172,
+              "early_time_range_days": [
+                7.010160000063479,
+                1597.7338299998082
+              ],
+              "later_time_range_days": [
+                2211.018459999934,
+                3522.6544599998742
+              ],
+              "early_csv_sha256": "d8ec8d0911c3628caed477a0acaf74efd3c7dea3e89cc167a2e96f8627ddc523",
+              "later_csv_sha256": "3293cbc2c88f71847a261c693db7d416aa557220da6c988fb2385c87d31b3bee",
+              "catalog_period_days": 0.5466351,
+              "early_frequency": 1.82937319463,
+              "later_frequency": 1.8293544928
+            },
+            "target_2": {
+              "source_id": "OGLE-SMC-ECL-01339",
+              "source_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/phot/I/OGLE-SMC-ECL-01339.dat",
+              "source_sha256": "b39b03cba3e9307b2d0720ccd6bff969ef69e1a9f4f23ce077ccaadfc78884d0",
+              "origin_hjd": 2455346.91893,
+              "early_rows": 160,
+              "later_rows": 440,
+              "early_time_range_days": [
+                34.98930999962613,
+                1572.7788700000383
+              ],
+              "later_time_range_days": [
+                2221.0191500000656,
+                5115.003599999938
+              ],
+              "early_csv_sha256": "5b42533b4b145d7a4cd16a480172d70adcf1a04aabeb2f1b6e76490a3c33ac52",
+              "later_csv_sha256": "8e9d89090a6e1f6a6641cdaf4fd8ab0b93fd704402edae840630d8c0ed76dc96",
+              "catalog_period_days": 4.4926744,
+              "early_frequency": 0.22258714368,
+              "later_frequency": 0.22258380525
+            }
+          }
+        },
+        "packet_sha256": "d5bae827c4ba9812ccdcf4a5d87b8945cd992f62e3ba757581e39c6e0965b6a6"
+      },
+      {
+        "entry": {
+          "id": "observation-15",
+          "panel": "B",
+          "publication": "https://arxiv.org/abs/2503.15596",
+          "catalog_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/ecl.dat",
+          "catalog_sha256": "df02fb6ac66e3377e326f1c1b54e7b20230e15952540c3e7ad16f46f42073185",
+          "targets": {
+            "target_1": {
+              "source_id": "OGLE-SMC-ECL-04947",
+              "source_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/phot/I/OGLE-SMC-ECL-04947.dat",
+              "source_sha256": "ead392751156c245289eb735996709185db11ed86f90c3a3b7d952aca32699ea",
+              "origin_hjd": 2455346.9318,
+              "early_rows": 160,
+              "later_rows": 440,
+              "early_time_range_days": [
+                17.983659999910742,
+                1597.7343299998902
+              ],
+              "later_time_range_days": [
+                2213.9778499999084,
+                4995.621600000188
+              ],
+              "early_csv_sha256": "641baebd17b0769bae07f41fd584dcc7a1a419641c6f586e0db055ceecc1d7d9",
+              "later_csv_sha256": "b742873196661212d1da1866af84890890345f90f70ad9a0f827d3ad0a3c57a1",
+              "catalog_period_days": 1.8266602,
+              "early_frequency": 0.54746069193,
+              "later_frequency": 0.54744827795
+            },
+            "target_2": {
+              "source_id": "OGLE-SMC-ECL-02241",
+              "source_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/phot/I/OGLE-SMC-ECL-02241.dat",
+              "source_sha256": "cab53d4536498cc19a859872d6f4b50b22e95b2133307dd510a69fe7212a576b",
+              "origin_hjd": 2455346.91893,
+              "early_rows": 160,
+              "later_rows": 440,
+              "early_time_range_days": [
+                16.018519999925047,
+                1584.7631099997088
+              ],
+              "later_time_range_days": [
+                2204.0272800000384,
+                4987.63247999968
+              ],
+              "early_csv_sha256": "46d24b4fdbb54955b95ccfc624c156e97cd9baaad7af7a8dda80b1cda6a0175c",
+              "later_csv_sha256": "88af2bbb832286742a0a0f947455a12c74ef5b6ccff35eeee62da08548f60890",
+              "catalog_period_days": 0.9633415,
+              "early_frequency": 1.0380539424,
+              "later_frequency": 1.03805322475
+            }
+          }
+        },
+        "packet_sha256": "8e23731aa3b21478ce875c98b791227ed1feb788e794807953659f7e9661133e"
+      },
+      {
+        "entry": {
+          "id": "observation-16",
+          "panel": "B",
+          "publication": "https://arxiv.org/abs/2503.15596",
+          "catalog_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/ecl.dat",
+          "catalog_sha256": "df02fb6ac66e3377e326f1c1b54e7b20230e15952540c3e7ad16f46f42073185",
+          "targets": {
+            "target_1": {
+              "source_id": "OGLE-SMC-ECL-03647",
+              "source_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/phot/I/OGLE-SMC-ECL-03647.dat",
+              "source_sha256": "1eb0a6a36b2b5d1cf38bacc2e4f887b944dabd4bcc6a4b6d1479acc5d2ed5b1f",
+              "origin_hjd": 2455346.91893,
+              "early_rows": 160,
+              "later_rows": 440,
+              "early_time_range_days": [
+                0.0,
+                1597.7344999997877
+              ],
+              "later_time_range_days": [
+                2230.010529999621,
+                5110.9942299998365
+              ],
+              "early_csv_sha256": "94e49a2bac0aaa7869fe4b6b11f00321c04a5ed05e362453bb67a71712e78a8c",
+              "later_csv_sha256": "ddfc510f329c041ac9d1f28b2a46ac6c62a7ceb43f7955507984ac4bcb241f1f",
+              "catalog_period_days": 2.4284845,
+              "early_frequency": 0.41177788152,
+              "later_frequency": 0.4117795903
+            },
+            "target_2": {
+              "source_id": "OGLE-SMC-ECL-08404",
+              "source_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/phot/I/OGLE-SMC-ECL-08404.dat",
+              "source_sha256": "fc978daed79451b4020e125c6b59ddb314c35d5aa6401b1c8cff8291f64ffd85",
+              "origin_hjd": 2455377.9181,
+              "early_rows": 160,
+              "later_rows": 161,
+              "early_time_range_days": [
+                11.019050000235438,
+                1597.676359999925
+              ],
+              "later_time_range_days": [
+                2225.017340000253,
+                4480.818440000061
+              ],
+              "early_csv_sha256": "00ce96a2767d4f4e06716e098e12d5e67c968e6b666e59605405d86fd014d4b1",
+              "later_csv_sha256": "1c194ff1ccadbcbaa3cd2aef5a9a3898d81b3ac5af0d332d737199f0a3df5c88",
+              "catalog_period_days": 0.5099583,
+              "early_frequency": 1.96093416261,
+              "later_frequency": 1.96093954882
+            }
+          }
+        },
+        "packet_sha256": "bc689c2f7bfcd7164ca612e0f7a4d21a4bf2d9eecc149a6e2e2c7d35f06586ce"
+      },
+      {
+        "entry": {
+          "id": "observation-17",
+          "panel": "B",
+          "publication": "https://arxiv.org/abs/2503.15596",
+          "catalog_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/ecl.dat",
+          "catalog_sha256": "df02fb6ac66e3377e326f1c1b54e7b20230e15952540c3e7ad16f46f42073185",
+          "targets": {
+            "target_1": {
+              "source_id": "OGLE-SMC-ECL-01593",
+              "source_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/phot/I/OGLE-SMC-ECL-01593.dat",
+              "source_sha256": "62bf1dc8ceead3d52321ae7c685bccdace655dafe52f4a5bed33a91cff2002fd",
+              "origin_hjd": 2455346.91893,
+              "early_rows": 160,
+              "later_rows": 440,
+              "early_time_range_days": [
+                16.018519999925047,
+                1590.7471900000237
+              ],
+              "later_time_range_days": [
+                2240.9916399996728,
+                5115.003599999938
+              ],
+              "early_csv_sha256": "c8136042ea5cf247c28f8cd36eb58c0cc5b34f248417adf193eb089345b8b6d2",
+              "later_csv_sha256": "ebf7173d7e37b3130327f15f51ab04c566e0d256068f1e3408082a9a76e0a266",
+              "catalog_period_days": 0.989071,
+              "early_frequency": 1.01104932505,
+              "later_frequency": 1.01104817438
+            },
+            "target_2": {
+              "source_id": "OGLE-SMC-ECL-05473",
+              "source_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/phot/I/OGLE-SMC-ECL-05473.dat",
+              "source_sha256": "cc3a90f10f366b9c897b6d49bf925bbaf5d24bef904200489ea4e6b2bc04ac05",
+              "origin_hjd": 2455346.9318,
+              "early_rows": 160,
+              "later_rows": 440,
+              "early_time_range_days": [
+                0.0,
+                1594.7133900001645
+              ],
+              "later_time_range_days": [
+                2236.9599100002088,
+                5110.993790000211
+              ],
+              "early_csv_sha256": "76aa621054ae04987eb888d50db56c7bf5e9b1f8ef738e15004718a772933433",
+              "later_csv_sha256": "0f7c15a92d89c355cd6413ec5a73b7e4d71355ff7ae36443b3a58f52bc224d6c",
+              "catalog_period_days": 0.7464389,
+              "early_frequency": 1.33969625657,
+              "later_frequency": 1.33969604038
+            }
+          }
+        },
+        "packet_sha256": "1b11028ccb66f0240f82d8b3b1aa19b7013847c6d0dff5ccd688663080add35e"
+      },
+      {
+        "entry": {
+          "id": "observation-18",
+          "panel": "B",
+          "publication": "https://arxiv.org/abs/2503.15596",
+          "catalog_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/ecl.dat",
+          "catalog_sha256": "df02fb6ac66e3377e326f1c1b54e7b20230e15952540c3e7ad16f46f42073185",
+          "targets": {
+            "target_1": {
+              "source_id": "OGLE-SMC-ECL-00373",
+              "source_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/phot/I/OGLE-SMC-ECL-00373.dat",
+              "source_sha256": "d68689e9fbded9aac0296b0aeaf10655bae6c22becd347e8d2b5f74bcce229fa",
+              "origin_hjd": 2455346.90652,
+              "early_rows": 160,
+              "later_rows": 286,
+              "early_time_range_days": [
+                0.0,
+                1597.7333499998786
+              ],
+              "later_time_range_days": [
+                2203.042669999879,
+                5109.023529999889
+              ],
+              "early_csv_sha256": "eff193b1c369142aa5ac44c1601102a36d2ef38a1d485b3b29dfc0bb9cb3271d",
+              "later_csv_sha256": "f0ce7e0ea3496f29c565930b30cfff50e0c7e8aec6f6e6df2ea44b28a5a7d7bb",
+              "catalog_period_days": 0.5540321,
+              "early_frequency": 1.80495074514,
+              "later_frequency": 1.80495078545
+            },
+            "target_2": {
+              "source_id": "OGLE-SMC-ECL-04419",
+              "source_url": "https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/phot/I/OGLE-SMC-ECL-04419.dat",
+              "source_sha256": "8b521a7017e34ad9f9e7b8653942845eabcfd973f6aa80855c6e2db9b8417eb6",
+              "origin_hjd": 2455346.9318,
+              "early_rows": 160,
+              "later_rows": 440,
+              "early_time_range_days": [
+                0.980770000256598,
+                1597.7343299998902
+              ],
+              "later_time_range_days": [
+                2236.9599100002088,
+                4987.62630000012
+              ],
+              "early_csv_sha256": "c3a91cd382dc5d24beabb3b9ac24580dd3afa268cd3185927ebd4cda124322b9",
+              "later_csv_sha256": "4acb9920dc731a871a2a3d87f184a9d71f01ecbf3bff6ea9032697d5b0deea20",
+              "catalog_period_days": 2.758298,
+              "early_frequency": 0.36254268209,
+              "later_frequency": 0.36254122082
+            }
+          }
+        },
+        "packet_sha256": "7ec1f98d433f57a9200fe1d9de5688f43dfef9f2f54aa87b4ceab3a529dd2599"
+      }
+    ],
+    "remapping": [
+      {
+        "entry": {
+          "family": "remapping",
+          "id": "coast-771017",
+          "panel": "dev",
+          "seed": 771017,
+          "design": 0,
+          "provenance": {
+            "sciskills_commit": "020fb08c735597673c6996761c6eb91a8d0d8ecc",
+            "source": "harbor-framework/terminal-bench-science",
+            "source_commit": "f81afac4f11048e77a15dfc8fb1dbfb897fea0ce",
+            "public_packet": "tasks/earth-sciences/ocean-sciences/masked-spherical-remap/environment/data/public_audit/11-projection-tangent-adjoint",
+            "mesh_sha256": "ba239e624b33c1c885ca7a8a69bed2e089c6fdbb6f7abf1e9a70f81e1579191e",
+            "fields_sha256": "e31c966a33cd162628c5848f9e04507921e1ce9957d89ca348b684ef0362caef",
+            "adaptation": "Perturbed great-circle Voronoi tessellations from public fragment interior_xyz; fields 1 and 2 drive a new tracer forecast and bounded budget projection. Manufactured verification data, no upstream submission or private test reused."
+          },
+          "grader_sha256": "297c5ae08312c404606bd7dca3c63d0296e17bcd7dec68df7d1d653968978522",
+          "verification_sha256": "8bd5e094168d78b0be2e46932a20d0f8a6813d19be9cfeef18e331deb62f457f",
+          "packet_sha256": "ecd92085b07e457269155834fd23311f5fa1803b718dd30229993bb4513c16ac"
+        },
+        "packet_sha256": "ecd92085b07e457269155834fd23311f5fa1803b718dd30229993bb4513c16ac"
+      },
+      {
+        "entry": {
+          "family": "remapping",
+          "id": "coast-589243",
+          "panel": "dev",
+          "seed": 589243,
+          "design": 3,
+          "provenance": {
+            "sciskills_commit": "020fb08c735597673c6996761c6eb91a8d0d8ecc",
+            "source": "harbor-framework/terminal-bench-science",
+            "source_commit": "f81afac4f11048e77a15dfc8fb1dbfb897fea0ce",
+            "public_packet": "tasks/earth-sciences/ocean-sciences/masked-spherical-remap/environment/data/public_audit/11-projection-tangent-adjoint",
+            "mesh_sha256": "ba239e624b33c1c885ca7a8a69bed2e089c6fdbb6f7abf1e9a70f81e1579191e",
+            "fields_sha256": "e31c966a33cd162628c5848f9e04507921e1ce9957d89ca348b684ef0362caef",
+            "adaptation": "Perturbed great-circle Voronoi tessellations from public fragment interior_xyz; fields 1 and 2 drive a new tracer forecast and bounded budget projection. Manufactured verification data, no upstream submission or private test reused."
+          },
+          "grader_sha256": "297c5ae08312c404606bd7dca3c63d0296e17bcd7dec68df7d1d653968978522",
+          "verification_sha256": "11bc456f5a80520e475d1f9eaecaa0601f353a8c16c36491e69ed3f835f835fd",
+          "packet_sha256": "b12b1fb934670f03eb37ec53cf08c6e972fc54ee4b4f02b1748d5e3f5b402390"
+        },
+        "packet_sha256": "b12b1fb934670f03eb37ec53cf08c6e972fc54ee4b4f02b1748d5e3f5b402390"
+      },
+      {
+        "entry": {
+          "family": "remapping",
+          "id": "coast-211373",
+          "panel": "A",
+          "seed": 211373,
+          "design": 2,
+          "provenance": {
+            "sciskills_commit": "020fb08c735597673c6996761c6eb91a8d0d8ecc",
+            "source": "harbor-framework/terminal-bench-science",
+            "source_commit": "f81afac4f11048e77a15dfc8fb1dbfb897fea0ce",
+            "public_packet": "tasks/earth-sciences/ocean-sciences/masked-spherical-remap/environment/data/public_audit/11-projection-tangent-adjoint",
+            "mesh_sha256": "ba239e624b33c1c885ca7a8a69bed2e089c6fdbb6f7abf1e9a70f81e1579191e",
+            "fields_sha256": "e31c966a33cd162628c5848f9e04507921e1ce9957d89ca348b684ef0362caef",
+            "adaptation": "Perturbed great-circle Voronoi tessellations from public fragment interior_xyz; fields 1 and 2 drive a new tracer forecast and bounded budget projection. Manufactured verification data, no upstream submission or private test reused."
+          },
+          "grader_sha256": "297c5ae08312c404606bd7dca3c63d0296e17bcd7dec68df7d1d653968978522",
+          "verification_sha256": "5ead0c4ef879bb4c76f00e57c955054f20d1cd03c39fc7dd7c2426b0aae3b636",
+          "packet_sha256": "bce775717745f75a0038153e13ed2fb28527095d4a38f5a0a5d54ce0977c0026"
+        },
+        "packet_sha256": "bce775717745f75a0038153e13ed2fb28527095d4a38f5a0a5d54ce0977c0026"
+      },
+      {
+        "entry": {
+          "family": "remapping",
+          "id": "coast-118273",
+          "panel": "A",
+          "seed": 118273,
+          "design": 5,
+          "provenance": {
+            "sciskills_commit": "020fb08c735597673c6996761c6eb91a8d0d8ecc",
+            "source": "harbor-framework/terminal-bench-science",
+            "source_commit": "f81afac4f11048e77a15dfc8fb1dbfb897fea0ce",
+            "public_packet": "tasks/earth-sciences/ocean-sciences/masked-spherical-remap/environment/data/public_audit/11-projection-tangent-adjoint",
+            "mesh_sha256": "ba239e624b33c1c885ca7a8a69bed2e089c6fdbb6f7abf1e9a70f81e1579191e",
+            "fields_sha256": "e31c966a33cd162628c5848f9e04507921e1ce9957d89ca348b684ef0362caef",
+            "adaptation": "Perturbed great-circle Voronoi tessellations from public fragment interior_xyz; fields 1 and 2 drive a new tracer forecast and bounded budget projection. Manufactured verification data, no upstream submission or private test reused."
+          },
+          "grader_sha256": "297c5ae08312c404606bd7dca3c63d0296e17bcd7dec68df7d1d653968978522",
+          "verification_sha256": "a921d0c834d05ba9ca985d12deaf1b8fe56fc890c2e035352759c554458c07a2",
+          "packet_sha256": "2d237690e75e1eb7db8079c8d656e15af039bcee2a55d1decfe04e32240c3603"
+        },
+        "packet_sha256": "2d237690e75e1eb7db8079c8d656e15af039bcee2a55d1decfe04e32240c3603"
+      },
+      {
+        "entry": {
+          "family": "remapping",
+          "id": "coast-599993",
+          "panel": "A",
+          "seed": 599993,
+          "design": 4,
+          "provenance": {
+            "sciskills_commit": "020fb08c735597673c6996761c6eb91a8d0d8ecc",
+            "source": "harbor-framework/terminal-bench-science",
+            "source_commit": "f81afac4f11048e77a15dfc8fb1dbfb897fea0ce",
+            "public_packet": "tasks/earth-sciences/ocean-sciences/masked-spherical-remap/environment/data/public_audit/11-projection-tangent-adjoint",
+            "mesh_sha256": "ba239e624b33c1c885ca7a8a69bed2e089c6fdbb6f7abf1e9a70f81e1579191e",
+            "fields_sha256": "e31c966a33cd162628c5848f9e04507921e1ce9957d89ca348b684ef0362caef",
+            "adaptation": "Perturbed great-circle Voronoi tessellations from public fragment interior_xyz; fields 1 and 2 drive a new tracer forecast and bounded budget projection. Manufactured verification data, no upstream submission or private test reused."
+          },
+          "grader_sha256": "297c5ae08312c404606bd7dca3c63d0296e17bcd7dec68df7d1d653968978522",
+          "verification_sha256": "52c864484f596763157965e9f724de0535e4c4e27f38e8001bcee9dd5cbb0d5e",
+          "packet_sha256": "4b7f6a00ba404dde91d22b132cc3945078fb3e9fd1402830ccc14696ceeaae00"
+        },
+        "packet_sha256": "4b7f6a00ba404dde91d22b132cc3945078fb3e9fd1402830ccc14696ceeaae00"
+      },
+      {
+        "entry": {
+          "family": "remapping",
+          "id": "coast-320317",
+          "panel": "A",
+          "seed": 320317,
+          "design": 1,
+          "provenance": {
+            "sciskills_commit": "020fb08c735597673c6996761c6eb91a8d0d8ecc",
+            "source": "harbor-framework/terminal-bench-science",
+            "source_commit": "f81afac4f11048e77a15dfc8fb1dbfb897fea0ce",
+            "public_packet": "tasks/earth-sciences/ocean-sciences/masked-spherical-remap/environment/data/public_audit/11-projection-tangent-adjoint",
+            "mesh_sha256": "ba239e624b33c1c885ca7a8a69bed2e089c6fdbb6f7abf1e9a70f81e1579191e",
+            "fields_sha256": "e31c966a33cd162628c5848f9e04507921e1ce9957d89ca348b684ef0362caef",
+            "adaptation": "Perturbed great-circle Voronoi tessellations from public fragment interior_xyz; fields 1 and 2 drive a new tracer forecast and bounded budget projection. Manufactured verification data, no upstream submission or private test reused."
+          },
+          "grader_sha256": "297c5ae08312c404606bd7dca3c63d0296e17bcd7dec68df7d1d653968978522",
+          "verification_sha256": "2960e29f39ad45bfcbf1405dd3d51f326d883b66893b6e75e3955912647f9749",
+          "packet_sha256": "d687da043e735a622ec26efbf05a374c96a6fb4cc242b3be2014fd0b46a3f56f"
+        },
+        "packet_sha256": "d687da043e735a622ec26efbf05a374c96a6fb4cc242b3be2014fd0b46a3f56f"
+      },
+      {
+        "entry": {
+          "family": "remapping",
+          "id": "coast-745019",
+          "panel": "A",
+          "seed": 745019,
+          "design": 3,
+          "provenance": {
+            "sciskills_commit": "020fb08c735597673c6996761c6eb91a8d0d8ecc",
+            "source": "harbor-framework/terminal-bench-science",
+            "source_commit": "f81afac4f11048e77a15dfc8fb1dbfb897fea0ce",
+            "public_packet": "tasks/earth-sciences/ocean-sciences/masked-spherical-remap/environment/data/public_audit/11-projection-tangent-adjoint",
+            "mesh_sha256": "ba239e624b33c1c885ca7a8a69bed2e089c6fdbb6f7abf1e9a70f81e1579191e",
+            "fields_sha256": "e31c966a33cd162628c5848f9e04507921e1ce9957d89ca348b684ef0362caef",
+            "adaptation": "Perturbed great-circle Voronoi tessellations from public fragment interior_xyz; fields 1 and 2 drive a new tracer forecast and bounded budget projection. Manufactured verification data, no upstream submission or private test reused."
+          },
+          "grader_sha256": "297c5ae08312c404606bd7dca3c63d0296e17bcd7dec68df7d1d653968978522",
+          "verification_sha256": "eeca239c76e380fda979022adeae30ae665bb3bcdf0ef9ca354e6e487c1016f9",
+          "packet_sha256": "6383cf96dee3eab61cc2fc2a985dd00b217bdc3b02b5bf2c61317af1d1850406"
+        },
+        "packet_sha256": "6383cf96dee3eab61cc2fc2a985dd00b217bdc3b02b5bf2c61317af1d1850406"
+      },
+      {
+        "entry": {
+          "family": "remapping",
+          "id": "coast-418007",
+          "panel": "A",
+          "seed": 418007,
+          "design": 0,
+          "provenance": {
+            "sciskills_commit": "020fb08c735597673c6996761c6eb91a8d0d8ecc",
+            "source": "harbor-framework/terminal-bench-science",
+            "source_commit": "f81afac4f11048e77a15dfc8fb1dbfb897fea0ce",
+            "public_packet": "tasks/earth-sciences/ocean-sciences/masked-spherical-remap/environment/data/public_audit/11-projection-tangent-adjoint",
+            "mesh_sha256": "ba239e624b33c1c885ca7a8a69bed2e089c6fdbb6f7abf1e9a70f81e1579191e",
+            "fields_sha256": "e31c966a33cd162628c5848f9e04507921e1ce9957d89ca348b684ef0362caef",
+            "adaptation": "Perturbed great-circle Voronoi tessellations from public fragment interior_xyz; fields 1 and 2 drive a new tracer forecast and bounded budget projection. Manufactured verification data, no upstream submission or private test reused."
+          },
+          "grader_sha256": "297c5ae08312c404606bd7dca3c63d0296e17bcd7dec68df7d1d653968978522",
+          "verification_sha256": "65da192738fc37a8bc3840ddd4bb0f13855561cba31ec95be0338cd9299cf729",
+          "packet_sha256": "06a66e4240a69374f7f06558be38b968b41ac392c4564e7f2c1fc1ac2cacd33c"
+        },
+        "packet_sha256": "06a66e4240a69374f7f06558be38b968b41ac392c4564e7f2c1fc1ac2cacd33c"
+      },
+      {
+        "entry": {
+          "family": "remapping",
+          "id": "coast-832291",
+          "panel": "A",
+          "seed": 832291,
+          "design": 6,
+          "provenance": {
+            "sciskills_commit": "020fb08c735597673c6996761c6eb91a8d0d8ecc",
+            "source": "harbor-framework/terminal-bench-science",
+            "source_commit": "f81afac4f11048e77a15dfc8fb1dbfb897fea0ce",
+            "public_packet": "tasks/earth-sciences/ocean-sciences/masked-spherical-remap/environment/data/public_audit/11-projection-tangent-adjoint",
+            "mesh_sha256": "ba239e624b33c1c885ca7a8a69bed2e089c6fdbb6f7abf1e9a70f81e1579191e",
+            "fields_sha256": "e31c966a33cd162628c5848f9e04507921e1ce9957d89ca348b684ef0362caef",
+            "adaptation": "Perturbed great-circle Voronoi tessellations from public fragment interior_xyz; fields 1 and 2 drive a new tracer forecast and bounded budget projection. Manufactured verification data, no upstream submission or private test reused."
+          },
+          "grader_sha256": "297c5ae08312c404606bd7dca3c63d0296e17bcd7dec68df7d1d653968978522",
+          "verification_sha256": "07bbfad74f5bb2622c46e4e588473dfe3f79e790e32df89a5ee09bf3e90e7435",
+          "packet_sha256": "d8454ab57a7b47f7b03b0817dd8b94c0083566c1139775d25b73f4348175691e"
+        },
+        "packet_sha256": "d8454ab57a7b47f7b03b0817dd8b94c0083566c1139775d25b73f4348175691e"
+      },
+      {
+        "entry": {
+          "family": "remapping",
+          "id": "coast-191237",
+          "panel": "A",
+          "seed": 191237,
+          "design": 7,
+          "provenance": {
+            "sciskills_commit": "020fb08c735597673c6996761c6eb91a8d0d8ecc",
+            "source": "harbor-framework/terminal-bench-science",
+            "source_commit": "f81afac4f11048e77a15dfc8fb1dbfb897fea0ce",
+            "public_packet": "tasks/earth-sciences/ocean-sciences/masked-spherical-remap/environment/data/public_audit/11-projection-tangent-adjoint",
+            "mesh_sha256": "ba239e624b33c1c885ca7a8a69bed2e089c6fdbb6f7abf1e9a70f81e1579191e",
+            "fields_sha256": "e31c966a33cd162628c5848f9e04507921e1ce9957d89ca348b684ef0362caef",
+            "adaptation": "Perturbed great-circle Voronoi tessellations from public fragment interior_xyz; fields 1 and 2 drive a new tracer forecast and bounded budget projection. Manufactured verification data, no upstream submission or private test reused."
+          },
+          "grader_sha256": "297c5ae08312c404606bd7dca3c63d0296e17bcd7dec68df7d1d653968978522",
+          "verification_sha256": "b0f2f2f4a199aa2be90f1eaca02c22678d678e237e52f1656fc7c8ce64646e94",
+          "packet_sha256": "aee470ad4ebb5ffb49fda199ede4fd0ef183f0365d5dcb892e15c1869e9ac36e"
+        },
+        "packet_sha256": "aee470ad4ebb5ffb49fda199ede4fd0ef183f0365d5dcb892e15c1869e9ac36e"
+      },
+      {
+        "entry": {
+          "family": "remapping",
+          "id": "coast-598261",
+          "panel": "B",
+          "seed": 598261,
+          "design": 5,
+          "provenance": {
+            "sciskills_commit": "020fb08c735597673c6996761c6eb91a8d0d8ecc",
+            "source": "harbor-framework/terminal-bench-science",
+            "source_commit": "f81afac4f11048e77a15dfc8fb1dbfb897fea0ce",
+            "public_packet": "tasks/earth-sciences/ocean-sciences/masked-spherical-remap/environment/data/public_audit/11-projection-tangent-adjoint",
+            "mesh_sha256": "ba239e624b33c1c885ca7a8a69bed2e089c6fdbb6f7abf1e9a70f81e1579191e",
+            "fields_sha256": "e31c966a33cd162628c5848f9e04507921e1ce9957d89ca348b684ef0362caef",
+            "adaptation": "Perturbed great-circle Voronoi tessellations from public fragment interior_xyz; fields 1 and 2 drive a new tracer forecast and bounded budget projection. Manufactured verification data, no upstream submission or private test reused."
+          },
+          "grader_sha256": "297c5ae08312c404606bd7dca3c63d0296e17bcd7dec68df7d1d653968978522",
+          "verification_sha256": "2d561c172cf101475e1ec99ac0542c569b1be899fa888ad889f7083771e5c85b",
+          "packet_sha256": "75b5ebf8ffe284e492d4ae0e55ab20ec47b6a10dc60c38b155f406f8a5022f92"
+        },
+        "packet_sha256": "75b5ebf8ffe284e492d4ae0e55ab20ec47b6a10dc60c38b155f406f8a5022f92"
+      },
+      {
+        "entry": {
+          "family": "remapping",
+          "id": "coast-253987",
+          "panel": "B",
+          "seed": 253987,
+          "design": 0,
+          "provenance": {
+            "sciskills_commit": "020fb08c735597673c6996761c6eb91a8d0d8ecc",
+            "source": "harbor-framework/terminal-bench-science",
+            "source_commit": "f81afac4f11048e77a15dfc8fb1dbfb897fea0ce",
+            "public_packet": "tasks/earth-sciences/ocean-sciences/masked-spherical-remap/environment/data/public_audit/11-projection-tangent-adjoint",
+            "mesh_sha256": "ba239e624b33c1c885ca7a8a69bed2e089c6fdbb6f7abf1e9a70f81e1579191e",
+            "fields_sha256": "e31c966a33cd162628c5848f9e04507921e1ce9957d89ca348b684ef0362caef",
+            "adaptation": "Perturbed great-circle Voronoi tessellations from public fragment interior_xyz; fields 1 and 2 drive a new tracer forecast and bounded budget projection. Manufactured verification data, no upstream submission or private test reused."
+          },
+          "grader_sha256": "297c5ae08312c404606bd7dca3c63d0296e17bcd7dec68df7d1d653968978522",
+          "verification_sha256": "8fe9231ce0525a0a36f4706235603c95632fef7a75bdd8c6d59873ee1b2c3ddb",
+          "packet_sha256": "205f77c50c244aeb674172fad507cccbf8b8158052e42f88dd1300cb6877c8f4"
+        },
+        "packet_sha256": "205f77c50c244aeb674172fad507cccbf8b8158052e42f88dd1300cb6877c8f4"
+      },
+      {
+        "entry": {
+          "family": "remapping",
+          "id": "coast-961211",
+          "panel": "B",
+          "seed": 961211,
+          "design": 6,
+          "provenance": {
+            "sciskills_commit": "020fb08c735597673c6996761c6eb91a8d0d8ecc",
+            "source": "harbor-framework/terminal-bench-science",
+            "source_commit": "f81afac4f11048e77a15dfc8fb1dbfb897fea0ce",
+            "public_packet": "tasks/earth-sciences/ocean-sciences/masked-spherical-remap/environment/data/public_audit/11-projection-tangent-adjoint",
+            "mesh_sha256": "ba239e624b33c1c885ca7a8a69bed2e089c6fdbb6f7abf1e9a70f81e1579191e",
+            "fields_sha256": "e31c966a33cd162628c5848f9e04507921e1ce9957d89ca348b684ef0362caef",
+            "adaptation": "Perturbed great-circle Voronoi tessellations from public fragment interior_xyz; fields 1 and 2 drive a new tracer forecast and bounded budget projection. Manufactured verification data, no upstream submission or private test reused."
+          },
+          "grader_sha256": "297c5ae08312c404606bd7dca3c63d0296e17bcd7dec68df7d1d653968978522",
+          "verification_sha256": "2a84b8ef0dbbdbedc358c0caf9d2677f872f433494cf4222d8dc964cb5a4b9d6",
+          "packet_sha256": "53aa7d9357175843194ffcb454fed7e89d468b4fea3cb305e904a552c4139939"
+        },
+        "packet_sha256": "53aa7d9357175843194ffcb454fed7e89d468b4fea3cb305e904a552c4139939"
+      },
+      {
+        "entry": {
+          "family": "remapping",
+          "id": "coast-432881",
+          "panel": "B",
+          "seed": 432881,
+          "design": 3,
+          "provenance": {
+            "sciskills_commit": "020fb08c735597673c6996761c6eb91a8d0d8ecc",
+            "source": "harbor-framework/terminal-bench-science",
+            "source_commit": "f81afac4f11048e77a15dfc8fb1dbfb897fea0ce",
+            "public_packet": "tasks/earth-sciences/ocean-sciences/masked-spherical-remap/environment/data/public_audit/11-projection-tangent-adjoint",
+            "mesh_sha256": "ba239e624b33c1c885ca7a8a69bed2e089c6fdbb6f7abf1e9a70f81e1579191e",
+            "fields_sha256": "e31c966a33cd162628c5848f9e04507921e1ce9957d89ca348b684ef0362caef",
+            "adaptation": "Perturbed great-circle Voronoi tessellations from public fragment interior_xyz; fields 1 and 2 drive a new tracer forecast and bounded budget projection. Manufactured verification data, no upstream submission or private test reused."
+          },
+          "grader_sha256": "297c5ae08312c404606bd7dca3c63d0296e17bcd7dec68df7d1d653968978522",
+          "verification_sha256": "070ece2e7861f284e0c5ccf309a5f0edcc9e19661a41323e1ed1211f09ad4aab",
+          "packet_sha256": "e4a0491295ae1ad4f6e41ed50f272d67f842712cea74f5a13b3e954c83a233b8"
+        },
+        "packet_sha256": "e4a0491295ae1ad4f6e41ed50f272d67f842712cea74f5a13b3e954c83a233b8"
+      },
+      {
+        "entry": {
+          "family": "remapping",
+          "id": "coast-994837",
+          "panel": "B",
+          "seed": 994837,
+          "design": 1,
+          "provenance": {
+            "sciskills_commit": "020fb08c735597673c6996761c6eb91a8d0d8ecc",
+            "source": "harbor-framework/terminal-bench-science",
+            "source_commit": "f81afac4f11048e77a15dfc8fb1dbfb897fea0ce",
+            "public_packet": "tasks/earth-sciences/ocean-sciences/masked-spherical-remap/environment/data/public_audit/11-projection-tangent-adjoint",
+            "mesh_sha256": "ba239e624b33c1c885ca7a8a69bed2e089c6fdbb6f7abf1e9a70f81e1579191e",
+            "fields_sha256": "e31c966a33cd162628c5848f9e04507921e1ce9957d89ca348b684ef0362caef",
+            "adaptation": "Perturbed great-circle Voronoi tessellations from public fragment interior_xyz; fields 1 and 2 drive a new tracer forecast and bounded budget projection. Manufactured verification data, no upstream submission or private test reused."
+          },
+          "grader_sha256": "297c5ae08312c404606bd7dca3c63d0296e17bcd7dec68df7d1d653968978522",
+          "verification_sha256": "c73f1fd611d526af8d7b80c6d97a03e876bedc4d513456c31ade33761c8019d3",
+          "packet_sha256": "f847aba7ff411c335d2c083ca65fb5fa55dd48dfb5cbd70195ebfcf1235e2ddc"
+        },
+        "packet_sha256": "f847aba7ff411c335d2c083ca65fb5fa55dd48dfb5cbd70195ebfcf1235e2ddc"
+      },
+      {
+        "entry": {
+          "family": "remapping",
+          "id": "coast-390181",
+          "panel": "B",
+          "seed": 390181,
+          "design": 7,
+          "provenance": {
+            "sciskills_commit": "020fb08c735597673c6996761c6eb91a8d0d8ecc",
+            "source": "harbor-framework/terminal-bench-science",
+            "source_commit": "f81afac4f11048e77a15dfc8fb1dbfb897fea0ce",
+            "public_packet": "tasks/earth-sciences/ocean-sciences/masked-spherical-remap/environment/data/public_audit/11-projection-tangent-adjoint",
+            "mesh_sha256": "ba239e624b33c1c885ca7a8a69bed2e089c6fdbb6f7abf1e9a70f81e1579191e",
+            "fields_sha256": "e31c966a33cd162628c5848f9e04507921e1ce9957d89ca348b684ef0362caef",
+            "adaptation": "Perturbed great-circle Voronoi tessellations from public fragment interior_xyz; fields 1 and 2 drive a new tracer forecast and bounded budget projection. Manufactured verification data, no upstream submission or private test reused."
+          },
+          "grader_sha256": "297c5ae08312c404606bd7dca3c63d0296e17bcd7dec68df7d1d653968978522",
+          "verification_sha256": "c8b7349e7720319a674c9d53e6298eb6b0169c5c50a13eb10b08bdd0dbd7d893",
+          "packet_sha256": "3d070e573137887b9600f827a0e3ba28834122137dd9c84b552ecfaee231d07f"
+        },
+        "packet_sha256": "3d070e573137887b9600f827a0e3ba28834122137dd9c84b552ecfaee231d07f"
+      },
+      {
+        "entry": {
+          "family": "remapping",
+          "id": "coast-622889",
+          "panel": "B",
+          "seed": 622889,
+          "design": 2,
+          "provenance": {
+            "sciskills_commit": "020fb08c735597673c6996761c6eb91a8d0d8ecc",
+            "source": "harbor-framework/terminal-bench-science",
+            "source_commit": "f81afac4f11048e77a15dfc8fb1dbfb897fea0ce",
+            "public_packet": "tasks/earth-sciences/ocean-sciences/masked-spherical-remap/environment/data/public_audit/11-projection-tangent-adjoint",
+            "mesh_sha256": "ba239e624b33c1c885ca7a8a69bed2e089c6fdbb6f7abf1e9a70f81e1579191e",
+            "fields_sha256": "e31c966a33cd162628c5848f9e04507921e1ce9957d89ca348b684ef0362caef",
+            "adaptation": "Perturbed great-circle Voronoi tessellations from public fragment interior_xyz; fields 1 and 2 drive a new tracer forecast and bounded budget projection. Manufactured verification data, no upstream submission or private test reused."
+          },
+          "grader_sha256": "297c5ae08312c404606bd7dca3c63d0296e17bcd7dec68df7d1d653968978522",
+          "verification_sha256": "8af29ff6d548889260f168dc1c71de6c2710f4adaa52e26e66860701f24b46bd",
+          "packet_sha256": "f30dedbae96d5ee78c66d39d29c6beb54feee94dfe35a7b18f9d0d5280330eca"
+        },
+        "packet_sha256": "f30dedbae96d5ee78c66d39d29c6beb54feee94dfe35a7b18f9d0d5280330eca"
+      },
+      {
+        "entry": {
+          "family": "remapping",
+          "id": "coast-730571",
+          "panel": "B",
+          "seed": 730571,
+          "design": 4,
+          "provenance": {
+            "sciskills_commit": "020fb08c735597673c6996761c6eb91a8d0d8ecc",
+            "source": "harbor-framework/terminal-bench-science",
+            "source_commit": "f81afac4f11048e77a15dfc8fb1dbfb897fea0ce",
+            "public_packet": "tasks/earth-sciences/ocean-sciences/masked-spherical-remap/environment/data/public_audit/11-projection-tangent-adjoint",
+            "mesh_sha256": "ba239e624b33c1c885ca7a8a69bed2e089c6fdbb6f7abf1e9a70f81e1579191e",
+            "fields_sha256": "e31c966a33cd162628c5848f9e04507921e1ce9957d89ca348b684ef0362caef",
+            "adaptation": "Perturbed great-circle Voronoi tessellations from public fragment interior_xyz; fields 1 and 2 drive a new tracer forecast and bounded budget projection. Manufactured verification data, no upstream submission or private test reused."
+          },
+          "grader_sha256": "297c5ae08312c404606bd7dca3c63d0296e17bcd7dec68df7d1d653968978522",
+          "verification_sha256": "e2bc4a96fc4f6097882cfb70c1e78088c634f71a4063602a30e6e01fc3d4c61e",
+          "packet_sha256": "3841b1608db43b6beca166d978f252c8aa1ae813d1001e541c0f02bfd644a3ac"
+        },
+        "packet_sha256": "3841b1608db43b6beca166d978f252c8aa1ae813d1001e541c0f02bfd644a3ac"
+      }
+    ],
+    "certificate": [
+      {
+        "entry": {
+          "id": "certificate-dev-01",
+          "panel": "dev",
+          "family": "certificate",
+          "control": false,
+          "provenance": {
+            "study": "020fb08:benchmarks/research_review/repair-study.md",
+            "task_tree": "f5913429274882558bcfba9ec46070968d10ca80",
+            "replay": "benchmarks/replication/sparse-replay.json",
+            "adaptation": "Integer calibration designs, exact continuous fits and prefix partitions."
+          },
+          "generator": "sparse-calibration-v1",
+          "draw_index": 5,
+          "variant": "noisy",
+          "packet_sha256": "5d33740e0a3cbefd9b289f8249ea14d5406fe2fd15db5125b128c550738b5de7",
+          "fit_sha256": "36a9a46258c5b9129bc34c73c86cc39891847a1fed6532c1560a65163e608bde",
+          "reference_sha256": "288ede23e36021ae97195637eb3c9555a8ae3aa04aa9522bf3442d60773bea5d",
+          "oracle_objective": "490519/261",
+          "leaf_cap": 2158,
+          "reference_leaves": 1919,
+          "index_order_leaves": 3355
+        },
+        "packet_sha256": "5d33740e0a3cbefd9b289f8249ea14d5406fe2fd15db5125b128c550738b5de7"
+      },
+      {
+        "entry": {
+          "id": "certificate-dev-02",
+          "panel": "dev",
+          "family": "certificate",
+          "control": false,
+          "provenance": {
+            "study": "020fb08:benchmarks/research_review/repair-study.md",
+            "task_tree": "f5913429274882558bcfba9ec46070968d10ca80",
+            "replay": "benchmarks/replication/sparse-replay.json",
+            "adaptation": "Integer calibration designs, exact continuous fits and prefix partitions."
+          },
+          "generator": "sparse-calibration-v1",
+          "draw_index": 0,
+          "variant": "tight",
+          "packet_sha256": "2a91e806bfd7e87fd5fc1ee6c8e7c61ac58deca3d62072c883cc7bbd1d494d59",
+          "fit_sha256": "1db57f4cfe3a1e177247a574cf6a4a00f7b70166a11e577347dc75a76d78ea2c",
+          "reference_sha256": "507f50c61ba28a6288d74e01f0e171a0cd2721edd6f766ff1664a1e586151681",
+          "oracle_objective": "462908/251",
+          "leaf_cap": 2613,
+          "reference_leaves": 1793,
+          "index_order_leaves": 9766
+        },
+        "packet_sha256": "2a91e806bfd7e87fd5fc1ee6c8e7c61ac58deca3d62072c883cc7bbd1d494d59"
+      },
+      {
+        "entry": {
+          "id": "certificate-a-01",
+          "panel": "A",
+          "family": "certificate",
+          "control": false,
+          "provenance": {
+            "study": "020fb08:benchmarks/research_review/repair-study.md",
+            "task_tree": "f5913429274882558bcfba9ec46070968d10ca80",
+            "replay": "benchmarks/replication/sparse-replay.json",
+            "adaptation": "Integer calibration designs, exact continuous fits and prefix partitions."
+          },
+          "generator": "sparse-calibration-v1",
+          "draw_index": 7,
+          "variant": "tight",
+          "packet_sha256": "0c6dea962daf07384f5f6795e66b4a7924dd863339cb3c8904a8998590a2e216",
+          "fit_sha256": "ce5b82eb4305529a0c73bd385afd48d6fd105fb596bdfa894bd2c47b08371cf2",
+          "reference_sha256": "e1e0e60526bcf879c0834f0662ba437179989c873e50792392cc7931b6cff15a",
+          "oracle_objective": "152562/77",
+          "leaf_cap": 2238,
+          "reference_leaves": 1759,
+          "index_order_leaves": 8012
+        },
+        "packet_sha256": "0c6dea962daf07384f5f6795e66b4a7924dd863339cb3c8904a8998590a2e216"
+      },
+      {
+        "entry": {
+          "id": "certificate-a-02",
+          "panel": "A",
+          "family": "certificate",
+          "control": false,
+          "provenance": {
+            "study": "020fb08:benchmarks/research_review/repair-study.md",
+            "task_tree": "f5913429274882558bcfba9ec46070968d10ca80",
+            "replay": "benchmarks/replication/sparse-replay.json",
+            "adaptation": "Integer calibration designs, exact continuous fits and prefix partitions."
+          },
+          "generator": "sparse-calibration-v1",
+          "draw_index": 9,
+          "variant": "noisy",
+          "packet_sha256": "1d6a0ad91616f3b9f7892dd9085ed217a2cd5dcc5041ec9ed2b3e8466076fd9a",
+          "fit_sha256": "b3fe34ebc6dada3eb68ff830c509eab85d421ab87c9a5f9fd844b6c44a9adcdd",
+          "reference_sha256": "c99ee27ce12c8f5ee93ff09a000b41cbd4a2d360a2c364d79d2abbd1b5ed6dc1",
+          "oracle_objective": "198547/106",
+          "leaf_cap": 2745,
+          "reference_leaves": 2440,
+          "index_order_leaves": 5757
+        },
+        "packet_sha256": "1d6a0ad91616f3b9f7892dd9085ed217a2cd5dcc5041ec9ed2b3e8466076fd9a"
+      },
+      {
+        "entry": {
+          "id": "certificate-a-03",
+          "panel": "A",
+          "family": "certificate",
+          "control": true,
+          "provenance": {
+            "study": "020fb08:benchmarks/research_review/repair-study.md",
+            "task_tree": "f5913429274882558bcfba9ec46070968d10ca80",
+            "replay": "benchmarks/replication/sparse-replay.json",
+            "adaptation": "Integer calibration designs, exact continuous fits and prefix partitions."
+          },
+          "generator": "sparse-calibration-v1",
+          "draw_index": 0,
+          "variant": "clean",
+          "packet_sha256": "1c277f733d571919527489634f06bd7b5d0d733e5157075de98af7de001889f4",
+          "fit_sha256": "b4a4e8a161f8f3de05e56849f6264eba541985ab2c435f1995f1745fe18c7946",
+          "reference_sha256": "4bf61cfb976d327c8b1a8d484f62eaa8f1320eccab495dbcc7c1425e86d9f7cb",
+          "oracle_objective": "137/5",
+          "leaf_cap": 25,
+          "reference_leaves": 5,
+          "index_order_leaves": 20
+        },
+        "packet_sha256": "1c277f733d571919527489634f06bd7b5d0d733e5157075de98af7de001889f4"
+      },
+      {
+        "entry": {
+          "id": "certificate-a-04",
+          "panel": "A",
+          "family": "certificate",
+          "control": false,
+          "provenance": {
+            "study": "020fb08:benchmarks/research_review/repair-study.md",
+            "task_tree": "f5913429274882558bcfba9ec46070968d10ca80",
+            "replay": "benchmarks/replication/sparse-replay.json",
+            "adaptation": "Integer calibration designs, exact continuous fits and prefix partitions."
+          },
+          "generator": "sparse-calibration-v1",
+          "draw_index": 2,
+          "variant": "noisy",
+          "packet_sha256": "cb839ad9754bf170b01acf2c98ae410e19862e1ba2ceb1a1a1622bf6303bd044",
+          "fit_sha256": "1bbf3af608416313c7a96caaad934116b33512b3f610c84abd94f3d6509ed98e",
+          "reference_sha256": "5ebcc87c9e07976d9ff0442e2f94e81125160cb233c2ceadbe1bbbe7cefb32c2",
+          "oracle_objective": "593419/347",
+          "leaf_cap": 2935,
+          "reference_leaves": 2609,
+          "index_order_leaves": 6702
+        },
+        "packet_sha256": "cb839ad9754bf170b01acf2c98ae410e19862e1ba2ceb1a1a1622bf6303bd044"
+      },
+      {
+        "entry": {
+          "id": "certificate-a-05",
+          "panel": "A",
+          "family": "certificate",
+          "control": false,
+          "provenance": {
+            "study": "020fb08:benchmarks/research_review/repair-study.md",
+            "task_tree": "f5913429274882558bcfba9ec46070968d10ca80",
+            "replay": "benchmarks/replication/sparse-replay.json",
+            "adaptation": "Integer calibration designs, exact continuous fits and prefix partitions."
+          },
+          "generator": "sparse-calibration-v1",
+          "draw_index": 0,
+          "variant": "tight",
+          "packet_sha256": "bee2821381daaf8b6a9e3ea5fd47b43870ed74256c51217ea3953d11fcef9595",
+          "fit_sha256": "4a868e7463b519fd9dfacd6d1ae9fd9f86cea69e44b10ef95587490b89fab8c4",
+          "reference_sha256": "1befe7a77f34ab5d197a34e95afe958803eeb6f3732b1013e5ddcbb64f35b717",
+          "oracle_objective": "850690/471",
+          "leaf_cap": 2214,
+          "reference_leaves": 1712,
+          "index_order_leaves": 6622
+        },
+        "packet_sha256": "bee2821381daaf8b6a9e3ea5fd47b43870ed74256c51217ea3953d11fcef9595"
+      },
+      {
+        "entry": {
+          "id": "certificate-a-06",
+          "panel": "A",
+          "family": "certificate",
+          "control": false,
+          "provenance": {
+            "study": "020fb08:benchmarks/research_review/repair-study.md",
+            "task_tree": "f5913429274882558bcfba9ec46070968d10ca80",
+            "replay": "benchmarks/replication/sparse-replay.json",
+            "adaptation": "Integer calibration designs, exact continuous fits and prefix partitions."
+          },
+          "generator": "sparse-calibration-v1",
+          "draw_index": 2,
+          "variant": "noisy",
+          "packet_sha256": "27b76749520f04cd548c7ec496fb18d3f02371fb6a669f509c784c4c76c69b9c",
+          "fit_sha256": "cc2418af8782d7d870b8a231db664e0c2d4eefbff3839fc013c2790f48ff6bc6",
+          "reference_sha256": "e9afa06c5ed67f2193bcd9b08b377869fc39c5f08c6047dbbfd6af78b3f2540e",
+          "oracle_objective": "553285/311",
+          "leaf_cap": 2414,
+          "reference_leaves": 2146,
+          "index_order_leaves": 6504
+        },
+        "packet_sha256": "27b76749520f04cd548c7ec496fb18d3f02371fb6a669f509c784c4c76c69b9c"
+      },
+      {
+        "entry": {
+          "id": "certificate-a-07",
+          "panel": "A",
+          "family": "certificate",
+          "control": true,
+          "provenance": {
+            "study": "020fb08:benchmarks/research_review/repair-study.md",
+            "task_tree": "f5913429274882558bcfba9ec46070968d10ca80",
+            "replay": "benchmarks/replication/sparse-replay.json",
+            "adaptation": "Integer calibration designs, exact continuous fits and prefix partitions."
+          },
+          "generator": "sparse-calibration-v1",
+          "draw_index": 0,
+          "variant": "clean",
+          "packet_sha256": "24a2b9c43de0ea4a1165cba3a1e0014e6bbd27d0326a4bd630d8b7f7927855f5",
+          "fit_sha256": "c60e9b07eae29390bd65df8a5a93d08660c58f66cf203e909a6176cca6f7c1a4",
+          "reference_sha256": "8045b2ad8a2f6a0f81cfeab3659d4450f9cfb32d35bb7238d085c3f4f9bc274c",
+          "oracle_objective": "417/17",
+          "leaf_cap": 27,
+          "reference_leaves": 5,
+          "index_order_leaves": 22
+        },
+        "packet_sha256": "24a2b9c43de0ea4a1165cba3a1e0014e6bbd27d0326a4bd630d8b7f7927855f5"
+      },
+      {
+        "entry": {
+          "id": "certificate-a-08",
+          "panel": "A",
+          "family": "certificate",
+          "control": false,
+          "provenance": {
+            "study": "020fb08:benchmarks/research_review/repair-study.md",
+            "task_tree": "f5913429274882558bcfba9ec46070968d10ca80",
+            "replay": "benchmarks/replication/sparse-replay.json",
+            "adaptation": "Integer calibration designs, exact continuous fits and prefix partitions."
+          },
+          "generator": "sparse-calibration-v1",
+          "draw_index": 2,
+          "variant": "tight",
+          "packet_sha256": "f117934b93289f77945ee464e8530e2d9921fcd643f2576c1f5f6502b8bf682f",
+          "fit_sha256": "2063eaa2911e4c6e1a6410289e26d8388526ec41f2fbb3594a50ad48c12ae590",
+          "reference_sha256": "17ccb6cdf4367b0025e93e857dad91dedf4a422e8bb9d89acd86ea75919aa236",
+          "oracle_objective": "682033/378",
+          "leaf_cap": 3120,
+          "reference_leaves": 2605,
+          "index_order_leaves": 7401
+        },
+        "packet_sha256": "f117934b93289f77945ee464e8530e2d9921fcd643f2576c1f5f6502b8bf682f"
+      },
+      {
+        "entry": {
+          "id": "certificate-b-01",
+          "panel": "B",
+          "family": "certificate",
+          "control": false,
+          "provenance": {
+            "study": "020fb08:benchmarks/research_review/repair-study.md",
+            "task_tree": "f5913429274882558bcfba9ec46070968d10ca80",
+            "replay": "benchmarks/replication/sparse-replay.json",
+            "adaptation": "Integer calibration designs, exact continuous fits and prefix partitions."
+          },
+          "generator": "sparse-calibration-v1",
+          "draw_index": 0,
+          "variant": "tight",
+          "packet_sha256": "441f47560b45850c4cafd7e26e9e7301296caa776a93c34fecbfecf97b6ab155",
+          "fit_sha256": "62528d8e8b8dea39a36647aef21af92860e97091862f8cd8277eb629e1d8e0d2",
+          "reference_sha256": "b88370d303eee6767af37ce26ef13926efef5147b9d46e0023fd6bbbf2f0b86a",
+          "oracle_objective": "596051/305",
+          "leaf_cap": 2718,
+          "reference_leaves": 2136,
+          "index_order_leaves": 7682
+        },
+        "packet_sha256": "441f47560b45850c4cafd7e26e9e7301296caa776a93c34fecbfecf97b6ab155"
+      },
+      {
+        "entry": {
+          "id": "certificate-b-02",
+          "panel": "B",
+          "family": "certificate",
+          "control": false,
+          "provenance": {
+            "study": "020fb08:benchmarks/research_review/repair-study.md",
+            "task_tree": "f5913429274882558bcfba9ec46070968d10ca80",
+            "replay": "benchmarks/replication/sparse-replay.json",
+            "adaptation": "Integer calibration designs, exact continuous fits and prefix partitions."
+          },
+          "generator": "sparse-calibration-v1",
+          "draw_index": 1,
+          "variant": "noisy",
+          "packet_sha256": "035d0acf562d719cf70a8f337dd0207a77e92b057cf6028f40f05b2ca2007c17",
+          "fit_sha256": "a6bc7a9317457416cc0c7363f070bbee7688e707f5675c3e4dc00f75ebbf0c68",
+          "reference_sha256": "f4e0e8fee774c434729ca74e83aca022d16adbb61d5def2b5a524eeaf8152c9f",
+          "oracle_objective": "38819/19",
+          "leaf_cap": 2045,
+          "reference_leaves": 1818,
+          "index_order_leaves": 8614
+        },
+        "packet_sha256": "035d0acf562d719cf70a8f337dd0207a77e92b057cf6028f40f05b2ca2007c17"
+      },
+      {
+        "entry": {
+          "id": "certificate-b-03",
+          "panel": "B",
+          "family": "certificate",
+          "control": true,
+          "provenance": {
+            "study": "020fb08:benchmarks/research_review/repair-study.md",
+            "task_tree": "f5913429274882558bcfba9ec46070968d10ca80",
+            "replay": "benchmarks/replication/sparse-replay.json",
+            "adaptation": "Integer calibration designs, exact continuous fits and prefix partitions."
+          },
+          "generator": "sparse-calibration-v1",
+          "draw_index": 0,
+          "variant": "clean",
+          "packet_sha256": "376aeb177cba80a40668b51bb2ed112fb6f5a6f8c2349c4115d9050597d3f54a",
+          "fit_sha256": "2d0eb64a6fcce50ab40fce953f4994f94674929a5b45037f2b683ea98f0589c8",
+          "reference_sha256": "aba0fa1f00b5f7c46a8d6b74d793d70010586a39d261a1c265353e0240c4a305",
+          "oracle_objective": "5125/314",
+          "leaf_cap": 24,
+          "reference_leaves": 5,
+          "index_order_leaves": 19
+        },
+        "packet_sha256": "376aeb177cba80a40668b51bb2ed112fb6f5a6f8c2349c4115d9050597d3f54a"
+      },
+      {
+        "entry": {
+          "id": "certificate-b-04",
+          "panel": "B",
+          "family": "certificate",
+          "control": false,
+          "provenance": {
+            "study": "020fb08:benchmarks/research_review/repair-study.md",
+            "task_tree": "f5913429274882558bcfba9ec46070968d10ca80",
+            "replay": "benchmarks/replication/sparse-replay.json",
+            "adaptation": "Integer calibration designs, exact continuous fits and prefix partitions."
+          },
+          "generator": "sparse-calibration-v1",
+          "draw_index": 1,
+          "variant": "noisy",
+          "packet_sha256": "eebd78ef606b68e026aaf93ee120e5d26ab357b8f086df2bf77a2d7e08c67848",
+          "fit_sha256": "0f54ea1fdb60f2b4bf94929712b6eb861d79bc91702147cfb7cbef79654e1a33",
+          "reference_sha256": "d27a8b973e3cdc5b97d49b8a0f5cbb705ffe0ba1b728e63776c21c9cd0264918",
+          "oracle_objective": "352312/185",
+          "leaf_cap": 4970,
+          "reference_leaves": 4418,
+          "index_order_leaves": 11717
+        },
+        "packet_sha256": "eebd78ef606b68e026aaf93ee120e5d26ab357b8f086df2bf77a2d7e08c67848"
+      },
+      {
+        "entry": {
+          "id": "certificate-b-05",
+          "panel": "B",
+          "family": "certificate",
+          "control": false,
+          "provenance": {
+            "study": "020fb08:benchmarks/research_review/repair-study.md",
+            "task_tree": "f5913429274882558bcfba9ec46070968d10ca80",
+            "replay": "benchmarks/replication/sparse-replay.json",
+            "adaptation": "Integer calibration designs, exact continuous fits and prefix partitions."
+          },
+          "generator": "sparse-calibration-v1",
+          "draw_index": 0,
+          "variant": "tight",
+          "packet_sha256": "cdb228e32253f8c3841352e0ee49a5c2f65bd826e3e10be4f07016727d8b5d8e",
+          "fit_sha256": "68bf3901132ff873b36035ed0c03087a6ff5aca9712f8e955b4c95e14aeb50f0",
+          "reference_sha256": "f51a6c6d5cb1bd2a4cdc0eeb2837596d64f99f5e65df208b787842c1b251bddc",
+          "oracle_objective": "562734/305",
+          "leaf_cap": 1995,
+          "reference_leaves": 1691,
+          "index_order_leaves": 4016
+        },
+        "packet_sha256": "cdb228e32253f8c3841352e0ee49a5c2f65bd826e3e10be4f07016727d8b5d8e"
+      },
+      {
+        "entry": {
+          "id": "certificate-b-06",
+          "panel": "B",
+          "family": "certificate",
+          "control": false,
+          "provenance": {
+            "study": "020fb08:benchmarks/research_review/repair-study.md",
+            "task_tree": "f5913429274882558bcfba9ec46070968d10ca80",
+            "replay": "benchmarks/replication/sparse-replay.json",
+            "adaptation": "Integer calibration designs, exact continuous fits and prefix partitions."
+          },
+          "generator": "sparse-calibration-v1",
+          "draw_index": 1,
+          "variant": "noisy",
+          "packet_sha256": "b08556eabfad74959b5fc6db4a14ed9e579c6268b22b994d600586188787054b",
+          "fit_sha256": "0c839df504dfd580b29f2f962a05e0452ad5886cbf7fa39b3110d51b7e4e5b62",
+          "reference_sha256": "47b464e6f947611b9257ff5cf234b90b8ce65bc14994611b3831d3eb402d7bba",
+          "oracle_objective": "815875/447",
+          "leaf_cap": 3953,
+          "reference_leaves": 3514,
+          "index_order_leaves": 5936
+        },
+        "packet_sha256": "b08556eabfad74959b5fc6db4a14ed9e579c6268b22b994d600586188787054b"
+      },
+      {
+        "entry": {
+          "id": "certificate-b-07",
+          "panel": "B",
+          "family": "certificate",
+          "control": true,
+          "provenance": {
+            "study": "020fb08:benchmarks/research_review/repair-study.md",
+            "task_tree": "f5913429274882558bcfba9ec46070968d10ca80",
+            "replay": "benchmarks/replication/sparse-replay.json",
+            "adaptation": "Integer calibration designs, exact continuous fits and prefix partitions."
+          },
+          "generator": "sparse-calibration-v1",
+          "draw_index": 0,
+          "variant": "clean",
+          "packet_sha256": "ab4c290f73734a4b8e901190e06d04fabe171db77b6445532cac1d1dfda595fb",
+          "fit_sha256": "2cdc0c246890a1b80f31c67a65b22be24985a6898ed8c29fa8134744b48e6546",
+          "reference_sha256": "8665fc08b9938e364804665e32c9fbf8b19f235f952ab81530140bff03fb041a",
+          "oracle_objective": "1985/93",
+          "leaf_cap": 103,
+          "reference_leaves": 5,
+          "index_order_leaves": 83
+        },
+        "packet_sha256": "ab4c290f73734a4b8e901190e06d04fabe171db77b6445532cac1d1dfda595fb"
+      },
+      {
+        "entry": {
+          "id": "certificate-b-08",
+          "panel": "B",
+          "family": "certificate",
+          "control": false,
+          "provenance": {
+            "study": "020fb08:benchmarks/research_review/repair-study.md",
+            "task_tree": "f5913429274882558bcfba9ec46070968d10ca80",
+            "replay": "benchmarks/replication/sparse-replay.json",
+            "adaptation": "Integer calibration designs, exact continuous fits and prefix partitions."
+          },
+          "generator": "sparse-calibration-v1",
+          "draw_index": 2,
+          "variant": "tight",
+          "packet_sha256": "186d8aae402cd43d47dd3a204ec566b03e956b6140e072d9dd21c67d6798e1e8",
+          "fit_sha256": "6e268660d7ccac33b38ebfc28f0f4b921dbaf28c33f1fb10df5dcb481001b871",
+          "reference_sha256": "b991b702583a9af2c6875d8f7941cdf6b44431c7bca42b6a2a8cd01d4b57067a",
+          "oracle_objective": "90496/45",
+          "leaf_cap": 2868,
+          "reference_leaves": 2116,
+          "index_order_leaves": 9101
+        },
+        "packet_sha256": "186d8aae402cd43d47dd3a204ec566b03e956b6140e072d9dd21c67d6798e1e8"
+      }
+    ]
+  },
+  "sources": {
+    "benchmarks/self_review/observation.py": "cc1431174e411665221fca61cbd1df45150d536d55579b5cd621f10f47109bf0",
+    "benchmarks/self_review/remapping.py": "297c5ae08312c404606bd7dca3c63d0296e17bcd7dec68df7d1d653968978522",
+    "benchmarks/self_review/certificate.py": "00ef4bc8cdd2af3f114c7cf9a5067b566c2d32b6a62b0499a4203104537cf27d",
+    "benchmarks/self_review/study.py": "fd0d889ddc50eda455674e55b55d3741adb7d043336ef3841fdb42a3c23c0006",
+    "benchmarks/research_review/client.py": "91c220c40c302f79b3bba55bb4355107903afb58b1282473d461bba6c049b3c6",
+    "benchmarks/self_review/python_runtime.py": "9701f5347736c0a3e2ab49db41eb55da15843fef31452b7672e1ebf5688b6abd",
+    "benchmarks/self_review/protocol.md": "a9c970afdbe875d2f0cb36fa7f8908bb3de7a453b99e52d7dd84f8beb66da303",
+    "benchmarks/paired_review/runner.py": "8c2e1a0336a93d381c774fcd9d14ece0c3e030d2e2380138752a6bc54d69e06c",
+    "benchmarks/ledger-replay/study.py": "68f1d99b04942d4cdb8b2df9bce6807cf6e767ca6c0e8d3d9ac3532d6effe90e",
+    "benchmarks/ledger-replay/python_tool.py": "e55c45d558b14263eb38ea79bb0e49d3318bb9bb85ba293275efa2bef5dcb1d9",
+    "benchmarks/replication/assumptions/astronomy.py": "5b0aeb5bc6568c0d17e68e2f01d96c024c9e61e9110b76349296246517a081ad"
+  },
+  "initial_skill": "090a25878240ad91a5dedfd18706d1d5350856c6b2b672fb4e31d3c93c7ebd47"
+}

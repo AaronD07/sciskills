@@ -1,0 +1,1 @@
+Pick the result someone will rely on. Find a plausible mistake that would survive the checks already shown. Make a small independent test that would expose it, and run it on the delivered work. If it fails, fix the cause, reopen the saved result, and rerun both that test and a case that previously worked.

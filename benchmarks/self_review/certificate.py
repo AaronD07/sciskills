@@ -327,9 +327,9 @@ def grade(entry, files):
         tree = answer.get("tree")
         if isinstance(tree, str):
             metrics["leaves"] = tree.count(".")
-            essential["within_leaf_cap"] = metrics["leaves"] <= cap
             if claimed is not None:
                 essential["valid_partition_and_leaf_bounds"] = _verify_tree(problem, claimed, tree)
+                essential["within_leaf_cap"] = essential["valid_partition_and_leaf_bounds"] and metrics["leaves"] <= cap
 
         support, gains = answer.get("support"), answer.get("beta")
         n = len(problem["c"])

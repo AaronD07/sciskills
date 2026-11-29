@@ -81,6 +81,7 @@ class CertificateTests(unittest.TestCase):
         def changed(**updates):
             return cert.grade(entry, {"answer.json": cert._wire(dict(ref, **updates))})
 
+        self.assertFalse(changed(tree="")["essential"]["within_leaf_cap"])
         bad_tree = changed(tree=".")
         self.assertTrue(bad_tree["essential"]["globally_optimal_fit"])
         self.assertFalse(bad_tree["essential"]["valid_partition_and_leaf_bounds"])
