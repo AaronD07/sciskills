@@ -13,9 +13,21 @@ class ReplicationDecisionTest(unittest.TestCase):
                     signatures[key] = "unverified objective" if rep < 3 else None
                     image = "/".join(map(str, key))
                     for arm in ("draft", "ordinary", "existing", "refined"):
-                        passed = rep == 3 or (arm == "refined" and rep == 1 and model == "sonnet")
-                        rows.append(dict(track="optimization",case=case,model=model,repetition=rep,
-                                         image=image,arm=arm,parent=None if arm=="draft" else image,correct=passed))
+                        passed = rep == 3 or (
+                            arm == "refined" and rep == 1 and model == "sonnet"
+                        )
+                        rows.append(
+                            dict(
+                                track="optimization",
+                                case=case,
+                                model=model,
+                                repetition=rep,
+                                image=image,
+                                arm=arm,
+                                parent=None if arm == "draft" else image,
+                                correct=passed,
+                            )
+                        )
         self.assertEqual(screen(rows, "optimization", signatures)["winner"], "refined")
         self.assertIsNone(screen(rows[:-1], "optimization", signatures)["winner"])
         self.assertIsNone(screen(rows, "optimization", {})["winner"])

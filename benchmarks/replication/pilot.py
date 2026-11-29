@@ -1,4 +1,5 @@
 """Schedule matched development forks and export public grade counts."""
+
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
@@ -9,7 +10,11 @@ from .trial import CLAIM, OPT, OUT, grade, run, save
 
 
 def assignments(track):
-    cases, models = (OPT, ("terra", "sonnet")) if track == "optimization" else (CLAIM, ("terra", "sonnet", "haiku"))
+    cases, models = (
+        (OPT, ("terra", "sonnet"))
+        if track == "optimization"
+        else (CLAIM, ("terra", "sonnet", "haiku"))
+    )
     return [(c, m, r) for r in (1, 2, 3) for c in cases for m in models]
 
 
@@ -44,10 +49,16 @@ def regrade_claims(workers):
     import hashlib
     import os
     from .trial import ROOT, PYTHON_IMAGE, docker
+
     image = os.environ.get("SCISKILLS_CLAIM_GRADER_IMAGE", PYTHON_IMAGE)
-    fingerprint = hashlib.sha256(docker("image", "inspect", "-f", "{{.Id}}", image).stdout)
-    for name in ("benchmarks/targeted/claim_fixtures.py", "benchmarks/understanding/claim_oracles.py",
-                 "benchmarks/replication/trial.py"):
+    fingerprint = hashlib.sha256(
+        docker("image", "inspect", "-f", "{{.Id}}", image).stdout
+    )
+    for name in (
+        "benchmarks/targeted/claim_fixtures.py",
+        "benchmarks/understanding/claim_oracles.py",
+        "benchmarks/replication/trial.py",
+    ):
         fingerprint.update((ROOT / name).read_bytes())
     revision = fingerprint.hexdigest()
 
@@ -59,14 +70,27 @@ def regrade_claims(workers):
                 return
             new_grade = grade(row["case"], row["image"], None)
             if "grade" in row:
-                archive = path.with_name(path.stem + "-grade-" + str(time.time_ns()) + ".json")
+                archive = path.with_name(
+                    path.stem + "-grade-" + str(time.time_ns()) + ".json"
+                )
                 save(archive, row["grade"])
             row.update(grade=new_grade, grader_revision=revision)
             save(path, row)
-            print(row["case"], row["model"], row["repetition"], row["arm"], new_grade["correct"], flush=True)
+            print(
+                row["case"],
+                row["model"],
+                row["repetition"],
+                row["arm"],
+                new_grade["correct"],
+                flush=True,
+            )
 
-    paths = [p for case in CLAIM for p in (OUT / case).glob("*/*/*.json")
-             if p.stem in {"draft", "ordinary", "existing", "refined", "extended"}]
+    paths = [
+        p
+        for case in CLAIM
+        for p in (OUT / case).glob("*/*/*.json")
+        if p.stem in {"draft", "ordinary", "existing", "refined", "extended"}
+    ]
     with ThreadPoolExecutor(max_workers=workers) as ex:
         list(ex.map(apply, sorted(paths)))
 
