@@ -9,6 +9,7 @@ import tomllib
 from uuid import uuid4
 
 from .decision import MODELS, TASKS, public_rows, screen
+from . import routing
 from .trial import HERE, OUT, client, docker, frontier, save, sha, skill
 
 
@@ -58,7 +59,7 @@ def participant(task, image, is_mip):
         docker("rm","-f",container)
 
 
-def attempt(folder, name, model, task, base, history, instruction, seconds, is_mip):
+def attempt(folder, name, model, task, base, history, instruction, seconds, is_mip, *, routed=None, check_project=False):
     path = folder / (name + ".json")
     if path.exists():
         row = json.loads(path.read_text())
@@ -71,21 +72,27 @@ def attempt(folder, name, model, task, base, history, instruction, seconds, is_m
     if history:
         files["PRIOR_WORK.json"] = json.dumps([call for s in history for call in s["calls"]])
         files["PRIOR_REPLY.txt"] = "\n\n".join(s["reply"] for s in history)
+    if check_project:
+        pointer = "AGENTS.md" if model == "terra" else "CLAUDE.md"
+        files["TASK.md"] += f"\nFollow the project instructions in {pointer} if present."
     if instruction:
         files["SKILL.md"] = instruction
     with participant(task, base, is_mip) as container:
+        marker = routing.install_candidate(container,model,routed) if routed else None
         session = client.run_session(model,files,"review" if history else "draft",
                                      folder/(name+"-"+uuid4().hex),timeout=seconds,container=container)
         valid = session["status"] == "submitted" or (session["status"] == "timeout" and session["calls"])
         snapshot = (session["cutoff_image"] or frontier.snapshot(container)) if valid else None
     row = {"session":session, "image":snapshot,"base":base,"instruction":sha(instruction or "")}
+    if marker:
+        row.update(installed=sha(routed), observed_skill_read=routing.observed_read(session,marker))
     save(path,row)
     if not snapshot:
         raise RuntimeError("Unscored subscription session: " + session["status"])
     return row
 
 
-def run_pair(folder, task, model, rep, champion, base, is_mip, evaluator):
+def run_pair(folder, task, model, rep, champion, base, is_mip, evaluator, probe=False):
     folder.mkdir(parents=True, exist_ok=True)
     seconds = task["agent_timeout_sec"]
     with (folder/"lock").open("w") as lock:
@@ -111,6 +118,14 @@ def run_pair(folder, task, model, rep, champion, base, is_mip, evaluator):
                 if evaluator(row["image"])["correct"] != grades[name]["correct"]:
                     raise RuntimeError("Discordant independent regrade")
         save(folder/"grades.json", grades)
+        if probe:
+            discovery = {}
+            for label, routed in (("project-ordinary",None),("project-installed",champion)):
+                result = attempt(folder,label,model,task,draft["image"],[draft["session"]],None,
+                                 seconds,is_mip,routed=routed,check_project=True)
+                discovery[label] = {"observed_skill_read":result.get("observed_skill_read"),
+                                    "grade":evaluator(result["image"])}
+            save(folder/"routing.json",discovery)
 
 
 def main():
@@ -132,7 +147,7 @@ def main():
     if frozen.exists() and json.loads(frozen.read_text()) != design:
         raise ValueError("A different holdout design was already opened")
     save(frozen,design)
-    for entry in reserve["tracks"][track]:
+    for index, entry in enumerate(reserve["tracks"][track]):
         folder = root/entry["id"]
         folder.mkdir(exist_ok=True)
         is_mip = entry["source"]=="MIPLIB"
@@ -155,7 +170,8 @@ def main():
             continue
         for rep in (1,2):
             for model in MODELS:
-                run_pair(folder/model/str(rep),task,model,rep,champion,base,is_mip,evaluator)
+                run_pair(folder/model/str(rep),task,model,rep,champion,base,is_mip,evaluator,
+                         probe=index < 2 and rep == 1)
 
 
 if __name__ == "__main__":
