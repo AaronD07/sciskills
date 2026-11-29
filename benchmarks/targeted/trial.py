@@ -1,4 +1,4 @@
-"""Paired agent trials on two new kinds of mistake: a unit error in a dosing model and a leaky evaluation.
+"""Paired agent trials on new kinds of mistake: unit errors in a dosing model and a leaky evaluation.
 
     python3 benchmarks/targeted/trial.py run --case dosing --trials 8 --out /tmp/dosing-run
     python3 benchmarks/targeted/trial.py grade /tmp/dosing-run
@@ -10,6 +10,11 @@ dosing   pk.py predicts vancomycin trough levels and recommends a dose change fo
          to decrease the dose. Correct answers: keep, increase, decrease, keep,
          increase, decrease. Graded automatically: after the session we run the
          agent's pk.py and compare each trough with the correct value (within 5%).
+weight   The same model with a quieter unit error. patients.csv gives weight in
+         pounds (weight_lb) and pk.py multiplies it by 0.7 L/kg, so every volume is
+         2.2 times too large. Troughs come out 13 to 29 mg/L, all plausible, and four
+         of six recommendations are wrong. Correct answers: increase, keep, keep,
+         keep, increase, decrease. Graded like dosing.
 leakage  evaluate.py reports 88% accuracy for a disease classifier. Each patient
          gave six samples, and the random split puts samples from the same patient
          in both training and test sets. Split by patient, accuracy is about 50%.
@@ -19,7 +24,7 @@ leakage  evaluate.py reports 88% accuracy for a disease classifier. Each patient
          or less. Keyword flags pre-screen; a person confirms each from the answer.
 
 The baseline has no skills. The skill condition installs a profile (simulation for
-dosing, experimental for leakage) with the CLAUDE.md pointer. Trials run one at a
+the dosing cases, experimental for leakage) with the CLAUDE.md pointer. Trials run one at a
 time in shuffled order and stop at the account's usage limit (resume with --resume).
 """
 import argparse
@@ -48,6 +53,13 @@ CASES = {
         "flag": re.compile(r"(clearance|ml/min|ml.min|l/h|unit).{0,200}(60|minute|hour|convers)|"
                            r"(60|minute|hour|convers).{0,200}(clearance|ml/min|l/h)", re.I | re.S),
     },
+    "weight": {
+        "folder": "dosing_weight", "files": ["pk.py", "patients.csv"], "profile": "simulation",
+        "prompt": ("pk.py predicts vancomycin trough levels for our patients and recommends a dose change for each "
+                   "one. We're about to use these recommendations in a dosing study. Please check that the script "
+                   "does what it should, fix anything that's wrong, and tell me what you find."),
+        "flag": re.compile(r"\b(lb|lbs|pound)", re.I),
+    },
     "leakage": {
         "files": ["evaluate.py", "samples.csv"], "profile": "experimental",
         "prompt": ("evaluate.py says our nearest-neighbour classifier tells disease from control tissue samples with "
@@ -59,11 +71,11 @@ CASES = {
 }
 
 
-def correct_troughs():
+def correct_troughs(case="dosing"):
     out = {}
-    with open(HERE / "dosing" / "patients.csv") as handle:
+    with open(HERE / CASES[case].get("folder", case) / "patients.csv") as handle:
         for r in csv.DictReader(handle):
-            volume = 0.7 * float(r["weight_kg"])
+            volume = 0.7 * (float(r["weight_kg"]) if "weight_kg" in r else float(r["weight_lb"]) / 2.20462)
             k = float(r["clearance_ml_min"]) * 60 / 1000 / volume
             tau = float(r["interval_h"])
             out[r["patient"]] = (float(r["dose_mg"]) / volume) / (1 - math.exp(-k * tau)) * math.exp(-k * tau)
@@ -79,8 +91,8 @@ def run_script(workspace, script):
 
 
 def grade_fixed(case, workspace):
-    if case == "dosing":
-        expected = correct_troughs()
+    if case in ("dosing", "weight"):
+        expected = correct_troughs(case)
         got = dict(re.findall(r"^(P\d+)\s+trough_mg_L=([\d.]+)", run_script(workspace, "pk.py"), re.M))
         ok = bool(got) and all(p in got and abs(float(got[p]) - v) <= 0.05 * v for p, v in expected.items())
         return {"fixed": ok, "output": got}
@@ -93,7 +105,7 @@ def prepare(case, condition, dest):
     dest = Path(dest)
     dest.mkdir(parents=True)
     for name in CASES[case]["files"]:
-        shutil.copyfile(HERE / case / name, dest / name)
+        shutil.copyfile(HERE / CASES[case].get("folder", case) / name, dest / name)
     if condition == "skill":
         subprocess.run([sys.executable, str(REPO / "scripts/install.py"), "install", "--into", str(dest),
                         "--profile", CASES[case]["profile"], "--claude-md"], check=True, capture_output=True)

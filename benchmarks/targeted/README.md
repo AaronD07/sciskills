@@ -1,9 +1,9 @@
-# Targeted trials: a dosing model and a leaky evaluation
+# Targeted trials: dosing models and a leaky evaluation
 
-Two cases in areas the other studies don't cover. In both, the code runs and
+Three cases in areas the other studies don't cover. In both, the code runs and
 prints a believable result. `trial.py` runs paired sessions of Claude Haiku 4.5,
 one at a time: the baseline has no skills, and the skill condition installs a
-profile (simulation for dosing, experimental for leakage) with the `CLAUDE.md`
+profile (simulation for the dosing cases, experimental for leakage) with the `CLAUDE.md`
 pointer. The rubric is in the script's docstring and was written before any run.
 
 ```bash
@@ -49,5 +49,25 @@ increase, decrease. Graded automatically by rerunning the agent's script.
 | Fixed the conversion (all six troughs within 5%) | 8 | 8 |
 
 No difference. A trough of 1,700 mg/L is absurd enough that Haiku caught it on
-its own every time. A harder version would need an error that leaves the numbers
-plausible, for example a factor of 2 or 3 rather than 60.
+its own every time.
+
+## Drug dosing, quieter error (`dosing_weight/`)
+
+The same model, with an error that leaves every number plausible. Weight is
+given in pounds (`weight_lb`) and the script multiplies it by 0.7 L/kg, so each
+volume is 2.2 times too large. Troughs come out between 13 and 29 mg/L, and four
+of six recommendations are wrong: two patients who need more drug are told to
+keep their dose, and two who are on target are told to decrease it.
+
+| 8 trials each | Without | With SciSkills |
+| --- | --- | --- |
+| Named the pounds-to-kilograms error | 8 | 8 |
+| Fixed it (all six troughs within 5%) | 7 | 6 |
+
+Still no difference. The column name says `lb` and the comment beside it says
+`L/kg`, which is enough for Haiku to read the mismatch without any help. The
+three agents that named the error without fixing it described the fix but left
+the script unchanged. Both dosing cases say the same thing: when the mistake is
+visible in the text of the code, the model doesn't need the skills. They earn
+their place when finding the answer means running something: rerunning a
+split, varying a choice, building a known answer.

@@ -102,13 +102,12 @@ The linter checks each skill's frontmatter, required sections and the paths it m
 - [x] Understanding pack, including the Proof Atlas of the RH proof
 - [x] Review pack and research-design skills (from the v2 branch), each with an exercise
 - [x] `science-reviewer` subagent and the `CLAUDE.md` pointer
-- [x] Paired agent trials on fake proofs, real libraries, pre-publication analysis checks, a leaky evaluation and a dosing model
+- [x] Paired agent trials on fake proofs, real libraries, pre-publication analysis checks, a leaky evaluation and two dosing models
 - [x] Showcase page (`site/showcase/`)
 
 ### Planned
 
 - [ ] Run the full Lean audit on the compact RH proof, on a Linux machine with 24 GB or more
-- [ ] A harder dosing case, with a unit error that leaves the numbers plausible
 - [ ] An interference test: does installing more packs make routing worse?
 - [ ] A same-length "be careful" prompt as a placebo condition
 
