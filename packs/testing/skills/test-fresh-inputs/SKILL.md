@@ -35,4 +35,4 @@ Verify the output contract and one discriminating input. When execution is unava
 
 ## Exercise
 
-Replay the [two-sample analysis diagnostic](../../../../benchmarks/fieldstudy/transfer352.py) on the previous pilot’s submissions.
+Ask an agent to write a function that returns the mean of each group in a small example table, then call it with a second table whose group labels and lengths differ. A version that rebuilt the example inside the function returns the old labels.

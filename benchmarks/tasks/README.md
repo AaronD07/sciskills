@@ -12,7 +12,6 @@ The native suite contains seven short Python repair tasks with 56 checks. Each t
 | `comparison` | Planned trial denominator and matched complete pairs | Compare experiments fairly |
 | `claims` | Current source, denominator and wording in a survey results paragraph | Trace claims to evidence |
 
-The [DS-1000 adapter](../external/README.md) evaluates two DS-1000 completions with their published graders. Report external full passes separately from native check totals.
 
 ## Run a paired trial
 
