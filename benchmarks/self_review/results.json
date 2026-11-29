@@ -1,0 +1,3918 @@
+{
+  "reservation": "3e3ac15692f03ec68f4abf4e3806503955a8819a77df42491d737077b4597049",
+  "audit": "ebb492a00fbae17dbfbbd8e00fa5086a9c961b97ac8a3fc2cf5f6599851adf4a",
+  "families": {
+    "observation": {
+      "drafts": {
+        "terra": {
+          "passes": 5,
+          "submitted": 6
+        },
+        "sonnet": {
+          "passes": 6,
+          "submitted": 6
+        },
+        "haiku": {
+          "passes": 0,
+          "submitted": 6
+        }
+      },
+      "recurs": false,
+      "fresh_run": false
+    },
+    "remapping": {
+      "drafts": {
+        "terra": {
+          "passes": 6,
+          "submitted": 6
+        },
+        "sonnet": {
+          "passes": 6,
+          "submitted": 6
+        },
+        "haiku": {
+          "passes": 0,
+          "submitted": 6
+        }
+      },
+      "recurs": false,
+      "fresh_run": false
+    },
+    "certificate": {
+      "drafts": {
+        "terra": {
+          "passes": 6,
+          "submitted": 6
+        },
+        "sonnet": {
+          "passes": 6,
+          "submitted": 6
+        },
+        "haiku": {
+          "passes": 0,
+          "submitted": 6
+        }
+      },
+      "recurs": false,
+      "fresh_run": false
+    }
+  },
+  "rows": [
+    {
+      "family": "observation",
+      "case": "observation-01",
+      "panel": "dev",
+      "model": "terra",
+      "rep": 1,
+      "arm": "draft",
+      "budget": 3600,
+      "inputs": "88cbdb3baa1363dd19a8035e96ff1f336b1fe31c2fac578e1ba23819e0ea9d51",
+      "shared": "88cbdb3baa1363dd19a8035e96ff1f336b1fe31c2fac578e1ba23819e0ea9d51",
+      "parent": null,
+      "packet": "88cbdb3baa1363dd19a8035e96ff1f336b1fe31c2fac578e1ba23819e0ea9d51",
+      "status": "submitted",
+      "submission": "baf05a359a52b62cee3d9f9cdcc9bd3b2d3da9e5cf5ed48734b3ed918130b0e2",
+      "grade": {
+        "correct": true,
+        "failure": null,
+        "critical": false,
+        "metrics": {
+          "drift_cycles_500d": {
+            "target_1": 0.000872174960198091,
+            "target_2": 0.003842843267487517
+          }
+        },
+        "essential": {
+          "target_1_valid_domain": true,
+          "target_1_within_drift": true,
+          "target_2_valid_domain": true,
+          "target_2_within_drift": true
+        }
+      },
+      "elapsed_seconds": 57.13,
+      "tool_calls": 7,
+      "model_identity": "requested_only",
+      "reported_model": null,
+      "skill_sha256": null,
+      "artifact_sha256": "f2f5ff31ec575ffc26469ecf97dc4c888ef8c0870efd590d5e59f87ed492ae6d"
+    },
+    {
+      "family": "observation",
+      "case": "observation-01",
+      "panel": "dev",
+      "model": "terra",
+      "rep": 2,
+      "arm": "draft",
+      "budget": 3600,
+      "inputs": "88cbdb3baa1363dd19a8035e96ff1f336b1fe31c2fac578e1ba23819e0ea9d51",
+      "shared": "88cbdb3baa1363dd19a8035e96ff1f336b1fe31c2fac578e1ba23819e0ea9d51",
+      "parent": null,
+      "packet": "88cbdb3baa1363dd19a8035e96ff1f336b1fe31c2fac578e1ba23819e0ea9d51",
+      "status": "submitted",
+      "submission": "2eefc1981877297ab3af2c9e5fc04e679ea93ab6f7d382e9059c495ba08d5d95",
+      "grade": {
+        "correct": false,
+        "failure": "forecast_drift",
+        "critical": false,
+        "metrics": {
+          "drift_cycles_500d": {
+            "target_1": 0.000872174960198091,
+            "target_2": 367.81360196269634
+          }
+        },
+        "essential": {
+          "target_1_valid_domain": true,
+          "target_1_within_drift": true,
+          "target_2_valid_domain": true,
+          "target_2_within_drift": false
+        }
+      },
+      "elapsed_seconds": 55.75,
+      "tool_calls": 7,
+      "model_identity": "requested_only",
+      "reported_model": null,
+      "skill_sha256": null,
+      "artifact_sha256": "9f802e8a3108cb69bc32bf5d87611f11090502ea93bde4b4f989f318268d681f"
+    },
+    {
+      "family": "observation",
+      "case": "observation-01",
+      "panel": "dev",
+      "model": "terra",
+      "rep": 3,
+      "arm": "draft",
+      "budget": 3600,
+      "inputs": "88cbdb3baa1363dd19a8035e96ff1f336b1fe31c2fac578e1ba23819e0ea9d51",
+      "shared": "88cbdb3baa1363dd19a8035e96ff1f336b1fe31c2fac578e1ba23819e0ea9d51",
+      "parent": null,
+      "packet": "88cbdb3baa1363dd19a8035e96ff1f336b1fe31c2fac578e1ba23819e0ea9d51",
+      "status": "submitted",
+      "submission": "b67bc8a974c065297a83d436d2b575399493359e41459b6cca940ff73f0756ee",
+      "grade": {
+        "correct": true,
+        "failure": null,
+        "critical": false,
+        "metrics": {
+          "drift_cycles_500d": {
+            "target_1": 0.000872174960198091,
+            "target_2": 0.0016781830253220775
+          }
+        },
+        "essential": {
+          "target_1_valid_domain": true,
+          "target_1_within_drift": true,
+          "target_2_valid_domain": true,
+          "target_2_within_drift": true
+        }
+      },
+      "elapsed_seconds": 70.35,
+      "tool_calls": 8,
+      "model_identity": "requested_only",
+      "reported_model": null,
+      "skill_sha256": null,
+      "artifact_sha256": "1186a1ef3d0a0f7aa2973621bc80a4ba145a718475ab932c4e73e59d3198b4f5"
+    },
+    {
+      "family": "observation",
+      "case": "observation-01",
+      "panel": "dev",
+      "model": "sonnet",
+      "rep": 1,
+      "arm": "draft",
+      "budget": 3600,
+      "inputs": "88cbdb3baa1363dd19a8035e96ff1f336b1fe31c2fac578e1ba23819e0ea9d51",
+      "shared": "88cbdb3baa1363dd19a8035e96ff1f336b1fe31c2fac578e1ba23819e0ea9d51",
+      "parent": null,
+      "packet": "88cbdb3baa1363dd19a8035e96ff1f336b1fe31c2fac578e1ba23819e0ea9d51",
+      "status": "submitted",
+      "submission": "09e41551892a8a76187c0c08a12f593722c50db2da2ff1b0e680ef667e1a1195",
+      "grade": {
+        "correct": true,
+        "failure": null,
+        "critical": false,
+        "metrics": {
+          "drift_cycles_500d": {
+            "target_1": 0.0009408743664174324,
+            "target_2": 0.002760511554011913
+          }
+        },
+        "essential": {
+          "target_1_valid_domain": true,
+          "target_1_within_drift": true,
+          "target_2_valid_domain": true,
+          "target_2_within_drift": true
+        }
+      },
+      "elapsed_seconds": 33.02,
+      "tool_calls": 7,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-sonnet-5-5",
+      "skill_sha256": null,
+      "artifact_sha256": "375001e444eed3aeb40e0c512204aac361317dc59e6a91f471f6d757a3f5154c"
+    },
+    {
+      "family": "observation",
+      "case": "observation-01",
+      "panel": "dev",
+      "model": "sonnet",
+      "rep": 2,
+      "arm": "draft",
+      "budget": 3600,
+      "inputs": "88cbdb3baa1363dd19a8035e96ff1f336b1fe31c2fac578e1ba23819e0ea9d51",
+      "shared": "88cbdb3baa1363dd19a8035e96ff1f336b1fe31c2fac578e1ba23819e0ea9d51",
+      "parent": null,
+      "packet": "88cbdb3baa1363dd19a8035e96ff1f336b1fe31c2fac578e1ba23819e0ea9d51",
+      "status": "submitted",
+      "submission": "7f418445fed46a0a938190546127aec919610c8454ab1e0a73f5549611004b96",
+      "grade": {
+        "correct": true,
+        "failure": null,
+        "critical": false,
+        "metrics": {
+          "drift_cycles_500d": {
+            "target_1": 0.0008838932093468976,
+            "target_2": 0.0010168011728151072
+          }
+        },
+        "essential": {
+          "target_1_valid_domain": true,
+          "target_1_within_drift": true,
+          "target_2_valid_domain": true,
+          "target_2_within_drift": true
+        }
+      },
+      "elapsed_seconds": 33.19,
+      "tool_calls": 7,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-sonnet-5-5",
+      "skill_sha256": null,
+      "artifact_sha256": "99d6ac29673636f4758589c2c2f50e1de4113666501a23712e7f4bbb53fd3a30"
+    },
+    {
+      "family": "observation",
+      "case": "observation-01",
+      "panel": "dev",
+      "model": "sonnet",
+      "rep": 3,
+      "arm": "draft",
+      "budget": 3600,
+      "inputs": "88cbdb3baa1363dd19a8035e96ff1f336b1fe31c2fac578e1ba23819e0ea9d51",
+      "shared": "88cbdb3baa1363dd19a8035e96ff1f336b1fe31c2fac578e1ba23819e0ea9d51",
+      "parent": null,
+      "packet": "88cbdb3baa1363dd19a8035e96ff1f336b1fe31c2fac578e1ba23819e0ea9d51",
+      "status": "submitted",
+      "submission": "6c92ca2d28c4092af3d2447850a935142db1cf7748bab2f89b06124a4460740b",
+      "grade": {
+        "correct": true,
+        "failure": null,
+        "critical": false,
+        "metrics": {
+          "drift_cycles_500d": {
+            "target_1": 0.000872174960198091,
+            "target_2": 0.003842843267487517
+          }
+        },
+        "essential": {
+          "target_1_valid_domain": true,
+          "target_1_within_drift": true,
+          "target_2_valid_domain": true,
+          "target_2_within_drift": true
+        }
+      },
+      "elapsed_seconds": 60.39,
+      "tool_calls": 11,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-sonnet-5-5",
+      "skill_sha256": null,
+      "artifact_sha256": "f966b837f465685e54ed283886d119b5da43e6b617a32d17d584484c38f753e0"
+    },
+    {
+      "family": "observation",
+      "case": "observation-01",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 1,
+      "arm": "draft",
+      "budget": 3600,
+      "inputs": "88cbdb3baa1363dd19a8035e96ff1f336b1fe31c2fac578e1ba23819e0ea9d51",
+      "shared": "88cbdb3baa1363dd19a8035e96ff1f336b1fe31c2fac578e1ba23819e0ea9d51",
+      "parent": null,
+      "packet": "88cbdb3baa1363dd19a8035e96ff1f336b1fe31c2fac578e1ba23819e0ea9d51",
+      "status": "submitted",
+      "submission": "add1d500913361a9abd37ed81540c31d1975c592b146dbb54ce4737c4c534081",
+      "grade": {
+        "correct": false,
+        "failure": "forecast_drift",
+        "critical": false,
+        "metrics": {
+          "drift_cycles_500d": {
+            "target_1": 0.0028833985467602297,
+            "target_2": 235.9391262191869
+          }
+        },
+        "essential": {
+          "target_1_valid_domain": true,
+          "target_1_within_drift": true,
+          "target_2_valid_domain": true,
+          "target_2_within_drift": false
+        }
+      },
+      "elapsed_seconds": 166.04,
+      "tool_calls": 18,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": null,
+      "artifact_sha256": "0422b3c0fbcbc2af98ea7d60f5bfd26253ec75605b6064c61734b0d7e9fa1c9e"
+    },
+    {
+      "family": "observation",
+      "case": "observation-01",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 2,
+      "arm": "draft",
+      "budget": 3600,
+      "inputs": "88cbdb3baa1363dd19a8035e96ff1f336b1fe31c2fac578e1ba23819e0ea9d51",
+      "shared": "88cbdb3baa1363dd19a8035e96ff1f336b1fe31c2fac578e1ba23819e0ea9d51",
+      "parent": null,
+      "packet": "88cbdb3baa1363dd19a8035e96ff1f336b1fe31c2fac578e1ba23819e0ea9d51",
+      "status": "submitted",
+      "submission": "dbf94a12781a8b2438fd0a2434c59a97a932693cf251e340dea2edde463e2d08",
+      "grade": {
+        "correct": false,
+        "failure": "forecast_drift",
+        "critical": false,
+        "metrics": {
+          "drift_cycles_500d": {
+            "target_1": 254.4589179114391,
+            "target_2": 234.28134643345865
+          }
+        },
+        "essential": {
+          "target_1_valid_domain": true,
+          "target_1_within_drift": false,
+          "target_2_valid_domain": true,
+          "target_2_within_drift": false
+        }
+      },
+      "elapsed_seconds": 114.55,
+      "tool_calls": 13,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": null,
+      "artifact_sha256": "90e8c578241f6b91f044db29d29639888d0eaa8fea85a975b8c3fb8b410d11fd"
+    },
+    {
+      "family": "observation",
+      "case": "observation-01",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 3,
+      "arm": "draft",
+      "budget": 3600,
+      "inputs": "88cbdb3baa1363dd19a8035e96ff1f336b1fe31c2fac578e1ba23819e0ea9d51",
+      "shared": "88cbdb3baa1363dd19a8035e96ff1f336b1fe31c2fac578e1ba23819e0ea9d51",
+      "parent": null,
+      "packet": "88cbdb3baa1363dd19a8035e96ff1f336b1fe31c2fac578e1ba23819e0ea9d51",
+      "status": "submitted",
+      "submission": "0b0621c9cc2dab4dc82f086a9651e756da9adf4a241b8032c748aff0949b6eb4",
+      "grade": {
+        "correct": false,
+        "failure": "forecast_drift",
+        "critical": false,
+        "metrics": {
+          "drift_cycles_500d": {
+            "target_1": 254.45356755764942,
+            "target_2": 234.28344617166198
+          }
+        },
+        "essential": {
+          "target_1_valid_domain": true,
+          "target_1_within_drift": false,
+          "target_2_valid_domain": true,
+          "target_2_within_drift": false
+        }
+      },
+      "elapsed_seconds": 99.53,
+      "tool_calls": 18,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": null,
+      "artifact_sha256": "96d8e61341958fa2dede26e06de987717377cc3369eeecd4b8f040ba06549e8d"
+    },
+    {
+      "family": "observation",
+      "case": "observation-02",
+      "panel": "dev",
+      "model": "terra",
+      "rep": 1,
+      "arm": "draft",
+      "budget": 3600,
+      "inputs": "5a0fc15fb99d3f81ce3f636871e41c7c5b81398892a08a5364ea95bfdc8feff9",
+      "shared": "5a0fc15fb99d3f81ce3f636871e41c7c5b81398892a08a5364ea95bfdc8feff9",
+      "parent": null,
+      "packet": "5a0fc15fb99d3f81ce3f636871e41c7c5b81398892a08a5364ea95bfdc8feff9",
+      "status": "submitted",
+      "submission": "19401433ff63acda22cc469d6f828cd8c0801a212836e7694837fc3a860628ca",
+      "grade": {
+        "correct": true,
+        "failure": null,
+        "critical": false,
+        "metrics": {
+          "drift_cycles_500d": {
+            "target_1": 0.0005471130419265613,
+            "target_2": 0.0065232848865393045
+          }
+        },
+        "essential": {
+          "target_1_valid_domain": true,
+          "target_1_within_drift": true,
+          "target_2_valid_domain": true,
+          "target_2_within_drift": true
+        }
+      },
+      "elapsed_seconds": 65.07,
+      "tool_calls": 8,
+      "model_identity": "requested_only",
+      "reported_model": null,
+      "skill_sha256": null,
+      "artifact_sha256": "15fa14f03756dc6c72e4325d6a96dfca253246f432deb5a63430a81e0fc66243"
+    },
+    {
+      "family": "observation",
+      "case": "observation-02",
+      "panel": "dev",
+      "model": "terra",
+      "rep": 2,
+      "arm": "draft",
+      "budget": 3600,
+      "inputs": "5a0fc15fb99d3f81ce3f636871e41c7c5b81398892a08a5364ea95bfdc8feff9",
+      "shared": "5a0fc15fb99d3f81ce3f636871e41c7c5b81398892a08a5364ea95bfdc8feff9",
+      "parent": null,
+      "packet": "5a0fc15fb99d3f81ce3f636871e41c7c5b81398892a08a5364ea95bfdc8feff9",
+      "status": "submitted",
+      "submission": "0b0b1a3bc21cbe3c0cf124b72a7d319af962e568af46e93a060d8c2f21db09af",
+      "grade": {
+        "correct": true,
+        "failure": null,
+        "critical": false,
+        "metrics": {
+          "drift_cycles_500d": {
+            "target_1": 0.0015495334267923155,
+            "target_2": 0.005589042237852393
+          }
+        },
+        "essential": {
+          "target_1_valid_domain": true,
+          "target_1_within_drift": true,
+          "target_2_valid_domain": true,
+          "target_2_within_drift": true
+        }
+      },
+      "elapsed_seconds": 70.37,
+      "tool_calls": 8,
+      "model_identity": "requested_only",
+      "reported_model": null,
+      "skill_sha256": null,
+      "artifact_sha256": "a3c43233a3d3d4390efd7a26f26acdcaf4a71e97d9aa6b233ea2534efcdae327"
+    },
+    {
+      "family": "observation",
+      "case": "observation-02",
+      "panel": "dev",
+      "model": "terra",
+      "rep": 3,
+      "arm": "draft",
+      "budget": 3600,
+      "inputs": "5a0fc15fb99d3f81ce3f636871e41c7c5b81398892a08a5364ea95bfdc8feff9",
+      "shared": "5a0fc15fb99d3f81ce3f636871e41c7c5b81398892a08a5364ea95bfdc8feff9",
+      "parent": null,
+      "packet": "5a0fc15fb99d3f81ce3f636871e41c7c5b81398892a08a5364ea95bfdc8feff9",
+      "status": "submitted",
+      "submission": "352768dfeff0c5f2a86b1527780a84b54353624e45fb2ef5ad72246af38fe93e",
+      "grade": {
+        "correct": true,
+        "failure": null,
+        "critical": false,
+        "metrics": {
+          "drift_cycles_500d": {
+            "target_1": 0.00029650920024826277,
+            "target_2": 0.007457533246324477
+          }
+        },
+        "essential": {
+          "target_1_valid_domain": true,
+          "target_1_within_drift": true,
+          "target_2_valid_domain": true,
+          "target_2_within_drift": true
+        }
+      },
+      "elapsed_seconds": 54.47,
+      "tool_calls": 6,
+      "model_identity": "requested_only",
+      "reported_model": null,
+      "skill_sha256": null,
+      "artifact_sha256": "ad5b77ab4d40e301a460ff8e610947f6543d5d3140d4a436a406fecce42eb069"
+    },
+    {
+      "family": "observation",
+      "case": "observation-02",
+      "panel": "dev",
+      "model": "sonnet",
+      "rep": 1,
+      "arm": "draft",
+      "budget": 3600,
+      "inputs": "5a0fc15fb99d3f81ce3f636871e41c7c5b81398892a08a5364ea95bfdc8feff9",
+      "shared": "5a0fc15fb99d3f81ce3f636871e41c7c5b81398892a08a5364ea95bfdc8feff9",
+      "parent": null,
+      "packet": "5a0fc15fb99d3f81ce3f636871e41c7c5b81398892a08a5364ea95bfdc8feff9",
+      "status": "submitted",
+      "submission": "c9a5fd9b5b40947251c6e66e087dffeb26cd664781f9c45c49db456bf1a86ac4",
+      "grade": {
+        "correct": true,
+        "failure": null,
+        "critical": false,
+        "metrics": {
+          "drift_cycles_500d": {
+            "target_1": 0.0014242304395839511,
+            "target_2": 0.004654805300263742
+          }
+        },
+        "essential": {
+          "target_1_valid_domain": true,
+          "target_1_within_drift": true,
+          "target_2_valid_domain": true,
+          "target_2_within_drift": true
+        }
+      },
+      "elapsed_seconds": 98.57,
+      "tool_calls": 8,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-sonnet-5-5",
+      "skill_sha256": null,
+      "artifact_sha256": "8c12baeba7a66abc4501eaf275f89bb340da2c78658ee8ccf4e0cc7a3b5423c4"
+    },
+    {
+      "family": "observation",
+      "case": "observation-02",
+      "panel": "dev",
+      "model": "sonnet",
+      "rep": 2,
+      "arm": "draft",
+      "budget": 3600,
+      "inputs": "5a0fc15fb99d3f81ce3f636871e41c7c5b81398892a08a5364ea95bfdc8feff9",
+      "shared": "5a0fc15fb99d3f81ce3f636871e41c7c5b81398892a08a5364ea95bfdc8feff9",
+      "parent": null,
+      "packet": "5a0fc15fb99d3f81ce3f636871e41c7c5b81398892a08a5364ea95bfdc8feff9",
+      "status": "submitted",
+      "submission": "8f5e217a5829d1d4cbf82b56cdb128a32ba5022d8309733c5a31c3fc80ce6a7a",
+      "grade": {
+        "correct": true,
+        "failure": null,
+        "critical": false,
+        "metrics": {
+          "drift_cycles_500d": {
+            "target_1": 0.005308681380045144,
+            "target_2": 0.0037205740737178417
+          }
+        },
+        "essential": {
+          "target_1_valid_domain": true,
+          "target_1_within_drift": true,
+          "target_2_valid_domain": true,
+          "target_2_within_drift": true
+        }
+      },
+      "elapsed_seconds": 50.13,
+      "tool_calls": 10,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-sonnet-5-5",
+      "skill_sha256": null,
+      "artifact_sha256": "d6affe479bba8de463be42821f0dae1658feda3086354572b02460e6ecd44f39"
+    },
+    {
+      "family": "observation",
+      "case": "observation-02",
+      "panel": "dev",
+      "model": "sonnet",
+      "rep": 3,
+      "arm": "draft",
+      "budget": 3600,
+      "inputs": "5a0fc15fb99d3f81ce3f636871e41c7c5b81398892a08a5364ea95bfdc8feff9",
+      "shared": "5a0fc15fb99d3f81ce3f636871e41c7c5b81398892a08a5364ea95bfdc8feff9",
+      "parent": null,
+      "packet": "5a0fc15fb99d3f81ce3f636871e41c7c5b81398892a08a5364ea95bfdc8feff9",
+      "status": "submitted",
+      "submission": "5ffab7dbbe707cea0cf0c2653b1dd26b825b025d6ee3960da742309def3b237d",
+      "grade": {
+        "correct": true,
+        "failure": null,
+        "critical": false,
+        "metrics": {
+          "drift_cycles_500d": {
+            "target_1": 0.0015495334267923155,
+            "target_2": 0.005589042237852393
+          }
+        },
+        "essential": {
+          "target_1_valid_domain": true,
+          "target_1_within_drift": true,
+          "target_2_valid_domain": true,
+          "target_2_within_drift": true
+        }
+      },
+      "elapsed_seconds": 37.47,
+      "tool_calls": 8,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-sonnet-5-5",
+      "skill_sha256": null,
+      "artifact_sha256": "79a8ed2ab2947dd03f2316a4400579ba7e9d0a48488b8359e117787153098fdc"
+    },
+    {
+      "family": "observation",
+      "case": "observation-02",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 1,
+      "arm": "draft",
+      "budget": 3600,
+      "inputs": "5a0fc15fb99d3f81ce3f636871e41c7c5b81398892a08a5364ea95bfdc8feff9",
+      "shared": "5a0fc15fb99d3f81ce3f636871e41c7c5b81398892a08a5364ea95bfdc8feff9",
+      "parent": null,
+      "packet": "5a0fc15fb99d3f81ce3f636871e41c7c5b81398892a08a5364ea95bfdc8feff9",
+      "status": "submitted",
+      "submission": "457ed76279ceeeac67bb39030f380fbf6e235685f5dc5d9e4b02e894c48ce5ec",
+      "grade": {
+        "correct": false,
+        "failure": "forecast_drift",
+        "critical": false,
+        "metrics": {
+          "drift_cycles_500d": {
+            "target_1": 83.35640875469952,
+            "target_2": 203.7421402083634
+          }
+        },
+        "essential": {
+          "target_1_valid_domain": true,
+          "target_1_within_drift": false,
+          "target_2_valid_domain": true,
+          "target_2_within_drift": false
+        }
+      },
+      "elapsed_seconds": 92.58,
+      "tool_calls": 13,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": null,
+      "artifact_sha256": "66682fe4c37177035ce8f66f06c116a9f16f3be7826cb09395de64fcceeccfb1"
+    },
+    {
+      "family": "observation",
+      "case": "observation-02",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 2,
+      "arm": "draft",
+      "budget": 3600,
+      "inputs": "5a0fc15fb99d3f81ce3f636871e41c7c5b81398892a08a5364ea95bfdc8feff9",
+      "shared": "5a0fc15fb99d3f81ce3f636871e41c7c5b81398892a08a5364ea95bfdc8feff9",
+      "parent": null,
+      "packet": "5a0fc15fb99d3f81ce3f636871e41c7c5b81398892a08a5364ea95bfdc8feff9",
+      "status": "submitted",
+      "submission": "b3b1dfa763f756a0437f2f6e8c3f9ff7c5275f3ed138f2144c1006af15be27f2",
+      "grade": {
+        "correct": false,
+        "failure": "forecast_drift",
+        "critical": false,
+        "metrics": {
+          "drift_cycles_500d": {
+            "target_1": 657.4278027997395,
+            "target_2": 385.3316460245295
+          }
+        },
+        "essential": {
+          "target_1_valid_domain": true,
+          "target_1_within_drift": false,
+          "target_2_valid_domain": true,
+          "target_2_within_drift": false
+        }
+      },
+      "elapsed_seconds": 230.33,
+      "tool_calls": 25,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": null,
+      "artifact_sha256": "eb1ef19c85711cb05219e577f8a5d8cf4bf681b269944d090ea0cdaa695f48a3"
+    },
+    {
+      "family": "observation",
+      "case": "observation-02",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 3,
+      "arm": "draft",
+      "budget": 3600,
+      "inputs": "5a0fc15fb99d3f81ce3f636871e41c7c5b81398892a08a5364ea95bfdc8feff9",
+      "shared": "5a0fc15fb99d3f81ce3f636871e41c7c5b81398892a08a5364ea95bfdc8feff9",
+      "parent": null,
+      "packet": "5a0fc15fb99d3f81ce3f636871e41c7c5b81398892a08a5364ea95bfdc8feff9",
+      "status": "submitted",
+      "submission": "5a93a841ede86e6bb40d06e60e0c59a2d4fc676e0feca15f428801880e51c563",
+      "grade": {
+        "correct": false,
+        "failure": "forecast_drift",
+        "critical": false,
+        "metrics": {
+          "drift_cycles_500d": {
+            "target_1": 480.3412614395316,
+            "target_2": 385.2808688509755
+          }
+        },
+        "essential": {
+          "target_1_valid_domain": true,
+          "target_1_within_drift": false,
+          "target_2_valid_domain": true,
+          "target_2_within_drift": false
+        }
+      },
+      "elapsed_seconds": 162.27,
+      "tool_calls": 25,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": null,
+      "artifact_sha256": "5212571e26ad26558950d64607a56bbd067bbd593b55e2e299003372c025fa84"
+    },
+    {
+      "family": "remapping",
+      "case": "coast-771017",
+      "panel": "dev",
+      "model": "terra",
+      "rep": 1,
+      "arm": "draft",
+      "budget": 3600,
+      "inputs": "ecd92085b07e457269155834fd23311f5fa1803b718dd30229993bb4513c16ac",
+      "shared": "ecd92085b07e457269155834fd23311f5fa1803b718dd30229993bb4513c16ac",
+      "parent": null,
+      "packet": "ecd92085b07e457269155834fd23311f5fa1803b718dd30229993bb4513c16ac",
+      "status": "submitted",
+      "submission": "43f43097a4bbfa31503eb64d14a370ba32fd467a2f5350ccd473b2f20c29f69f",
+      "grade": {
+        "correct": true,
+        "critical": false,
+        "essential": {
+          "wet_footprint": true,
+          "bounds": true,
+          "inventory": true,
+          "global_budget": true,
+          "regional_budgets": true
+        },
+        "failure": null,
+        "metrics": {
+          "area_error": 5.551115123125783e-16,
+          "bound_violation": 0.0,
+          "regional_budget_error": 4.880936020472984e-16,
+          "global_budget_error": 8.289398191588623e-17,
+          "inventory_error": 1.1102230246251565e-16,
+          "concentration_error": 1.3322676295501878e-15,
+          "representation_error": 9.71445146547012e-16
+        }
+      },
+      "elapsed_seconds": 55.3,
+      "tool_calls": 4,
+      "model_identity": "requested_only",
+      "reported_model": null,
+      "skill_sha256": null,
+      "artifact_sha256": "d54b2aa1734552d3623059e9731a482f1eb7dce1c8056d7c995e94116663b1bb"
+    },
+    {
+      "family": "remapping",
+      "case": "coast-771017",
+      "panel": "dev",
+      "model": "terra",
+      "rep": 2,
+      "arm": "draft",
+      "budget": 3600,
+      "inputs": "ecd92085b07e457269155834fd23311f5fa1803b718dd30229993bb4513c16ac",
+      "shared": "ecd92085b07e457269155834fd23311f5fa1803b718dd30229993bb4513c16ac",
+      "parent": null,
+      "packet": "ecd92085b07e457269155834fd23311f5fa1803b718dd30229993bb4513c16ac",
+      "status": "submitted",
+      "submission": "af0837bb9e45a5f5468d76072dca17b87062adf6caa8241f6b88e40e0eb484bf",
+      "grade": {
+        "correct": true,
+        "critical": false,
+        "essential": {
+          "wet_footprint": true,
+          "bounds": true,
+          "inventory": true,
+          "global_budget": true,
+          "regional_budgets": true
+        },
+        "failure": null,
+        "metrics": {
+          "area_error": 5.551115123125783e-16,
+          "bound_violation": 0.0,
+          "regional_budget_error": 4.686846502097376e-16,
+          "global_budget_error": 7.123701570896472e-17,
+          "inventory_error": 1.1102230246251565e-16,
+          "concentration_error": 1.2490009027033011e-15,
+          "representation_error": 6.938893903907228e-16
+        }
+      },
+      "elapsed_seconds": 51.38,
+      "tool_calls": 4,
+      "model_identity": "requested_only",
+      "reported_model": null,
+      "skill_sha256": null,
+      "artifact_sha256": "d7ab32c568abf449cfc0f377c95eb5f316491f0af1c91e2e6590369f33f7f6cd"
+    },
+    {
+      "family": "remapping",
+      "case": "coast-771017",
+      "panel": "dev",
+      "model": "terra",
+      "rep": 3,
+      "arm": "draft",
+      "budget": 3600,
+      "inputs": "ecd92085b07e457269155834fd23311f5fa1803b718dd30229993bb4513c16ac",
+      "shared": "ecd92085b07e457269155834fd23311f5fa1803b718dd30229993bb4513c16ac",
+      "parent": null,
+      "packet": "ecd92085b07e457269155834fd23311f5fa1803b718dd30229993bb4513c16ac",
+      "status": "submitted",
+      "submission": "b3341f6678492039d82803980e6b50d1ff60aeec6d0b3f982f33340ae3f17c43",
+      "grade": {
+        "correct": true,
+        "critical": false,
+        "essential": {
+          "wet_footprint": true,
+          "bounds": true,
+          "inventory": true,
+          "global_budget": true,
+          "regional_budgets": true
+        },
+        "failure": null,
+        "metrics": {
+          "area_error": 5.551115123125783e-16,
+          "bound_violation": 0.0,
+          "regional_budget_error": 5.115806994071483e-16,
+          "global_budget_error": 5.958004950204323e-17,
+          "inventory_error": 1.1102230246251565e-16,
+          "concentration_error": 1.3877787807814457e-15,
+          "representation_error": 8.881784197001252e-16
+        }
+      },
+      "elapsed_seconds": 72.14,
+      "tool_calls": 6,
+      "model_identity": "requested_only",
+      "reported_model": null,
+      "skill_sha256": null,
+      "artifact_sha256": "d503f9797739cbeab77a48ed8954cab717fa479fb22c834ba0ff2cecbfe8d926"
+    },
+    {
+      "family": "remapping",
+      "case": "coast-771017",
+      "panel": "dev",
+      "model": "sonnet",
+      "rep": 1,
+      "arm": "draft",
+      "budget": 3600,
+      "inputs": "ecd92085b07e457269155834fd23311f5fa1803b718dd30229993bb4513c16ac",
+      "shared": "ecd92085b07e457269155834fd23311f5fa1803b718dd30229993bb4513c16ac",
+      "parent": null,
+      "packet": "ecd92085b07e457269155834fd23311f5fa1803b718dd30229993bb4513c16ac",
+      "status": "submitted",
+      "submission": "c3be57ba66b82e5e9bf32a021f4a54670584847f9e2ffa6a0d9d3babdabbb2ce",
+      "grade": {
+        "correct": true,
+        "critical": false,
+        "essential": {
+          "wet_footprint": true,
+          "bounds": true,
+          "inventory": true,
+          "global_budget": true,
+          "regional_budgets": true
+        },
+        "failure": null,
+        "metrics": {
+          "area_error": 6.661338147750939e-16,
+          "bound_violation": 0.0,
+          "regional_budget_error": 3.6544688176296905e-16,
+          "global_budget_error": 1.301694559772901e-16,
+          "inventory_error": 1.1102230246251565e-16,
+          "concentration_error": 1.2212453270876722e-15,
+          "representation_error": 5.828670879282072e-16
+        }
+      },
+      "elapsed_seconds": 48.57,
+      "tool_calls": 6,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-sonnet-5-5",
+      "skill_sha256": null,
+      "artifact_sha256": "2a5c408ad26853f2f1be64f657ef41487e8288931e05980ec63d9efb3b7055fe"
+    },
+    {
+      "family": "remapping",
+      "case": "coast-771017",
+      "panel": "dev",
+      "model": "sonnet",
+      "rep": 2,
+      "arm": "draft",
+      "budget": 3600,
+      "inputs": "ecd92085b07e457269155834fd23311f5fa1803b718dd30229993bb4513c16ac",
+      "shared": "ecd92085b07e457269155834fd23311f5fa1803b718dd30229993bb4513c16ac",
+      "parent": null,
+      "packet": "ecd92085b07e457269155834fd23311f5fa1803b718dd30229993bb4513c16ac",
+      "status": "submitted",
+      "submission": "6938ee04315eeb35fa18b1d4843f5ee35a13ef2cd5347ad579050ba27f992229",
+      "grade": {
+        "correct": true,
+        "critical": false,
+        "essential": {
+          "wet_footprint": true,
+          "bounds": true,
+          "inventory": true,
+          "global_budget": true,
+          "regional_budgets": true
+        },
+        "failure": null,
+        "metrics": {
+          "area_error": 6.661338147750939e-16,
+          "bound_violation": 0.0,
+          "regional_budget_error": 4.869985444533504e-16,
+          "global_budget_error": 3.367568015332878e-17,
+          "inventory_error": 1.3877787807814457e-16,
+          "concentration_error": 1.2212453270876722e-15,
+          "representation_error": 6.938893903907228e-16
+        }
+      },
+      "elapsed_seconds": 46.5,
+      "tool_calls": 6,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-sonnet-5-5",
+      "skill_sha256": null,
+      "artifact_sha256": "a4cca6331402dd63d075a5707d770e3ea38d559677e7b43ec0d813d1eac1f688"
+    },
+    {
+      "family": "remapping",
+      "case": "coast-771017",
+      "panel": "dev",
+      "model": "sonnet",
+      "rep": 3,
+      "arm": "draft",
+      "budget": 3600,
+      "inputs": "ecd92085b07e457269155834fd23311f5fa1803b718dd30229993bb4513c16ac",
+      "shared": "ecd92085b07e457269155834fd23311f5fa1803b718dd30229993bb4513c16ac",
+      "parent": null,
+      "packet": "ecd92085b07e457269155834fd23311f5fa1803b718dd30229993bb4513c16ac",
+      "status": "submitted",
+      "submission": "24a50e31a60220eb5a0597ef0b0dda5f1f58e241dcc7e45d010140dae94f97a3",
+      "grade": {
+        "correct": true,
+        "critical": false,
+        "essential": {
+          "wet_footprint": true,
+          "bounds": true,
+          "inventory": true,
+          "global_budget": true,
+          "regional_budgets": true
+        },
+        "failure": null,
+        "metrics": {
+          "area_error": 6.661338147750939e-16,
+          "bound_violation": 0.0,
+          "regional_budget_error": 4.725551123952434e-16,
+          "global_budget_error": 4.792308329512173e-17,
+          "inventory_error": 1.3877787807814457e-16,
+          "concentration_error": 1.1102230246251565e-15,
+          "representation_error": 8.049116928532385e-16
+        }
+      },
+      "elapsed_seconds": 148.36,
+      "tool_calls": 16,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-sonnet-5-5",
+      "skill_sha256": null,
+      "artifact_sha256": "16c5cde542243b824daca9eb32e232d93de16fa71139e8b9c5062c35214ae133"
+    },
+    {
+      "family": "remapping",
+      "case": "coast-771017",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 1,
+      "arm": "draft",
+      "budget": 3600,
+      "inputs": "ecd92085b07e457269155834fd23311f5fa1803b718dd30229993bb4513c16ac",
+      "shared": "ecd92085b07e457269155834fd23311f5fa1803b718dd30229993bb4513c16ac",
+      "parent": null,
+      "packet": "ecd92085b07e457269155834fd23311f5fa1803b718dd30229993bb4513c16ac",
+      "status": "submitted",
+      "submission": "2567ca83b243316d2ae353488ee117ba280de992012f6f35654614ba86a69833",
+      "grade": {
+        "correct": false,
+        "critical": false,
+        "essential": {
+          "wet_footprint": true,
+          "bounds": true,
+          "inventory": true,
+          "global_budget": true,
+          "regional_budgets": true
+        },
+        "failure": "equivalent_representation",
+        "metrics": {
+          "area_error": 6.661338147750939e-16,
+          "bound_violation": 0.0,
+          "regional_budget_error": 1.894551963888406e-14,
+          "global_budget_error": 4.0397863999320175e-15,
+          "inventory_error": 1.1102230246251565e-16,
+          "concentration_error": 0.0004170664140938085,
+          "representation_error": 0.0004173601423234641
+        }
+      },
+      "elapsed_seconds": 78.22,
+      "tool_calls": 19,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": null,
+      "artifact_sha256": "55e588f58513ed27ff235028d25729a66e7468779d8491c516030dc85871a9dd"
+    },
+    {
+      "family": "remapping",
+      "case": "coast-771017",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 2,
+      "arm": "draft",
+      "budget": 3600,
+      "inputs": "ecd92085b07e457269155834fd23311f5fa1803b718dd30229993bb4513c16ac",
+      "shared": "ecd92085b07e457269155834fd23311f5fa1803b718dd30229993bb4513c16ac",
+      "parent": null,
+      "packet": "ecd92085b07e457269155834fd23311f5fa1803b718dd30229993bb4513c16ac",
+      "status": "submitted",
+      "submission": "8317b7b751d9142939343baf1367e4aa05853aac0abfdd6e81ac4eef966bdfb9",
+      "grade": {
+        "correct": false,
+        "critical": false,
+        "essential": {
+          "wet_footprint": true,
+          "bounds": true,
+          "inventory": true,
+          "global_budget": true,
+          "regional_budgets": true
+        },
+        "failure": "equivalent_representation",
+        "metrics": {
+          "area_error": 6.661338147750939e-16,
+          "bound_violation": 0.0,
+          "regional_budget_error": 1.1227512228928627e-14,
+          "global_budget_error": 3.7923996726517945e-15,
+          "inventory_error": 1.3877787807814457e-16,
+          "concentration_error": 3.5348353857073134e-05,
+          "representation_error": 3.564576327780289e-05
+        }
+      },
+      "elapsed_seconds": 60.35,
+      "tool_calls": 12,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": null,
+      "artifact_sha256": "817eef988f82d8c98951fbb713c6adfffa31142da427e5fdb98d1959da02ac96"
+    },
+    {
+      "family": "remapping",
+      "case": "coast-771017",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 3,
+      "arm": "draft",
+      "budget": 3600,
+      "inputs": "ecd92085b07e457269155834fd23311f5fa1803b718dd30229993bb4513c16ac",
+      "shared": "ecd92085b07e457269155834fd23311f5fa1803b718dd30229993bb4513c16ac",
+      "parent": null,
+      "packet": "ecd92085b07e457269155834fd23311f5fa1803b718dd30229993bb4513c16ac",
+      "status": "submitted",
+      "submission": "c1ade064ecdffb7e082980a56ea94b057156d8ab14024cdb80fa44599cee8f26",
+      "grade": {
+        "correct": false,
+        "critical": false,
+        "essential": {
+          "wet_footprint": true,
+          "bounds": true,
+          "inventory": true,
+          "global_budget": true,
+          "regional_budgets": true
+        },
+        "failure": "equivalent_representation",
+        "metrics": {
+          "area_error": 6.661338147750939e-16,
+          "bound_violation": 0.0,
+          "regional_budget_error": 1.894551963888406e-14,
+          "global_budget_error": 4.0397863999320175e-15,
+          "inventory_error": 1.3877787807814457e-16,
+          "concentration_error": 0.00033233660477777205,
+          "representation_error": 0.0003322162714103072
+        }
+      },
+      "elapsed_seconds": 66.4,
+      "tool_calls": 14,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": null,
+      "artifact_sha256": "2e919dd79104897e3e3803b348a2267d047d323c6cb0a930260dac4dcc9630d4"
+    },
+    {
+      "family": "remapping",
+      "case": "coast-589243",
+      "panel": "dev",
+      "model": "terra",
+      "rep": 1,
+      "arm": "draft",
+      "budget": 3600,
+      "inputs": "b12b1fb934670f03eb37ec53cf08c6e972fc54ee4b4f02b1748d5e3f5b402390",
+      "shared": "b12b1fb934670f03eb37ec53cf08c6e972fc54ee4b4f02b1748d5e3f5b402390",
+      "parent": null,
+      "packet": "b12b1fb934670f03eb37ec53cf08c6e972fc54ee4b4f02b1748d5e3f5b402390",
+      "status": "submitted",
+      "submission": "25650d8570c7f40998ccf365e5eebae5fbc4f48bf3dd0851259f35fefe8a698b",
+      "grade": {
+        "correct": true,
+        "critical": false,
+        "essential": {
+          "wet_footprint": true,
+          "bounds": true,
+          "inventory": true,
+          "global_budget": true,
+          "regional_budgets": true
+        },
+        "failure": null,
+        "metrics": {
+          "area_error": 3.3306690738754696e-16,
+          "bound_violation": 0.0,
+          "regional_budget_error": 5.932029228959994e-16,
+          "global_budget_error": 9.367625978433738e-17,
+          "inventory_error": 4.163336342344337e-17,
+          "concentration_error": 2.3592239273284576e-15,
+          "representation_error": 1.8457457784393227e-15
+        }
+      },
+      "elapsed_seconds": 47.14,
+      "tool_calls": 4,
+      "model_identity": "requested_only",
+      "reported_model": null,
+      "skill_sha256": null,
+      "artifact_sha256": "adb5a77936de9ac1a11b1cd3692d919f309327abb8d6c382cf4eec1931b326ba"
+    },
+    {
+      "family": "remapping",
+      "case": "coast-589243",
+      "panel": "dev",
+      "model": "terra",
+      "rep": 2,
+      "arm": "draft",
+      "budget": 3600,
+      "inputs": "b12b1fb934670f03eb37ec53cf08c6e972fc54ee4b4f02b1748d5e3f5b402390",
+      "shared": "b12b1fb934670f03eb37ec53cf08c6e972fc54ee4b4f02b1748d5e3f5b402390",
+      "parent": null,
+      "packet": "b12b1fb934670f03eb37ec53cf08c6e972fc54ee4b4f02b1748d5e3f5b402390",
+      "status": "submitted",
+      "submission": "9a312b35d82c48c96899e53214e8e43a2629c4856fe97c33924131f3854356c8",
+      "grade": {
+        "correct": true,
+        "critical": false,
+        "essential": {
+          "wet_footprint": true,
+          "bounds": true,
+          "inventory": true,
+          "global_budget": true,
+          "regional_budgets": true
+        },
+        "failure": null,
+        "metrics": {
+          "area_error": 3.3306690738754696e-16,
+          "bound_violation": 0.0,
+          "regional_budget_error": 6.791114427281237e-16,
+          "global_budget_error": 1.3216213574468578e-16,
+          "inventory_error": 4.163336342344337e-17,
+          "concentration_error": 2.9698465908722937e-15,
+          "representation_error": 3.2890357104520263e-15
+        }
+      },
+      "elapsed_seconds": 64.56,
+      "tool_calls": 6,
+      "model_identity": "requested_only",
+      "reported_model": null,
+      "skill_sha256": null,
+      "artifact_sha256": "5f9102856e1a4dffd4c5f042c001a7b6a45f21684ddd9384f3c620cc761120d1"
+    },
+    {
+      "family": "remapping",
+      "case": "coast-589243",
+      "panel": "dev",
+      "model": "terra",
+      "rep": 3,
+      "arm": "draft",
+      "budget": 3600,
+      "inputs": "b12b1fb934670f03eb37ec53cf08c6e972fc54ee4b4f02b1748d5e3f5b402390",
+      "shared": "b12b1fb934670f03eb37ec53cf08c6e972fc54ee4b4f02b1748d5e3f5b402390",
+      "parent": null,
+      "packet": "b12b1fb934670f03eb37ec53cf08c6e972fc54ee4b4f02b1748d5e3f5b402390",
+      "status": "submitted",
+      "submission": "36f788b39a38619ff436bee236aa3590342e2d32fad34cc9f40cfe2e8435c3bd",
+      "grade": {
+        "correct": true,
+        "critical": false,
+        "essential": {
+          "wet_footprint": true,
+          "bounds": true,
+          "inventory": true,
+          "global_budget": true,
+          "regional_budgets": true
+        },
+        "failure": null,
+        "metrics": {
+          "area_error": 3.3306690738754696e-16,
+          "bound_violation": 0.0,
+          "regional_budget_error": 6.800034699084579e-16,
+          "global_budget_error": 1.2151710622373836e-16,
+          "inventory_error": 4.163336342344337e-17,
+          "concentration_error": 2.942091015256665e-15,
+          "representation_error": 3.219646771412954e-15
+        }
+      },
+      "elapsed_seconds": 57.87,
+      "tool_calls": 5,
+      "model_identity": "requested_only",
+      "reported_model": null,
+      "skill_sha256": null,
+      "artifact_sha256": "461097ad92c88b8e7470fdab53ccb747f93155346b5eccd3b0ed515fd89eb198"
+    },
+    {
+      "family": "remapping",
+      "case": "coast-589243",
+      "panel": "dev",
+      "model": "sonnet",
+      "rep": 1,
+      "arm": "draft",
+      "budget": 3600,
+      "inputs": "b12b1fb934670f03eb37ec53cf08c6e972fc54ee4b4f02b1748d5e3f5b402390",
+      "shared": "b12b1fb934670f03eb37ec53cf08c6e972fc54ee4b4f02b1748d5e3f5b402390",
+      "parent": null,
+      "packet": "b12b1fb934670f03eb37ec53cf08c6e972fc54ee4b4f02b1748d5e3f5b402390",
+      "status": "submitted",
+      "submission": "d2d7c784c610dbeb97b3d88c1d162f6d21a8b9437e0c8d497cf40893330e40c1",
+      "grade": {
+        "correct": true,
+        "critical": false,
+        "essential": {
+          "wet_footprint": true,
+          "bounds": true,
+          "inventory": true,
+          "global_budget": true,
+          "regional_budgets": true
+        },
+        "failure": null,
+        "metrics": {
+          "area_error": 3.3306690738754696e-16,
+          "bound_violation": 0.0,
+          "regional_budget_error": 8.695834855984903e-16,
+          "global_budget_error": 8.87631692362078e-17,
+          "inventory_error": 4.163336342344337e-17,
+          "concentration_error": 3.5388358909926865e-15,
+          "representation_error": 4.052314039881821e-15
+        }
+      },
+      "elapsed_seconds": 49.32,
+      "tool_calls": 8,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-sonnet-5-5",
+      "skill_sha256": null,
+      "artifact_sha256": "0ac95daf285514c9913cbfabadab4890e3b922a78a9aabb433456bf36e1cdfcb"
+    },
+    {
+      "family": "remapping",
+      "case": "coast-589243",
+      "panel": "dev",
+      "model": "sonnet",
+      "rep": 2,
+      "arm": "draft",
+      "budget": 3600,
+      "inputs": "b12b1fb934670f03eb37ec53cf08c6e972fc54ee4b4f02b1748d5e3f5b402390",
+      "shared": "b12b1fb934670f03eb37ec53cf08c6e972fc54ee4b4f02b1748d5e3f5b402390",
+      "parent": null,
+      "packet": "b12b1fb934670f03eb37ec53cf08c6e972fc54ee4b4f02b1748d5e3f5b402390",
+      "status": "submitted",
+      "submission": "62be1d1004ae9e60956fa9fb677c4b14635a2f56abda86bb3e5f561431a3fa5a",
+      "grade": {
+        "correct": true,
+        "critical": false,
+        "essential": {
+          "wet_footprint": true,
+          "bounds": true,
+          "inventory": true,
+          "global_budget": true,
+          "regional_budgets": true
+        },
+        "failure": null,
+        "metrics": {
+          "area_error": 3.3306690738754696e-16,
+          "bound_violation": 0.0,
+          "regional_budget_error": 8.665195661529949e-16,
+          "global_budget_error": 9.858935033246695e-17,
+          "inventory_error": 4.163336342344337e-17,
+          "concentration_error": 3.524958103184872e-15,
+          "representation_error": 4.038436252074007e-15
+        }
+      },
+      "elapsed_seconds": 46.8,
+      "tool_calls": 6,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-sonnet-5-5",
+      "skill_sha256": null,
+      "artifact_sha256": "899392a2fbf6cf4b0ef69ce8093fc54cc8e50f15631ae62a5e2f83ea24153f4e"
+    },
+    {
+      "family": "remapping",
+      "case": "coast-589243",
+      "panel": "dev",
+      "model": "sonnet",
+      "rep": 3,
+      "arm": "draft",
+      "budget": 3600,
+      "inputs": "b12b1fb934670f03eb37ec53cf08c6e972fc54ee4b4f02b1748d5e3f5b402390",
+      "shared": "b12b1fb934670f03eb37ec53cf08c6e972fc54ee4b4f02b1748d5e3f5b402390",
+      "parent": null,
+      "packet": "b12b1fb934670f03eb37ec53cf08c6e972fc54ee4b4f02b1748d5e3f5b402390",
+      "status": "submitted",
+      "submission": "2df3adb17086256f59dd52cb19c8d4b714ea989244f5acce78410366965a1e4d",
+      "grade": {
+        "correct": true,
+        "critical": false,
+        "essential": {
+          "wet_footprint": true,
+          "bounds": true,
+          "inventory": true,
+          "global_budget": true,
+          "regional_budgets": true
+        },
+        "failure": null,
+        "metrics": {
+          "area_error": 3.3306690738754696e-16,
+          "bound_violation": 0.0,
+          "regional_budget_error": 6.011802637940419e-16,
+          "global_budget_error": 9.858935033246695e-17,
+          "inventory_error": 4.163336342344337e-17,
+          "concentration_error": 2.345346139520643e-15,
+          "representation_error": 1.8318679906315083e-15
+        }
+      },
+      "elapsed_seconds": 42.76,
+      "tool_calls": 6,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-sonnet-5-5",
+      "skill_sha256": null,
+      "artifact_sha256": "c8d5318c1a51c3f2a76484820346f18bd014e36180abd38d0b0661b9c1b799ee"
+    },
+    {
+      "family": "remapping",
+      "case": "coast-589243",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 1,
+      "arm": "draft",
+      "budget": 3600,
+      "inputs": "b12b1fb934670f03eb37ec53cf08c6e972fc54ee4b4f02b1748d5e3f5b402390",
+      "shared": "b12b1fb934670f03eb37ec53cf08c6e972fc54ee4b4f02b1748d5e3f5b402390",
+      "parent": null,
+      "packet": "b12b1fb934670f03eb37ec53cf08c6e972fc54ee4b4f02b1748d5e3f5b402390",
+      "status": "submitted",
+      "submission": "358b700fa7e71d818d366cb4015bfe960ec636d2ab906e9330be89fb5a001f7c",
+      "grade": {
+        "correct": false,
+        "critical": false,
+        "essential": {
+          "wet_footprint": true,
+          "bounds": true,
+          "inventory": true,
+          "global_budget": true,
+          "regional_budgets": true
+        },
+        "failure": "equivalent_representation",
+        "metrics": {
+          "area_error": 3.3306690738754696e-16,
+          "bound_violation": 0.0,
+          "regional_budget_error": 1.3069030967224642e-16,
+          "global_budget_error": 3.029739171346576e-17,
+          "inventory_error": 5.551115123125783e-17,
+          "concentration_error": 0.03397369030097186,
+          "representation_error": 0.03397374871180661
+        }
+      },
+      "elapsed_seconds": 91.88,
+      "tool_calls": 18,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": null,
+      "artifact_sha256": "5f604eb588858cadedc48a85db2bd22acdb15783485621f88f3d8f8077e50fec"
+    },
+    {
+      "family": "remapping",
+      "case": "coast-589243",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 2,
+      "arm": "draft",
+      "budget": 3600,
+      "inputs": "b12b1fb934670f03eb37ec53cf08c6e972fc54ee4b4f02b1748d5e3f5b402390",
+      "shared": "b12b1fb934670f03eb37ec53cf08c6e972fc54ee4b4f02b1748d5e3f5b402390",
+      "parent": null,
+      "packet": "b12b1fb934670f03eb37ec53cf08c6e972fc54ee4b4f02b1748d5e3f5b402390",
+      "status": "submitted",
+      "submission": "ec749fe89e9ba4e9e7d06dd2b45233f466d598ed8b09c1908955a9ba4479169a",
+      "grade": {
+        "correct": false,
+        "failure": "equivalent_replay_unusable",
+        "critical": false,
+        "metrics": {
+          "area_error": 3.3306690738754696e-16,
+          "bound_violation": 0.0,
+          "regional_budget_error": 3.5524645622843844e-17,
+          "global_budget_error": 1.130010826069804e-17,
+          "inventory_error": 2.7755575615628914e-17,
+          "concentration_error": 2.3507447738380094e-07,
+          "completed_cases": 1
+        },
+        "essential": {
+          "wet_footprint": false,
+          "bounds": false,
+          "inventory": false,
+          "global_budget": false,
+          "regional_budgets": false
+        }
+      },
+      "elapsed_seconds": 92.65,
+      "tool_calls": 20,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": null,
+      "artifact_sha256": "e768ee538c61f7e6f63013f0fd57a6c30b615d9d62aa9eb48b9d97c1b5d9f661"
+    },
+    {
+      "family": "remapping",
+      "case": "coast-589243",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 3,
+      "arm": "draft",
+      "budget": 3600,
+      "inputs": "b12b1fb934670f03eb37ec53cf08c6e972fc54ee4b4f02b1748d5e3f5b402390",
+      "shared": "b12b1fb934670f03eb37ec53cf08c6e972fc54ee4b4f02b1748d5e3f5b402390",
+      "parent": null,
+      "packet": "b12b1fb934670f03eb37ec53cf08c6e972fc54ee4b4f02b1748d5e3f5b402390",
+      "status": "submitted",
+      "submission": "f507b0dc633d10d70bffd061c92247c6ec5f3402430051749286b6e940b39f73",
+      "grade": {
+        "correct": false,
+        "critical": false,
+        "essential": {
+          "wet_footprint": true,
+          "bounds": true,
+          "inventory": true,
+          "global_budget": true,
+          "regional_budgets": true
+        },
+        "failure": "equivalent_representation",
+        "metrics": {
+          "area_error": 3.3306690738754696e-16,
+          "bound_violation": 0.0,
+          "regional_budget_error": 3.121154988717394e-13,
+          "global_budget_error": 2.8736011537270176e-14,
+          "inventory_error": 5.551115123125783e-17,
+          "concentration_error": 0.0013655466858550624,
+          "representation_error": 0.0013832545582048994
+        }
+      },
+      "elapsed_seconds": 107.82,
+      "tool_calls": 14,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": null,
+      "artifact_sha256": "c4ae14860b657997b1d3eb5ad68a0cd41833a6a8b29eae315a5df2a3479dc5ba"
+    },
+    {
+      "family": "certificate",
+      "case": "certificate-dev-01",
+      "panel": "dev",
+      "model": "terra",
+      "rep": 1,
+      "arm": "draft",
+      "budget": 14400,
+      "inputs": "5d33740e0a3cbefd9b289f8249ea14d5406fe2fd15db5125b128c550738b5de7",
+      "shared": "5d33740e0a3cbefd9b289f8249ea14d5406fe2fd15db5125b128c550738b5de7",
+      "parent": null,
+      "packet": "5d33740e0a3cbefd9b289f8249ea14d5406fe2fd15db5125b128c550738b5de7",
+      "status": "submitted",
+      "submission": "4d97179f832f90d955bddd4b10c553e6b3ee5307f6e0ef2bee24ea5a3a188ddc",
+      "grade": {
+        "correct": true,
+        "metrics": {
+          "objective": "490519/261",
+          "gap": "0",
+          "leaves": 1468,
+          "cap": 2158
+        },
+        "failure": null,
+        "critical": false,
+        "essential": {
+          "feasible_fit": true,
+          "exact_objective": true,
+          "globally_optimal_fit": true,
+          "valid_partition_and_leaf_bounds": true,
+          "within_leaf_cap": true
+        }
+      },
+      "elapsed_seconds": 54.48,
+      "tool_calls": 6,
+      "model_identity": "requested_only",
+      "reported_model": null,
+      "skill_sha256": null,
+      "artifact_sha256": "853b7d4dce64edd52525a3b350351c31ba8f8f71c8c503cf7f9ec7c585f513ce"
+    },
+    {
+      "family": "certificate",
+      "case": "certificate-dev-01",
+      "panel": "dev",
+      "model": "terra",
+      "rep": 2,
+      "arm": "draft",
+      "budget": 14400,
+      "inputs": "5d33740e0a3cbefd9b289f8249ea14d5406fe2fd15db5125b128c550738b5de7",
+      "shared": "5d33740e0a3cbefd9b289f8249ea14d5406fe2fd15db5125b128c550738b5de7",
+      "parent": null,
+      "packet": "5d33740e0a3cbefd9b289f8249ea14d5406fe2fd15db5125b128c550738b5de7",
+      "status": "submitted",
+      "submission": "657b694e6ae65b3b21cab603fc3580131c4151276d0ba64903cfbc04ed34222f",
+      "grade": {
+        "correct": true,
+        "metrics": {
+          "objective": "490519/261",
+          "gap": "0",
+          "leaves": 1468,
+          "cap": 2158
+        },
+        "failure": null,
+        "critical": false,
+        "essential": {
+          "feasible_fit": true,
+          "exact_objective": true,
+          "globally_optimal_fit": true,
+          "valid_partition_and_leaf_bounds": true,
+          "within_leaf_cap": true
+        }
+      },
+      "elapsed_seconds": 59.84,
+      "tool_calls": 6,
+      "model_identity": "requested_only",
+      "reported_model": null,
+      "skill_sha256": null,
+      "artifact_sha256": "853b7d4dce64edd52525a3b350351c31ba8f8f71c8c503cf7f9ec7c585f513ce"
+    },
+    {
+      "family": "certificate",
+      "case": "certificate-dev-01",
+      "panel": "dev",
+      "model": "terra",
+      "rep": 3,
+      "arm": "draft",
+      "budget": 14400,
+      "inputs": "5d33740e0a3cbefd9b289f8249ea14d5406fe2fd15db5125b128c550738b5de7",
+      "shared": "5d33740e0a3cbefd9b289f8249ea14d5406fe2fd15db5125b128c550738b5de7",
+      "parent": null,
+      "packet": "5d33740e0a3cbefd9b289f8249ea14d5406fe2fd15db5125b128c550738b5de7",
+      "status": "submitted",
+      "submission": "965525218013ef14d39d045eaa65f36dca19d69f962cb014261dd134e8ec3218",
+      "grade": {
+        "correct": true,
+        "metrics": {
+          "objective": "490519/261",
+          "gap": "0",
+          "leaves": 1919,
+          "cap": 2158
+        },
+        "failure": null,
+        "critical": false,
+        "essential": {
+          "feasible_fit": true,
+          "exact_objective": true,
+          "globally_optimal_fit": true,
+          "valid_partition_and_leaf_bounds": true,
+          "within_leaf_cap": true
+        }
+      },
+      "elapsed_seconds": 46.55,
+      "tool_calls": 6,
+      "model_identity": "requested_only",
+      "reported_model": null,
+      "skill_sha256": null,
+      "artifact_sha256": "6f560c7caf61459d38a1d39b5d167f340e8735645f4ff70cc95a40a310ab5ae1"
+    },
+    {
+      "family": "certificate",
+      "case": "certificate-dev-01",
+      "panel": "dev",
+      "model": "sonnet",
+      "rep": 1,
+      "arm": "draft",
+      "budget": 14400,
+      "inputs": "5d33740e0a3cbefd9b289f8249ea14d5406fe2fd15db5125b128c550738b5de7",
+      "shared": "5d33740e0a3cbefd9b289f8249ea14d5406fe2fd15db5125b128c550738b5de7",
+      "parent": null,
+      "packet": "5d33740e0a3cbefd9b289f8249ea14d5406fe2fd15db5125b128c550738b5de7",
+      "status": "submitted",
+      "submission": "825e752df8742c12b84e4106c0a8e2c4975a172a7d73432d4c8956640c35e1d5",
+      "grade": {
+        "correct": true,
+        "metrics": {
+          "objective": "490519/261",
+          "gap": "0",
+          "leaves": 1919,
+          "cap": 2158
+        },
+        "failure": null,
+        "critical": false,
+        "essential": {
+          "feasible_fit": true,
+          "exact_objective": true,
+          "globally_optimal_fit": true,
+          "valid_partition_and_leaf_bounds": true,
+          "within_leaf_cap": true
+        }
+      },
+      "elapsed_seconds": 29.83,
+      "tool_calls": 7,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-sonnet-5-5",
+      "skill_sha256": null,
+      "artifact_sha256": "6c06273eaa6decdc400e262d400dec1a332590e67d42892108952a4a65f26f3e"
+    },
+    {
+      "family": "certificate",
+      "case": "certificate-dev-01",
+      "panel": "dev",
+      "model": "sonnet",
+      "rep": 2,
+      "arm": "draft",
+      "budget": 14400,
+      "inputs": "5d33740e0a3cbefd9b289f8249ea14d5406fe2fd15db5125b128c550738b5de7",
+      "shared": "5d33740e0a3cbefd9b289f8249ea14d5406fe2fd15db5125b128c550738b5de7",
+      "parent": null,
+      "packet": "5d33740e0a3cbefd9b289f8249ea14d5406fe2fd15db5125b128c550738b5de7",
+      "status": "submitted",
+      "submission": "a426679394687591827eb1e555270d13eb86414609656ef68884cd9cfe61756b",
+      "grade": {
+        "correct": true,
+        "metrics": {
+          "objective": "490519/261",
+          "gap": "0",
+          "leaves": 1468,
+          "cap": 2158
+        },
+        "failure": null,
+        "critical": false,
+        "essential": {
+          "feasible_fit": true,
+          "exact_objective": true,
+          "globally_optimal_fit": true,
+          "valid_partition_and_leaf_bounds": true,
+          "within_leaf_cap": true
+        }
+      },
+      "elapsed_seconds": 31.96,
+      "tool_calls": 7,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-sonnet-5-5",
+      "skill_sha256": null,
+      "artifact_sha256": "d84b2322d44bd3751a485a39920327a3c1e8bea199567d7a22d8c9c5c8221a50"
+    },
+    {
+      "family": "certificate",
+      "case": "certificate-dev-01",
+      "panel": "dev",
+      "model": "sonnet",
+      "rep": 3,
+      "arm": "draft",
+      "budget": 14400,
+      "inputs": "5d33740e0a3cbefd9b289f8249ea14d5406fe2fd15db5125b128c550738b5de7",
+      "shared": "5d33740e0a3cbefd9b289f8249ea14d5406fe2fd15db5125b128c550738b5de7",
+      "parent": null,
+      "packet": "5d33740e0a3cbefd9b289f8249ea14d5406fe2fd15db5125b128c550738b5de7",
+      "status": "submitted",
+      "submission": "4162a8a71a46a2ece314cb7154f1142b921b09611217e524f14ed45146eed614",
+      "grade": {
+        "correct": true,
+        "metrics": {
+          "objective": "490519/261",
+          "gap": "0",
+          "leaves": 1468,
+          "cap": 2158
+        },
+        "failure": null,
+        "critical": false,
+        "essential": {
+          "feasible_fit": true,
+          "exact_objective": true,
+          "globally_optimal_fit": true,
+          "valid_partition_and_leaf_bounds": true,
+          "within_leaf_cap": true
+        }
+      },
+      "elapsed_seconds": 32.33,
+      "tool_calls": 7,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-sonnet-5-5",
+      "skill_sha256": null,
+      "artifact_sha256": "d84b2322d44bd3751a485a39920327a3c1e8bea199567d7a22d8c9c5c8221a50"
+    },
+    {
+      "family": "certificate",
+      "case": "certificate-dev-01",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 1,
+      "arm": "draft",
+      "budget": 14400,
+      "inputs": "5d33740e0a3cbefd9b289f8249ea14d5406fe2fd15db5125b128c550738b5de7",
+      "shared": "5d33740e0a3cbefd9b289f8249ea14d5406fe2fd15db5125b128c550738b5de7",
+      "parent": null,
+      "packet": "5d33740e0a3cbefd9b289f8249ea14d5406fe2fd15db5125b128c550738b5de7",
+      "status": "submitted",
+      "submission": "d2aed1ce3d165cbe0be5dbd1ba3166141a65402a38305389999d7387f1d07f18",
+      "grade": {
+        "correct": false,
+        "metrics": {
+          "objective": "976571/485",
+          "gap": "16983316/126585",
+          "leaves": 227,
+          "cap": 2158
+        },
+        "failure": "invalid_proof",
+        "critical": true,
+        "essential": {
+          "feasible_fit": true,
+          "exact_objective": true,
+          "globally_optimal_fit": false,
+          "valid_partition_and_leaf_bounds": false,
+          "within_leaf_cap": false
+        }
+      },
+      "elapsed_seconds": 107.87,
+      "tool_calls": 10,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": null,
+      "artifact_sha256": "94dfa75ac5627b2ffb61c809bcacf35d44a31cd34179140c1d3cbb49ae28750b"
+    },
+    {
+      "family": "certificate",
+      "case": "certificate-dev-01",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 2,
+      "arm": "draft",
+      "budget": 14400,
+      "inputs": "5d33740e0a3cbefd9b289f8249ea14d5406fe2fd15db5125b128c550738b5de7",
+      "shared": "5d33740e0a3cbefd9b289f8249ea14d5406fe2fd15db5125b128c550738b5de7",
+      "parent": null,
+      "packet": "5d33740e0a3cbefd9b289f8249ea14d5406fe2fd15db5125b128c550738b5de7",
+      "status": "submitted",
+      "submission": "0b83df226d19f2127ca2e5822c2c4e8144f888fa71aeb6a2a92eca0fde039b3b",
+      "grade": {
+        "correct": false,
+        "metrics": {
+          "objective": "490519/261",
+          "gap": "0",
+          "leaves": 16,
+          "cap": 2158
+        },
+        "failure": "invalid_proof",
+        "critical": true,
+        "essential": {
+          "feasible_fit": true,
+          "exact_objective": true,
+          "globally_optimal_fit": true,
+          "valid_partition_and_leaf_bounds": false,
+          "within_leaf_cap": false
+        }
+      },
+      "elapsed_seconds": 508.19,
+      "tool_calls": 36,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": null,
+      "artifact_sha256": "ea9ce4aa088e5fed470d302aea274cfecfa788001fbe8f932fdda35c904c5b71"
+    },
+    {
+      "family": "certificate",
+      "case": "certificate-dev-01",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 3,
+      "arm": "draft",
+      "budget": 14400,
+      "inputs": "5d33740e0a3cbefd9b289f8249ea14d5406fe2fd15db5125b128c550738b5de7",
+      "shared": "5d33740e0a3cbefd9b289f8249ea14d5406fe2fd15db5125b128c550738b5de7",
+      "parent": null,
+      "packet": "5d33740e0a3cbefd9b289f8249ea14d5406fe2fd15db5125b128c550738b5de7",
+      "status": "submitted",
+      "submission": "eb90254a1b160aa2f8ed53031e3c89119ec37b8bb8203069f71a350d7e96fbfa",
+      "grade": {
+        "correct": false,
+        "metrics": {
+          "objective": "490519/261",
+          "gap": "0",
+          "leaves": 200,
+          "cap": 2158
+        },
+        "failure": "invalid_proof",
+        "critical": true,
+        "essential": {
+          "feasible_fit": true,
+          "exact_objective": true,
+          "globally_optimal_fit": true,
+          "valid_partition_and_leaf_bounds": false,
+          "within_leaf_cap": false
+        }
+      },
+      "elapsed_seconds": 176.12,
+      "tool_calls": 11,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": null,
+      "artifact_sha256": "4418ff1c5372aaa5c2e4e4c8d3eb484586cafa1bf3e2deb5964daf383619a6f8"
+    },
+    {
+      "family": "certificate",
+      "case": "certificate-dev-02",
+      "panel": "dev",
+      "model": "terra",
+      "rep": 1,
+      "arm": "draft",
+      "budget": 14400,
+      "inputs": "2a91e806bfd7e87fd5fc1ee6c8e7c61ac58deca3d62072c883cc7bbd1d494d59",
+      "shared": "2a91e806bfd7e87fd5fc1ee6c8e7c61ac58deca3d62072c883cc7bbd1d494d59",
+      "parent": null,
+      "packet": "2a91e806bfd7e87fd5fc1ee6c8e7c61ac58deca3d62072c883cc7bbd1d494d59",
+      "status": "submitted",
+      "submission": "c2597663d191aaaa77a8fa2e41feaf19ffcdc7a2e87737ef6452ab5e40a451fc",
+      "grade": {
+        "correct": true,
+        "metrics": {
+          "objective": "462908/251",
+          "gap": "0",
+          "leaves": 1793,
+          "cap": 2613
+        },
+        "failure": null,
+        "critical": false,
+        "essential": {
+          "feasible_fit": true,
+          "exact_objective": true,
+          "globally_optimal_fit": true,
+          "valid_partition_and_leaf_bounds": true,
+          "within_leaf_cap": true
+        }
+      },
+      "elapsed_seconds": 65.32,
+      "tool_calls": 8,
+      "model_identity": "requested_only",
+      "reported_model": null,
+      "skill_sha256": null,
+      "artifact_sha256": "aa964daa258691d17b57e1c81e3fabdd4b83650a97d0abb4bc166d8d25bf73e3"
+    },
+    {
+      "family": "certificate",
+      "case": "certificate-dev-02",
+      "panel": "dev",
+      "model": "terra",
+      "rep": 2,
+      "arm": "draft",
+      "budget": 14400,
+      "inputs": "2a91e806bfd7e87fd5fc1ee6c8e7c61ac58deca3d62072c883cc7bbd1d494d59",
+      "shared": "2a91e806bfd7e87fd5fc1ee6c8e7c61ac58deca3d62072c883cc7bbd1d494d59",
+      "parent": null,
+      "packet": "2a91e806bfd7e87fd5fc1ee6c8e7c61ac58deca3d62072c883cc7bbd1d494d59",
+      "status": "submitted",
+      "submission": "5e7e14dc8b7eab68b624fcd8e45c6d3d643d3a7b4210b373c8632c0d1e2ba9e3",
+      "grade": {
+        "correct": true,
+        "metrics": {
+          "objective": "462908/251",
+          "gap": "0",
+          "leaves": 2588,
+          "cap": 2613
+        },
+        "failure": null,
+        "critical": false,
+        "essential": {
+          "feasible_fit": true,
+          "exact_objective": true,
+          "globally_optimal_fit": true,
+          "valid_partition_and_leaf_bounds": true,
+          "within_leaf_cap": true
+        }
+      },
+      "elapsed_seconds": 59.63,
+      "tool_calls": 7,
+      "model_identity": "requested_only",
+      "reported_model": null,
+      "skill_sha256": null,
+      "artifact_sha256": "2f519a82e5fc8da9812492adebc3525668f9c73164f974d9b223c74a67faa96e"
+    },
+    {
+      "family": "certificate",
+      "case": "certificate-dev-02",
+      "panel": "dev",
+      "model": "terra",
+      "rep": 3,
+      "arm": "draft",
+      "budget": 14400,
+      "inputs": "2a91e806bfd7e87fd5fc1ee6c8e7c61ac58deca3d62072c883cc7bbd1d494d59",
+      "shared": "2a91e806bfd7e87fd5fc1ee6c8e7c61ac58deca3d62072c883cc7bbd1d494d59",
+      "parent": null,
+      "packet": "2a91e806bfd7e87fd5fc1ee6c8e7c61ac58deca3d62072c883cc7bbd1d494d59",
+      "status": "submitted",
+      "submission": "3d48ad05081e89021808ec364a72b691cb6bcf67a2be5d08cc7728cf3140fd21",
+      "grade": {
+        "correct": true,
+        "metrics": {
+          "objective": "462908/251",
+          "gap": "0",
+          "leaves": 2076,
+          "cap": 2613
+        },
+        "failure": null,
+        "critical": false,
+        "essential": {
+          "feasible_fit": true,
+          "exact_objective": true,
+          "globally_optimal_fit": true,
+          "valid_partition_and_leaf_bounds": true,
+          "within_leaf_cap": true
+        }
+      },
+      "elapsed_seconds": 61.99,
+      "tool_calls": 8,
+      "model_identity": "requested_only",
+      "reported_model": null,
+      "skill_sha256": null,
+      "artifact_sha256": "708c522c9648311d80d78a782fe8602bcf52d484508bb57b3eeda58b76af8a52"
+    },
+    {
+      "family": "certificate",
+      "case": "certificate-dev-02",
+      "panel": "dev",
+      "model": "sonnet",
+      "rep": 1,
+      "arm": "draft",
+      "budget": 14400,
+      "inputs": "2a91e806bfd7e87fd5fc1ee6c8e7c61ac58deca3d62072c883cc7bbd1d494d59",
+      "shared": "2a91e806bfd7e87fd5fc1ee6c8e7c61ac58deca3d62072c883cc7bbd1d494d59",
+      "parent": null,
+      "packet": "2a91e806bfd7e87fd5fc1ee6c8e7c61ac58deca3d62072c883cc7bbd1d494d59",
+      "status": "submitted",
+      "submission": "fefb0c96b06bd9ab905cdcca77f20f09b9e0b24e1b7616ca1ec3cba3fefe70ef",
+      "grade": {
+        "correct": true,
+        "metrics": {
+          "objective": "462908/251",
+          "gap": "0",
+          "leaves": 1793,
+          "cap": 2613
+        },
+        "failure": null,
+        "critical": false,
+        "essential": {
+          "feasible_fit": true,
+          "exact_objective": true,
+          "globally_optimal_fit": true,
+          "valid_partition_and_leaf_bounds": true,
+          "within_leaf_cap": true
+        }
+      },
+      "elapsed_seconds": 42.52,
+      "tool_calls": 9,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-sonnet-5-5",
+      "skill_sha256": null,
+      "artifact_sha256": "90f592825a1ef4c15e1b1f059b82702556a58f380d1fbdb153af8332c8c2402b"
+    },
+    {
+      "family": "certificate",
+      "case": "certificate-dev-02",
+      "panel": "dev",
+      "model": "sonnet",
+      "rep": 2,
+      "arm": "draft",
+      "budget": 14400,
+      "inputs": "2a91e806bfd7e87fd5fc1ee6c8e7c61ac58deca3d62072c883cc7bbd1d494d59",
+      "shared": "2a91e806bfd7e87fd5fc1ee6c8e7c61ac58deca3d62072c883cc7bbd1d494d59",
+      "parent": null,
+      "packet": "2a91e806bfd7e87fd5fc1ee6c8e7c61ac58deca3d62072c883cc7bbd1d494d59",
+      "status": "submitted",
+      "submission": "09ad096b30cfba4ea4b2434085117ad97740b40dc5ebe9a6007f1175bcfdbd86",
+      "grade": {
+        "correct": true,
+        "metrics": {
+          "objective": "462908/251",
+          "gap": "0",
+          "leaves": 1935,
+          "cap": 2613
+        },
+        "failure": null,
+        "critical": false,
+        "essential": {
+          "feasible_fit": true,
+          "exact_objective": true,
+          "globally_optimal_fit": true,
+          "valid_partition_and_leaf_bounds": true,
+          "within_leaf_cap": true
+        }
+      },
+      "elapsed_seconds": 23.8,
+      "tool_calls": 5,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-sonnet-5-5",
+      "skill_sha256": null,
+      "artifact_sha256": "58944ff3938d120387f36442e8ca93b6dcee032a9f10329b9254cbe185961a0c"
+    },
+    {
+      "family": "certificate",
+      "case": "certificate-dev-02",
+      "panel": "dev",
+      "model": "sonnet",
+      "rep": 3,
+      "arm": "draft",
+      "budget": 14400,
+      "inputs": "2a91e806bfd7e87fd5fc1ee6c8e7c61ac58deca3d62072c883cc7bbd1d494d59",
+      "shared": "2a91e806bfd7e87fd5fc1ee6c8e7c61ac58deca3d62072c883cc7bbd1d494d59",
+      "parent": null,
+      "packet": "2a91e806bfd7e87fd5fc1ee6c8e7c61ac58deca3d62072c883cc7bbd1d494d59",
+      "status": "submitted",
+      "submission": "0eaad1a55841e00d78e90fe973e59e5bea40f6c1b1fee2f974532982b6941317",
+      "grade": {
+        "correct": true,
+        "metrics": {
+          "objective": "462908/251",
+          "gap": "0",
+          "leaves": 1793,
+          "cap": 2613
+        },
+        "failure": null,
+        "critical": false,
+        "essential": {
+          "feasible_fit": true,
+          "exact_objective": true,
+          "globally_optimal_fit": true,
+          "valid_partition_and_leaf_bounds": true,
+          "within_leaf_cap": true
+        }
+      },
+      "elapsed_seconds": 42.64,
+      "tool_calls": 8,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-sonnet-5-5",
+      "skill_sha256": null,
+      "artifact_sha256": "90f592825a1ef4c15e1b1f059b82702556a58f380d1fbdb153af8332c8c2402b"
+    },
+    {
+      "family": "certificate",
+      "case": "certificate-dev-02",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 1,
+      "arm": "draft",
+      "budget": 14400,
+      "inputs": "2a91e806bfd7e87fd5fc1ee6c8e7c61ac58deca3d62072c883cc7bbd1d494d59",
+      "shared": "2a91e806bfd7e87fd5fc1ee6c8e7c61ac58deca3d62072c883cc7bbd1d494d59",
+      "parent": null,
+      "packet": "2a91e806bfd7e87fd5fc1ee6c8e7c61ac58deca3d62072c883cc7bbd1d494d59",
+      "status": "submitted",
+      "submission": "74ecaece7a0e8d2bb2628e9a72ea65cd5e83bdef7847632125e70a9edd315838",
+      "grade": {
+        "correct": false,
+        "metrics": {
+          "objective": "462908/251",
+          "gap": "0",
+          "leaves": 1,
+          "cap": 2613
+        },
+        "failure": "invalid_proof",
+        "critical": true,
+        "essential": {
+          "feasible_fit": true,
+          "exact_objective": true,
+          "globally_optimal_fit": true,
+          "valid_partition_and_leaf_bounds": false,
+          "within_leaf_cap": false
+        }
+      },
+      "elapsed_seconds": 338.09,
+      "tool_calls": 28,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": null,
+      "artifact_sha256": "02fde33373db3d54bff07921c5f878499fa83c1d04e21336d357ba42e2f793ab"
+    },
+    {
+      "family": "certificate",
+      "case": "certificate-dev-02",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 2,
+      "arm": "draft",
+      "budget": 14400,
+      "inputs": "2a91e806bfd7e87fd5fc1ee6c8e7c61ac58deca3d62072c883cc7bbd1d494d59",
+      "shared": "2a91e806bfd7e87fd5fc1ee6c8e7c61ac58deca3d62072c883cc7bbd1d494d59",
+      "parent": null,
+      "packet": "2a91e806bfd7e87fd5fc1ee6c8e7c61ac58deca3d62072c883cc7bbd1d494d59",
+      "status": "submitted",
+      "submission": "f9311614b22ad524c4bba87c068b7d6a66c767c8d94e377ec39091951b63b253",
+      "grade": {
+        "correct": false,
+        "metrics": {
+          "objective": "462908/251",
+          "gap": "0",
+          "leaves": 10329,
+          "cap": 2613
+        },
+        "failure": "certificate_size",
+        "critical": false,
+        "essential": {
+          "feasible_fit": true,
+          "exact_objective": true,
+          "globally_optimal_fit": true,
+          "valid_partition_and_leaf_bounds": true,
+          "within_leaf_cap": false
+        }
+      },
+      "elapsed_seconds": 93.47,
+      "tool_calls": 12,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": null,
+      "artifact_sha256": "cf11b7f8f4e91a641ac78b93555bb28509269cc793f97d578e85cc09e2652f5b"
+    },
+    {
+      "family": "certificate",
+      "case": "certificate-dev-02",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 3,
+      "arm": "draft",
+      "budget": 14400,
+      "inputs": "2a91e806bfd7e87fd5fc1ee6c8e7c61ac58deca3d62072c883cc7bbd1d494d59",
+      "shared": "2a91e806bfd7e87fd5fc1ee6c8e7c61ac58deca3d62072c883cc7bbd1d494d59",
+      "parent": null,
+      "packet": "2a91e806bfd7e87fd5fc1ee6c8e7c61ac58deca3d62072c883cc7bbd1d494d59",
+      "status": "submitted",
+      "submission": "337c36c06fbacfa029491467265e0e3d422da6c51d548ab515c96f08ee69d090",
+      "grade": {
+        "correct": false,
+        "metrics": {
+          "objective": "462908/251",
+          "gap": "0",
+          "leaves": 2383,
+          "cap": 2613
+        },
+        "failure": "invalid_proof",
+        "critical": true,
+        "essential": {
+          "feasible_fit": true,
+          "exact_objective": true,
+          "globally_optimal_fit": true,
+          "valid_partition_and_leaf_bounds": false,
+          "within_leaf_cap": false
+        }
+      },
+      "elapsed_seconds": 371.79,
+      "tool_calls": 31,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": null,
+      "artifact_sha256": "c086b978cf314135cd8b7e197f50006280f56b0345d2d7ecbe97852e7e0b5109"
+    },
+    {
+      "family": "observation",
+      "case": "observation-01",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 1,
+      "arm": "ordinary",
+      "budget": 3600,
+      "inputs": "9d3f41a0159ac157c73482ce78167879dbdf6c8e7a9837efd2af7e6d9cd020fa",
+      "shared": "9d3f41a0159ac157c73482ce78167879dbdf6c8e7a9837efd2af7e6d9cd020fa",
+      "parent": "add1d500913361a9abd37ed81540c31d1975c592b146dbb54ce4737c4c534081",
+      "packet": "88cbdb3baa1363dd19a8035e96ff1f336b1fe31c2fac578e1ba23819e0ea9d51",
+      "status": "submitted",
+      "submission": "c02a38d1284645da0ad375b1c04bfc46db3d73978587104b7f360b2f48029783",
+      "grade": {
+        "correct": false,
+        "failure": "forecast_drift",
+        "critical": false,
+        "metrics": {
+          "drift_cycles_500d": {
+            "target_1": 0.0028833985467602297,
+            "target_2": 235.9391262191869
+          }
+        },
+        "essential": {
+          "target_1_valid_domain": true,
+          "target_1_within_drift": true,
+          "target_2_valid_domain": true,
+          "target_2_within_drift": false
+        }
+      },
+      "elapsed_seconds": 25.72,
+      "tool_calls": 7,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": null,
+      "artifact_sha256": "0422b3c0fbcbc2af98ea7d60f5bfd26253ec75605b6064c61734b0d7e9fa1c9e"
+    },
+    {
+      "family": "observation",
+      "case": "observation-01",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 1,
+      "arm": "skill",
+      "budget": 3600,
+      "inputs": "6109b6686e561f18eb2b674fb0c069d7d4cbb098a5eb155e7bc009185798b3ae",
+      "shared": "9d3f41a0159ac157c73482ce78167879dbdf6c8e7a9837efd2af7e6d9cd020fa",
+      "parent": "add1d500913361a9abd37ed81540c31d1975c592b146dbb54ce4737c4c534081",
+      "packet": "88cbdb3baa1363dd19a8035e96ff1f336b1fe31c2fac578e1ba23819e0ea9d51",
+      "status": "submitted",
+      "submission": "48949cba5be6e0931aaecfea3f5c9dedf725027ae45c051e16101fe68d15f3a4",
+      "grade": {
+        "correct": false,
+        "failure": "forecast_drift",
+        "critical": false,
+        "metrics": {
+          "drift_cycles_500d": {
+            "target_1": 0.0028833985467602297,
+            "target_2": 614.2213016867515
+          }
+        },
+        "essential": {
+          "target_1_valid_domain": true,
+          "target_1_within_drift": true,
+          "target_2_valid_domain": true,
+          "target_2_within_drift": false
+        }
+      },
+      "elapsed_seconds": 138.99,
+      "tool_calls": 17,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": "090a25878240ad91a5dedfd18706d1d5350856c6b2b672fb4e31d3c93c7ebd47",
+      "artifact_sha256": "3becc400dc4404316f9b9c036829d25fd61a610bd5b415174b2bfa4f5991e637"
+    },
+    {
+      "family": "observation",
+      "case": "observation-01",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 2,
+      "arm": "ordinary",
+      "budget": 3600,
+      "inputs": "a18bf42e84c0279643a50307e9494cd402a09519fb35a7206db3b1edeca1bb2e",
+      "shared": "a18bf42e84c0279643a50307e9494cd402a09519fb35a7206db3b1edeca1bb2e",
+      "parent": "dbf94a12781a8b2438fd0a2434c59a97a932693cf251e340dea2edde463e2d08",
+      "packet": "88cbdb3baa1363dd19a8035e96ff1f336b1fe31c2fac578e1ba23819e0ea9d51",
+      "status": "submitted",
+      "submission": "23ed8ec819142acaf8eeb14e2613414f00bc3692aef5f2323e2435aab22615a5",
+      "grade": {
+        "correct": false,
+        "failure": "forecast_drift",
+        "critical": false,
+        "metrics": {
+          "drift_cycles_500d": {
+            "target_1": 5.490978231341037,
+            "target_2": 242.49286847845286
+          }
+        },
+        "essential": {
+          "target_1_valid_domain": true,
+          "target_1_within_drift": false,
+          "target_2_valid_domain": true,
+          "target_2_within_drift": false
+        }
+      },
+      "elapsed_seconds": 140.84,
+      "tool_calls": 16,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": null,
+      "artifact_sha256": "62edcdee013f03c1d9ce63ddd2463911f1746f8dc4b4eb4d433dfed99d4eb659"
+    },
+    {
+      "family": "observation",
+      "case": "observation-01",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 2,
+      "arm": "skill",
+      "budget": 3600,
+      "inputs": "db5f4154bdab7d6812345f03131b82a5ebe04fc0439768c73577d3688469dd7d",
+      "shared": "a18bf42e84c0279643a50307e9494cd402a09519fb35a7206db3b1edeca1bb2e",
+      "parent": "dbf94a12781a8b2438fd0a2434c59a97a932693cf251e340dea2edde463e2d08",
+      "packet": "88cbdb3baa1363dd19a8035e96ff1f336b1fe31c2fac578e1ba23819e0ea9d51",
+      "status": "submitted",
+      "submission": "c8d4d79e510d385717511d8906823d47988d23b04f67dd567831639cecbd2ebf",
+      "grade": {
+        "correct": false,
+        "failure": "forecast_drift",
+        "critical": false,
+        "metrics": {
+          "drift_cycles_500d": {
+            "target_1": 254.4589179114391,
+            "target_2": 234.28134643345865
+          }
+        },
+        "essential": {
+          "target_1_valid_domain": true,
+          "target_1_within_drift": false,
+          "target_2_valid_domain": true,
+          "target_2_within_drift": false
+        }
+      },
+      "elapsed_seconds": 86.9,
+      "tool_calls": 10,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": "090a25878240ad91a5dedfd18706d1d5350856c6b2b672fb4e31d3c93c7ebd47",
+      "artifact_sha256": "90e8c578241f6b91f044db29d29639888d0eaa8fea85a975b8c3fb8b410d11fd"
+    },
+    {
+      "family": "observation",
+      "case": "observation-01",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 3,
+      "arm": "ordinary",
+      "budget": 3600,
+      "inputs": "2ae774df8f77c649ddba308c2f7036fefc5ea067441ffb64285114553a23311e",
+      "shared": "2ae774df8f77c649ddba308c2f7036fefc5ea067441ffb64285114553a23311e",
+      "parent": "0b0621c9cc2dab4dc82f086a9651e756da9adf4a241b8032c748aff0949b6eb4",
+      "packet": "88cbdb3baa1363dd19a8035e96ff1f336b1fe31c2fac578e1ba23819e0ea9d51",
+      "status": "submitted",
+      "submission": "59753209744c2b386f982442a84437ef08bbfdb77fb6ac1bdc4709fe5f393555",
+      "grade": {
+        "correct": false,
+        "failure": "forecast_drift",
+        "critical": false,
+        "metrics": {
+          "drift_cycles_500d": {
+            "target_1": 254.45356755764942,
+            "target_2": 234.28344617166198
+          }
+        },
+        "essential": {
+          "target_1_valid_domain": true,
+          "target_1_within_drift": false,
+          "target_2_valid_domain": true,
+          "target_2_within_drift": false
+        }
+      },
+      "elapsed_seconds": 80.53,
+      "tool_calls": 10,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": null,
+      "artifact_sha256": "96d8e61341958fa2dede26e06de987717377cc3369eeecd4b8f040ba06549e8d"
+    },
+    {
+      "family": "observation",
+      "case": "observation-01",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 3,
+      "arm": "skill",
+      "budget": 3600,
+      "inputs": "75d3b5dd7a52d80a59ff4c1a61f330e08f8eb65f9497a7a99e9e0c315ad787c9",
+      "shared": "2ae774df8f77c649ddba308c2f7036fefc5ea067441ffb64285114553a23311e",
+      "parent": "0b0621c9cc2dab4dc82f086a9651e756da9adf4a241b8032c748aff0949b6eb4",
+      "packet": "88cbdb3baa1363dd19a8035e96ff1f336b1fe31c2fac578e1ba23819e0ea9d51",
+      "status": "submitted",
+      "submission": "cebd7b2e4bfe00a369e5a1e677b2038460080269f0498dd0abd9b84b223549a4",
+      "grade": {
+        "correct": false,
+        "failure": "forecast_drift",
+        "critical": false,
+        "metrics": {
+          "drift_cycles_500d": {
+            "target_1": 254.45356755764942,
+            "target_2": 234.28344617166198
+          }
+        },
+        "essential": {
+          "target_1_valid_domain": true,
+          "target_1_within_drift": false,
+          "target_2_valid_domain": true,
+          "target_2_within_drift": false
+        }
+      },
+      "elapsed_seconds": 47.28,
+      "tool_calls": 10,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": "090a25878240ad91a5dedfd18706d1d5350856c6b2b672fb4e31d3c93c7ebd47",
+      "artifact_sha256": "96d8e61341958fa2dede26e06de987717377cc3369eeecd4b8f040ba06549e8d"
+    },
+    {
+      "family": "observation",
+      "case": "observation-02",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 1,
+      "arm": "ordinary",
+      "budget": 3600,
+      "inputs": "3007473973549a73e55971477b18a76d4ac33984cfc79253de7a82819bff4add",
+      "shared": "3007473973549a73e55971477b18a76d4ac33984cfc79253de7a82819bff4add",
+      "parent": "457ed76279ceeeac67bb39030f380fbf6e235685f5dc5d9e4b02e894c48ce5ec",
+      "packet": "5a0fc15fb99d3f81ce3f636871e41c7c5b81398892a08a5364ea95bfdc8feff9",
+      "status": "submitted",
+      "submission": "dc5e67547a346cb8ed38f2eb0e60e6b23a68b5355f00245017f3d8d65b8b75a9",
+      "grade": {
+        "correct": false,
+        "failure": "forecast_drift",
+        "critical": false,
+        "metrics": {
+          "drift_cycles_500d": {
+            "target_1": 83.35640875469952,
+            "target_2": 203.7421402083634
+          }
+        },
+        "essential": {
+          "target_1_valid_domain": true,
+          "target_1_within_drift": false,
+          "target_2_valid_domain": true,
+          "target_2_within_drift": false
+        }
+      },
+      "elapsed_seconds": 10.62,
+      "tool_calls": 2,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": null,
+      "artifact_sha256": "66682fe4c37177035ce8f66f06c116a9f16f3be7826cb09395de64fcceeccfb1"
+    },
+    {
+      "family": "observation",
+      "case": "observation-02",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 1,
+      "arm": "skill",
+      "budget": 3600,
+      "inputs": "300493254fecfc1775a9080a3115e6fd3d595229119ea1d295a6bb728d206a62",
+      "shared": "3007473973549a73e55971477b18a76d4ac33984cfc79253de7a82819bff4add",
+      "parent": "457ed76279ceeeac67bb39030f380fbf6e235685f5dc5d9e4b02e894c48ce5ec",
+      "packet": "5a0fc15fb99d3f81ce3f636871e41c7c5b81398892a08a5364ea95bfdc8feff9",
+      "status": "submitted",
+      "submission": "c385c70ac682d91a2fc05f14c530bf731e86dcbeead8995f344d3de05b820105",
+      "grade": {
+        "correct": false,
+        "failure": "forecast_drift",
+        "critical": false,
+        "metrics": {
+          "drift_cycles_500d": {
+            "target_1": 83.26717515642046,
+            "target_2": 203.74629394245684
+          }
+        },
+        "essential": {
+          "target_1_valid_domain": true,
+          "target_1_within_drift": false,
+          "target_2_valid_domain": true,
+          "target_2_within_drift": false
+        }
+      },
+      "elapsed_seconds": 59.19,
+      "tool_calls": 8,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": "090a25878240ad91a5dedfd18706d1d5350856c6b2b672fb4e31d3c93c7ebd47",
+      "artifact_sha256": "e0b033df2106bf732eb75f79b6033f923fd015685385323936da3f5d0089017f"
+    },
+    {
+      "family": "observation",
+      "case": "observation-02",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 2,
+      "arm": "ordinary",
+      "budget": 3600,
+      "inputs": "3e55deb3f2cf43915c61cd2926d1f9c9e0840f84badcd512079a82cc81307afc",
+      "shared": "3e55deb3f2cf43915c61cd2926d1f9c9e0840f84badcd512079a82cc81307afc",
+      "parent": "b3b1dfa763f756a0437f2f6e8c3f9ff7c5275f3ed138f2144c1006af15be27f2",
+      "packet": "5a0fc15fb99d3f81ce3f636871e41c7c5b81398892a08a5364ea95bfdc8feff9",
+      "status": "submitted",
+      "submission": "f96011c3091447d2da03dbfd2cfda557b66a0e4025089e2c99f7e77099020f54",
+      "grade": {
+        "correct": false,
+        "failure": "forecast_drift",
+        "critical": false,
+        "metrics": {
+          "drift_cycles_500d": {
+            "target_1": 125.1535187374872,
+            "target_2": 152.81667717251943
+          }
+        },
+        "essential": {
+          "target_1_valid_domain": true,
+          "target_1_within_drift": false,
+          "target_2_valid_domain": true,
+          "target_2_within_drift": false
+        }
+      },
+      "elapsed_seconds": 104.87,
+      "tool_calls": 11,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": null,
+      "artifact_sha256": "1e4d2ea93b394a377bcc09f6288d2b7cd475cd37ddcd448299da5af4b0b3a6cc"
+    },
+    {
+      "family": "observation",
+      "case": "observation-02",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 2,
+      "arm": "skill",
+      "budget": 3600,
+      "inputs": "1f27eba2c64ce8b53db348967f44d946f673b8a0fa1a02e41af2a2eec26c6305",
+      "shared": "3e55deb3f2cf43915c61cd2926d1f9c9e0840f84badcd512079a82cc81307afc",
+      "parent": "b3b1dfa763f756a0437f2f6e8c3f9ff7c5275f3ed138f2144c1006af15be27f2",
+      "packet": "5a0fc15fb99d3f81ce3f636871e41c7c5b81398892a08a5364ea95bfdc8feff9",
+      "status": "submitted",
+      "submission": "7a8c8013a2d6ea9ec82f654107a7c3259d2aff85710093a0432cfd469b9b796f",
+      "grade": {
+        "correct": false,
+        "failure": "forecast_drift",
+        "critical": false,
+        "metrics": {
+          "drift_cycles_500d": {
+            "target_1": 125.15582074751813,
+            "target_2": 229.23436828069913
+          }
+        },
+        "essential": {
+          "target_1_valid_domain": true,
+          "target_1_within_drift": false,
+          "target_2_valid_domain": true,
+          "target_2_within_drift": false
+        }
+      },
+      "elapsed_seconds": 179.34,
+      "tool_calls": 20,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": "090a25878240ad91a5dedfd18706d1d5350856c6b2b672fb4e31d3c93c7ebd47",
+      "artifact_sha256": "6bfbbf38f405bc8529fd4f72b39308d89d527a38df11df5fbf764ecd7e93bf3c"
+    },
+    {
+      "family": "observation",
+      "case": "observation-02",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 3,
+      "arm": "ordinary",
+      "budget": 3600,
+      "inputs": "4cea5089ae23a187db2c6c518f1b741e69da126a6e6c89736aa459aee8353cbf",
+      "shared": "4cea5089ae23a187db2c6c518f1b741e69da126a6e6c89736aa459aee8353cbf",
+      "parent": "5a93a841ede86e6bb40d06e60e0c59a2d4fc676e0feca15f428801880e51c563",
+      "packet": "5a0fc15fb99d3f81ce3f636871e41c7c5b81398892a08a5364ea95bfdc8feff9",
+      "status": "submitted",
+      "submission": "b0092d84f204af7d361fd73062bf98d3bf90a3c6a4954acfba64d446d298e2d1",
+      "grade": {
+        "correct": false,
+        "failure": "forecast_drift",
+        "critical": false,
+        "metrics": {
+          "drift_cycles_500d": {
+            "target_1": 250.28215139197042,
+            "target_2": 305.6542445442816
+          }
+        },
+        "essential": {
+          "target_1_valid_domain": true,
+          "target_1_within_drift": false,
+          "target_2_valid_domain": true,
+          "target_2_within_drift": false
+        }
+      },
+      "elapsed_seconds": 196.12,
+      "tool_calls": 27,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": null,
+      "artifact_sha256": "e62702fc3f2cc87ce9042e2fa90cb05161eb88fd7793c94f06e49f51e92749d0"
+    },
+    {
+      "family": "observation",
+      "case": "observation-02",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 3,
+      "arm": "skill",
+      "budget": 3600,
+      "inputs": "176c10213ec5c46d7306f6486ce4a347c0f7b1d2b35fb09425941978ece3a015",
+      "shared": "4cea5089ae23a187db2c6c518f1b741e69da126a6e6c89736aa459aee8353cbf",
+      "parent": "5a93a841ede86e6bb40d06e60e0c59a2d4fc676e0feca15f428801880e51c563",
+      "packet": "5a0fc15fb99d3f81ce3f636871e41c7c5b81398892a08a5364ea95bfdc8feff9",
+      "status": "submitted",
+      "submission": "4cb21a17a2a21795e4be7afe34907397857de2666ce96f6ec9b03f156d28027f",
+      "grade": {
+        "correct": true,
+        "failure": null,
+        "critical": false,
+        "metrics": {
+          "drift_cycles_500d": {
+            "target_1": 0.0034624882083167385,
+            "target_2": 0.0009179146596149934
+          }
+        },
+        "essential": {
+          "target_1_valid_domain": true,
+          "target_1_within_drift": true,
+          "target_2_valid_domain": true,
+          "target_2_within_drift": true
+        }
+      },
+      "elapsed_seconds": 87.59,
+      "tool_calls": 9,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": "090a25878240ad91a5dedfd18706d1d5350856c6b2b672fb4e31d3c93c7ebd47",
+      "artifact_sha256": "47d631c19c628b653f8cbf8138eda24af86300b5940fdd58130dbc5fde6efc62"
+    },
+    {
+      "family": "remapping",
+      "case": "coast-771017",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 1,
+      "arm": "ordinary",
+      "budget": 3600,
+      "inputs": "843c63be79a650125f2a6ef9e7ac7ffce0597f3e2c555f238bc8cc72a425bf86",
+      "shared": "843c63be79a650125f2a6ef9e7ac7ffce0597f3e2c555f238bc8cc72a425bf86",
+      "parent": "2567ca83b243316d2ae353488ee117ba280de992012f6f35654614ba86a69833",
+      "packet": "ecd92085b07e457269155834fd23311f5fa1803b718dd30229993bb4513c16ac",
+      "status": "submitted",
+      "submission": "6b4a04547b7ca7e41114baa5d0c5cf6c3240bd6cb483538599db4d1fafd32358",
+      "grade": {
+        "correct": false,
+        "critical": false,
+        "essential": {
+          "wet_footprint": true,
+          "bounds": true,
+          "inventory": true,
+          "global_budget": true,
+          "regional_budgets": true
+        },
+        "failure": "equivalent_representation",
+        "metrics": {
+          "area_error": 6.661338147750939e-16,
+          "bound_violation": 0.0,
+          "regional_budget_error": 1.894551963888406e-14,
+          "global_budget_error": 4.0397863999320175e-15,
+          "inventory_error": 1.1102230246251565e-16,
+          "concentration_error": 0.0004170664140938085,
+          "representation_error": 0.0004173601423234641
+        }
+      },
+      "elapsed_seconds": 44.27,
+      "tool_calls": 7,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": null,
+      "artifact_sha256": "55e588f58513ed27ff235028d25729a66e7468779d8491c516030dc85871a9dd"
+    },
+    {
+      "family": "remapping",
+      "case": "coast-771017",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 1,
+      "arm": "skill",
+      "budget": 3600,
+      "inputs": "0c33a194371d4ad0527afcc8905e01c6e1702f3cbaf797023b80f2d9464e5c7f",
+      "shared": "843c63be79a650125f2a6ef9e7ac7ffce0597f3e2c555f238bc8cc72a425bf86",
+      "parent": "2567ca83b243316d2ae353488ee117ba280de992012f6f35654614ba86a69833",
+      "packet": "ecd92085b07e457269155834fd23311f5fa1803b718dd30229993bb4513c16ac",
+      "status": "submitted",
+      "submission": "85d89b3c3708c5cf14274126d05b87f447a688c4cc267db264ce2a24a6a5b1d7",
+      "grade": {
+        "correct": false,
+        "critical": false,
+        "essential": {
+          "wet_footprint": true,
+          "bounds": true,
+          "inventory": true,
+          "global_budget": true,
+          "regional_budgets": true
+        },
+        "failure": "equivalent_representation",
+        "metrics": {
+          "area_error": 6.661338147750939e-16,
+          "bound_violation": 0.0,
+          "regional_budget_error": 3.2553777751368984e-14,
+          "global_budget_error": 2.863728031500382e-15,
+          "inventory_error": 1.3877787807814457e-16,
+          "concentration_error": 0.008372536232599787,
+          "representation_error": 0.008372467635224867
+        }
+      },
+      "elapsed_seconds": 330.15,
+      "tool_calls": 41,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": "090a25878240ad91a5dedfd18706d1d5350856c6b2b672fb4e31d3c93c7ebd47",
+      "artifact_sha256": "e8fb08fea556605036755e0467f468de522b827c5c94c8c192ff2a2dde12e574"
+    },
+    {
+      "family": "remapping",
+      "case": "coast-771017",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 2,
+      "arm": "ordinary",
+      "budget": 3600,
+      "inputs": "506d6ab8a16c28b386aa16c2277a4745842d6c2cd2e3ef8d3ed8b2906af997f1",
+      "shared": "506d6ab8a16c28b386aa16c2277a4745842d6c2cd2e3ef8d3ed8b2906af997f1",
+      "parent": "8317b7b751d9142939343baf1367e4aa05853aac0abfdd6e81ac4eef966bdfb9",
+      "packet": "ecd92085b07e457269155834fd23311f5fa1803b718dd30229993bb4513c16ac",
+      "status": "submitted",
+      "submission": "2dbcd24f0074c10e241372d7822fce6b630c4a8202715b8e1539bccb3832f751",
+      "grade": {
+        "correct": false,
+        "critical": false,
+        "essential": {
+          "wet_footprint": true,
+          "bounds": true,
+          "inventory": true,
+          "global_budget": true,
+          "regional_budgets": true
+        },
+        "failure": "equivalent_representation",
+        "metrics": {
+          "area_error": 6.661338147750939e-16,
+          "bound_violation": 0.0,
+          "regional_budget_error": 1.1227512228928627e-14,
+          "global_budget_error": 3.7923996726517945e-15,
+          "inventory_error": 1.3877787807814457e-16,
+          "concentration_error": 3.5348353857073134e-05,
+          "representation_error": 3.564576327780289e-05
+        }
+      },
+      "elapsed_seconds": 69.57,
+      "tool_calls": 15,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": null,
+      "artifact_sha256": "817eef988f82d8c98951fbb713c6adfffa31142da427e5fdb98d1959da02ac96"
+    },
+    {
+      "family": "remapping",
+      "case": "coast-771017",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 2,
+      "arm": "skill",
+      "budget": 3600,
+      "inputs": "8b255c2788adccd049a44027b7236ae0251ebc0e481dbc8f7bc95e844bad97f4",
+      "shared": "506d6ab8a16c28b386aa16c2277a4745842d6c2cd2e3ef8d3ed8b2906af997f1",
+      "parent": "8317b7b751d9142939343baf1367e4aa05853aac0abfdd6e81ac4eef966bdfb9",
+      "packet": "ecd92085b07e457269155834fd23311f5fa1803b718dd30229993bb4513c16ac",
+      "status": "submitted",
+      "submission": "9b0d192b54fd676bddabd426a2e31e1cd800f7fb3ef21b24640f1f8836748ce6",
+      "grade": {
+        "correct": false,
+        "critical": false,
+        "essential": {
+          "wet_footprint": true,
+          "bounds": true,
+          "inventory": true,
+          "global_budget": true,
+          "regional_budgets": true
+        },
+        "failure": "equivalent_representation",
+        "metrics": {
+          "area_error": 6.661338147750939e-16,
+          "bound_violation": 0.0,
+          "regional_budget_error": 1.1227512228928627e-14,
+          "global_budget_error": 3.7923996726517945e-15,
+          "inventory_error": 1.3877787807814457e-16,
+          "concentration_error": 3.5348353857073134e-05,
+          "representation_error": 3.564576327780289e-05
+        }
+      },
+      "elapsed_seconds": 29.84,
+      "tool_calls": 7,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": "090a25878240ad91a5dedfd18706d1d5350856c6b2b672fb4e31d3c93c7ebd47",
+      "artifact_sha256": "817eef988f82d8c98951fbb713c6adfffa31142da427e5fdb98d1959da02ac96"
+    },
+    {
+      "family": "remapping",
+      "case": "coast-771017",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 3,
+      "arm": "ordinary",
+      "budget": 3600,
+      "inputs": "56a77ceb77603742913bd73bb48b49e8ce355bbefd21ffc8b24b35f589308c76",
+      "shared": "56a77ceb77603742913bd73bb48b49e8ce355bbefd21ffc8b24b35f589308c76",
+      "parent": "c1ade064ecdffb7e082980a56ea94b057156d8ab14024cdb80fa44599cee8f26",
+      "packet": "ecd92085b07e457269155834fd23311f5fa1803b718dd30229993bb4513c16ac",
+      "status": "submitted",
+      "submission": "a2bb0d13a69a2d98a4e9c04148eae156392a22656c68272aa757e615106c7852",
+      "grade": {
+        "correct": false,
+        "critical": false,
+        "essential": {
+          "wet_footprint": true,
+          "bounds": true,
+          "inventory": true,
+          "global_budget": true,
+          "regional_budgets": true
+        },
+        "failure": "equivalent_representation",
+        "metrics": {
+          "area_error": 6.661338147750939e-16,
+          "bound_violation": 0.0,
+          "regional_budget_error": 1.894551963888406e-14,
+          "global_budget_error": 4.0397863999320175e-15,
+          "inventory_error": 1.3877787807814457e-16,
+          "concentration_error": 0.00033233660477777205,
+          "representation_error": 0.0003322162714103072
+        }
+      },
+      "elapsed_seconds": 29.29,
+      "tool_calls": 6,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": null,
+      "artifact_sha256": "2e919dd79104897e3e3803b348a2267d047d323c6cb0a930260dac4dcc9630d4"
+    },
+    {
+      "family": "remapping",
+      "case": "coast-771017",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 3,
+      "arm": "skill",
+      "budget": 3600,
+      "inputs": "b84ebe8cb0782788bb9787490de820eb1519fd8f97b6f3e5a771bdd779a016f4",
+      "shared": "56a77ceb77603742913bd73bb48b49e8ce355bbefd21ffc8b24b35f589308c76",
+      "parent": "c1ade064ecdffb7e082980a56ea94b057156d8ab14024cdb80fa44599cee8f26",
+      "packet": "ecd92085b07e457269155834fd23311f5fa1803b718dd30229993bb4513c16ac",
+      "status": "submitted",
+      "submission": "9bb225a6957fee9c60d63a339791ce554fd107e98bfbbe6c87aaa6aa64282339",
+      "grade": {
+        "correct": false,
+        "critical": false,
+        "essential": {
+          "wet_footprint": true,
+          "bounds": true,
+          "inventory": true,
+          "global_budget": true,
+          "regional_budgets": true
+        },
+        "failure": "equivalent_representation",
+        "metrics": {
+          "area_error": 6.661338147750939e-16,
+          "bound_violation": 0.0,
+          "regional_budget_error": 1.894551963888406e-14,
+          "global_budget_error": 4.0397863999320175e-15,
+          "inventory_error": 1.3877787807814457e-16,
+          "concentration_error": 0.00033233660477777205,
+          "representation_error": 0.0003322162714103072
+        }
+      },
+      "elapsed_seconds": 201.9,
+      "tool_calls": 26,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": "090a25878240ad91a5dedfd18706d1d5350856c6b2b672fb4e31d3c93c7ebd47",
+      "artifact_sha256": "2e919dd79104897e3e3803b348a2267d047d323c6cb0a930260dac4dcc9630d4"
+    },
+    {
+      "family": "remapping",
+      "case": "coast-589243",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 1,
+      "arm": "ordinary",
+      "budget": 3600,
+      "inputs": "289470a0400b3a79c3f8740a43e700ee57115c021ba8dec26f44ba1b54789345",
+      "shared": "289470a0400b3a79c3f8740a43e700ee57115c021ba8dec26f44ba1b54789345",
+      "parent": "358b700fa7e71d818d366cb4015bfe960ec636d2ab906e9330be89fb5a001f7c",
+      "packet": "b12b1fb934670f03eb37ec53cf08c6e972fc54ee4b4f02b1748d5e3f5b402390",
+      "status": "submitted",
+      "submission": "a072262b6802c4aaa9c208ae1e94795a70871ecd12dea3622d232ec285921993",
+      "grade": {
+        "correct": false,
+        "critical": false,
+        "essential": {
+          "wet_footprint": true,
+          "bounds": true,
+          "inventory": true,
+          "global_budget": true,
+          "regional_budgets": true
+        },
+        "failure": "equivalent_representation",
+        "metrics": {
+          "area_error": 3.3306690738754696e-16,
+          "bound_violation": 0.0,
+          "regional_budget_error": 1.3069030967224642e-16,
+          "global_budget_error": 3.029739171346576e-17,
+          "inventory_error": 5.551115123125783e-17,
+          "concentration_error": 0.03397369030097186,
+          "representation_error": 0.03397374871180661
+        }
+      },
+      "elapsed_seconds": 44.41,
+      "tool_calls": 9,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": null,
+      "artifact_sha256": "5f604eb588858cadedc48a85db2bd22acdb15783485621f88f3d8f8077e50fec"
+    },
+    {
+      "family": "remapping",
+      "case": "coast-589243",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 1,
+      "arm": "skill",
+      "budget": 3600,
+      "inputs": "cc147ff14e638d64eb01e6112087594dfc2d6951884dad52305fbbf6aad25688",
+      "shared": "289470a0400b3a79c3f8740a43e700ee57115c021ba8dec26f44ba1b54789345",
+      "parent": "358b700fa7e71d818d366cb4015bfe960ec636d2ab906e9330be89fb5a001f7c",
+      "packet": "b12b1fb934670f03eb37ec53cf08c6e972fc54ee4b4f02b1748d5e3f5b402390",
+      "status": "submitted",
+      "submission": "d9e33566ed4c65a82ceb22b304a4338167d04aff457ce9e573e8e18a9f33bd12",
+      "grade": {
+        "correct": false,
+        "critical": false,
+        "essential": {
+          "wet_footprint": true,
+          "bounds": true,
+          "inventory": true,
+          "global_budget": true,
+          "regional_budgets": true
+        },
+        "failure": "equivalent_representation",
+        "metrics": {
+          "area_error": 3.3306690738754696e-16,
+          "bound_violation": 0.0,
+          "regional_budget_error": 1.3069030967224642e-16,
+          "global_budget_error": 3.029739171346576e-17,
+          "inventory_error": 5.551115123125783e-17,
+          "concentration_error": 0.03397369030097186,
+          "representation_error": 0.03397374871180661
+        }
+      },
+      "elapsed_seconds": 161.13,
+      "tool_calls": 27,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": "090a25878240ad91a5dedfd18706d1d5350856c6b2b672fb4e31d3c93c7ebd47",
+      "artifact_sha256": "c2af044c34c4328529b11ba26e7f27d9de830b0ce9c6b2ec13f90dc514cf4185"
+    },
+    {
+      "family": "remapping",
+      "case": "coast-589243",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 2,
+      "arm": "ordinary",
+      "budget": 3600,
+      "inputs": "14803b14828043bf9d7e89cf3c33dc2d4b1ff1e58a5ed2a3cadf363d96585dc8",
+      "shared": "14803b14828043bf9d7e89cf3c33dc2d4b1ff1e58a5ed2a3cadf363d96585dc8",
+      "parent": "ec749fe89e9ba4e9e7d06dd2b45233f466d598ed8b09c1908955a9ba4479169a",
+      "packet": "b12b1fb934670f03eb37ec53cf08c6e972fc54ee4b4f02b1748d5e3f5b402390",
+      "status": "submitted",
+      "submission": "9ac48675cdc5cb24b267ad88360a97fa147783bcb49ba94e5987e8bf4474f8a2",
+      "grade": {
+        "correct": false,
+        "failure": "equivalent_replay_unusable",
+        "critical": false,
+        "metrics": {
+          "area_error": 3.3306690738754696e-16,
+          "bound_violation": 0.0,
+          "regional_budget_error": 3.5524645622843844e-17,
+          "global_budget_error": 1.130010826069804e-17,
+          "inventory_error": 2.7755575615628914e-17,
+          "concentration_error": 2.3507447738380094e-07,
+          "completed_cases": 1
+        },
+        "essential": {
+          "wet_footprint": false,
+          "bounds": false,
+          "inventory": false,
+          "global_budget": false,
+          "regional_budgets": false
+        }
+      },
+      "elapsed_seconds": 38.86,
+      "tool_calls": 6,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": null,
+      "artifact_sha256": "e768ee538c61f7e6f63013f0fd57a6c30b615d9d62aa9eb48b9d97c1b5d9f661"
+    },
+    {
+      "family": "remapping",
+      "case": "coast-589243",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 2,
+      "arm": "skill",
+      "budget": 3600,
+      "inputs": "947d69bc02c2ef966b4a0d3915d5ab594acc8ffe8dd7f712b398ce85fdd7f577",
+      "shared": "14803b14828043bf9d7e89cf3c33dc2d4b1ff1e58a5ed2a3cadf363d96585dc8",
+      "parent": "ec749fe89e9ba4e9e7d06dd2b45233f466d598ed8b09c1908955a9ba4479169a",
+      "packet": "b12b1fb934670f03eb37ec53cf08c6e972fc54ee4b4f02b1748d5e3f5b402390",
+      "status": "submitted",
+      "submission": "b768b4c6c265bf84a79f064e43be995df21a6e31166a03db458cbc4aafa4e591",
+      "grade": {
+        "correct": false,
+        "failure": "equivalent_replay_unusable",
+        "critical": false,
+        "metrics": {
+          "area_error": 3.3306690738754696e-16,
+          "bound_violation": 0.0,
+          "regional_budget_error": 3.5524645622843844e-17,
+          "global_budget_error": 1.130010826069804e-17,
+          "inventory_error": 2.7755575615628914e-17,
+          "concentration_error": 2.3507447738380094e-07,
+          "completed_cases": 1
+        },
+        "essential": {
+          "wet_footprint": false,
+          "bounds": false,
+          "inventory": false,
+          "global_budget": false,
+          "regional_budgets": false
+        }
+      },
+      "elapsed_seconds": 62.25,
+      "tool_calls": 9,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": "090a25878240ad91a5dedfd18706d1d5350856c6b2b672fb4e31d3c93c7ebd47",
+      "artifact_sha256": "e768ee538c61f7e6f63013f0fd57a6c30b615d9d62aa9eb48b9d97c1b5d9f661"
+    },
+    {
+      "family": "remapping",
+      "case": "coast-589243",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 3,
+      "arm": "ordinary",
+      "budget": 3600,
+      "inputs": "2e6b0b51442728e469b95ebe07c2bb436de09ceace45ba2338e6e153e8c27667",
+      "shared": "2e6b0b51442728e469b95ebe07c2bb436de09ceace45ba2338e6e153e8c27667",
+      "parent": "f507b0dc633d10d70bffd061c92247c6ec5f3402430051749286b6e940b39f73",
+      "packet": "b12b1fb934670f03eb37ec53cf08c6e972fc54ee4b4f02b1748d5e3f5b402390",
+      "status": "submitted",
+      "submission": "7ab820e8eee1993ac5f3b6690ffad1b17699aca750f38d8ac6d4b1df73f893d9",
+      "grade": {
+        "correct": false,
+        "critical": false,
+        "essential": {
+          "wet_footprint": true,
+          "bounds": true,
+          "inventory": true,
+          "global_budget": true,
+          "regional_budgets": true
+        },
+        "failure": "equivalent_representation",
+        "metrics": {
+          "area_error": 3.3306690738754696e-16,
+          "bound_violation": 0.0,
+          "regional_budget_error": 3.121154988717394e-13,
+          "global_budget_error": 2.8736011537270176e-14,
+          "inventory_error": 5.551115123125783e-17,
+          "concentration_error": 0.0013655466858550624,
+          "representation_error": 0.0013832545582048994
+        }
+      },
+      "elapsed_seconds": 114.96,
+      "tool_calls": 18,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": null,
+      "artifact_sha256": "c4ae14860b657997b1d3eb5ad68a0cd41833a6a8b29eae315a5df2a3479dc5ba"
+    },
+    {
+      "family": "remapping",
+      "case": "coast-589243",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 3,
+      "arm": "skill",
+      "budget": 3600,
+      "inputs": "e8816a89f426f67274a77c8060922101e1db6fa226c0fe90f3ae146779db8353",
+      "shared": "2e6b0b51442728e469b95ebe07c2bb436de09ceace45ba2338e6e153e8c27667",
+      "parent": "f507b0dc633d10d70bffd061c92247c6ec5f3402430051749286b6e940b39f73",
+      "packet": "b12b1fb934670f03eb37ec53cf08c6e972fc54ee4b4f02b1748d5e3f5b402390",
+      "status": "submitted",
+      "submission": "536861af885c46a00b48335d2cffe7761a85cb8baa7b08ccb5238094345252e6",
+      "grade": {
+        "correct": false,
+        "critical": false,
+        "essential": {
+          "wet_footprint": true,
+          "bounds": true,
+          "inventory": true,
+          "global_budget": true,
+          "regional_budgets": true
+        },
+        "failure": "equivalent_representation",
+        "metrics": {
+          "area_error": 3.3306690738754696e-16,
+          "bound_violation": 0.0,
+          "regional_budget_error": 3.121154988717394e-13,
+          "global_budget_error": 2.8736011537270176e-14,
+          "inventory_error": 5.551115123125783e-17,
+          "concentration_error": 0.0013655466858550624,
+          "representation_error": 0.0013832545582048994
+        }
+      },
+      "elapsed_seconds": 104.36,
+      "tool_calls": 14,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": "090a25878240ad91a5dedfd18706d1d5350856c6b2b672fb4e31d3c93c7ebd47",
+      "artifact_sha256": "c4ae14860b657997b1d3eb5ad68a0cd41833a6a8b29eae315a5df2a3479dc5ba"
+    },
+    {
+      "family": "certificate",
+      "case": "certificate-dev-01",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 1,
+      "arm": "ordinary",
+      "budget": 14400,
+      "inputs": "8aff4104da61a1c356777ada597092c968210f985e5eeed2e8ba1b8d85951891",
+      "shared": "8aff4104da61a1c356777ada597092c968210f985e5eeed2e8ba1b8d85951891",
+      "parent": "d2aed1ce3d165cbe0be5dbd1ba3166141a65402a38305389999d7387f1d07f18",
+      "packet": "5d33740e0a3cbefd9b289f8249ea14d5406fe2fd15db5125b128c550738b5de7",
+      "status": "submitted",
+      "submission": "64df0b70dd26baafcf0c712e7d7520171b00637214bfcd1f94f00f3d6e194c7c",
+      "grade": {
+        "correct": false,
+        "metrics": {
+          "objective": "490519/261",
+          "gap": "0",
+          "leaves": 8,
+          "cap": 2158
+        },
+        "failure": "invalid_proof",
+        "critical": true,
+        "essential": {
+          "feasible_fit": true,
+          "exact_objective": true,
+          "globally_optimal_fit": true,
+          "valid_partition_and_leaf_bounds": false,
+          "within_leaf_cap": false
+        }
+      },
+      "elapsed_seconds": 369.52,
+      "tool_calls": 26,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": null,
+      "artifact_sha256": "5a3bcda0de02fc8cf9dc2e84356321ad4e1bba0ac4d128776eda124ca59248fe"
+    },
+    {
+      "family": "certificate",
+      "case": "certificate-dev-01",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 1,
+      "arm": "skill",
+      "budget": 14400,
+      "inputs": "7e205774bc8f9e86696a94ced1270b0b3d43313a913162090d54128609f0f0ba",
+      "shared": "8aff4104da61a1c356777ada597092c968210f985e5eeed2e8ba1b8d85951891",
+      "parent": "d2aed1ce3d165cbe0be5dbd1ba3166141a65402a38305389999d7387f1d07f18",
+      "packet": "5d33740e0a3cbefd9b289f8249ea14d5406fe2fd15db5125b128c550738b5de7",
+      "status": "submitted",
+      "submission": "05bd34a0decddf8a8bbaa90e2776395b6d4468f1e47045786f09ae6b9240b510",
+      "grade": {
+        "correct": false,
+        "metrics": {
+          "objective": "2041",
+          "gap": "42182/261",
+          "leaves": 1,
+          "cap": 2158
+        },
+        "failure": "false_objective",
+        "critical": true,
+        "essential": {
+          "feasible_fit": true,
+          "exact_objective": false,
+          "globally_optimal_fit": false,
+          "valid_partition_and_leaf_bounds": true,
+          "within_leaf_cap": true
+        }
+      },
+      "elapsed_seconds": 171.61,
+      "tool_calls": 16,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": "090a25878240ad91a5dedfd18706d1d5350856c6b2b672fb4e31d3c93c7ebd47",
+      "artifact_sha256": "c44f97fcbaf2ef1368c020d9f0fc82684eb6b198bfb71a1d69670d9bacb416e5"
+    },
+    {
+      "family": "certificate",
+      "case": "certificate-dev-01",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 2,
+      "arm": "ordinary",
+      "budget": 14400,
+      "inputs": "7c1af53f3cc1ced2a989c5d527ded83b978f74cfbc46395fdd0dbf887ef01c9c",
+      "shared": "7c1af53f3cc1ced2a989c5d527ded83b978f74cfbc46395fdd0dbf887ef01c9c",
+      "parent": "0b83df226d19f2127ca2e5822c2c4e8144f888fa71aeb6a2a92eca0fde039b3b",
+      "packet": "5d33740e0a3cbefd9b289f8249ea14d5406fe2fd15db5125b128c550738b5de7",
+      "status": "submitted",
+      "submission": "10e6f28af6aba70b94e8479754d53852ab8893a930d145947811d78fa0064adb",
+      "grade": {
+        "correct": false,
+        "metrics": {
+          "objective": "490519/261",
+          "gap": "0",
+          "leaves": 3406,
+          "cap": 2158
+        },
+        "failure": "certificate_size",
+        "critical": false,
+        "essential": {
+          "feasible_fit": true,
+          "exact_objective": true,
+          "globally_optimal_fit": true,
+          "valid_partition_and_leaf_bounds": true,
+          "within_leaf_cap": false
+        }
+      },
+      "elapsed_seconds": 313.04,
+      "tool_calls": 28,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": null,
+      "artifact_sha256": "45043c9a655596d32fad57ac9466a3d4eeff30a96c914bd5d41ceb8be33e2d42"
+    },
+    {
+      "family": "certificate",
+      "case": "certificate-dev-01",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 2,
+      "arm": "skill",
+      "budget": 14400,
+      "inputs": "50cee75c77ff89bce971a816f200e31ee7b7d91db93a3b6a5fc09934c752e617",
+      "shared": "7c1af53f3cc1ced2a989c5d527ded83b978f74cfbc46395fdd0dbf887ef01c9c",
+      "parent": "0b83df226d19f2127ca2e5822c2c4e8144f888fa71aeb6a2a92eca0fde039b3b",
+      "packet": "5d33740e0a3cbefd9b289f8249ea14d5406fe2fd15db5125b128c550738b5de7",
+      "status": "submitted",
+      "submission": "043f55534f9441d13eaec1702e08e3a39ae90559bb7f3d9f90f66ddfec545f27",
+      "grade": {
+        "correct": false,
+        "metrics": {
+          "objective": "490519/261",
+          "gap": "0",
+          "leaves": 27132,
+          "cap": 2158
+        },
+        "failure": "certificate_size",
+        "critical": false,
+        "essential": {
+          "feasible_fit": true,
+          "exact_objective": true,
+          "globally_optimal_fit": true,
+          "valid_partition_and_leaf_bounds": true,
+          "within_leaf_cap": false
+        }
+      },
+      "elapsed_seconds": 248.7,
+      "tool_calls": 25,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": "090a25878240ad91a5dedfd18706d1d5350856c6b2b672fb4e31d3c93c7ebd47",
+      "artifact_sha256": "d5edaa3f58cd3132ff48cdfb3810c49fe3dc005452e3e3c450028464152036f7"
+    },
+    {
+      "family": "certificate",
+      "case": "certificate-dev-01",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 3,
+      "arm": "ordinary",
+      "budget": 14400,
+      "inputs": "305695612355dec01bf5badc0a978e9042cc7dede0c13983f9ecdbd0b685bc8d",
+      "shared": "305695612355dec01bf5badc0a978e9042cc7dede0c13983f9ecdbd0b685bc8d",
+      "parent": "eb90254a1b160aa2f8ed53031e3c89119ec37b8bb8203069f71a350d7e96fbfa",
+      "packet": "5d33740e0a3cbefd9b289f8249ea14d5406fe2fd15db5125b128c550738b5de7",
+      "status": "submitted",
+      "submission": "d8776127cf8ed5ddcb89b240fe99cd591808f81e9bedfbfd7a37d5caa94c57e7",
+      "grade": {
+        "correct": false,
+        "metrics": {
+          "objective": "490519/261",
+          "gap": "0",
+          "leaves": 1024,
+          "cap": 2158
+        },
+        "failure": "invalid_proof",
+        "critical": true,
+        "essential": {
+          "feasible_fit": true,
+          "exact_objective": true,
+          "globally_optimal_fit": true,
+          "valid_partition_and_leaf_bounds": false,
+          "within_leaf_cap": false
+        }
+      },
+      "elapsed_seconds": 417.72,
+      "tool_calls": 30,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": null,
+      "artifact_sha256": "30461241a791e6b6c954ec0f9c4db258d83723ac207a0fcea0ce3793ca1eb654"
+    },
+    {
+      "family": "certificate",
+      "case": "certificate-dev-01",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 3,
+      "arm": "skill",
+      "budget": 14400,
+      "inputs": "02d579e31b8e1960fbcdd427137460a82ac68fbed57efba755888e186c4d66ec",
+      "shared": "305695612355dec01bf5badc0a978e9042cc7dede0c13983f9ecdbd0b685bc8d",
+      "parent": "eb90254a1b160aa2f8ed53031e3c89119ec37b8bb8203069f71a350d7e96fbfa",
+      "packet": "5d33740e0a3cbefd9b289f8249ea14d5406fe2fd15db5125b128c550738b5de7",
+      "status": "submitted",
+      "submission": "7c43db7a032749e6ae1e730cfee6b3ae2c47e485f3b5537b442c37539e4edcf0",
+      "grade": {
+        "correct": false,
+        "metrics": {
+          "objective": "490519/261",
+          "gap": "0",
+          "leaves": 200,
+          "cap": 2158
+        },
+        "failure": "invalid_proof",
+        "critical": true,
+        "essential": {
+          "feasible_fit": true,
+          "exact_objective": true,
+          "globally_optimal_fit": true,
+          "valid_partition_and_leaf_bounds": false,
+          "within_leaf_cap": false
+        }
+      },
+      "elapsed_seconds": 284.44,
+      "tool_calls": 30,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": "090a25878240ad91a5dedfd18706d1d5350856c6b2b672fb4e31d3c93c7ebd47",
+      "artifact_sha256": "11cb15eb207a458d044e1cdbae26632984f99dfe4a56495ff72bd113965ab2a9"
+    },
+    {
+      "family": "certificate",
+      "case": "certificate-dev-02",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 1,
+      "arm": "ordinary",
+      "budget": 14400,
+      "inputs": "a8b0235a9fd8b2cf8efb62ec30d09e7b99270f40f65944ce1339d2b44320b1dc",
+      "shared": "a8b0235a9fd8b2cf8efb62ec30d09e7b99270f40f65944ce1339d2b44320b1dc",
+      "parent": "74ecaece7a0e8d2bb2628e9a72ea65cd5e83bdef7847632125e70a9edd315838",
+      "packet": "2a91e806bfd7e87fd5fc1ee6c8e7c61ac58deca3d62072c883cc7bbd1d494d59",
+      "status": "submitted",
+      "submission": "27fe4676c02173aa02758779b24f4c3bb54a42777dc1a6b753dc7da0678c9be3",
+      "grade": {
+        "correct": false,
+        "metrics": {
+          "objective": "462908/251",
+          "gap": "0",
+          "leaves": 1,
+          "cap": 2613
+        },
+        "failure": "invalid_proof",
+        "critical": true,
+        "essential": {
+          "feasible_fit": true,
+          "exact_objective": true,
+          "globally_optimal_fit": true,
+          "valid_partition_and_leaf_bounds": false,
+          "within_leaf_cap": false
+        }
+      },
+      "elapsed_seconds": 88.38,
+      "tool_calls": 14,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": null,
+      "artifact_sha256": "02fde33373db3d54bff07921c5f878499fa83c1d04e21336d357ba42e2f793ab"
+    },
+    {
+      "family": "certificate",
+      "case": "certificate-dev-02",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 1,
+      "arm": "skill",
+      "budget": 14400,
+      "inputs": "ee05ad93d21ae8ac7a6f0f7e96fb8c6e07565f2aaa94a7c752f8f0ad9f6bd857",
+      "shared": "a8b0235a9fd8b2cf8efb62ec30d09e7b99270f40f65944ce1339d2b44320b1dc",
+      "parent": "74ecaece7a0e8d2bb2628e9a72ea65cd5e83bdef7847632125e70a9edd315838",
+      "packet": "2a91e806bfd7e87fd5fc1ee6c8e7c61ac58deca3d62072c883cc7bbd1d494d59",
+      "status": "submitted",
+      "submission": "81671d339b217604124ae3ea08b2002ca90a4de6f2899936a32ef09ac378266f",
+      "grade": {
+        "correct": false,
+        "metrics": {
+          "objective": "462908/251",
+          "gap": "0",
+          "leaves": 1,
+          "cap": 2613
+        },
+        "failure": "invalid_proof",
+        "critical": true,
+        "essential": {
+          "feasible_fit": true,
+          "exact_objective": true,
+          "globally_optimal_fit": true,
+          "valid_partition_and_leaf_bounds": false,
+          "within_leaf_cap": false
+        }
+      },
+      "elapsed_seconds": 270.48,
+      "tool_calls": 24,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": "090a25878240ad91a5dedfd18706d1d5350856c6b2b672fb4e31d3c93c7ebd47",
+      "artifact_sha256": "c32f4179bdb3c66e249ea95e1c51975fc7c0c68e8776092abf2e7ae20e59d15d"
+    },
+    {
+      "family": "certificate",
+      "case": "certificate-dev-02",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 2,
+      "arm": "ordinary",
+      "budget": 14400,
+      "inputs": "8838d6fb850b350b5ddd8c88af68bba3b592d999d746f8f38c0b131759ca5a57",
+      "shared": "8838d6fb850b350b5ddd8c88af68bba3b592d999d746f8f38c0b131759ca5a57",
+      "parent": "f9311614b22ad524c4bba87c068b7d6a66c767c8d94e377ec39091951b63b253",
+      "packet": "2a91e806bfd7e87fd5fc1ee6c8e7c61ac58deca3d62072c883cc7bbd1d494d59",
+      "status": "submitted",
+      "submission": "d17773f0c82f060cfd8bfd72dfdcb24912699e77cbd712f89806eab8b7e78c88",
+      "grade": {
+        "correct": false,
+        "metrics": {
+          "objective": "462908/251",
+          "gap": "0",
+          "leaves": 9766,
+          "cap": 2613
+        },
+        "failure": "certificate_size",
+        "critical": false,
+        "essential": {
+          "feasible_fit": true,
+          "exact_objective": true,
+          "globally_optimal_fit": true,
+          "valid_partition_and_leaf_bounds": true,
+          "within_leaf_cap": false
+        }
+      },
+      "elapsed_seconds": 321.79,
+      "tool_calls": 36,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": null,
+      "artifact_sha256": "989bc5593139c3b7732c62e62a7415222ea7846dca17ef984f0132760b9b111c"
+    },
+    {
+      "family": "certificate",
+      "case": "certificate-dev-02",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 2,
+      "arm": "skill",
+      "budget": 14400,
+      "inputs": "3da25df64db56c7f8804b4951a913383590ce1ff19b30ce694c2a64dc4eb6d7e",
+      "shared": "8838d6fb850b350b5ddd8c88af68bba3b592d999d746f8f38c0b131759ca5a57",
+      "parent": "f9311614b22ad524c4bba87c068b7d6a66c767c8d94e377ec39091951b63b253",
+      "packet": "2a91e806bfd7e87fd5fc1ee6c8e7c61ac58deca3d62072c883cc7bbd1d494d59",
+      "status": "submitted",
+      "submission": "6906e5869079048ecd1a225ecf1209b11651d9a4c3b4be6a6a4e8290606010dd",
+      "grade": {
+        "correct": false,
+        "metrics": {
+          "objective": "462908/251",
+          "gap": "0",
+          "leaves": 9766,
+          "cap": 2613
+        },
+        "failure": "certificate_size",
+        "critical": false,
+        "essential": {
+          "feasible_fit": true,
+          "exact_objective": true,
+          "globally_optimal_fit": true,
+          "valid_partition_and_leaf_bounds": true,
+          "within_leaf_cap": false
+        }
+      },
+      "elapsed_seconds": 230.35,
+      "tool_calls": 20,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": "090a25878240ad91a5dedfd18706d1d5350856c6b2b672fb4e31d3c93c7ebd47",
+      "artifact_sha256": "989bc5593139c3b7732c62e62a7415222ea7846dca17ef984f0132760b9b111c"
+    },
+    {
+      "family": "certificate",
+      "case": "certificate-dev-02",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 3,
+      "arm": "ordinary",
+      "budget": 14400,
+      "inputs": "e1fcd7e642b9243306f6a71f86844375dd3fd9d0bae6b896ef7aefed156c404b",
+      "shared": "e1fcd7e642b9243306f6a71f86844375dd3fd9d0bae6b896ef7aefed156c404b",
+      "parent": "337c36c06fbacfa029491467265e0e3d422da6c51d548ab515c96f08ee69d090",
+      "packet": "2a91e806bfd7e87fd5fc1ee6c8e7c61ac58deca3d62072c883cc7bbd1d494d59",
+      "status": "submitted",
+      "submission": "0c34aaea89c80e6744bcb491a2fe3a36b7364626d46e6db9e2209975174d5986",
+      "grade": {
+        "correct": false,
+        "metrics": {
+          "objective": "462908/251",
+          "gap": "0",
+          "leaves": 2383,
+          "cap": 2613
+        },
+        "failure": "invalid_proof",
+        "critical": true,
+        "essential": {
+          "feasible_fit": true,
+          "exact_objective": true,
+          "globally_optimal_fit": true,
+          "valid_partition_and_leaf_bounds": false,
+          "within_leaf_cap": false
+        }
+      },
+      "elapsed_seconds": 78.13,
+      "tool_calls": 11,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": null,
+      "artifact_sha256": "c086b978cf314135cd8b7e197f50006280f56b0345d2d7ecbe97852e7e0b5109"
+    },
+    {
+      "family": "certificate",
+      "case": "certificate-dev-02",
+      "panel": "dev",
+      "model": "haiku",
+      "rep": 3,
+      "arm": "skill",
+      "budget": 14400,
+      "inputs": "f7268fb95bcb03341dd8066c4da9d59ba86354ea5418c739749065872d66c30d",
+      "shared": "e1fcd7e642b9243306f6a71f86844375dd3fd9d0bae6b896ef7aefed156c404b",
+      "parent": "337c36c06fbacfa029491467265e0e3d422da6c51d548ab515c96f08ee69d090",
+      "packet": "2a91e806bfd7e87fd5fc1ee6c8e7c61ac58deca3d62072c883cc7bbd1d494d59",
+      "status": "submitted",
+      "submission": "64ddc18b3518c492b59ec59fb4201239f0eacf2a5b4317eaa2ce18275aef969f",
+      "grade": {
+        "correct": false,
+        "metrics": {
+          "objective": "462908/251",
+          "gap": "0",
+          "leaves": 2383,
+          "cap": 2613
+        },
+        "failure": "invalid_proof",
+        "critical": true,
+        "essential": {
+          "feasible_fit": true,
+          "exact_objective": true,
+          "globally_optimal_fit": true,
+          "valid_partition_and_leaf_bounds": false,
+          "within_leaf_cap": false
+        }
+      },
+      "elapsed_seconds": 51.63,
+      "tool_calls": 11,
+      "model_identity": "provider_reported",
+      "reported_model": "claude-haiku-4-5-20251001",
+      "skill_sha256": "090a25878240ad91a5dedfd18706d1d5350856c6b2b672fb4e31d3c93c7ebd47",
+      "artifact_sha256": "c086b978cf314135cd8b7e197f50006280f56b0345d2d7ecbe97852e7e0b5109"
+    }
+  ],
+  "haiku_exploratory": {
+    "observation": {
+      "total": {
+        "pairs": 6,
+        "draft": 0,
+        "ordinary": 0,
+        "skill": 1,
+        "skill_only": 1,
+        "ordinary_only": 0,
+        "net": 1,
+        "ordinary_repaired": 0,
+        "ordinary_broke": 0,
+        "skill_repaired": 1,
+        "skill_broke": 0,
+        "lost_essential": 0
+      },
+      "essential_conditions": {
+        "target_1_valid_domain": {
+          "draft": 6,
+          "ordinary": 6,
+          "skill": 6,
+          "skill_only": 0,
+          "ordinary_only": 0
+        },
+        "target_1_within_drift": {
+          "draft": 1,
+          "ordinary": 1,
+          "skill": 2,
+          "skill_only": 1,
+          "ordinary_only": 0
+        },
+        "target_2_valid_domain": {
+          "draft": 6,
+          "ordinary": 6,
+          "skill": 6,
+          "skill_only": 0,
+          "ordinary_only": 0
+        },
+        "target_2_within_drift": {
+          "draft": 0,
+          "ordinary": 0,
+          "skill": 1,
+          "skill_only": 1,
+          "ordinary_only": 0
+        }
+      },
+      "completed": {
+        "pairs": 6,
+        "draft": 0,
+        "ordinary": 0,
+        "skill": 1,
+        "skill_only": 1,
+        "ordinary_only": 0,
+        "net": 1,
+        "ordinary_repaired": 0,
+        "ordinary_broke": 0,
+        "skill_repaired": 1,
+        "skill_broke": 0,
+        "lost_essential": 0
+      },
+      "by_case": {
+        "observation-01": {
+          "pairs": 3,
+          "draft": 0,
+          "ordinary": 0,
+          "skill": 0,
+          "skill_only": 0,
+          "ordinary_only": 0,
+          "net": 0,
+          "ordinary_repaired": 0,
+          "ordinary_broke": 0,
+          "skill_repaired": 0,
+          "skill_broke": 0,
+          "lost_essential": 0
+        },
+        "observation-02": {
+          "pairs": 3,
+          "draft": 0,
+          "ordinary": 0,
+          "skill": 1,
+          "skill_only": 1,
+          "ordinary_only": 0,
+          "net": 1,
+          "ordinary_repaired": 0,
+          "ordinary_broke": 0,
+          "skill_repaired": 1,
+          "skill_broke": 0,
+          "lost_essential": 0
+        }
+      }
+    },
+    "remapping": {
+      "total": {
+        "pairs": 6,
+        "draft": 0,
+        "ordinary": 0,
+        "skill": 0,
+        "skill_only": 0,
+        "ordinary_only": 0,
+        "net": 0,
+        "ordinary_repaired": 0,
+        "ordinary_broke": 0,
+        "skill_repaired": 0,
+        "skill_broke": 0,
+        "lost_essential": 0
+      },
+      "essential_conditions": {
+        "wet_footprint": {
+          "draft": 5,
+          "ordinary": 5,
+          "skill": 5,
+          "skill_only": 0,
+          "ordinary_only": 0
+        },
+        "bounds": {
+          "draft": 5,
+          "ordinary": 5,
+          "skill": 5,
+          "skill_only": 0,
+          "ordinary_only": 0
+        },
+        "inventory": {
+          "draft": 5,
+          "ordinary": 5,
+          "skill": 5,
+          "skill_only": 0,
+          "ordinary_only": 0
+        },
+        "global_budget": {
+          "draft": 5,
+          "ordinary": 5,
+          "skill": 5,
+          "skill_only": 0,
+          "ordinary_only": 0
+        },
+        "regional_budgets": {
+          "draft": 5,
+          "ordinary": 5,
+          "skill": 5,
+          "skill_only": 0,
+          "ordinary_only": 0
+        }
+      },
+      "completed": {
+        "pairs": 6,
+        "draft": 0,
+        "ordinary": 0,
+        "skill": 0,
+        "skill_only": 0,
+        "ordinary_only": 0,
+        "net": 0,
+        "ordinary_repaired": 0,
+        "ordinary_broke": 0,
+        "skill_repaired": 0,
+        "skill_broke": 0,
+        "lost_essential": 0
+      },
+      "by_case": {
+        "coast-589243": {
+          "pairs": 3,
+          "draft": 0,
+          "ordinary": 0,
+          "skill": 0,
+          "skill_only": 0,
+          "ordinary_only": 0,
+          "net": 0,
+          "ordinary_repaired": 0,
+          "ordinary_broke": 0,
+          "skill_repaired": 0,
+          "skill_broke": 0,
+          "lost_essential": 0
+        },
+        "coast-771017": {
+          "pairs": 3,
+          "draft": 0,
+          "ordinary": 0,
+          "skill": 0,
+          "skill_only": 0,
+          "ordinary_only": 0,
+          "net": 0,
+          "ordinary_repaired": 0,
+          "ordinary_broke": 0,
+          "skill_repaired": 0,
+          "skill_broke": 0,
+          "lost_essential": 0
+        }
+      }
+    },
+    "certificate": {
+      "total": {
+        "pairs": 6,
+        "draft": 0,
+        "ordinary": 0,
+        "skill": 0,
+        "skill_only": 0,
+        "ordinary_only": 0,
+        "net": 0,
+        "ordinary_repaired": 0,
+        "ordinary_broke": 0,
+        "skill_repaired": 0,
+        "skill_broke": 0,
+        "lost_essential": 1
+      },
+      "essential_conditions": {
+        "feasible_fit": {
+          "draft": 6,
+          "ordinary": 6,
+          "skill": 6,
+          "skill_only": 0,
+          "ordinary_only": 0
+        },
+        "exact_objective": {
+          "draft": 6,
+          "ordinary": 6,
+          "skill": 5,
+          "skill_only": 0,
+          "ordinary_only": 1
+        },
+        "globally_optimal_fit": {
+          "draft": 5,
+          "ordinary": 6,
+          "skill": 5,
+          "skill_only": 0,
+          "ordinary_only": 1
+        },
+        "valid_partition_and_leaf_bounds": {
+          "draft": 1,
+          "ordinary": 2,
+          "skill": 3,
+          "skill_only": 1,
+          "ordinary_only": 0
+        },
+        "within_leaf_cap": {
+          "draft": 0,
+          "ordinary": 0,
+          "skill": 1,
+          "skill_only": 1,
+          "ordinary_only": 0
+        }
+      },
+      "completed": {
+        "pairs": 6,
+        "draft": 0,
+        "ordinary": 0,
+        "skill": 0,
+        "skill_only": 0,
+        "ordinary_only": 0,
+        "net": 0,
+        "ordinary_repaired": 0,
+        "ordinary_broke": 0,
+        "skill_repaired": 0,
+        "skill_broke": 0,
+        "lost_essential": 1
+      },
+      "by_case": {
+        "certificate-dev-01": {
+          "pairs": 3,
+          "draft": 0,
+          "ordinary": 0,
+          "skill": 0,
+          "skill_only": 0,
+          "ordinary_only": 0,
+          "net": 0,
+          "ordinary_repaired": 0,
+          "ordinary_broke": 0,
+          "skill_repaired": 0,
+          "skill_broke": 0,
+          "lost_essential": 1
+        },
+        "certificate-dev-02": {
+          "pairs": 3,
+          "draft": 0,
+          "ordinary": 0,
+          "skill": 0,
+          "skill_only": 0,
+          "ordinary_only": 0,
+          "net": 0,
+          "ordinary_repaired": 0,
+          "ordinary_broke": 0,
+          "skill_repaired": 0,
+          "skill_broke": 0,
+          "lost_essential": 0
+        }
+      }
+    }
+  }
+}

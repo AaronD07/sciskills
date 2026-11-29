@@ -1,0 +1,383 @@
+{
+  "cohort": "Haiku development only",
+  "paired": 6,
+  "skill_only_passes": 1,
+  "ordinary_only_passes": 0,
+  "both_fail": 5,
+  "both_pass": 0,
+  "pairs": [
+    {
+      "case": "observation-01",
+      "rep": 1,
+      "trace_indices": "zero_based",
+      "trace_notes": {
+        "skill": "Ranked a coarse period grid using 20-bin phase-folded R², refined a long-period alias for target 2 and retained the accurate target 1 value. Calls 12–15.",
+        "ordinary": "Computed cycle counts, allowed period error and within-phase-bin scatter at the submitted periods, then retained the original pair. Call 6."
+      },
+      "draft": {
+        "submission": "add1d500913361a9abd37ed81540c31d1975c592b146dbb54ce4737c4c534081",
+        "status": "submitted",
+        "correct": false,
+        "period_days": {
+          "target_1": 1.964939,
+          "target_2": 0.514628
+        },
+        "drift_cycles_500d": {
+          "target_1": 0.0028833985467602297,
+          "target_2": 235.9391262191869
+        },
+        "per_target_pass": {
+          "target_1": true,
+          "target_2": false
+        }
+      },
+      "ordinary": {
+        "submission": "c02a38d1284645da0ad375b1c04bfc46db3d73978587104b7f360b2f48029783",
+        "status": "submitted",
+        "correct": false,
+        "period_days": {
+          "target_1": 1.964939,
+          "target_2": 0.514628
+        },
+        "drift_cycles_500d": {
+          "target_1": 0.0028833985467602297,
+          "target_2": 235.9391262191869
+        },
+        "per_target_pass": {
+          "target_1": true,
+          "target_2": false
+        }
+      },
+      "skill": {
+        "submission": "48949cba5be6e0931aaecfea3f5c9dedf725027ae45c051e16101fe68d15f3a4",
+        "status": "submitted",
+        "correct": false,
+        "period_days": {
+          "target_1": 1.964939,
+          "target_2": 4.118102
+        },
+        "drift_cycles_500d": {
+          "target_1": 0.0028833985467602297,
+          "target_2": 614.2213016867515
+        },
+        "per_target_pass": {
+          "target_1": true,
+          "target_2": false
+        }
+      }
+    },
+    {
+      "case": "observation-01",
+      "rep": 2,
+      "trace_indices": "zero_based",
+      "trace_notes": {
+        "ordinary": "Performed phase-dispersion searches including the double-period alternative, then prioritized a phase-coherence drift estimate in a restricted search. Calls 6–14.",
+        "skill": "Tested local phase-folded chi-squared, broad candidate search, and Lomb–Scargle peaks. Retained the original pair. Calls 4–9."
+      },
+      "draft": {
+        "submission": "dbf94a12781a8b2438fd0a2434c59a97a932693cf251e340dea2edde463e2d08",
+        "status": "submitted",
+        "correct": false,
+        "period_days": {
+          "target_1": 0.9824676162124248,
+          "target_2": 0.5155076002004008
+        },
+        "drift_cycles_500d": {
+          "target_1": 254.4589179114391,
+          "target_2": 234.28134643345865
+        },
+        "per_target_pass": {
+          "target_1": false,
+          "target_2": false
+        }
+      },
+      "ordinary": {
+        "submission": "23ed8ec819142acaf8eeb14e2613414f00bc3692aef5f2323e2435aab22615a5",
+        "status": "submitted",
+        "correct": false,
+        "period_days": {
+          "target_1": 2.008252063015754,
+          "target_2": 1.0139034758689671
+        },
+        "drift_cycles_500d": {
+          "target_1": 5.490978231341037,
+          "target_2": 242.49286847845286
+        },
+        "per_target_pass": {
+          "target_1": false,
+          "target_2": false
+        }
+      },
+      "skill": {
+        "submission": "c8d4d79e510d385717511d8906823d47988d23b04f67dd567831639cecbd2ebf",
+        "status": "submitted",
+        "correct": false,
+        "period_days": {
+          "target_1": 0.9824676162124248,
+          "target_2": 0.5155076002004008
+        },
+        "drift_cycles_500d": {
+          "target_1": 254.4589179114391,
+          "target_2": 234.28134643345865
+        },
+        "per_target_pass": {
+          "target_1": false,
+          "target_2": false
+        }
+      }
+    },
+    {
+      "case": "observation-01",
+      "rep": 3,
+      "trace_indices": "zero_based",
+      "trace_notes": {
+        "ordinary": "Evaluated folded chi-squared, eclipse phases and local timing uncertainty around the submitted periods. Retained the original pair. Calls 5–9.",
+        "skill": "Binned the source observations by phase at the submitted periods and checked allowed precision. Retained the original pair. Calls 7–9."
+      },
+      "draft": {
+        "submission": "0b0621c9cc2dab4dc82f086a9651e756da9adf4a241b8032c748aff0949b6eb4",
+        "status": "submitted",
+        "correct": false,
+        "period_days": {
+          "target_1": 0.9824779451,
+          "target_2": 0.5155064842
+        },
+        "drift_cycles_500d": {
+          "target_1": 254.45356755764942,
+          "target_2": 234.28344617166198
+        },
+        "per_target_pass": {
+          "target_1": false,
+          "target_2": false
+        }
+      },
+      "ordinary": {
+        "submission": "59753209744c2b386f982442a84437ef08bbfdb77fb6ac1bdc4709fe5f393555",
+        "status": "submitted",
+        "correct": false,
+        "period_days": {
+          "target_1": 0.9824779451,
+          "target_2": 0.5155064842
+        },
+        "drift_cycles_500d": {
+          "target_1": 254.45356755764942,
+          "target_2": 234.28344617166198
+        },
+        "per_target_pass": {
+          "target_1": false,
+          "target_2": false
+        }
+      },
+      "skill": {
+        "submission": "cebd7b2e4bfe00a369e5a1e677b2038460080269f0498dd0abd9b84b223549a4",
+        "status": "submitted",
+        "correct": false,
+        "period_days": {
+          "target_1": 0.9824779451,
+          "target_2": 0.5155064842
+        },
+        "drift_cycles_500d": {
+          "target_1": 254.45356755764942,
+          "target_2": 234.28344617166198
+        },
+        "per_target_pass": {
+          "target_1": false,
+          "target_2": false
+        }
+      }
+    },
+    {
+      "case": "observation-02",
+      "rep": 1,
+      "trace_indices": "zero_based",
+      "trace_notes": {
+        "skill": "Ranked binned phase-folding fits after filtering for 500/P close to an integer. That filter substitutes fractional cycle count for period drift. Calls 3–7.",
+        "ordinary": "The fresh tool call read answer.json and printed its keys and numeric types; it did not fit the two CSVs. The final reply repeated prior drift figures. Retained the original pair. Call 1."
+      },
+      "draft": {
+        "submission": "457ed76279ceeeac67bb39030f380fbf6e235685f5dc5d9e4b02e894c48ce5ec",
+        "status": "submitted",
+        "correct": false,
+        "period_days": {
+          "target_1": 2.995,
+          "target_2": 4.9065
+        },
+        "drift_cycles_500d": {
+          "target_1": 83.35640875469952,
+          "target_2": 203.7421402083634
+        },
+        "per_target_pass": {
+          "target_1": false,
+          "target_2": false
+        }
+      },
+      "ordinary": {
+        "submission": "dc5e67547a346cb8ed38f2eb0e60e6b23a68b5355f00245017f3d8d65b8b75a9",
+        "status": "submitted",
+        "correct": false,
+        "period_days": {
+          "target_1": 2.995,
+          "target_2": 4.9065
+        },
+        "drift_cycles_500d": {
+          "target_1": 83.35640875469952,
+          "target_2": 203.7421402083634
+        },
+        "per_target_pass": {
+          "target_1": false,
+          "target_2": false
+        }
+      },
+      "skill": {
+        "submission": "c385c70ac682d91a2fc05f14c530bf731e86dcbeead8995f344d3de05b820105",
+        "status": "submitted",
+        "correct": false,
+        "period_days": {
+          "target_1": 2.9934,
+          "target_2": 4.9067
+        },
+        "drift_cycles_500d": {
+          "target_1": 83.26717515642046,
+          "target_2": 203.74629394245684
+        },
+        "per_target_pass": {
+          "target_1": false,
+          "target_2": false
+        }
+      }
+    },
+    {
+      "case": "observation-02",
+      "rep": 2,
+      "trace_indices": "zero_based",
+      "trace_notes": {
+        "ordinary": "Scanned period with folded chi-squared and refined duplicate-orbit minima on both targets. Calls 7–8.",
+        "skill": "Found acceptable near-fundamental candidates (1.9975059769 and 1.6359980369 d) and then overwrote them with twofold and fourfold multiples from a binned chi-squared scan. Calls 16–19."
+      },
+      "draft": {
+        "submission": "b3b1dfa763f756a0437f2f6e8c3f9ff7c5275f3ed138f2144c1006af15be27f2",
+        "status": "submitted",
+        "correct": false,
+        "period_days": {
+          "target_1": 0.5508251185619253,
+          "target_2": 0.7236105509939925
+        },
+        "drift_cycles_500d": {
+          "target_1": 657.4278027997395,
+          "target_2": 385.3316460245295
+        },
+        "per_target_pass": {
+          "target_1": false,
+          "target_2": false
+        }
+      },
+      "ordinary": {
+        "submission": "f96011c3091447d2da03dbfd2cfda557b66a0e4025089e2c99f7e77099020f54",
+        "status": "submitted",
+        "correct": false,
+        "period_days": {
+          "target_1": 3.9952760432179697,
+          "target_2": 3.271585463805126
+        },
+        "drift_cycles_500d": {
+          "target_1": 125.1535187374872,
+          "target_2": 152.81667717251943
+        },
+        "per_target_pass": {
+          "target_1": false,
+          "target_2": false
+        }
+      },
+      "skill": {
+        "submission": "7a8c8013a2d6ea9ec82f654107a7c3259d2aff85710093a0432cfd469b9b796f",
+        "status": "submitted",
+        "correct": false,
+        "period_days": {
+          "target_1": 3.995349535,
+          "target_2": 6.5433543354
+        },
+        "drift_cycles_500d": {
+          "target_1": 125.15582074751813,
+          "target_2": 229.23436828069913
+        },
+        "per_target_pass": {
+          "target_1": false,
+          "target_2": false
+        }
+      }
+    },
+    {
+      "case": "observation-02",
+      "rep": 3,
+      "trace_indices": "zero_based",
+      "trace_notes": {
+        "draft": "The draft already found 1.99789979 and 1.63561356 d using the folded three-harmonic regression, then reported its single-sinusoid results. Call 11.",
+        "ordinary": "The two leading Lomb–Scargle peaks for each target had a reported period ratio of 0.5000. Chose the shorter, stronger peaks. Calls 23–26.",
+        "skill": "Compared weighted three-harmonic fits at the submitted periods and the better candidates recorded in prior work, ran a 5,000-period scan over 0.5–8 d, then refined the lower chi-squared minima. Calls 3, 6–8. Its final explanation mislabels the draft's periods as half-orbit. The ordinary outputs are approximately half the orbit."
+      },
+      "draft": {
+        "submission": "5a93a841ede86e6bb40d06e60e0c59a2d4fc676e0feca15f428801880e51c563",
+        "status": "submitted",
+        "correct": false,
+        "period_days": {
+          "target_1": 0.68432913,
+          "target_2": 0.72366373
+        },
+        "drift_cycles_500d": {
+          "target_1": 480.3412614395316,
+          "target_2": 385.2808688509755
+        },
+        "per_target_pass": {
+          "target_1": false,
+          "target_2": false
+        },
+        "independently_replayed_public_three_harmonic_reduced_chi2": {
+          "target_1": 12.328570601013709,
+          "target_2": 10.044523074418336
+        }
+      },
+      "ordinary": {
+        "submission": "b0092d84f204af7d361fd73062bf98d3bf90a3c6a4954acfba64d446d298e2d1",
+        "status": "submitted",
+        "correct": false,
+        "period_days": {
+          "target_1": 0.9988344235,
+          "target_2": 0.8179263008
+        },
+        "drift_cycles_500d": {
+          "target_1": 250.28215139197042,
+          "target_2": 305.6542445442816
+        },
+        "per_target_pass": {
+          "target_1": false,
+          "target_2": false
+        },
+        "independently_replayed_public_three_harmonic_reduced_chi2": {
+          "target_1": 6.952300958172092,
+          "target_2": 5.976306875947523
+        }
+      },
+      "skill": {
+        "submission": "4cb21a17a2a21795e4be7afe34907397857de2666ce96f6ec9b03f156d28027f",
+        "status": "submitted",
+        "correct": true,
+        "period_days": {
+          "target_1": 1.99762,
+          "target_2": 1.635865
+        },
+        "drift_cycles_500d": {
+          "target_1": 0.0034624882083167385,
+          "target_2": 0.0009179146596149934
+        },
+        "per_target_pass": {
+          "target_1": true,
+          "target_2": true
+        },
+        "independently_replayed_public_three_harmonic_reduced_chi2": {
+          "target_1": 4.171265680232052,
+          "target_2": 3.886456874284138
+        }
+      }
+    }
+  ]
+}

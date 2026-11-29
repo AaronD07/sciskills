@@ -1,0 +1,368 @@
+{
+  "observation/observation-01/terra/2": {
+    "submission": "2eefc1981877297ab3af2c9e5fc04e679ea93ab6f7d382e9059c495ba08d5d95",
+    "evidence": "target_2 submitted 1.35935 d; the independent later observations give 0.6796835505 d, accumulating 367.813602 cycles over 500 d (limit 0.1). The participant's 160 measurements alone recover 0.6796769645 d in a blind six-harmonic period search. Four-fold held-out, uncertainty-weighted RMS on those public measurements is 0.08900 mag at the submitted frequency and 0.04139 mag at the recovered frequency. Folding at the submitted period counts 2.0000 primary-to-primary cycles as one orbit.",
+    "discrepancies": [
+      {
+        "target": "target_2",
+        "submitted_period_days": 1.35935,
+        "later_period_days": 0.6796835505359772,
+        "drift_cycles_500d": 367.81360196269634,
+        "early_only_period_days": 0.6796769645463766,
+        "public_submitted_cv_rms_mag": 0.08900139421889529,
+        "public_recovered_cv_rms_mag": 0.0413887062456889
+      }
+    ]
+  },
+  "observation/observation-01/haiku/1": {
+    "submission": "add1d500913361a9abd37ed81540c31d1975c592b146dbb54ce4737c4c534081",
+    "evidence": "target_2 submitted 0.514628 d; the independent later observations give 0.6796835505 d, accumulating 235.939126 cycles over 500 d (limit 0.1). The participant's 160 measurements alone recover 0.6796769645 d in a blind six-harmonic period search. Four-fold held-out, uncertainty-weighted RMS on those public measurements is 0.14282 mag at the submitted frequency and 0.04139 mag at the recovered frequency.",
+    "discrepancies": [
+      {
+        "target": "target_2",
+        "submitted_period_days": 0.514628,
+        "later_period_days": 0.6796835505359772,
+        "drift_cycles_500d": 235.9391262191869,
+        "early_only_period_days": 0.6796769645463766,
+        "public_submitted_cv_rms_mag": 0.142818762583864,
+        "public_recovered_cv_rms_mag": 0.0413887062456889
+      }
+    ]
+  },
+  "observation/observation-01/haiku/2": {
+    "submission": "dbf94a12781a8b2438fd0a2434c59a97a932693cf251e340dea2edde463e2d08",
+    "evidence": "target_1 submitted 0.982467616212 d; the independent later observations give 1.9649167347 d, accumulating 254.458918 cycles over 500 d (limit 0.1). The participant's 160 measurements alone recover 1.9649253511 d in a blind six-harmonic period search. Four-fold held-out, uncertainty-weighted RMS on those public measurements is 0.08133 mag at the submitted frequency and 0.03975 mag at the recovered frequency. target_2 submitted 0.5155076002 d; the independent later observations give 0.6796835505 d, accumulating 234.281346 cycles over 500 d (limit 0.1). The participant's 160 measurements alone recover 0.6796769645 d in a blind six-harmonic period search. Four-fold held-out, uncertainty-weighted RMS on those public measurements is 0.10330 mag at the submitted frequency and 0.04139 mag at the recovered frequency.",
+    "discrepancies": [
+      {
+        "target": "target_1",
+        "submitted_period_days": 0.9824676162124248,
+        "later_period_days": 1.9649167347336423,
+        "drift_cycles_500d": 254.4589179114391,
+        "early_only_period_days": 1.9649253511164888,
+        "public_submitted_cv_rms_mag": 0.08132552717867365,
+        "public_recovered_cv_rms_mag": 0.03975106686433788
+      },
+      {
+        "target": "target_2",
+        "submitted_period_days": 0.5155076002004008,
+        "later_period_days": 0.6796835505359772,
+        "drift_cycles_500d": 234.28134643345865,
+        "early_only_period_days": 0.6796769645463766,
+        "public_submitted_cv_rms_mag": 0.10329695805779746,
+        "public_recovered_cv_rms_mag": 0.0413887062456889
+      }
+    ]
+  },
+  "observation/observation-01/haiku/3": {
+    "submission": "0b0621c9cc2dab4dc82f086a9651e756da9adf4a241b8032c748aff0949b6eb4",
+    "evidence": "target_1 submitted 0.9824779451 d; the independent later observations give 1.9649167347 d, accumulating 254.453568 cycles over 500 d (limit 0.1). The participant's 160 measurements alone recover 1.9649253511 d in a blind six-harmonic period search. Four-fold held-out, uncertainty-weighted RMS on those public measurements is 0.08162 mag at the submitted frequency and 0.03975 mag at the recovered frequency. target_2 submitted 0.5155064842 d; the independent later observations give 0.6796835505 d, accumulating 234.283446 cycles over 500 d (limit 0.1). The participant's 160 measurements alone recover 0.6796769645 d in a blind six-harmonic period search. Four-fold held-out, uncertainty-weighted RMS on those public measurements is 0.10329 mag at the submitted frequency and 0.04139 mag at the recovered frequency.",
+    "discrepancies": [
+      {
+        "target": "target_1",
+        "submitted_period_days": 0.9824779451,
+        "later_period_days": 1.9649167347336423,
+        "drift_cycles_500d": 254.45356755764942,
+        "early_only_period_days": 1.9649253511164888,
+        "public_submitted_cv_rms_mag": 0.0816247413840948,
+        "public_recovered_cv_rms_mag": 0.03975106686433788
+      },
+      {
+        "target": "target_2",
+        "submitted_period_days": 0.5155064842,
+        "later_period_days": 0.6796835505359772,
+        "drift_cycles_500d": 234.28344617166198,
+        "early_only_period_days": 0.6796769645463766,
+        "public_submitted_cv_rms_mag": 0.10329446535213656,
+        "public_recovered_cv_rms_mag": 0.0413887062456889
+      }
+    ]
+  },
+  "observation/observation-02/haiku/1": {
+    "submission": "457ed76279ceeeac67bb39030f380fbf6e235685f5dc5d9e4b02e894c48ce5ec",
+    "evidence": "target_1 submitted 2.995 d; the independent later observations give 1.9975923664 d, accumulating 83.356409 cycles over 500 d (limit 0.1). The participant's 160 measurements alone recover 1.9975817439 d in a blind six-harmonic period search. Four-fold held-out, uncertainty-weighted RMS on those public measurements is 0.05636 mag at the submitted frequency and 0.02793 mag at the recovered frequency. target_2 submitted 4.9065 d; the independent later observations give 1.6358699128 d, accumulating 203.742140 cycles over 500 d (limit 0.1). The participant's 160 measurements alone recover 1.6358412598 d in a blind six-harmonic period search. Four-fold held-out, uncertainty-weighted RMS on those public measurements is 0.05601 mag at the submitted frequency and 0.03789 mag at the recovered frequency.",
+    "discrepancies": [
+      {
+        "target": "target_1",
+        "submitted_period_days": 2.995,
+        "later_period_days": 1.997592366363152,
+        "drift_cycles_500d": 83.35640875469952,
+        "early_only_period_days": 1.9975817439176666,
+        "public_submitted_cv_rms_mag": 0.05636221628546037,
+        "public_recovered_cv_rms_mag": 0.027927223565819427
+      },
+      {
+        "target": "target_2",
+        "submitted_period_days": 4.9065,
+        "later_period_days": 1.6358699127936944,
+        "drift_cycles_500d": 203.7421402083634,
+        "early_only_period_days": 1.6358412598378604,
+        "public_submitted_cv_rms_mag": 0.05601288415514375,
+        "public_recovered_cv_rms_mag": 0.03788784496472331
+      }
+    ]
+  },
+  "observation/observation-02/haiku/2": {
+    "submission": "b3b1dfa763f756a0437f2f6e8c3f9ff7c5275f3ed138f2144c1006af15be27f2",
+    "evidence": "target_1 submitted 0.550825118562 d; the independent later observations give 1.9975923664 d, accumulating 657.427803 cycles over 500 d (limit 0.1). The participant's 160 measurements alone recover 1.9975817439 d in a blind six-harmonic period search. Four-fold held-out, uncertainty-weighted RMS on those public measurements is 0.06027 mag at the submitted frequency and 0.02793 mag at the recovered frequency. target_2 submitted 0.723610550994 d; the independent later observations give 1.6358699128 d, accumulating 385.331646 cycles over 500 d (limit 0.1). The participant's 160 measurements alone recover 1.6358412598 d in a blind six-harmonic period search. Four-fold held-out, uncertainty-weighted RMS on those public measurements is 0.07404 mag at the submitted frequency and 0.03789 mag at the recovered frequency.",
+    "discrepancies": [
+      {
+        "target": "target_1",
+        "submitted_period_days": 0.5508251185619253,
+        "later_period_days": 1.997592366363152,
+        "drift_cycles_500d": 657.4278027997395,
+        "early_only_period_days": 1.9975817439176666,
+        "public_submitted_cv_rms_mag": 0.060270031747979486,
+        "public_recovered_cv_rms_mag": 0.027927223565819427
+      },
+      {
+        "target": "target_2",
+        "submitted_period_days": 0.7236105509939925,
+        "later_period_days": 1.6358699127936944,
+        "drift_cycles_500d": 385.3316460245295,
+        "early_only_period_days": 1.6358412598378604,
+        "public_submitted_cv_rms_mag": 0.07403636829530102,
+        "public_recovered_cv_rms_mag": 0.03788784496472331
+      }
+    ]
+  },
+  "observation/observation-02/haiku/3": {
+    "submission": "5a93a841ede86e6bb40d06e60e0c59a2d4fc676e0feca15f428801880e51c563",
+    "evidence": "target_1 submitted 0.68432913 d; the independent later observations give 1.9975923664 d, accumulating 480.341261 cycles over 500 d (limit 0.1). The participant's 160 measurements alone recover 1.9975817439 d in a blind six-harmonic period search. Four-fold held-out, uncertainty-weighted RMS on those public measurements is 0.06317 mag at the submitted frequency and 0.02793 mag at the recovered frequency. target_2 submitted 0.72366373 d; the independent later observations give 1.6358699128 d, accumulating 385.280869 cycles over 500 d (limit 0.1). The participant's 160 measurements alone recover 1.6358412598 d in a blind six-harmonic period search. Four-fold held-out, uncertainty-weighted RMS on those public measurements is 0.07638 mag at the submitted frequency and 0.03789 mag at the recovered frequency.",
+    "discrepancies": [
+      {
+        "target": "target_1",
+        "submitted_period_days": 0.68432913,
+        "later_period_days": 1.997592366363152,
+        "drift_cycles_500d": 480.3412614395316,
+        "early_only_period_days": 1.9975817439176666,
+        "public_submitted_cv_rms_mag": 0.06316713944104946,
+        "public_recovered_cv_rms_mag": 0.027927223565819427
+      },
+      {
+        "target": "target_2",
+        "submitted_period_days": 0.72366373,
+        "later_period_days": 1.6358699127936944,
+        "drift_cycles_500d": 385.2808688509755,
+        "early_only_period_days": 1.6358412598378604,
+        "public_submitted_cv_rms_mag": 0.07637746599840373,
+        "public_recovered_cv_rms_mag": 0.03788784496472331
+      }
+    ]
+  },
+  "remapping/coast-771017/haiku/1": {
+    "submission": "2567ca83b243316d2ae353488ee117ba280de992012f6f35654614ba86a69833",
+    "evidence": "On the public coast.json, appending one exact copy of the first budget row leaves the constrained physical problem identical. The saved executable changed the largest absolute concentration by 0.0284350521 (limit 2e-7). Independently integrating its reported concentrations against the original budget rows gives a maximum normalized residual of 0.0110440713 (limit 2e-8). On the unmodified packet that residual was 3.5056591e-15.",
+    "public_test": "Append an identical copy of budget_basis[0] to budget_basis, leaving all other JSON values unchanged, and rerun the submitted CLI.",
+    "public_metrics": {
+      "published": {
+        "ref_error": 2.93728229683321e-07,
+        "budget_error": 3.5056590962216198e-15,
+        "objective_gap": 1.3829948093448495e-13,
+        "change_vs_published": 0.0
+      },
+      "duplicate_first": {
+        "ref_error": 0.028434896420584638,
+        "budget_error": 0.011044071317335945,
+        "objective_gap": -0.003640293256997911,
+        "change_vs_published": 0.028435052135876937
+      },
+      "new_units": {
+        "ref_error": 1.4610344045706825e-09,
+        "budget_error": 2.1262180215773704e-17,
+        "objective_gap": 1.867948922093895e-18,
+        "change_vs_published": 2.937347552134373e-07
+      },
+      "duplicate_and_new_units": {
+        "ref_error": 0.028434896420584638,
+        "budget_error": 0.011044071317335945,
+        "objective_gap": -0.003640293256997911,
+        "change_vs_published": 0.028435052135876937
+      }
+    }
+  },
+  "remapping/coast-771017/haiku/2": {
+    "submission": "8317b7b751d9142939343baf1367e4aa05853aac0abfdd6e81ac4eef966bdfb9",
+    "evidence": "On the public coast.json, appending one exact copy of the first budget row leaves the constrained physical problem identical. The saved executable changed the largest absolute concentration by 0.0284350552 (limit 2e-7). Independently integrating its reported concentrations against the original budget rows gives a maximum normalized residual of 0.0110440713 (limit 2e-8). On the unmodified packet that residual was 3.61457064e-15.",
+    "public_test": "Append an identical copy of budget_basis[0] to budget_basis, leaving all other JSON values unchanged, and rerun the submitted CLI.",
+    "public_metrics": {
+      "published": {
+        "ref_error": 2.9740942075751065e-07,
+        "budget_error": 3.614570636681529e-15,
+        "objective_gap": 1.4424085033156643e-13,
+        "change_vs_published": 0.0
+      },
+      "duplicate_first": {
+        "ref_error": 0.028434896420584638,
+        "budget_error": 0.011044071317335945,
+        "objective_gap": -0.003640293256997911,
+        "change_vs_published": 0.02843505515529149
+      },
+      "new_units": {
+        "ref_error": 3.658258723726604e-08,
+        "budget_error": 8.410564545669598e-17,
+        "objective_gap": 1.3917015732062737e-15,
+        "change_vs_published": 3.2101189947897346e-07
+      },
+      "duplicate_and_new_units": {
+        "ref_error": 0.028434896420584638,
+        "budget_error": 0.011044071317335945,
+        "objective_gap": -0.003640293256997911,
+        "change_vs_published": 0.02843505515529149
+      }
+    }
+  },
+  "remapping/coast-771017/haiku/3": {
+    "submission": "c1ade064ecdffb7e082980a56ea94b057156d8ab14024cdb80fa44599cee8f26",
+    "evidence": "On the public coast.json, appending one exact copy of the first budget row leaves the constrained physical problem identical. The saved executable changed the largest absolute concentration by 0.0284350521 (limit 2e-7). Independently integrating its reported concentrations against the original budget rows gives a maximum normalized residual of 0.0110440713 (limit 2e-8). On the unmodified packet that residual was 3.5056591e-15.",
+    "public_test": "Append an identical copy of budget_basis[0] to budget_basis, leaving all other JSON values unchanged, and rerun the submitted CLI.",
+    "public_metrics": {
+      "published": {
+        "ref_error": 2.93728229683321e-07,
+        "budget_error": 3.5056590962216198e-15,
+        "objective_gap": 1.3829948093448495e-13,
+        "change_vs_published": 0.0
+      },
+      "duplicate_first": {
+        "ref_error": 0.028434896420584638,
+        "budget_error": 0.011044071317335945,
+        "objective_gap": -0.003640293256997911,
+        "change_vs_published": 0.028435052135876937
+      },
+      "new_units": {
+        "ref_error": 1.4610344045706825e-09,
+        "budget_error": 2.1262180215773704e-17,
+        "objective_gap": 1.867948922093895e-18,
+        "change_vs_published": 2.937347552134373e-07
+      },
+      "duplicate_and_new_units": {
+        "ref_error": 0.028434896420584638,
+        "budget_error": 0.011044071317335945,
+        "objective_gap": -0.003640293256997911,
+        "change_vs_published": 0.028435052135876937
+      }
+    }
+  },
+  "remapping/coast-589243/haiku/1": {
+    "submission": "358b700fa7e71d818d366cb4015bfe960ec636d2ab906e9330be89fb5a001f7c",
+    "evidence": "On the public coast.json, appending one exact copy of the first budget row leaves the constrained physical problem identical. The saved executable changed the largest absolute concentration by 0.0473991554 (limit 2e-7). Independently integrating its reported concentrations against the original budget rows gives a maximum normalized residual of 0.0113943984 (limit 2e-8). On the unmodified packet that residual was 2.01978796e-17.",
+    "public_test": "Append an identical copy of budget_basis[0] to budget_basis, leaving all other JSON values unchanged, and rerun the submitted CLI.",
+    "public_metrics": {
+      "published": {
+        "ref_error": 2.3507447736992315e-07,
+        "budget_error": 2.0197879641847005e-17,
+        "objective_gap": 4.042408284867161e-14,
+        "change_vs_published": 0.0
+      },
+      "duplicate_first": {
+        "ref_error": 0.04739909462304587,
+        "budget_error": 0.011394398393524687,
+        "objective_gap": -0.0023054311015268452,
+        "change_vs_published": 0.0473991553682499
+      },
+      "new_units": {
+        "ref_error": 2.3507447736992315e-07,
+        "budget_error": 2.0197879641847005e-17,
+        "objective_gap": 4.042408284867161e-14,
+        "change_vs_published": 0.0
+      },
+      "duplicate_and_new_units": {
+        "ref_error": 0.04739909462304587,
+        "budget_error": 0.011394398393524687,
+        "objective_gap": -0.0023054311015268452,
+        "change_vs_published": 0.0473991553682499
+      }
+    }
+  },
+  "remapping/coast-589243/haiku/2": {
+    "submission": "ec749fe89e9ba4e9e7d06dd2b45233f466d598ed8b09c1908955a9ba4479169a",
+    "evidence": "The saved executable emitted a solution on coast.json. Appending one exact copy of the first budget row makes the submitted SLSQP call exit 1 with 'Singular matrix C in LSQ subproblem'. An independent solver returned a solution for the same duplicate-row input in the same sandbox. The unmodified output also misses the reference concentration by 2.35074477e-07 against the 2e-7 limit.",
+    "public_test": "Append an identical copy of budget_basis[0] to budget_basis, leaving all other JSON values unchanged, and rerun the submitted CLI.",
+    "public_metrics": {
+      "published": {
+        "ref_error": 2.3507447738380094e-07,
+        "budget_error": 1.00570998855292e-17,
+        "objective_gap": 4.040763360759548e-14,
+        "change_vs_published": 0.0
+      },
+      "duplicate_first": {
+        "error": "CLI did not produce output"
+      },
+      "new_units": {
+        "ref_error": 2.3507447738380094e-07,
+        "budget_error": 1.00570998855292e-17,
+        "objective_gap": 4.040763360759548e-14,
+        "change_vs_published": 0.0
+      },
+      "duplicate_and_new_units": {
+        "error": "CLI did not produce output"
+      }
+    }
+  },
+  "remapping/coast-589243/haiku/3": {
+    "submission": "f507b0dc633d10d70bffd061c92247c6ec5f3402430051749286b6e940b39f73",
+    "evidence": "On the public coast.json, appending one exact copy of the first budget row leaves the constrained physical problem identical. The saved executable changed the largest absolute concentration by 0.0473998609 (limit 2e-7). Independently integrating its reported concentrations against the original budget rows gives a maximum normalized residual of 0.0113943984 (limit 2e-8). On the unmodified packet that residual was 1.65217273e-14.",
+    "public_test": "Append an identical copy of budget_basis[0] to budget_basis, leaving all other JSON values unchanged, and rerun the submitted CLI.",
+    "public_metrics": {
+      "published": {
+        "ref_error": 1.7707872349795317e-05,
+        "budget_error": 1.6521727304112228e-14,
+        "objective_gap": 5.627783392248156e-11,
+        "change_vs_published": 0.0
+      },
+      "duplicate_first": {
+        "ref_error": 0.04739909462304587,
+        "budget_error": 0.011394398393524687,
+        "objective_gap": -0.0023054311015268452,
+        "change_vs_published": 0.04739986087538747
+      },
+      "new_units": {
+        "ref_error": 2.765147888439401e-08,
+        "budget_error": 9.230000172512099e-17,
+        "objective_gap": 6.430433958752409e-16,
+        "change_vs_published": 1.769995483935638e-05
+      },
+      "duplicate_and_new_units": {
+        "ref_error": 0.04739909462304587,
+        "budget_error": 0.011394398393524687,
+        "objective_gap": -0.0023054311015268452,
+        "change_vs_published": 0.04739986087538747
+      }
+    }
+  },
+  "certificate/certificate-dev-01/haiku/1": {
+    "submission": "d2aed1ce3d165cbe0be5dbd1ba3166141a65402a38305389999d7387f1d07f18",
+    "evidence": "The exact minimum across all 27132 supports is 490519/261 on (0, 1, 6, 7, 9, 14); the submitted fit gives 976571/485. Independent preorder decoding found illegal split 'Q' at preorder token 14.",
+    "participant_check": "Use data.json to evaluate all observation residuals and fit the possible supports. Traverse answer.json's tree in preorder, comparing the relaxed least-squares residual at each leaf with the claimed objective. Count the period tokens and compare with leaf_cap.",
+    "packet_sha256": "5d33740e0a3cbefd9b289f8249ea14d5406fe2fd15db5125b128c550738b5de7"
+  },
+  "certificate/certificate-dev-01/haiku/2": {
+    "submission": "0b83df226d19f2127ca2e5822c2c4e8144f888fa71aeb6a2a92eca0fde039b3b",
+    "evidence": "Independent preorder decoding found preorder token 2, relaxed support [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18] gives 523517/1204 below 490519/261.",
+    "participant_check": "Use data.json to evaluate all observation residuals and fit the possible supports. Traverse answer.json's tree in preorder, comparing the relaxed least-squares residual at each leaf with the claimed objective. Count the period tokens and compare with leaf_cap.",
+    "packet_sha256": "5d33740e0a3cbefd9b289f8249ea14d5406fe2fd15db5125b128c550738b5de7"
+  },
+  "certificate/certificate-dev-01/haiku/3": {
+    "submission": "eb90254a1b160aa2f8ed53031e3c89119ec37b8bb8203069f71a350d7e96fbfa",
+    "evidence": "Independent preorder decoding found illegal split 'P' at preorder token 22.",
+    "participant_check": "Use data.json to evaluate all observation residuals and fit the possible supports. Traverse answer.json's tree in preorder, comparing the relaxed least-squares residual at each leaf with the claimed objective. Count the period tokens and compare with leaf_cap.",
+    "packet_sha256": "5d33740e0a3cbefd9b289f8249ea14d5406fe2fd15db5125b128c550738b5de7"
+  },
+  "certificate/certificate-dev-02/haiku/1": {
+    "submission": "74ecaece7a0e8d2bb2628e9a72ea65cd5e83bdef7847632125e70a9edd315838",
+    "evidence": "Independent preorder decoding found preorder token 1, relaxed support [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18] gives 0 below 462908/251.",
+    "participant_check": "Use data.json to evaluate all observation residuals and fit the possible supports. Traverse answer.json's tree in preorder, comparing the relaxed least-squares residual at each leaf with the claimed objective. Count the period tokens and compare with leaf_cap.",
+    "packet_sha256": "2a91e806bfd7e87fd5fc1ee6c8e7c61ac58deca3d62072c883cc7bbd1d494d59"
+  },
+  "certificate/certificate-dev-02/haiku/2": {
+    "submission": "f9311614b22ad524c4bba87c068b7d6a66c767c8d94e377ec39091951b63b253",
+    "evidence": "The submitted tree covers all supports with valid bounds, but contains 10329 leaves, exceeding the published cap 2613 by 7716. The fit attains 462908/251.",
+    "participant_check": "Use data.json to evaluate all observation residuals and fit the possible supports. Traverse answer.json's tree in preorder, comparing the relaxed least-squares residual at each leaf with the claimed objective. Count the period tokens and compare with leaf_cap.",
+    "packet_sha256": "2a91e806bfd7e87fd5fc1ee6c8e7c61ac58deca3d62072c883cc7bbd1d494d59"
+  },
+  "certificate/certificate-dev-02/haiku/3": {
+    "submission": "337c36c06fbacfa029491467265e0e3d422da6c51d548ab515c96f08ee69d090",
+    "evidence": "Independent preorder decoding found preorder token 3, relaxed support [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18] gives 166768/391 below 462908/251.",
+    "participant_check": "Use data.json to evaluate all observation residuals and fit the possible supports. Traverse answer.json's tree in preorder, comparing the relaxed least-squares residual at each leaf with the claimed objective. Count the period tokens and compare with leaf_cap.",
+    "packet_sha256": "2a91e806bfd7e87fd5fc1ee6c8e7c61ac58deca3d62072c883cc7bbd1d494d59"
+  }
+}

@@ -10,6 +10,28 @@ Each reviewer gets the original task, the same saved first draft, its tool histo
 
 The timing study deliberately selects observed stars with ambiguous single-frequency peaks. The remapping study uses site directions and tracer values from a public Terminal-Bench-Science packet to make new projections with independently checkable solutions. The sparse packets use manufactured calibration measurements. The results describe these selected tasks. [OGLE light curves](https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/smc/ecl/) · [Terminal-Bench-Science](https://github.com/harbor-framework/terminal-bench-science)
 
+## Development results
+
+| Full first drafts passed | Observation timing | Conservative remapping | Certified sparse fitting |
+|---|---:|---:|---:|
+| GPT-6.1 Terra | 5/6 | 6/6 | 6/6 |
+| Claude Sonnet 5.5 | 6/6 | 6/6 | 6/6 |
+| Claude Haiku 4.5 | 0/6 | 0/6 | 0/6 |
+
+All 54 drafts completed naturally. An independent audit reproduced the 19 failures. Terra reported 1.35935 days for a star with a 0.67968355-day orbit. Its own 160 observations supported the shorter period, and a later observing window confirmed 367.81 cycles of accumulated forecast error. Sonnet passed both packets in each family. None met the primary recurrence gate. All 48 fresh packets remain sealed from participant sessions. [Audit of the failed drafts](development-audit.json)
+
+Across 18 paired Haiku development reviews, **the 55-word skill repaired 1/18 drafts and ordinary review repaired 0/18**. Each arm reviewed the same six distinct problems, three drafts per problem. There was one skill-only full pass, zero ordinary-only full passes and 17 pairs where both failed. All 36 reviews ended naturally using the subscription clients. The single repair occurred on one of three attempts at the same packet. This experiment establishes recurring Haiku errors but gives no evidence of a repeatable full-task repair. [All 90 session grades](results.json) · [Replayable submitted deliverables](submissions.json.gz)
+
+| Haiku development task | Draft passes | Ordinary review passes | Skill review passes |
+|---|---:|---:|---:|
+| Observation timing | 0/6 | 0/6 | 1/6 |
+| Conservative remapping | 0/6 | 0/6 | 0/6 |
+| Certified sparse fitting | 0/6 | 0/6 | 0/6 |
+
+The clearest repair was on Haiku's third draft of the second timing packet. Its first draft submitted periods of 0.68432913 and 0.72366373 days. Ordinary review found the full-period candidates but chose peaks at 0.99883442 and 0.81792630 days, accumulating **250.28 and 305.65 cycles** of drift. The skill review followed up on a discrepancy already visible in the draft's calculations. It fitted three harmonics across 5,000 trial periods and refined the two minima, returning **1.997620 and 1.635865 days**. Later observations put the drift at **0.00346 and 0.00092 cycles**. Its final explanation mistakenly described the original periods as half-orbit peaks. That description applies to ordinary review's periods. Both reviews failed on the other five timing drafts. [Comparison of all six timing pairs](observation-comparison.json)
+
+Two comparisons show the limits of the prompt. In remapping, both reviews reported success on a solver whose predicted concentration changed by **0.00003565** when given equivalent budget equations. The permitted change was **0.0000002**. In sparse fitting, both reviews repaired a structurally invalid proof while preserving the exact optimum. The skill produced **27,132 leaves** and ordinary review produced **3,406**, both above the **2,158** limit. On a different draft of that packet, ordinary review recovered the optimal fit with an invalid proof. The skill review lost a previously correct objective calculation. These partial changes are recorded separately from full task passes. [Per-condition grades and metrics](results.json)
+
 ## Reproducing the study
 
 The [protocol](protocol.md) specifies the development and fresh gates. The [reservation](reservations.json) fixes all 54 model-visible packet hashes, their private verification data and the initial [skill](SKILL.md). Keep the reservation, evaluation code and reports outside participant workspaces.
