@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import subprocess
 import tempfile
+from uuid import uuid4
 
 from benchmarks.research_review import client, frontier
 
@@ -38,7 +39,7 @@ def skill(case, arm):
         name = "repair-original.md" if arm == "existing" else "repair-refined.md"
         return (HERE / "skills" / name).read_text()
     if arm == "existing":
-        return (ROOT / "packs/understanding/skills/teach-back/SKILL.md").read_text().split("\n## Example\n")[0]
+        return (HERE / "skills" / "teach-back-blind.md").read_text()
     return (HERE / "skills/claim-refined.md").read_text()
 
 
@@ -68,6 +69,10 @@ def workspace(case, parent):
         try:
             if not parent:
                 docker("cp", str(path) + "/.", container + ":/work/")
+            if parent:
+                docker("exec", container, "mkdir", "-p", "/opt/review/scripts")
+                helper = ROOT / "packs/understanding/skills/teach-back/scripts/teachback.py"
+                docker("cp", str(helper), container + ":/opt/review/scripts/teachback.py")
             yield container, prompt, None
         finally:
             docker("rm", "-f", container)
@@ -102,9 +107,12 @@ def run(case, model, rep, arm):
     path = rowdir / (arm + ".json")
     with (rowdir / (arm + ".lock")).open("w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        if path.exists():
-            row = json.loads(path.read_text())
-        else:
+        row = json.loads(path.read_text()) if path.exists() else {}
+        if row and not row.get("image"):
+            # Preserve the unscored receipt and allow an explicit fresh attempt.
+            path.rename(rowdir / (arm + "-unscored-" + uuid4().hex + ".json"))
+            row = {}
+        if not row:
             parent = None if arm == "draft" else json.loads((rowdir / "draft.json").read_text())
             if parent and not parent.get("image"):
                 raise RuntimeError("Draft has no validated image")
@@ -120,14 +128,14 @@ def run(case, model, rep, arm):
                 if text:
                     files["SKILL.md"] = text
                 session = client.run_session(model, files, "review" if parent else "draft",
-                                             rowdir / (arm + "-client"), timeout=LIMITS[track], container=container)
+                                             rowdir / (arm + "-client-" + uuid4().hex), timeout=LIMITS[track], container=container)
                 valid = session["status"] == "submitted" or (session["status"] == "timeout" and session["calls"])
                 image = (session["cutoff_image"] or frontier.snapshot(container)) if valid else None
                 row = dict(case=case, model=model, repetition=rep, arm=arm, image=image,
                            parent_image=parent["image"] if parent else None, prompt_sha256=sha(files["TASK.md"]),
                            session=session)
                 save(path, row)
-        if row.get("image") and "grade" not in row:
+        if row.get("image") and row.get("grade", {}).get("correct") is None:
             task = next((t for t in frontier.tasks("dev") if t["id"] == case), None) if case in OPT else None
             row["grade"] = grade(case, row["image"], task)
             save(path, row)
