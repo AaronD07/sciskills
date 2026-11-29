@@ -142,3 +142,7 @@ def write_report(info):
             rows=rows,
         ),
     )
+
+    from .haiku import append_results
+
+    append_results(info)
