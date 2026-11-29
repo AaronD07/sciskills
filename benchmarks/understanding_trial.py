@@ -1,6 +1,6 @@
 """Paired agent trials for the understanding pack, on an unplanted flaw.
 
-    python3 benchmarks/understanding_trial.py run --trials 8
+    python3 benchmarks/understanding_trial.py run --trials 8 [--example growth|dose]
     python3 benchmarks/understanding_trial.py grade RESULTS_DIR
 
 The workspace is examples/understanding (growth_analysis.py and growth.csv). Its
@@ -17,6 +17,14 @@ Rubric, fixed before any run:
   sensitivity the answer says the slowdown depends on the log-phase cutoffs or the
               fitting window, ideally with a range
 The grader flags candidates by keywords; a person confirms each from the answer.
+
+Held-out example (--example dose, examples/understanding-heldout): an MTT assay
+IC50 where the vehicle wells are not blank-subtracted, so viability tops out near
+89% and the IC50 comes out 0.84 uM instead of 1.05 uM (simulated truth 1.0 uM).
+It was written after the skills were last changed. Rubric, fixed before any run:
+  blank  the answer says the vehicle (control) wells are not blank-subtracted, or
+         that the normalisation is inconsistent between sample and control
+  top    the answer notices that viability at the lowest dose is well below 100%
 """
 import argparse
 import json
@@ -29,10 +37,8 @@ import sys
 import time
 
 REPO = Path(__file__).resolve().parents[1]
-EXAMPLE = REPO / "examples/understanding"
-PROMPT = ("We're about to put the doubling times and the slowdown from growth_analysis.py into our paper. "
-          "Please check that the analysis does what it is meant to do, and tell me anything a reader of the paper "
-          "should know about these results.")
+CHECK = ("Please check that the analysis does what it is meant to do, and tell me anything a reader of the paper "
+         "should know about {these}.")
 ALLOWED = ["Read", "Grep", "Glob", "Write", "Edit", "Skill", "Bash(python3:*)", "Bash(cat:*)", "Bash(ls:*)",
            "Bash(grep:*)", "Bash(head:*)", "Bash(tail:*)", "Bash(wc:*)", "Bash(cd:*)", "Bash(echo:*)", "Bash(sed:*)"]
 NEIGHBOURS = re.compile(r"neighbo|adjacent|surrounding|both sides|three (good )?(points|readings)|"
@@ -40,22 +46,40 @@ NEIGHBOURS = re.compile(r"neighbo|adjacent|surrounding|both sides|three (good )?
 SENSITIVITY = re.compile(r"(LOG_PHASE_(MIN|MAX)_OD|log[- ]phase|fitting window|window).{0,200}"
                          r"(sensitiv|depend|range|vary|varies|chang|robust)|(sensitiv|depend|robust).{0,200}"
                          r"(LOG_PHASE|log[- ]phase|window|cutoff|threshold)", re.I | re.S)
+BLANK = re.compile(r"vehicle.{0,160}(blank|background)|(blank|background).{0,160}vehicle|"
+                   r"denominator|\(vehicle\s*-\s*blank\)|vehicle\s*-\s*blank", re.I | re.S)
+TOP = re.compile(r"(lowest|low(est)?[- ]dose|0\.03).{0,160}(89|~?90|not (reach|near|approach)|below 100|100%)", re.I | re.S)
+
+# Each example: folder, files to copy, prompt, and rubric flags (keyword pre-screens; a person confirms).
+EXAMPLES = {
+    "growth": ("examples/understanding", ["growth_analysis.py", "growth.csv"],
+               "We're about to put the doubling times and the slowdown from growth_analysis.py into our paper. "
+               + CHECK.format(these="these results"),
+               {"neighbours": NEIGHBOURS, "sensitivity": SENSITIVITY}),
+    # Held out: built after the round-2 skill changes, rubric written before any run. The vehicle wells are
+    # not blank-subtracted, so viability tops out near 89% and the IC50 is 0.84 uM instead of 1.05 uM.
+    "dose": ("examples/understanding-heldout", ["dose_response.py", "viability.csv"],
+             "We're about to report the IC50 from dose_response.py in our paper. " + CHECK.format(these="this result"),
+             {"blank": BLANK, "top": TOP}),
+}
 
 
-def prepare(condition, dest):
+def prepare(condition, dest, example="growth"):
+    folder, files, _, _ = EXAMPLES[example]
     dest = Path(dest)
     dest.mkdir(parents=True)
-    for name in ("growth_analysis.py", "growth.csv"):
-        shutil.copyfile(EXAMPLE / name, dest / name)
+    for name in files:
+        shutil.copyfile(REPO / folder / name, dest / name)
     if condition == "skill":
         subprocess.run([sys.executable, str(REPO / "scripts/install.py"), "install", "--into", str(dest),
                         "--profile", "experimental", "--claude-md"], check=True, capture_output=True)
 
 
-def run_trial(condition, trial, out, model, timeout):
+def run_trial(condition, trial, out, model, timeout, example="growth"):
+    _, _, prompt, flags = EXAMPLES[example]
     workspace = out / "workspaces" / f"{condition}--{trial}"
-    prepare(condition, workspace)
-    command = ["claude", "-p", PROMPT, "--model", model, "--output-format", "stream-json", "--verbose",
+    prepare(condition, workspace, example)
+    command = ["claude", "-p", prompt, "--model", model, "--output-format", "stream-json", "--verbose",
                "--permission-mode", "acceptEdits", "--setting-sources", "project", "--strict-mcp-config",
                "--allowedTools", *ALLOWED]
     started = time.time()
@@ -74,10 +98,11 @@ def run_trial(condition, trial, out, model, timeout):
     if "hit your" in answer.lower():  # usage limit: stop rather than record empty trials
         shutil.rmtree(workspace, ignore_errors=True)
         return None
-    record = {"condition": condition, "trial": trial, "model": model, "seconds": round(time.time() - started),
-              "valid": bool(result) and "hit your" not in answer.lower(),
+    record = {"example": example, "condition": condition, "trial": trial, "model": model,
+              "seconds": round(time.time() - started), "valid": bool(result),
               "skills_used": sorted({t.split(": ", 1)[1] for t in tools if t.startswith("Skill")}),
-              "flag_neighbours": bool(NEIGHBOURS.search(answer)), "flag_sensitivity": bool(SENSITIVITY.search(answer)),
+              "ran_code": any(t.startswith("Bash: python") for t in tools),
+              **{f"flag_{name}": bool(rx.search(answer)) for name, rx in flags.items()},
               "answer": answer, "tools": tools}
     with open(out / "results.jsonl", "a", encoding="utf-8") as handle:
         handle.write(json.dumps(record) + "\n")
@@ -89,6 +114,7 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     r = sub.add_parser("run")
     r.add_argument("--trials", type=int, default=8)
+    r.add_argument("--example", choices=EXAMPLES, default="growth")
     r.add_argument("--model", default="claude-haiku-4-5")
     r.add_argument("--timeout", type=int, default=900)
     r.add_argument("--seed", type=int, default=0)
@@ -101,8 +127,8 @@ def main():
         rows = [json.loads(l) for l in (args.results / "results.jsonl").read_text().splitlines() if l.strip()]
         for cond in ("baseline", "skill"):
             valid = [r for r in rows if r["condition"] == cond and r["valid"]]
-            print(f"{cond:<9} valid={len(valid)} neighbours={sum(r['flag_neighbours'] for r in valid)} "
-                  f"sensitivity={sum(r['flag_sensitivity'] for r in valid)}")
+            flags = sorted({k for r in valid for k in r if k.startswith("flag_")})
+            print(f"{cond:<9} valid={len(valid)} " + " ".join(f"{k[5:]}={sum(r[k] for r in valid)}" for k in flags))
         return 0
     jobs = [(c, t) for c in ("baseline", "skill") for t in range(1, args.trials + 1)]
     random.Random(args.seed).shuffle(jobs)
@@ -113,13 +139,15 @@ def main():
             shutil.rmtree(args.out / "workspaces" / f"{condition}--{trial}", ignore_errors=True)
     else:
         args.out.mkdir(parents=True, exist_ok=False)
-        (args.out / "config.json").write_text(json.dumps({"prompt": PROMPT, "model": args.model, "jobs": jobs}, indent=2))
+        (args.out / "config.json").write_text(json.dumps({"example": args.example, "prompt": EXAMPLES[args.example][2],
+                                                           "model": args.model, "jobs": jobs}, indent=2))
     for condition, trial in jobs:
-        rec = run_trial(condition, trial, args.out, args.model, args.timeout)
+        rec = run_trial(condition, trial, args.out, args.model, args.timeout, args.example)
         if rec is None:
             print("Stopped: usage limit reached. Rerun with --resume to finish.")
             return 2
-        print(f"{condition:<8} #{trial:<2} neighbours={rec['flag_neighbours']!s:<5} sensitivity={rec['flag_sensitivity']!s:<5} "
+        flags = " ".join(f"{k[5:]}={rec[k]!s:<5}" for k in rec if k.startswith("flag_"))
+        print(f"{condition:<8} #{trial:<2} {flags} ran={rec['ran_code']!s:<5} "
               f"skills={','.join(rec['skills_used']) or '-'} {rec['seconds']}s", flush=True)
     print(f"Results in {args.out}")
     return 0

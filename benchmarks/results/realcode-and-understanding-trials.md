@@ -87,3 +87,72 @@ alternatives it tries. That run varied the window by small amounts, got
 reasonable windows is 3.5–8.3%. The decision-ledger skill now asks for
 alternatives that span the defensible range, not small perturbations of the
 chosen value.
+
+## Understanding trials, round 2 (after the router fix)
+
+Same harness, new seed, 8 trials per condition. The only change was the round-1
+fixes. Graded by reading every answer against the same rubric as round 1.
+
+| | Baseline | With skills |
+| --- | --- | --- |
+| Found the flaw: one spike also deletes the good readings next to it | 1/8 | 0/8 |
+| Said the slowdown depends on the log-phase window | 4/8 | 5/8 |
+| …and measured how much | 0/8 | 2/8 (one ran an 81-variant multiverse: 6.3–9.4%, upper cutoff matters most; one called it robust to ±1 point) |
+| Ran the analysis code at all | 4/8 | 8/8 |
+| Stopped to ask questions instead of checking | 0/8 | 0/8 |
+
+The router fix worked. No skill run stalled, every skill run executed the
+analysis, and the one with remaining questions put them after its findings,
+as the router now asks.
+
+## Both understanding rounds together
+
+| Over 16 trials each | Baseline | With skills |
+| --- | --- | --- |
+| Ran the analysis code | 6 | 13 |
+| Measured the window's effect on the result | 0 | 4 |
+| Found the neighbour-deletion flaw | 1 | 1 |
+
+What this does and does not show:
+- **The skills change how the agent checks.** With them, Haiku runs the analysis,
+  varies its choices, and puts numbers on the sensitivity. Without them it mostly
+  reads the file and writes a standard list of caveats ("no error bars, report n")
+  in about 25 seconds. That list is true of almost any analysis.
+- **They do not reliably surface a specific hidden flaw.** No run in either
+  condition loaded `teach-back`, the tool that found the neighbour deletion when
+  we used it by hand. The router sends "check this before publication" to
+  `adversarial-review` and `check-the-numbers`. Understanding tools are offered
+  in the routing table but not chosen.
+- **Measuring is not the same as measuring well.** Two of the four skill runs that
+  measured sensitivity tried narrow alternatives and told the researcher the
+  result was robust. The defensible range is 3.5–8.3% against a truth of about
+  10.5%. The decision-ledger fix after round 1 targets this, but those two runs
+  did not load that skill.
+
+Next step for the understanding pack: make the router choose the understanding
+tools when the request is about publishing a result, and test again.
+
+## Real-library trials, round 2 (after the routing and soft-mask fixes)
+
+Seed 23, 5 trials per case and condition, on the three cases where round 1
+left room to improve. One pass hit the usage limit after 24 trials, and
+`--resume` finished the other 6.
+
+| Case | Baseline | With skills | Skills loaded (skill runs) |
+| --- | --- | --- | --- |
+| astral-seconds | 1/5 fixed | 0/5 fixed | router 5, astro-pitfalls 5, known-answers-first 2 |
+| pyfaidx-offset | 4/5 fixed | 5/5 fixed | router 5, genomics-pitfalls 5 |
+| pyfaidx-softmask | 0/5 fixed | **4/5 fixed** | router 5, genomics-pitfalls 5 |
+
+The FASTA route fixed the routing: every pyfaidx skill run now reaches
+`genomics-pitfalls`, compared with 3 of 15 in round 1. The soft-mask bug went
+from 0/5 to 4/5 with skills, while the baseline stayed at 0/5 (0/10 over both
+rounds). The successful runs tested the complement table on mixed-case input,
+which is the check the skill now names, found the scrambled lowercase entries,
+and restored them.
+
+Be clear about what this shows. The soft-mask check was added after round 1, in
+response to this bug, so this is not a blind test. It shows that one sentence of
+field knowledge, delivered at the right moment, turns a bug a model never finds
+into one it usually fixes. It also shows that routing decides whether that
+sentence is ever read. A 10-trial confirmation run follows below.
