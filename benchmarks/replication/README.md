@@ -49,3 +49,9 @@ For MIPLIB qualification the verifier environment uses Python 3.12, highspy 1.12
 ## What the optimization drafts delivered
 
 All twelve optimization drafts reached the 15-minute limit and failed the full upstream verifier. Both tasks ordinarily allow eight hours. Five traffic drafts lacked a working required interface. The sixth, from Terra, identified the flux law and passed 157 of 163 individual tests. Its remaining failures spanned grid transfer and agreement with observations. On black-box optimization two drafts produced valid scores of 0.3183 and 0.6269. The required score is greater than 0.80. The other four were invalidated. An independent inspection found no shared cause across the two tasks that met the admission rule. Both upstream reference submissions passed on this machine during the study, and both untouched starters failed. [Draft audit](optimization-draft-audit.json) · [Verifier controls](optimization-controls.json)
+
+### One traffic repair and its counterexample
+
+On Terra's first traffic draft, the ordinary review still produced 163 errors. The original repair skill produced a working solver that identified the flux law and passed the smooth-transport and discontinuity-propagation checks. It passed 144 of 163 individual tests. Nineteen still failed, including cases testing agreement with observations. A second verifier run on each saved submission reproduced both outcomes exactly.
+
+Terra's second draft started at zero of 163. Ordinary review recovered 159, the original skill recovered 149, and the refined skill recovered 133. Both skills recovered model identification, smooth transport, discontinuity propagation and the controller check. Ordinary review also recovered grid and horizon transfer. Replaying the refined submission reproduced all 133 passes. Each set of 163 tests grades one submitted program. [Independent replays](traffic-replays.json)
