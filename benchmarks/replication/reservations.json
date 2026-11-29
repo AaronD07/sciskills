@@ -1,0 +1,105 @@
+{
+  "tbs_commit": "f81afac4f11048e77a15dfc8fb1dbfb897fea0ce",
+  "tracks": {
+    "optimization": [
+      {
+        "id": "energy-routing",
+        "path": "tasks/mathematical-sciences/operations-research/energy-routing",
+        "git_tree": "9c9d037cedb739a8ba7f03b45dd07fbc40c23512",
+        "source": "terminal-bench-science"
+      },
+      {
+        "id": "regularized-game-proof",
+        "path": "tasks/mathematical-sciences/operations-research/regularized-game-proof",
+        "git_tree": "59361b76ff54c9f7f3d5a32222e7d86264618870",
+        "source": "terminal-bench-science"
+      },
+      {
+        "id": "localized-sspd-solver",
+        "path": "tasks/mathematical-sciences/applied-mathematics/localized-sspd-solver",
+        "git_tree": "c6aa3a8a97d78092e687ee4ea87f833972cc297f",
+        "source": "terminal-bench-science"
+      },
+      {
+        "id": "koopman-mfg-id",
+        "path": "tasks/mathematical-sciences/applied-mathematics/koopman-mfg-id",
+        "git_tree": "3c1ef329b10e5d052d8287827ced1883d40dab8d",
+        "source": "terminal-bench-science"
+      },
+      {
+        "id": "air05",
+        "source": "MIPLIB",
+        "url": "https://miplib.zib.de/WebData/instances/air05.mps.gz",
+        "sha256": "8e03d2b90834dc1fe15c908247fdd8baf76e208aa310508caa0734e5245692cc"
+      },
+      {
+        "id": "blend2",
+        "source": "MIPLIB",
+        "url": "https://miplib.zib.de/WebData/instances/blend2.mps.gz",
+        "sha256": "f184964447dce4b84ee4ebd8a0144df767319801e99923da53d1b548472cf820"
+      },
+      {
+        "id": "fiber",
+        "source": "MIPLIB",
+        "url": "https://miplib.zib.de/WebData/instances/fiber.mps.gz",
+        "sha256": "b98f129da74824fdfcf60b64d2221b41adf29616cd8bf34b3605ada94a55d9f1"
+      },
+      {
+        "id": "flugpl",
+        "source": "MIPLIB",
+        "url": "https://miplib.zib.de/WebData/instances/flugpl.mps.gz",
+        "sha256": "d0b817caf496c95336f64815a740d6a54db1e37924785fcfd3c5da3ee6a15640"
+      }
+    ],
+    "claim": [
+      {
+        "id": "stereo-dem-icesat2",
+        "path": "tasks/earth-sciences/geosciences/stereo-dem-icesat2",
+        "git_tree": "5f0c4837b3991b5199fd8a98935fb26a8ab2a029",
+        "source": "terminal-bench-science"
+      },
+      {
+        "id": "navigation-sensor-calibration",
+        "path": "tasks/engineering-sciences/electrical-engineering/navigation-sensor-calibration",
+        "git_tree": "e0908a564e8e9ccc2589c77f1ec63a3c495832a3",
+        "source": "terminal-bench-science"
+      },
+      {
+        "id": "highdim-mediation-debiasing",
+        "path": "tasks/mathematical-sciences/statistics/highdim-mediation-debiasing",
+        "git_tree": "8845becb93d4a5b3e53379e8b8f943c856467f09",
+        "source": "terminal-bench-science"
+      },
+      {
+        "id": "3x2pt-inference",
+        "path": "tasks/physical-sciences/astronomy/3x2pt-inference",
+        "git_tree": "9bbb2b179ba01a85bd7729eb9f5cf65635495fe6",
+        "source": "terminal-bench-science"
+      },
+      {
+        "id": "cmb-cross-inference",
+        "path": "tasks/physical-sciences/astronomy/cmb-cross-inference",
+        "git_tree": "7fe15c370cbaf00dcc52f34770db6aa290722049",
+        "source": "terminal-bench-science"
+      },
+      {
+        "id": "foraging-cognitive-model",
+        "path": "tasks/life-sciences/neuroscience/foraging-cognitive-model",
+        "git_tree": "3c54aed5b65caaa36bd4dfdc052e1b4c7f34c59b",
+        "source": "terminal-bench-science"
+      },
+      {
+        "id": "eeg-erp-recovery",
+        "path": "tasks/life-sciences/neuroscience/eeg-erp-recovery",
+        "git_tree": "746353abe83b386725265177f40b3cb7d7dfa0a7",
+        "source": "terminal-bench-science"
+      },
+      {
+        "id": "mri-harmonization",
+        "path": "tasks/life-sciences/neuroscience/mri-harmonization",
+        "git_tree": "a37bd525969779ca33da2c92571d2a6e20bec366",
+        "source": "terminal-bench-science"
+      }
+    ]
+  }
+}
