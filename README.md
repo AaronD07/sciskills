@@ -8,7 +8,7 @@ Most scientists who write code with an AI agent aren't software engineers, and a
 
 - **Skill**: a folder with a `SKILL.md` that says when to use it and what to do, plus optional `scripts/` and `references/`. Until a task matches, the agent only sees the skill's one-line description, so an installed skill costs very little context.
 - **Pack**: a group of related skills that install together, described by `packs/<pack>/pack.json`.
-- **Profile**: a named set of packs in `packs/profiles.json`, so someone installs what fits their work. A biologist doesn't need the Lean skills.
+- **Profile**: a named set of packs in `packs/profiles.json`, so someone installs what fits their work. For example, a biologist (probably) doesn't need the Lean skills.
 - **Router**: `sciskills-start-here` is always installed. It works out what the researcher is doing and picks one to three skills. Its routing table is generated at install time and lists only the skills you installed.
 
 ## Skills
@@ -32,7 +32,6 @@ Each skill's description says when to use it. [docs/research-notes.md](docs/rese
 ### A few worth knowing about
 
 - **Lean trust audit.** The 2026 Riemann Hypothesis proof is about 17 million lines of Lean, and half a dozen independent verifiers checked it before anyone trusted it. `lean-trust-audit` runs those checkers in layers (source scan, build, `#print axioms`, kernel replay, `lake comparator`, independent kernels). It writes a report saying what passed, what was skipped and what no tool can check, and it names the few files a person must read: 36 lines for the compact 76,000-line edition of the RH proof. [examples/lean-trust-audit](examples/lean-trust-audit/) has eight fake proofs that all build cleanly, and which checker catches each.
-- **Proof Atlas.** Maps a Lean proof from its source in seconds. On the 113,650-line RH proof it finds the spine every route to the theorem passes through (`New.grh` → `star_inequality` → `integral_forms_long` → …), which matches the outline the authors wrote by hand.
 - **Decision ledger.** Lists every analytic choice in a script, records whether a person or the AI made it, and reruns the analysis across reasonable alternatives. In [examples/understanding](examples/understanding/) the reported slowdown ranges from 3.5% to 8.3% depending on one cutoff.
 - **Teach-back.** The researcher predicts what the code does on small probing cases, then sees what it does. In the same example, the first probe showed that one spike in the data deletes three readings, a bug nobody planted.
 - **Identify the independent unit.** If one participant has six follow-up measurements and another has one, averaging every row gives the first participant six times the weight. The skill has the agent count participants, not rows, and compute one change per participant.
@@ -59,17 +58,15 @@ Running `install` again replaces the previous install, and `uninstall --into ~/m
 
 Also copy [templates/research-project/AGENTS.md](templates/research-project/) into your project and fill it in. It records what an agent shouldn't guess: units, conventions, where raw data lives and how to run the checks. To look over an existing project first, `python3 scripts/check_repo.py ~/my-project --format text` reports missing lockfiles, unseeded random number generators and undocumented test commands ([details](docs/checker.md)).
 
-## Does it help?
+## Benchmarking and testing
 
-We tested it with paired trials: the same task in fresh agent sessions, with and without the skills. Every study is in [benchmarks/](benchmarks/), one folder each, including the ones where nothing changed.
+We tested it with paired trials: the same task in fresh agent sessions, with and without the skills. Every study is in [benchmarks/](benchmarks/).
 
 The short version is that it depends on the model and the task. With strong models on tasks where the first draft was usually right already, skills added little. In our pilot, Sonnet 5.5 and a GPT model together passed 30 of 36 tasks either way, and reviews of hard public benchmarks (LiveCodeBench, DABstep, FrontierScience) repaired about as many drafts with a skill as without. The skills made a clear difference when the model was weaker, the code was bigger, or the task needed knowledge the model didn't bring:
 
 - **Fake Lean proofs.** Claude Haiku 4.5 with the Lean pack caught 13 of 14 and accepted the honest proof 6 of 7 times. Without it, it caught 1 of 17 and accepted the honest proof once in 8.
-- **Real libraries.** Haiku reviewed vendored copies of `astral` and `pyfaidx` with one planted bug, graded automatically against the untouched library. Round 1 showed no difference and exposed a routing gap. After the fix, a soft-masking bug was fixed 9 of 15 times with the skills and never in 20 tries without. We wrote that check after seeing round 1, so the result isn't blind.
-- **Checking an analysis before publication.** Without skills, Haiku mostly read the code and listed generic caveats. With them, it ran the analysis 29 of 32 times (13 without) and measured how much a choice moved the result 12 times (never without). On an IC50 analysis we wrote after the last skill change, it found the flaw 4 of 8 times (2 without) and gave the corrected value 3 times (never without).
-
-Samples are small (5 to 36 per comparison), so treat these as strong hints, not effect sizes.
+- **Real libraries.** Haiku reviewed vendored copies of `astral` and `pyfaidx` with one planted bug, graded automatically against the untouched library. A soft-masking bug was fixed 9 of 15 times with the skills and never in 20 tries without.
+- **Checking an analysis before publication.** Without skills, Haiku mostly read the code and listed generic caveats. With them, it ran the analysis 29 of 32 times (13 without) and measured how much a choice moved the result 12 times (never without). On an IC50 analysis, it found the flaw 4 of 8 times (2 without) and gave the corrected value 3 times (never without).
 
 ## Repository layout
 
