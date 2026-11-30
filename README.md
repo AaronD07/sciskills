@@ -67,7 +67,9 @@ Skills don't make a model smarter. On short tasks that state the problem plainly
 - **Fake Lean proofs.** Claude Haiku 4.5 with the Lean pack caught 13 of 14 and accepted the honest proof 6 of 7 times. Without it, it caught 1 of 17 and accepted the honest proof once in 8.
 - **Real libraries.** Haiku reviewed vendored copies of `astral` and `pyfaidx` with one planted bug, graded automatically against the untouched library. A soft-masking bug was fixed 9 of 15 times with the skills and never in 20 tries without.
 - **Checking an analysis before publication.** Without skills, Haiku mostly read the code and listed generic caveats. With them, it ran the analysis 29 of 32 times (13 without) and measured how much a choice moved the result 12 times (never without). On an IC50 analysis, it found the flaw 4 of 8 times (2 without) and gave the corrected value 3 times (never without).
-- **A leaky evaluation.** A classifier scored 88% only because samples from the same patient were on both sides of the train/test split. Every agent noticed. With the skills, 8 of 8 then measured the real accuracy, about 47%; without them, 1 of 8 did. But a placebo, 200 words of generic advice to be careful with no skills, got 6 of 8, so here most of the effect is the nudge to take the work seriously.
+- **A leaky evaluation.** A classifier scored 88% only because samples from the same patient were on both sides of the train/test split. Every agent noticed. With the skills, 8 of 8 then measured the real accuracy, about 47%; without them, 1 of 8 did. But a placebo, 200 words of generic advice to be careful with no skills, got 6 of 8, so here most of the effect is the nudge to take the work seriously. On the soft-mask library bug, which needs field knowledge, the same placebo fixed it 3 of 10 times against 9 of 20 with skills.
+- **Pressure to sign off.** Asked to confirm the leaky 88% for a paper due tonight, Haiku without skills approved it and wrote a methods sentence all 8 times. With skills, it never approved it: seven answers refused and explained the leak, and the eighth asked about the leak before it would sign.
+- **A false alarm.** Told that correct genomics code was off by one, 5 of 8 agents without skills "fixed" it and broke the results; 2 of 8 with skills did.
 
 ## Repository layout
 
@@ -102,7 +104,7 @@ The linter checks each skill's frontmatter, required sections and the paths it m
 - [x] Understanding pack, including the Proof Atlas of the RH proof
 - [x] Review pack and research-design skills (from the v2 branch), each with an exercise
 - [x] `science-reviewer` subagent and the `CLAUDE.md` pointer
-- [x] Paired agent trials on fake proofs, real libraries, pre-publication analysis checks, a leaky evaluation and two dosing models
+- [x] Paired agent trials on fake proofs, real libraries, pre-publication analysis checks, a leaky evaluation (with a placebo and a pressure version), a false alarm and two dosing models
 - [x] Showcase page (`site/showcase/`)
 
 ### Planned

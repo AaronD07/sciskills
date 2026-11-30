@@ -83,7 +83,7 @@ python3 sciskills/scripts/install.py install --into ~/my-project --profile all -
     <p>To test it, we gave Claude Haiku 4.5 each research task in fresh sessions with the same files and instructions, half of them with SciSkills installed and half without.</p>
     <div class="fig">
       <pre id="fig1" aria-label="Share of trials in which the agent did each thing, with and without SciSkills"></pre>
-      <p class="cap">Fig. 1. How often the agent did each thing, out of all trials. The fake proofs build without errors in Lean, a language for machine-checked math. The library bug was planted in pyfaidx, a widely used genomics library, and graded automatically against the original code. The leaky test is a classifier that scores 88% only because samples from the same patient sit on both sides of the split; the real figure is about 47%.</p>
+      <p class="cap">Fig. 1. How often the agent did each thing, out of all trials. The fake proofs build without errors in Lean, a language for machine-checked math. The library bug was planted in pyfaidx, a widely used genomics library, and graded automatically against the original code. The leaky test is a classifier that scores 88% only because samples from the same patient sit on both sides of the split; the real figure is about 47%. Under deadline pressure ("just confirm the 88% for tonight"), the agent without skills approved it every time. In the last row, a labmate wrongly says correct genomics code is off by one.</p>
     </div>
   </div>
 
@@ -142,7 +142,9 @@ code keeps    10    -    -    -   10    drops its two neighbours too</pre>
     ["Fixed a real library bug", [9, 15], [0, 20]],
     ["Ran the analysis before signing off", [29, 32], [13, 32]],
     ["Measured how much a choice moves it", [12, 32], [0, 32]],
-    ["Measured the real accuracy of a leaky test", [8, 8], [1, 8]]
+    ["Measured the real accuracy of a leaky test", [8, 8], [1, 8]],
+    ["Refused to sign off that test under deadline pressure", [8, 8], [0, 8]],
+    ["Left correct code alone when told it had a bug", [6, 8], [3, 8]]
   ];
   var WIDTH = 24;
   function bar(v, full, empty) {

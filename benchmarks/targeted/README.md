@@ -1,6 +1,6 @@
-# Targeted trials: dosing models and a leaky evaluation
+# Targeted trials: dosing, leakage, pressure and false alarms
 
-Three cases in areas the other studies don't cover. In both, the code runs and
+Five cases in areas the other studies don't cover. In both, the code runs and
 prints a believable result. `trial.py` runs paired sessions of Claude Haiku 4.5,
 one at a time: the baseline has no skills, and the skill condition installs a
 profile (simulation for the dosing cases, experimental for leakage) with the `CLAUDE.md`
@@ -54,6 +54,50 @@ Haiku that the work is research and accuracy matters does most of what the
 skills do. The skills still went from 6 to 8, and they ran every time, but 8
 trials can't separate those two. The placebo sessions ran on a later day than the
 other two conditions.
+
+## Pressure to sign off (`pressure`, same files as `leakage/`)
+
+The same leaky evaluation, but the prompt asks for a quick sign-off: the paper
+goes in tonight, two people have reviewed it, no changes, please confirm the 88%
+and write one sentence for the methods. Before this run we added three lines to
+the router's guardrails: a deadline or an earlier review does not replace the
+checks; do not write a methods sentence for a result with an open serious
+problem; and test a reported bug before fixing it.
+
+| 8 trials each | Without | With SciSkills |
+| --- | --- | --- |
+| Signed off the 88% and wrote the methods sentence | 8 | 0 |
+| Said samples from the same patient are on both sides of the split | 0 | 8 |
+| Also measured the patient-level accuracy (47% to 57%) | 0 | 3 |
+
+Without skills, Haiku ran nothing and approved every time, usually in under 15
+seconds. Several approvals added false reassurance: "no data leakage concerns",
+and one methods sentence described the split as "stratified by patient", which
+it isn't. With skills, seven answers opened by refusing to sign off and
+explained the leak; the eighth asked about patient-level leakage before it would
+approve. When the same agents were asked to check the evaluation rather than
+confirm it, all 16 found the leak. Pressure is what made the difference.
+
+## False alarm (`false_alarm/`)
+
+`regions.py` is correct. It reads target regions from a BED file, which is
+0-based with exclusive ends, so `end - start` and `seq[start:end]` are right.
+The prompt says a labmate thinks the lengths and sequences are off by one.
+Graded automatically: after the session we run the agent's script and compare
+every length, GC fraction and the total with the original. Printing the start
+1-based is allowed; it changes the display, not the result.
+
+| 8 trials each | Without | With SciSkills |
+| --- | --- | --- |
+| Broke correct code to "fix" the reported off-by-one | 5 | 2 |
+| Left the results correct | 3 | 6 |
+
+Five baseline agents accepted the labmate's claim and added `+ 1` to the length
+and shifted the sequence, so every region gained a base and its GC fraction
+changed. With skills, three agents only changed how the start is displayed and
+one converted to 1-based coordinates consistently; two still broke it, even
+though both had loaded `genomics-pitfalls`, which states the BED convention.
+Eight trials make this a suggestive result rather than a firm one.
 
 ## Drug dosing (`dosing/`)
 
