@@ -18,7 +18,7 @@ Open http://localhost:8000. This is not a prerequisite for visitors. You can als
 
 Notebook and skill links point to `AaronD07/sciskills` on GitHub. The activities use notebooks and bundled data from the repository. The visualization setup copies its notebook and CSV into a separate practice project, then installs the relevant SciSkills packs there. The classification question is checked in the browser; answers are not stored or sent anywhere. Command copying uses the Clipboard API with a text-selection fallback.
 
-The visualization page pairs with `notebooks/weather_visualization.ipynb`. Keep the existing `site/showcase/` separate from this site. Update the intro's skill count if the library changes.
+The visualization page pairs with `notebooks/weather_visualization.ipynb`. Update the intro's skill count if the library changes.
 
 ## Notebook figures
 
