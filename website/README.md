@@ -26,7 +26,7 @@ The ML page and its browser demo show results from the classification notebookâ€
 
 ## Results page
 
-`results.html` reads `results-data.js`, which holds the 384 Haiku sessions of the registered trap-task run (`benchmarks/traps/`): each session's outcome, the number it handed back and the opening of its reply. `results.css` and `results.js` belong to this page only. The data file is generated; do not edit it by hand:
+`results.html` reads `results-data.js`, which holds the 384 Haiku sessions of the registered trap-task run (`benchmarks/traps/`): each session's outcome, the number it handed back and the opening of its reply. `results.css` and `results.js` belong to this page only. The data file is generated; do not edit it by hand. The build script and the stored runs it reads are on the `v2` branch:
 
 ```bash
 python3 scripts/build_site_results.py           # rebuild website/results-data.js
