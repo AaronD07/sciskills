@@ -1,6 +1,6 @@
 # SciSkills learning website
 
-A buildless, three-page site. `index.html` introduces SciSkills and includes clone and install commands; `classification.html` guides users into `notebooks/patient_classification.ipynb`; `visualization.html` reserves a page for the future activity. Styles and browser interactions live in `styles.css` and `site.js`. No framework, build step, external font, or account is required.
+A buildless, four-page site. `index.html` introduces SciSkills and includes clone and install commands; `classification.html` guides users into `notebooks/patient_classification.ipynb`; `visualization.html` guides users into `notebooks/weather_visualization.ipynb`; `results.html` reports what Claude Haiku 4.5 handed back with and without the skills, with every session readable. Styles and browser interactions live in `styles.css` and `site.js`. No framework, build step, external font, or account is required.
 
 ## Public website
 
@@ -27,3 +27,14 @@ Open http://localhost:8000. This is not a prerequisite for visitors. You can als
 Notebook and skill links point to `AaronD07/sciskills` on GitHub. The notebook activity requires the full checkout because it reads a CSV elsewhere in the repo. Use the clone instructions, rather than downloading the notebook alone. The question is checked in the browser; answers are not stored or sent anywhere. Command copying uses the Clipboard API with a text-selection fallback.
 
 The visualization page intentionally has no exercise content yet. Keep the existing `site/showcase/` separate from this site. Update the intro's skill count if the library changes.
+
+## Results page
+
+`results.html` reads `results-data.js`, which holds the 384 Haiku sessions of the registered trap-task run (`benchmarks/traps/`): each session's outcome, the number it handed back and the opening of its reply. `results.css` and `results.js` belong to this page only. The data file is generated; do not edit it by hand:
+
+```bash
+python3 scripts/build_site_results.py           # rebuild website/results-data.js
+python3 scripts/build_site_results.py --check   # confirm it matches the stored results
+```
+
+The build stops if the counts stop matching the published table. The five cases at the top of the page and their one-line notes are written by hand in `results.js`; the replies shown are the agent's own text. The counts quoted in the page's prose are fixed text, so recheck them if the data changes.

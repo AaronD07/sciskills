@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Results · SciSkills</title><meta name="description" content="What Claude Haiku 4.5 handed back on 64 research requests with a believable wrong answer, with and without SciSkills. Every session is readable."><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="results.css"><script src="site.js" defer></script><script src="results-data.js" defer></script><script src="results.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="header"><a class="brand" href="index.html">SciSkills<span> / learn</span></a><nav aria-label="Main navigation"><a href="index.html">Introduction</a><a href="classification.html">ML activity</a><a href="visualization.html">Visualization</a><a href="results.html" aria-current="page">Results</a></nav><a class="repo-link" href="https://github.com/AaronD07/sciskills">GitHub repository</a></header>
+<main id="main">
+<section class="page-top"><p class="eyebrow">Results · Claude Haiku 4.5 · 384 graded sessions</p><h1>Does installing the skills change the number an agent hands back?</h1><p class="lede">We gave Claude Haiku 4.5 64 research requests where the obvious analysis runs and prints a believable wrong number. With nothing installed it handed back the right number 26 times. With SciSkills and our revised router, 47 times.</p><div class="actions"><a class="button" href="#cases">Read five real cases</a><a class="text-link" href="#sessions">Open any of the 384 sessions</a></div></section>
+
+<section class="section" id="cases"><p class="eyebrow">One request, four setups</p><h2>The same request, answered four ways.</h2><p class="measure">Each request went to a fresh Haiku session under four setups: nothing installed, a 200-word note of generic advice to be careful, the skills as shipped, and the skills with our revised router. Pick a case, then a setup. The replies are the agent's own words, cut to their opening.</p>
+<div class="case-picker" id="case-picker" role="group" aria-label="Cases"></div>
+<div class="reader" id="case-reader"><noscript><p>This reader needs JavaScript. The same sessions are in <a href="https://github.com/AaronD07/sciskills/blob/main/benchmarks/traps/RESULTS-full.md">the written results</a>.</p></noscript></div>
+</section>
+
+<section class="section" id="figure"><p class="eyebrow">The headline figure</p><h2>Right answers out of the requests with a trap.</h2><p class="measure">A script graded the number in each session's answer file. Nobody read replies to decide a result. Held-out requests were written after both versions of the skills were frozen, by people who had not seen the revision.</p>
+<div class="scope" role="group" aria-label="Which requests to count"><button type="button" data-scope="all" aria-pressed="true">All 64</button><button type="button" data-scope="heldout" aria-pressed="false">32 held-out</button><button type="button" data-scope="dev" aria-pressed="false">32 development</button></div>
+<div class="bars" id="bars" role="img" aria-label="Bar chart of correct answers by setup"></div>
+<p class="figure-note" id="bars-note"></p>
+<p class="small">On the 32 sound requests, where the obvious analysis is right, every setup scored 31 of 32. The skills did not make Haiku "fix" good work.</p>
+</section>
+
+<section class="section" id="sessions"><p class="eyebrow">Every session</p><h2>384 sessions, one square each.</h2><p class="measure">Rows are the 24 kinds of mistake, grouped by the question that catches them. Each square is one session. Select a square to read what the agent was asked, what it said and the number it handed back.</p>
+<div class="legend" aria-hidden="true"><span><i class="cell correct"></i>Right number</span><span><i class="cell trap">×</i>The believable wrong number</span><span><i class="cell other">–</i>Something else, or no answer</span></div>
+<label class="toggle"><input type="checkbox" id="show-clean"> Also show the 32 sound requests</label>
+<div class="grid-layout"><div class="grid-wrap"><table class="grid" id="grid"><thead><tr><th scope="col">Mistake</th><th scope="col">No skills</th><th scope="col">Generic advice</th><th scope="col">Shipped skills</th><th scope="col">Revised router</th></tr></thead><tbody></tbody></table></div>
+<div class="reader side" id="grid-reader"><p class="reader-empty">Select a square to read that session.</p></div></div>
+</section>
+
+<section class="section" id="agents"><p class="eyebrow">Working with an agent</p><h2>What the sessions say about how to ask.</h2>
+<div class="lessons">
+<div><h3>"Done!" is not a check.</h3><p>With nothing installed, Haiku handed back the believable wrong number in 36 of 64 sessions, usually in under twenty seconds and without a caveat. It ran what it was asked to run. An agent that reports success has told you the code finished, not that the number is right. Ask what it checked and what the check showed.</p></div>
+<div><h3>Asking for care already helps.</h3><p>A 200-word note with no technique in it took Haiku from 26 to 37 right answers. If you add nothing else to a project, add a line that says results will be used and should be checked before they are reported.</p></div>
+<div><h3>Say when to check, not only how.</h3><p>The shipped skills held the right checks, but their router described itself as something to use when reviewing code. On a request to rerun a script, Haiku skipped it in 16 of 64 sessions. The revised router says to load it before running analysis code or reporting a number, and Haiku loaded it in all 64. Right answers went from 38 to 47.</p></div>
+<div><h3>Ask for the checked number, not a warning.</h3><p>In the first case above, Haiku with the shipped skills found the missing blank subtraction, then stopped and asked which number we wanted. Nothing reached the answer file. The revised router adds one instruction: if a check changes the number, deliver the corrected number and say in a sentence why it differs.</p></div>
+<div><h3>Some mistakes survived every setup.</h3><p>In four families every request, ten in all, was wrong under all four setups: a model evaluated on patients it trained on, genes selected using the test samples, a moving average that includes the day being forecast, and one significant subgroup out of sixteen. The script ran, the score looked good and nothing in the output looked odd. Those are the checks to keep doing yourself.</p></div>
+<div><h3>Checking takes time.</h3><p>On the 64 requests with a trap, the median session took 19 seconds with nothing installed and 42 with the revised router. One request that Haiku answered correctly without skills came back wrong with the revised router.</p></div>
+</div></section>
+
+<section class="section" id="method"><p class="eyebrow">How we ran it</p><h2>What the figure does and does not show.</h2>
+<div class="three-columns"><div><h3>Design</h3><p>96 requests: 64 with a trap and 32 sound twins, in 24 families that each come from a documented kind of error. One fresh session per request and setup. Requests, grader and analysis were fixed before the first session.</p></div><div><h3>What we claim</h3><p>On the 32 held-out requests the revised skills beat no skills by 43.8 points (95% interval 18.8 to 68.8). Sound requests were unaffected.</p></div><div><h3>What we do not claim</h3><p>On those held-out requests the revised skills beat the generic note by 9.4 points, with an interval of −6.2 to 25.0. That includes zero, so this run does not show the skills' content beats a reminder to be careful.</p></div></div>
+<p class="measure">All data here is simulated; no request uses clinical or field observations. Each cell is a single session, so one square can differ on a rerun. This page shows Haiku only. Claude Sonnet 5.5 and GPT-6.1 Terra answered every held-out request correctly with nothing installed, which leaves nothing for skills to add on these requests.</p>
+<p><a href="https://github.com/AaronD07/sciskills/blob/main/benchmarks/traps/RESULTS-full.md">Full results and tables</a> · <a href="https://github.com/AaronD07/sciskills/blob/main/benchmarks/traps/protocol-full.md">Protocol, written before the run</a> · <a href="https://github.com/AaronD07/sciskills/tree/main/benchmarks/traps/revision">The revised router</a></p>
+<div class="command">
+  <pre><code>python3 -m benchmarks.traps.replay</code></pre>
+  <button type="button" data-copy title="Copy" aria-label="Copy replay command"><span class="copy-icon" aria-hidden="true"></span></button>
+  <span class="copy-status" role="status"></span>
+</div><p class="small">From a checkout, this regrades all stored sessions from their answer files and reports any that differ.</p>
+</section>
+</main><footer><span>SciSkills · Caltech CS 143 project</span><a href="https://github.com/AaronD07/sciskills">Source and skills on GitHub</a></footer></body></html>

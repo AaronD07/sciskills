@@ -131,3 +131,8 @@
 @keyframes page-out { to { opacity: 0; } }
 @keyframes page-in { from { opacity: 0; } }
 @keyframes copy-check { from { opacity: 0; transform: translateY(2px); } }
+
+@media (max-width: 480px) {
+  .header nav { flex-wrap: wrap; gap: .2rem .85rem; }
+  .header nav a { font-size: .86rem; white-space: nowrap; }
+}
