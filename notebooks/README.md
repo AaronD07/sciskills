@@ -9,3 +9,7 @@ Start with the prediction prompts. Fill in the patient-ID sets and `split_by_pat
 Hints and a reference solution are at the end. Instructors can set `RUN_REFERENCE = True` to run the complete reference comparison. Keep it False and avoid exposing the answer section while learners attempt the exercise. Reference outputs are intentionally not saved in the distributed notebook.
 
 This activity reuses the leakage benchmark data but is not another measured agent trial. A zero patient overlap check does not validate preprocessing, model selection, or deployment to new hospitals or time periods.
+
+## Weather visualization
+
+[Weather visualization](weather_visualization.ipynb) is an AI-assisted activity on scientific plotting, skill use, unit checks, missing data, and figure interpretation. **All learner setup and skill-installation instructions are on the [visualization activity website](../website/visualization.html#setup).** The notebook and simulated dataset are included here for download and local use; the activity is not a measured benchmark.
