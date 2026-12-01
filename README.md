@@ -58,6 +58,10 @@ Running `install` again replaces the previous install, and `uninstall --into ~/m
 
 Also copy [templates/research-project/AGENTS.md](templates/research-project/) into your project and fill it in. It records what an agent shouldn't guess: units, conventions, where raw data lives and how to run the checks. To look over an existing project first, `python3 scripts/check_repo.py ~/my-project --format text` reports missing lockfiles, unseeded random number generators and undocumented test commands ([details](docs/checker.md)).
 
+## Learning website
+
+The [learning website](website/README.md) introduces SciSkills and provides setup instructions for the ML notebook. Its visualization activity page is reserved for future work.
+
 ## Hands-on activity
 
 Try the [patient classification notebook](notebooks/patient_classification.ipynb): audit a high-scoring evaluation, implement a patient-level split, and check whether the result supports generalization to new patients. See [notebooks/README.md](notebooks/README.md) for setup and instructor guidance.
