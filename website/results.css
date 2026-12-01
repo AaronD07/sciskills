@@ -348,27 +348,27 @@ button.cell[aria-current="true"] { outline: 3px solid var(--ink); outline-offset
 @media (max-width: 33rem) { .check-grid li { white-space: normal; } }
 
 /* Example 5 figure: random split against split by date */
-.time-figure { margin: 0 0 1.1rem; padding: .9rem 1rem 1rem; background: var(--sand); border: 1px solid var(--rule); }
-.tf-legend { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .45rem; margin: 0 0 .75rem; font-size: .86rem; color: var(--muted); }
-.tf-key { display: inline-block; width: .75rem; height: .75rem; border-radius: 2px; }
+.time-figure { margin: 1.1rem 0 0; padding: .8rem .9rem .7rem; background: var(--sand); border: 1px solid var(--rule); }
+.tf-legend { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .4rem; margin: 0 0 .6rem; font-size: .84rem; color: var(--muted); }
+.tf-legend strong { margin-right: .5rem; color: var(--ink); }
+.tf-key { display: inline-block; width: .7rem; height: .7rem; border-radius: 2px; }
 .tf-key.train { background: #c3ccd3; }
-.tf-key.test { margin-left: .6rem; background: var(--accent); }
-.tf-note { margin-left: auto; font-size: .8rem; }
-.tf-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
-.tf-panel { margin: 0; min-width: 0; }
-.tf-panel figcaption strong { display: block; color: var(--ink); font-size: .95rem; }
-.tf-panel figcaption span { display: block; min-height: 2.8em; margin: .15rem 0 .5rem; color: var(--muted); font-size: .85rem; line-height: 1.4; }
-.tf-grid { display: grid; grid-template-columns: 2.7rem repeat(24, minmax(0, 1fr)); gap: 2px; align-items: center; }
-.tf-grid i { display: block; aspect-ratio: 1; border-radius: 1.5px; }
+.tf-key.test { background: var(--accent); }
+.tf-pair { display: inline-flex; align-items: center; gap: .3rem; margin-right: .5rem; white-space: nowrap; }
+.tf-note { margin-left: auto; font-size: .78rem; }
+.tf-panels { display: flex; flex-wrap: wrap; gap: .8rem 2rem; }
+.tf-panel { flex: 0 1 19rem; margin: 0; min-width: 0; }
+.tf-panel figcaption { margin-bottom: .3rem; color: var(--ink); font-size: .84rem; font-weight: 650; }
+.tf-grid { display: grid; grid-template-columns: 2.3rem repeat(24, minmax(0, 1fr)); gap: 1.5px; align-items: center; }
+.tf-grid i { display: block; aspect-ratio: 1; border-radius: 1px; }
 .tf-grid .tf-train { background: #c3ccd3; }
 .tf-grid .tf-test { background: var(--accent); }
-.tf-day { color: var(--muted); font-size: .7rem; line-height: 1; }
-.tf-hours { grid-column: 2 / -1; margin-top: .15rem; color: var(--muted); font-size: .7rem; text-align: center; }
-.tf-score { margin: .5rem 0 0; font-size: .88rem; color: var(--muted); }
+.tf-day { color: var(--muted); font-size: .62rem; line-height: 1; }
+.tf-score { margin: .35rem 0 0; font-size: .84rem; color: var(--muted); }
 .tf-score .tf-wrong { color: var(--wrong); }
 .tf-score .tf-right { color: var(--right); }
+.tf-explain { max-width: 62rem; margin: .6rem 0 0; color: var(--muted); font-size: .85rem; line-height: 1.45; }
 @media (max-width: 48rem) {
-  .tf-panels { grid-template-columns: minmax(0, 1fr); }
-  .tf-panel figcaption span { min-height: 0; }
+  .tf-panel { flex-basis: 100%; }
   .tf-note { margin-left: 0; flex-basis: 100%; }
 }

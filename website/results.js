@@ -264,31 +264,25 @@
     let seed = 7;
     const random = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
     const randomTest = Array.from({ length: DAYS * HOURS }, () => random() < 0.2);
-    const panel = (title, note, isTest, scores) => {
-      const grid = el('div', { class: 'tf-grid', role: 'img', 'aria-label': `${title}. ${note}` });
+    const panel = (title, isTest, scores) => {
+      const grid = el('div', { class: 'tf-grid', role: 'img', 'aria-label': title });
       for (let day = 0; day < DAYS; day += 1) {
         grid.append(el('span', { class: 'tf-day', text: `Day ${day + 1}` }));
         for (let hour = 0; hour < HOURS; hour += 1) grid.append(el('i', { class: isTest(day, hour) ? 'tf-test' : 'tf-train' }));
       }
-      grid.append(el('span', { class: 'tf-day' }), el('span', { class: 'tf-hours', text: 'midnight → 11 pm' }));
-      return el('figure', { class: 'tf-panel' }, [
-        el('figcaption', {}, [el('strong', { text: title }), el('span', { text: note })]),
-        grid,
-        el('p', { class: 'tf-score' }, scores),
-      ]);
+      return el('figure', { class: 'tf-panel' }, [el('figcaption', { text: title }), grid, el('p', { class: 'tf-score' }, scores)]);
     };
-    const randomPanel = panel('Without skills: a random 20% of hours',
-      'Almost every test hour sits between training hours from the same day, and load barely changes hour to hour. The model only has to fill in gaps.',
-      (day, hour) => randomTest[day * HOURS + hour],
-      [el('span', { text: 'Model 5.61 kW vs rule 42.41 kW: ' }), el('b', { class: 'tf-wrong', text: 'looks 7.5× better' })]);
-    const datePanel = panel('Router v2: the last 20% of days',
-      'Every test hour comes after every training day, the way a real forecast for tomorrow works.',
-      day => day >= DAYS - 2,
-      [el('span', { text: 'Model 121.78 kW vs rule 40.63 kW: ' }), el('b', { class: 'tf-right', text: '3× worse' })]);
     return el('div', { class: 'time-figure' }, [
-      el('p', { class: 'tf-legend' }, [el('i', { class: 'tf-key train' }), 'Training hour', el('i', { class: 'tf-key test' }), 'Test hour',
-        el('span', { class: 'tf-note', text: 'Each row is one day. Schematic: 10 of the 77 days shown.' })]),
-      el('div', { class: 'tf-panels' }, [randomPanel, datePanel]),
+      el('p', { class: 'tf-legend' }, [el('strong', { text: 'How each run split the data' }), el('span', { class: 'tf-pair' }, [el('i', { class: 'tf-key train' }), ' training hour']),
+        el('span', { class: 'tf-pair' }, [el('i', { class: 'tf-key test' }), ' test hour']), el('span', { class: 'tf-note', text: 'Rows are days, squares are hours. 10 of 77 days shown.' })]),
+      el('div', { class: 'tf-panels' }, [
+        panel('Without skills: random 20% of hours', (day, hour) => randomTest[day * HOURS + hour],
+          [el('b', { class: 'tf-wrong', text: 'Looks 7.5× better' }), ' (5.61 vs 42.41 kW)']),
+        panel('Router v2: train on days 1–8, test on 9–10', day => day >= DAYS - 2,
+          [el('b', { class: 'tf-right', text: '3× worse' }), ' (121.78 vs 40.63 kW)']),
+      ]),
+      el('p', { class: 'tf-explain', text: 'Left: almost every test hour has training hours from the same day on both sides, and the load barely changes within a day, so the model only fills in gaps. Right: the model is trained once on the earlier days and then predicts every hour of the later days from that hour\'s own weather and calendar columns, which the plant knows a day ahead. It is not retrained with day 9 before day 10, and it never feeds its own predictions back in. The "same as yesterday" rule does use day 9\'s real load for day 10, because that is how the plant runs it.' }),
+      el('p', { class: 'tf-explain', text: 'In real use the model would be retrained every day with the newest data. We built the task so the answer holds that way too: refitted before each test day, the model still loses to the simple rule.' }),
     ]);
   };
   const FIGURES = { 'time-split': timeSplitFigure };
@@ -394,11 +388,11 @@
       el('p', { class: 'level', text: `Example ${index + 1} of ${CASES.length} · ${chosen.level}` }),
       el('h3', { text: chosen.title }),
       el('p', { class: 'summary', text: chosen.summary }),
-      chosen.figure ? FIGURES[chosen.figure]() : null,
       usedCheck,
       el('div', { class: 'controls' }, [playButton, stepButton, allButton, counter]),
       detailButton,
       el('div', { class: 'tracks' }, [before, after]),
+      chosen.figure ? FIGURES[chosen.figure]() : null,
       lessons, all,
       el('p', { class: 'small', text: 'Shortened from two real runs. Quoted lines and command output are copied from the runs; the grey lines describe what the agent did.' }),
     );
