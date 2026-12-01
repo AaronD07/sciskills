@@ -1,0 +1,26 @@
+%%{init: {"theme": "base", "flowchart": {"curve": "basis", "wrappingWidth": 400, "nodeSpacing": 18, "rankSpacing": 34, "padding": 8, "subGraphTitleMargin": {"top": 4, "bottom": 6}}, "themeVariables": {"fontFamily": "Arial", "fontSize": "22px", "primaryColor": "#FFFFFF", "primaryBorderColor": "#C9CED6", "primaryTextColor": "#111111", "lineColor": "#4A5260", "clusterBkg": "#F7F8FA", "clusterBorder": "#E3E6EA"}}}%%
+flowchart LR
+  subgraph R["SciSkills repo"]
+    direction TB
+    P["<b>packs/</b><br/>49 skills"]
+    PR["<b>profiles.json</b><br/>packs per field"]
+    P ~~~ PR
+  end
+  I["<b>install.py</b>"]
+  subgraph PJ["Your project"]
+    direction TB
+    C["<b>CLAUDE.md</b><br/>points to router"]
+    S["<b>.claude/skills/</b><br/>installed skills"]
+    C ~~~ S
+  end
+  subgraph A["Agent, each task"]
+    direction TB
+    A1["1 · read skill descriptions"]
+    A2["2 · load <b>router</b>"]
+    A3["3 · load 1–3 skills"]
+    A4["4 · run checks, report"]
+    A1 --> A2 --> A3 --> A4
+  end
+  R --> I --> PJ -.-> A
+  classDef router stroke:#D9560A,stroke-width:3px;
+  class A2 router;

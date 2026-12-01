@@ -1,28 +1,52 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Results · SciSkills</title><meta name="description" content="Claude Haiku 4.5 got 26 of 64 analysis tasks right on its own and 47 with SciSkills. See real examples and every run."><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="results.css"><script src="site.js" defer></script><script src="results-data.js" defer></script><script src="results.js" defer></script></head>
-<body><a class="skip" href="#main">Skip to content</a><header class="header"><a class="brand" href="index.html">SciSkills<span> / learn</span></a><nav aria-label="Main navigation"><a href="index.html">Introduction</a><a href="classification.html">ML activity</a><a href="visualization.html">Visualization</a><a href="results.html" aria-current="page">Results</a></nav><a class="repo-link" href="https://github.com/AaronD07/sciskills">GitHub repository</a></header>
-<main id="main">
-<section class="page-top"><p class="eyebrow">Results · tested on Claude Haiku 4.5</p><h1>Does installing SciSkills make an AI agent more accurate?</h1><p class="lede">We wrote 64 data-analysis tasks. Each one hides a mistake that gives a wrong answer with no error message. Claude Haiku 4.5 got 26 right on its own, and 47 right with SciSkills and our updated router.</p><div class="actions"><a class="button" href="#examples">See the examples</a><a class="text-link" href="#runs">Browse every run</a></div></section>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Results · SciSkills</title>
+  <meta name="description" content="Claude Haiku 4.5 got 26 of 64 analysis tasks right on its own and 47 with SciSkills. See real examples and every run.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="results.css">
+  <script src="site.js" defer></script>
+  <script src="results-data.js" defer></script>
+  <script src="results.js" defer></script>
+</head>
+<body class="theme-results">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="wordmark" href="index.html">SciSkills</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Introduction</a>
+        <a href="classification.html">ML Classification</a>
+        <a href="visualization.html">Weather Plot</a>
+        <a href="results.html" aria-current="page">Results</a>
+        <a href="https://github.com/AaronD07/sciskills">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main class="frame" id="main">
+    <section class="activity-head rs-head"><p class="rs-kicker">Results · tested on Claude Haiku 4.5</p><h1>Does installing SciSkills make an AI agent more accurate?</h1><p class="rs-lede">We wrote 64 data-analysis tasks. Each one hides a mistake that gives a wrong answer with no error message. Claude Haiku 4.5 got 26 right on its own, and 47 right with SciSkills and our updated router.</p><div class="actions"><a class="button" href="#examples">See the examples</a><a href="#runs">Browse every run</a><a href="#faq">Questions</a></div></section>
 
-<section class="section" id="examples"><p class="eyebrow">Examples</p><h2>What the mistakes look like.</h2><p class="measure">Six real tasks, from simple to hard. Press play to watch what Haiku did without skills, then with them.</p>
+<section class="rs-section" id="examples"><h2>What the mistakes look like</h2><p class="rs-text">Six real tasks, from simple to hard. Press play to watch what Haiku did without skills, then with them.</p>
 <div class="case-picker" id="case-picker" role="group" aria-label="Examples"></div>
 <div class="scene" id="scene"><noscript><p>These examples need JavaScript. The same runs are in <a href="https://github.com/AaronD07/sciskills/blob/main/benchmarks/traps/RESULTS-full.md">the written results</a>.</p></noscript></div>
 </section>
 
-<section class="section" id="figure"><p class="eyebrow">Overall result</p><h2>Tasks Haiku got right, out of 64.</h2>
-<div class="bars" id="bars" role="img" aria-label="Bar chart of tasks Haiku got right under each setup"></div>
-<p class="measure">We ran every task four ways. The "be careful" note is a 200-word reminder to double-check, with no specific instructions. It helps, so part of the gain comes from simply asking for care. The updated router gets 10 more right than the note does.</p>
-<p class="measure">We wrote half of the tasks after the skills were finished, so the skills could not have been tuned to them. On those 32 tasks Haiku went from 11 right to 25.</p>
+<section class="rs-section" id="figure"><h2>Tasks Haiku got right, out of 64</h2>
+<div class="score-bars" id="bars" role="img" aria-label="Bar chart of tasks Haiku got right under each setup"></div>
+<p class="rs-text">We ran every task four ways. The "be careful" note is a 200-word reminder to double-check, with no specific instructions. It helps, so part of the gain comes from simply asking for care. The updated router gets 10 more right than the note does.</p>
+<p class="rs-text">We wrote half of the tasks after the skills were finished, so the skills could not have been tuned to them. On those 32 tasks Haiku went from 11 right to 25.</p>
 </section>
 
-<section class="section" id="runs"><p class="eyebrow">All runs</p><h2>Browse every run.</h2><p class="measure">Each square is one run. Rows are the 24 kinds of hidden mistake. Columns are the four ways we ran each task. Click a square to read the task and Haiku's reply.</p>
+<section class="rs-section" id="runs"><h2>Browse every run</h2><p class="rs-text">Each square is one run. Rows are the 24 kinds of hidden mistake. Columns are the four ways we ran each task. Click a square to read the task and Haiku's reply.</p>
 <div class="legend" aria-hidden="true"><span><i class="cell correct"></i>Right</span><span><i class="cell trap">×</i>Wrong: fell for the hidden mistake</span><span><i class="cell other">–</i>Wrong in another way, or no answer</span></div>
 <label class="toggle"><input type="checkbox" id="show-clean"> Also show 32 control tasks that have no hidden mistake</label>
 <div class="grid-layout"><div class="grid-wrap"><table class="grid" id="grid"><thead><tr><th scope="col">Hidden mistake</th><th scope="col">No skills</th><th scope="col">"Be careful" note</th><th scope="col">SciSkills</th><th scope="col">Updated router</th></tr></thead><tbody></tbody></table></div>
 <div class="reader side" id="grid-reader"><p class="reader-empty">Click a square to read that run.</p></div></div>
 </section>
 
-<section class="section" id="faq"><p class="eyebrow">Questions</p><h2>What this means for working with AI agents.</h2>
+<section class="rs-section" id="faq"><h2>What this means for working with AI agents</h2>
 <div class="faq">
 <details open><summary>Why does an agent get these wrong in the first place?</summary><div class="answer"><p>It does what you ask. Asked to run a script, it runs the script and reports the number. In 36 of 64 tasks, Haiku without skills gave the wrong answer this way, usually in under 20 seconds and with no warning.</p><p>"Done!" means the code finished. It does not mean the number is right. This is not only a small-model habit: in OpenAI's <a href="https://arxiv.org/abs/2504.01848">PaperBench</a>, agents asked to rebuild published papers "often stopped early, claiming they had finished".</p></div></details>
 <details open><summary>Is it enough to tell the agent to be careful?</summary><div class="answer"><p>It helps more than we expected. A short note with no specific instructions took Haiku from 26 right to 37. If you add nothing else to a project, add a line saying results will be used and should be checked first.</p><p>It was not enough for the harder mistakes. The updated router got 10 more right than the note.</p></div></details>
@@ -40,4 +64,15 @@
   <span class="copy-status" role="status"></span>
 </div><p class="small">Run this from a copy of the repository to re-score every stored run.</p></div></details>
 </div></section>
-</main><footer><span>SciSkills · Caltech CS 143 project</span><a href="https://github.com/AaronD07/sciskills">Source and skills on GitHub</a></footer></body></html>
+  </main>
+  <footer class="site-footer" aria-label="Project team">
+    <ul class="frame team-members">
+      <li>Aaron Dumas</li>
+      <li>Alex Kumar</li>
+      <li>Andrew Qin</li>
+      <li>Ellie Wang</li>
+      <li>Om Sanan</li>
+    </ul>
+  </footer>
+</body>
+</html>

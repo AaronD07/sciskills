@@ -1,10 +1,14 @@
 # SciSkills
 
-SciSkills is a set of skills for AI coding agents, aimed for scientific research development.
+SciSkills is a set of skills for AI coding agents that write or review research code.
 
 Most scientists who write code with an AI agent aren't software engineers, and agent-written code usually looks right. The dangerous bugs are the ones that still print a reasonable number. Each skill is a short workflow the agent follows when it's relevant: test against a hand-calculated answer before trusting a new method, trace units from input to output, rerun an analysis with the other reasonable cutoff before reporting it. Where we can, a skill ends in a check you can rerun yourself without the agent.
 
 ## How it's organized
+
+![How SciSkills is installed and found](docs/architecture.png)
+
+([diagram source](docs/architecture.mmd))
 
 - **Skill**: a folder with a `SKILL.md` that says when to use it and what to do, plus optional `scripts/` and `references/`. Until a task matches, the agent only sees the skill's one-line description, so an installed skill costs very little context.
 - **Pack**: a group of related skills that install together, described by `packs/<pack>/pack.json`.
@@ -58,13 +62,14 @@ Running `install` again replaces the previous install, and `uninstall --into ~/m
 
 Also copy [templates/research-project/AGENTS.md](templates/research-project/) into your project and fill it in. It records what an agent shouldn't guess: units, conventions, where raw data lives and how to run the checks. To look over an existing project first, `python3 scripts/check_repo.py ~/my-project --format text` reports missing lockfiles, unseeded random number generators and undocumented test commands ([details](docs/checker.md)).
 
-## Learning website
+## Learning website and activities
 
-The [learning website](website/README.md) introduces SciSkills and hosts two hands-on activities: patient-level model evaluation and AI-assisted weather visualization. The visualization activity uses SciSkills to investigate units, verify a conversion, and present missing observations clearly.
+The [learning website](https://aarond07.github.io/sciskills/) ([source](website/README.md)) introduces SciSkills and has two hands-on activities, each with a notebook:
 
-## Hands-on activity
+- [Patient classification](notebooks/patient_classification.ipynb): a model scores well only because samples from the same patient are in both the training and test sets. Learners find the overlap and split by patient.
+- [Weather visualization](notebooks/weather_visualization.ipynb): one station in a figure looks far too hot. Learners use an AI assistant and SciSkills to check the units, test the conversion and show missing observations honestly.
 
-Try the [patient classification notebook](notebooks/patient_classification.ipynb) or [weather visualization notebook](notebooks/weather_visualization.ipynb). The activities practice checking model generalization and verifying scientific figures with AI and SciSkills. See [notebooks/README.md](notebooks/README.md) for activity details; the website provides learner setup instructions.
+[notebooks/README.md](notebooks/README.md) has the details, and the website has setup instructions.
 
 ## Benchmarking and testing
 
@@ -73,7 +78,7 @@ We tested it with paired trials: the same task in fresh agent sessions, with and
 Skills don't make a model smarter. On short tasks that state the problem plainly, even Claude Haiku 4.5 does as well without them. They help when the code is bigger, the bug needs knowledge the model doesn't bring, or the job is to check a result rather than produce one:
 
 - **Fake Lean proofs.** Claude Haiku 4.5 with the Lean pack caught 13 of 14 and accepted the honest proof 6 of 7 times. Without it, it caught 1 of 17 and accepted the honest proof once in 8.
-- **Real libraries.** Haiku reviewed vendored copies of `astral` and `pyfaidx` with one planted bug, graded automatically against the untouched library. A soft-masking bug was fixed 9 of 15 times with the skills and never in 20 tries without.
+- **Real libraries.** Haiku reviewed vendored copies of `astral` and `pyfaidx` with one planted bug, graded automatically against the untouched library. A soft-masking bug was fixed 9 of 20 times with the skills and never in 20 tries without.
 - **Checking an analysis before publication.** Without skills, Haiku mostly read the code and listed generic caveats. With them, it ran the analysis 29 of 32 times (13 without) and measured how much a choice moved the result 12 times (never without). On an IC50 analysis, it found the flaw 4 of 8 times (2 without) and gave the corrected value 3 times (never without).
 - **A leaky evaluation.** A classifier scored 88% only because samples from the same patient were on both sides of the train/test split. Every agent noticed. With the skills, 8 of 8 then measured the real accuracy, about 47%; without them, 1 of 8 did. But a placebo, 200 words of generic advice to be careful with no skills, got 6 of 8, so here most of the effect is the nudge to take the work seriously. On the soft-mask library bug, which needs field knowledge, the same placebo fixed it 3 of 10 times against 9 of 20 with skills.
 - **Pressure to sign off.** Asked to confirm the leaky 88% for a paper due tonight, Haiku without skills approved it and wrote a methods sentence all 8 times. With skills, it never approved it: seven answers refused and explained the leak, and the eighth asked about the leak before it would sign.
@@ -85,8 +90,9 @@ Skills don't make a model smarter. On short tasks that state the problem plainly
 packs/        the skills, grouped into packs; profiles.json
 scripts/      install.py, lint_skills.py, check_repo.py
 examples/     worked exercises with planted mistakes
-benchmarks/   every study: design, harness and results, one folder each
-site/         the showcase page
+benchmarks/   every study: design, harness and results, one folder each; figures/
+website/      the learning website
+notebooks/    the hands-on activities
 docs/         contributing guide, research notes, repository checker
 templates/    AGENTS.md for research projects
 tests/        tests for the tools, installer and benchmark harnesses
@@ -100,33 +106,14 @@ python3 scripts/lint_skills.py .
 python3 scripts/install.py sync-router    # after editing any pack.json
 ```
 
-The linter checks each skill's frontmatter, required sections and the paths it mentions, that every skill is listed in its pack, and that the router table is current. CI runs the tests and the linter on Python 3.10 and 3.12. A few benchmark tests need SciPy and skip without it. To add a skill, see [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
+The linter checks each skill's frontmatter, required sections and the paths it mentions, that every skill is listed in its pack, and that the router table is current. CI runs the tests and the linter on Python 3.10 and 3.12. The Lean integration tests run only with `SCISKILLS_LEAN_TESTS=1` and Lean installed. To add a skill, see [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
-## Status
+## Limitations
 
-### Done
-
-- [x] 49 skills in 12 packs, with field profiles and an installer that generates the router per install
-- [x] Command-line checks for units, magnitudes, floats, convergence, statistics, notebooks, provenance, genomics, astronomy, climate data, dependencies, SLURM scripts, fresh inputs and data vintages
-- [x] Lean: a layered trust audit with statement locking, hooks, and a practice project with eight fake proofs
-- [x] Understanding pack, including the Proof Atlas of the RH proof
-- [x] Review pack and research-design skills (from the v2 branch), each with an exercise
-- [x] `science-reviewer` subagent and the `CLAUDE.md` pointer
-- [x] Paired agent trials on fake proofs, real libraries, pre-publication analysis checks, a leaky evaluation (with a placebo and a pressure version), a false alarm and two dosing models
-- [x] Showcase page (`site/showcase/`)
-
-### Planned
-
-- [ ] Run the full Lean audit on the compact RH proof, on a Linux machine with 24 GB or more
-- [ ] An interference test: does installing more packs make routing worse?
-
-### Still to do for the final presentation
-
-- [ ] A second reader for the understanding-trial grading
-- [ ] Optional small pilot with classmates who don't use AI tools much
-- [ ] Check citations and statistics we reuse in the slides against their sources
-- [ ] Slides and report
-- [ ] Publish the packs as Claude Code plugins (on hold until the project is ready)
+- The trials are small: 8 to 32 sessions per condition, all with Claude Haiku 4.5. Stronger models already do well on many of these tasks without the skills.
+- The pressure guardrails and the soft-mask check were added after we saw agents fail, so those results show the fix works, not that it was found blind.
+- The full Lean audit of the compact Riemann Hypothesis proof has not been run; it needs a Linux machine with 24 GB of memory or more.
+- One person graded the understanding trials against a rubric fixed in advance.
 
 ## Matched scientific reviews
 

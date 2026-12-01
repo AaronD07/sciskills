@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ML classification demo · SciSkills</title>
+  <meta name="description" content="Try the patient split check and compare the notebook results.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body class="theme-ml">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="wordmark" href="index.html">SciSkills</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Introduction</a>
+        <a href="classification.html">ML Classification</a>
+        <a href="visualization.html">Weather Plot</a>
+        <a href="results.html">Results</a>
+        <a href="https://github.com/AaronD07/sciskills">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main class="frame demo" id="main">
+    <section class="activity-head">
+      <h1>ML classification demo</h1>
+      <dl class="facts">
+      <div><dt>Goal</dt><dd>Test whether a classifier can distinguish disease from control in new patients.</dd></div>
+      <div><dt>Data</dt><dd>40 simulated patients, six tissue samples each.</dd></div>
+      <div><dt>Compare</dt><dd>Split random samples or hold out whole patients.</dd></div>
+      <div><dt>SciSkills</dt><dd>Use <a href="https://github.com/AaronD07/sciskills/blob/main/packs/data-stats/skills/identify-the-independent-unit/SKILL.md">Identify the independent unit</a> to check that patients stay in one set.</dd></div>
+    </dl>
+      <div class="actions">
+        <a class="button" href="classification.html">Full ML activity</a>
+        <a href="classification.html#instructors">For instructors</a>
+      </div>
+    </section>
+    <section class="ml-lab" id="quick-check" aria-labelledby="compare-heading">
+      <h2 id="compare-heading">Compare the splits</h2>
+      <div class="lab-grid">
+      <form class="question" id="independence-question">
+        <fieldset>
+          <legend>What data should stay together when splitting data into train/val sets?</legend>
+          <label><input type="radio" name="unit" value="sample" required> Each sample</label>
+          <label><input type="radio" name="unit" value="patient"> All samples from one patient</label>
+          <button class="button" type="submit">Check answer</button>
+          <p id="question-feedback" role="status"></p>
+        </fieldset>
+      </form>
+      <details class="chart results" id="results">
+        <summary>Show results</summary>
+        <div class="chart-body">
+          <p class="result-source">Test accuracies of splitting by samples versus splitting by patient using SciSkills</p>
+          <dl class="bars" aria-label="Notebook test accuracy">
+            <div>
+              <dt>Sample split</dt>
+              <dd>
+                <div class="bar-label"><strong>88.3%</strong><span>37 patients in both sets</span></div>
+                <div class="bar-track" aria-hidden="true"><span style="--value: 88.3%"></span></div>
+              </dd>
+            </div>
+            <div class="patient">
+              <dt>Patient split</dt>
+              <dd>
+                <div class="bar-label"><strong>43.3%</strong><span>0 patients in both sets</span></div>
+                <div class="bar-track" aria-hidden="true"><span style="--value: 43.3%"></span></div>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </details>
+      </div>
+    </section>
+    <section class="activity-impact" aria-labelledby="ml-impact-heading">
+      <h2 id="ml-impact-heading">What SciSkills did</h2>
+      <p>In the agent benchmark, <strong>8 of 8</strong> Claude Haiku sessions with SciSkills reran the test with whole patients held out and reported the new score. That happened in <strong>1 of 8</strong> sessions with no extra guidance and <strong>6 of 8</strong> with general advice. <a href="https://github.com/AaronD07/sciskills/blob/main/benchmarks/targeted/README.md#leaky-evaluation-leakage">Benchmark results</a></p>
+    </section>
+  </main>
+  <footer class="site-footer" aria-label="Project team">
+    <ul class="frame team-members">
+      <li>Aaron Dumas</li>
+      <li>Alex Kumar</li>
+      <li>Andrew Qin</li>
+      <li>Ellie Wang</li>
+      <li>Om Sanan</li>
+    </ul>
+  </footer>
+</body>
+</html>

@@ -310,12 +310,12 @@
     trapTasks.filter(task => sessionOf(task.id, item.id).outcome === 'correct').length]));
   for (const item of SETUPS) {
     const gain = right[item.id] - right.none;
-    const fill = el('div', { class: 'bar-fill', style: `width:${(100 * right[item.id]) / trapTasks.length}%` },
-      el('span', { class: 'count', text: `${right[item.id]}` }));
-    bars.append(el('div', { class: 'bar-row', 'data-setup': item.id }, [
-      el('span', { class: 'label', text: item.id === 'skills2' ? 'SciSkills + updated router' : item.name }),
-      el('div', { class: 'bar-track' }, [fill, el('span', { class: 'baseline', style: `left:${(100 * right.none) / trapTasks.length}%` })]),
-      el('span', { class: 'gain', text: gain ? `+${gain}` : 'starting point' }),
+    const fill = el('div', { class: 'score-fill', style: `width:${(100 * right[item.id]) / trapTasks.length}%` },
+      el('span', { class: 'score-count', text: `${right[item.id]}` }));
+    bars.append(el('div', { class: 'score-row', 'data-setup': item.id }, [
+      el('span', { class: 'score-label', text: item.id === 'skills2' ? 'SciSkills + updated router' : item.name }),
+      el('div', { class: 'score-track' }, [fill, el('span', { class: 'score-base', style: `left:${(100 * right.none) / trapTasks.length}%` })]),
+      el('span', { class: 'score-gain', text: gain ? `+${gain}` : 'starting point' }),
     ]));
   }
   bars.setAttribute('aria-label', `Tasks Haiku got right out of ${trapTasks.length}: ` +
@@ -354,7 +354,7 @@
       el('span', { class: 'who', text: `Haiku's reply (${SETUPS.find(item => item.id === setup).name.toLowerCase()})` }),
       session.reply ? replyNode(session.reply) : el('p', { class: 'said', text: '(no reply)' }),
     ]));
-    const facts = el('ul', { class: 'facts' });
+    const facts = el('ul', { class: 'run-facts' });
     const fact = (label, value) => facts.append(el('li', {}, [el('strong', { text: `${label} ` }), value]));
     fact('Right answer:', rightAnswer(task));
     fact('Skills used:', session.skills.length ? session.skills.join(', ') : 'none');
