@@ -56,4 +56,6 @@ python3 -m benchmarks.traps2.replay2
 python3 -m benchmarks.traps2.analysis2 check
 ```
 
+`reservation2 check` passes in full at commit `96fcdb4`, the skills these sessions ran on. The shipped skills were edited after that, so later commits report `skills: shipped_packs changed` and `run2` will not start a scored stage until the skills are frozen again. The replay and the tables check are unaffected.
+
 Sessions run only through signed-in Claude Code and Codex subscriptions (`../traps/native_client.py`); receipts go to the git-ignored `benchmark-runs/traps2/`.

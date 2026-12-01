@@ -40,8 +40,11 @@ class PrepareTest(unittest.TestCase):
 
 
 class RoundOneFrozenTest(unittest.TestCase):
-    def test_round_one_reservation_still_holds(self):
-        self.assertEqual(reservation.problems(), [])
+    def test_round_one_tasks_and_harness_still_hold(self) -> None:
+        # The reservation holds in full at commit 96fcdb4. The merge of main after it edited the shipped skills
+        # (router guardrails, the `all` profile), so the skills entry is expected to differ; nothing else may.
+        changed = [problem for problem in reservation.problems() if not problem.startswith("skills:")]
+        self.assertEqual(changed, [])
 
 
 if __name__ == "__main__":

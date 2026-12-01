@@ -75,6 +75,8 @@ python3 -m benchmarks.traps.replay           # regrade every published answer; n
 
 The full run ([`protocol-full.md`](protocol-full.md), written before its first session):
 
+The sessions ran on the skills as they stood at commit `96fcdb4`, where `reservation check` passes in full. The shipped skills have been edited since (sign-off and reported-bug guardrails in the router, the `all` profile), so on later commits the check reports `skills: shipped_packs changed`. That is expected; the replay below does not depend on it. A new run needs a new freeze.
+
 ```sh
 python3 -m benchmarks.traps.reservation check   # skills, tasks, grader, client, runner and analysis match reservation.json
 python3 -m benchmarks.traps.run smoke-full      # day-of check: one development task under every arm
