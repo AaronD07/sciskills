@@ -60,11 +60,11 @@ Also copy [templates/research-project/AGENTS.md](templates/research-project/) in
 
 ## Learning website
 
-The [learning website](website/README.md) introduces SciSkills and provides setup instructions for the ML notebook. Its visualization activity page is reserved for future work.
+The [learning website](website/README.md) introduces SciSkills and hosts two hands-on activities: patient-level model evaluation and AI-assisted weather visualization. The visualization activity uses SciSkills to investigate units, verify a conversion, and present missing observations clearly.
 
 ## Hands-on activity
 
-Try the [patient classification notebook](notebooks/patient_classification.ipynb): audit a high-scoring evaluation, implement a patient-level split, and check whether the result supports generalization to new patients. See [notebooks/README.md](notebooks/README.md) for setup and instructor guidance.
+Try the [patient classification notebook](notebooks/patient_classification.ipynb) or [weather visualization notebook](notebooks/weather_visualization.ipynb). The activities practice checking model generalization and verifying scientific figures with AI and SciSkills. See [notebooks/README.md](notebooks/README.md) for activity details; the website provides learner setup instructions.
 
 ## Benchmarking and testing
 

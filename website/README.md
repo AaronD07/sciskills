@@ -1,6 +1,6 @@
 # SciSkills learning website
 
-A buildless, three-page site. `index.html` introduces SciSkills and includes clone and install commands; `classification.html` guides users into `notebooks/patient_classification.ipynb`; `visualization.html` reserves a page for the future activity. Styles and browser interactions live in `styles.css` and `site.js`. No framework, build step, external font, or account is required.
+A buildless, three-page site. `index.html` introduces SciSkills and links to the activities; `classification.html` guides users into `notebooks/patient_classification.ipynb`; `visualization.html` guides users through the weather visualization notebook and the skill-enabled setup. Styles and browser interactions live in `styles.css` and `site.js`. No framework, build step, external font, or account is required.
 
 ## Public website
 
@@ -24,6 +24,6 @@ python3 -m http.server 8000 --directory website
 
 Open http://localhost:8000. This is not a prerequisite for visitors. You can also serve the folder with another static host.
 
-Notebook and skill links point to `AaronD07/sciskills` on GitHub. The notebook activity requires the full checkout because it reads a CSV elsewhere in the repo. Use the clone instructions, rather than downloading the notebook alone. The question is checked in the browser; answers are not stored or sent anywhere. Command copying uses the Clipboard API with a text-selection fallback.
+Notebook and skill links point to `AaronD07/sciskills` on GitHub. The activities use notebooks and bundled data from the repository. The visualization setup copies its notebook and CSV into a separate practice project, then installs the relevant SciSkills packs there. The classification question is checked in the browser; answers are not stored or sent anywhere. Command copying uses the Clipboard API with a text-selection fallback.
 
-The visualization page intentionally has no exercise content yet. Keep the existing `site/showcase/` separate from this site. Update the intro's skill count if the library changes.
+The visualization page pairs with `notebooks/weather_visualization.ipynb`. Keep the existing `site/showcase/` separate from this site. Update the intro's skill count if the library changes.
