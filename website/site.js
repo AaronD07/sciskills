@@ -1,19 +1,40 @@
 'use strict';
 for (const button of document.querySelectorAll('[data-copy]')) {
+  const block = button.closest('.command');
+  const code = block.querySelector('code');
+  const status = block.querySelector('.copy-status');
+  let resetTimer;
+  let pending = false;
+
   button.addEventListener('click', async () => {
-    const block = button.closest('.command');
-    const text = block.querySelector('code').textContent;
-    const status = block.querySelector('.copy-status');
+    if (pending) return;
+    pending = true;
+    clearTimeout(resetTimer);
+    delete block.dataset.copyState;
+    status.textContent = '';
+
     try {
-      await navigator.clipboard.writeText(text);
-      status.textContent = 'Copied.';
+      await navigator.clipboard.writeText(code.textContent);
+      block.dataset.copyState = 'copied';
+      status.textContent = 'Copied to clipboard.';
+      resetTimer = setTimeout(() => {
+        delete block.dataset.copyState;
+        status.textContent = '';
+      }, 1800);
     } catch {
       const selection = window.getSelection();
-      const range = document.createRange();
-      range.selectNodeContents(block.querySelector('code'));
-      selection.removeAllRanges();
-      selection.addRange(range);
-      status.textContent = 'Copy unavailable. The command is selected; use your keyboard to copy.';
+      if (selection) {
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+      block.dataset.copyState = 'manual';
+      status.textContent = selection
+        ? 'Text selected. Press Command+C on Mac or Ctrl+C on Windows or Linux.'
+        : 'Select the text and copy it with your keyboard.';
+    } finally {
+      pending = false;
     }
   });
 }
