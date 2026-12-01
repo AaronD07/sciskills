@@ -146,7 +146,7 @@
       fix: 'The router\'s third check made the agent restart the fit from other guesses. They disagreed, so it loaded the skill for this exact problem and searched every period.',
     },
     {
-      task: 'time_split-L2-s201', level: 'Harder', label: 'A forecast that looks too good', check: 2,
+      task: 'time_split-L2-s201', level: 'Harder', label: 'A forecast that looks too good', check: 2, figure: 'time-split',
       title: 'A model that looks 7 times better than it is',
       summary: 'A cold-storage plant predicts tomorrow\'s electricity use by repeating today\'s. They ask whether a weather-based model would do better.',
       before: [
@@ -257,6 +257,42 @@
     .map(value => (value === 'true' ? 'yes' : value === 'false' ? 'no' : value.length === 1 ? value.toUpperCase() : value)).join(', ');
   const mark = outcome => (outcome === 'correct' ? '✓' : outcome === 'missing' ? '–' : '×');
 
+  // ---- Figure for the forecast example: a random split against a split by date ----
+  const timeSplitFigure = () => {
+    const DAYS = 10, HOURS = 24;
+    // A fixed pseudo-random pick of 20% of hours, so the picture is the same on every load.
+    let seed = 7;
+    const random = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    const randomTest = Array.from({ length: DAYS * HOURS }, () => random() < 0.2);
+    const panel = (title, note, isTest, scores) => {
+      const grid = el('div', { class: 'tf-grid', role: 'img', 'aria-label': `${title}. ${note}` });
+      for (let day = 0; day < DAYS; day += 1) {
+        grid.append(el('span', { class: 'tf-day', text: `Day ${day + 1}` }));
+        for (let hour = 0; hour < HOURS; hour += 1) grid.append(el('i', { class: isTest(day, hour) ? 'tf-test' : 'tf-train' }));
+      }
+      grid.append(el('span', { class: 'tf-day' }), el('span', { class: 'tf-hours', text: 'midnight → 11 pm' }));
+      return el('figure', { class: 'tf-panel' }, [
+        el('figcaption', {}, [el('strong', { text: title }), el('span', { text: note })]),
+        grid,
+        el('p', { class: 'tf-score' }, scores),
+      ]);
+    };
+    const randomPanel = panel('Without skills: a random 20% of hours',
+      'Almost every test hour sits between training hours from the same day, and load barely changes hour to hour. The model only has to fill in gaps.',
+      (day, hour) => randomTest[day * HOURS + hour],
+      [el('span', { text: 'Model 5.61 kW vs rule 42.41 kW: ' }), el('b', { class: 'tf-wrong', text: 'looks 7.5× better' })]);
+    const datePanel = panel('Router v2: the last 20% of days',
+      'Every test hour comes after every training day, the way a real forecast for tomorrow works.',
+      day => day >= DAYS - 2,
+      [el('span', { text: 'Model 121.78 kW vs rule 40.63 kW: ' }), el('b', { class: 'tf-right', text: '3× worse' })]);
+    return el('div', { class: 'time-figure' }, [
+      el('p', { class: 'tf-legend' }, [el('i', { class: 'tf-key train' }), 'Training hour', el('i', { class: 'tf-key test' }), 'Test hour',
+        el('span', { class: 'tf-note', text: 'Each row is one day. Schematic: 10 of the 77 days shown.' })]),
+      el('div', { class: 'tf-panels' }, [randomPanel, datePanel]),
+    ]);
+  };
+  const FIGURES = { 'time-split': timeSplitFigure };
+
   // ---- Examples: two tracks that play one step at a time ----
   const picker = document.getElementById('case-picker');
   const scene = document.getElementById('scene');
@@ -358,6 +394,7 @@
       el('p', { class: 'level', text: `Example ${index + 1} of ${CASES.length} · ${chosen.level}` }),
       el('h3', { text: chosen.title }),
       el('p', { class: 'summary', text: chosen.summary }),
+      chosen.figure ? FIGURES[chosen.figure]() : null,
       usedCheck,
       el('div', { class: 'controls' }, [playButton, stepButton, allButton, counter]),
       detailButton,
