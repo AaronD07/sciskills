@@ -80,7 +80,7 @@
 }
 
 .tracks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; align-items: start; }
-.track { min-height: 15rem; padding: 1rem 1.1rem 1.1rem; background: var(--sand); border-top: 3px solid var(--rule); }
+.track { padding: 1rem 1.1rem 1.1rem; background: var(--sand); border-top: 3px solid var(--rule); }
 .track.before { border-top-color: var(--wrong); }
 .track.after { border-top-color: var(--right); opacity: .45; }
 .track.after.on { opacity: 1; }
@@ -102,8 +102,8 @@
 .step.verdict.bad p { background: var(--wrong-wash); color: #8f3300; }
 .step.verdict.good p { background: var(--right-wash); color: #14523f; }
 
-.lessons-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem 1.2rem; margin-top: 1.2rem; opacity: 0; }
-.lessons-row.on { opacity: 1; }
+.lessons-row { display: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem 1.2rem; margin-top: 1.2rem; }
+.lessons-row.on { display: grid; }
 .lessons-row h4 { margin: 0 0 .25rem; font: 700 1rem/1.3 var(--display); }
 .lessons-row p { margin: 0; color: var(--muted); }
 .all-four { margin: 1.2rem 0 .4rem; font-size: .92rem; line-height: 2.05; }
@@ -372,3 +372,10 @@ button.cell[aria-current="true"] { outline: 3px solid var(--ink); outline-offset
   .tf-panel { flex-basis: 100%; }
   .tf-note { margin-left: 0; flex-basis: 100%; }
 }
+
+/* Steps that have not played yet take no space, so nothing leaves a gap below the runs */
+.step:not(.on), .fold-toggle:not(.on) { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .step.on, .fold-toggle.on, .lessons-row.on { animation: step-in 320ms ease-out; }
+}
+@keyframes step-in { from { opacity: 0; transform: translateY(6px); } }
