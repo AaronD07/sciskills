@@ -392,7 +392,7 @@
       el('div', { class: 'controls' }, [playButton, stepButton, allButton, counter]),
       detailButton,
       el('div', { class: 'tracks' }, [before, after]),
-      chosen.figure ? FIGURES[chosen.figure]() : null,
+      ...(chosen.figure ? [FIGURES[chosen.figure]()] : []),
       lessons, all,
       el('p', { class: 'small', text: 'Shortened from two real runs. Quoted lines and command output are copied from the runs; the grey lines describe what the agent did.' }),
     );
