@@ -1,14 +1,12 @@
 /* Results page only. Colours, type and spacing come from styles.css. */
 .theme-results {
-  --right: #1d6b57;
-  --right-wash: #e4f1ec;
-  --wrong: #ba4300;
-  --wrong-wash: #fbece3;
-  --neutral: #8a97a3;
-  --sand: #f1f5f7;
+  --right: var(--teal);
+  --right-wash: #e3efe9;
+  --wrong: var(--clay);
+  --wrong-wash: var(--warm);
+  --neutral: #8a9a96;
+  --sand: #eef3f0;
 }
-.theme-results .controls .play { background: var(--ink); border-color: var(--ink); }
-.theme-results .controls .play:hover { background: #2c4256; border-color: #2c4256; }
 
 /* Page frame */
 .rs-head { max-width: 52rem; }
@@ -95,12 +93,12 @@
 .step.ask, .step.say { max-width: 88%; }
 .step.say { margin-left: auto; }
 .step.ask p, .step.say p { padding: .6rem .8rem; background: var(--white); border: 1px solid var(--rule); }
-.step.say p { border-color: #9fb0bd; }
+.step.say p { border-color: #a9bdb6; }
 .step.do p { position: relative; padding-left: 1.25rem; color: var(--muted); }
 .step.do p::before { content: '›'; position: absolute; left: .35rem; color: var(--ink); font-weight: 700; }
 .step.verdict p { padding: .55rem .8rem; font-weight: 650; }
-.step.verdict.bad p { background: var(--wrong-wash); color: #8f3300; }
-.step.verdict.good p { background: var(--right-wash); color: #14523f; }
+.step.verdict.bad p { background: var(--wrong-wash); color: #7e3420; }
+.step.verdict.good p { background: var(--right-wash); color: #12493f; }
 
 .lessons-row { display: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem 1.2rem; margin-top: 1.2rem; }
 .lessons-row.on { display: grid; }
@@ -108,8 +106,8 @@
 .lessons-row p { margin: 0; color: var(--muted); }
 .all-four { margin: 1.2rem 0 .4rem; font-size: .92rem; line-height: 2.05; }
 .chip { display: inline-block; margin-right: .3rem; padding: 0 .55rem; border: 1px solid var(--rule); line-height: 1.75; white-space: nowrap; }
-.chip.correct { background: var(--right-wash); border-color: #9cc7b8; }
-.chip.trap, .chip.other { background: var(--wrong-wash); border-color: #e7b99f; }
+.chip.correct { background: var(--right-wash); border-color: #a6c9bc; }
+.chip.trap, .chip.other { background: var(--wrong-wash); border-color: #e0b9a6; }
 
 @media (prefers-reduced-motion: no-preference) {
   .step, .lessons-row, .track.after { transition: opacity 320ms ease-out, transform 320ms ease-out; }
@@ -119,9 +117,9 @@
 .score-bars { display: grid; gap: .85rem; max-width: 56rem; margin: 1.5rem 0 1.6rem; padding: clamp(1rem, 3vw, 1.5rem); background: var(--white); border: 1px solid var(--rule); }
 .score-row { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr) 7rem; align-items: center; gap: 1rem; }
 .score-label { font-weight: 650; }
-.score-track { position: relative; height: 2.35rem; background: var(--wash); }
+.score-track { position: relative; height: 2.35rem; background: #e5ede9; }
 .score-fill { display: flex; align-items: center; justify-content: flex-end; height: 100%; min-width: 2.6rem; background: var(--neutral); }
-.score-row[data-setup="placebo"] .score-fill, .score-row[data-setup="skills"] .score-fill { background: var(--ink); }
+.score-row[data-setup="placebo"] .score-fill, .score-row[data-setup="skills"] .score-fill { background: #5f7a74; }
 .score-row[data-setup="skills2"] .score-fill { background: var(--accent); }
 .score-row[data-setup="skills2"] .score-label, .score-row[data-setup="skills2"] .score-gain { color: var(--accent); }
 .score-count { padding-right: .7rem; color: var(--white); font: 700 1.3rem/1 var(--display); }
