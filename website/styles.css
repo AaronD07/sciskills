@@ -1,15 +1,16 @@
 :root {
   color-scheme: light;
-  --paper: #f7f9f6;
+  --paper: #fff;
   --white: #fff;
-  --ink: #192727;
-  --muted: #50615f;
-  --rule: #cad7d2;
-  --accent: #185d53;
-  --teal: #185d53;
-  --clay: #a1482c;
-  --warm: #f8ede6;
-  --display: Georgia, "Times New Roman", serif;
+  --ink: #172533;
+  --muted: #465667;
+  --rule: #ced6dc;
+  --accent: #ba4300;
+  --teal: #ba4300;
+  --clay: #ba4300;
+  --warm: #f1f5f7;
+  --display: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --wash: #f1f5f7;
   --gutter: clamp(1rem, 4.8vw, 3rem);
   --page-top: clamp(3rem, 8vw, 6rem);
   --section-gap: clamp(2.1rem, 4.5vw, 3.6rem);
@@ -25,10 +26,10 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+  font: 1.05rem/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-.theme-weather { --accent: #963e25; }
+.theme-weather { --accent: #ba4300; }
 
 a {
   color: var(--accent);
@@ -76,11 +77,12 @@ main { padding-bottom: calc(var(--section-gap) + 1.5rem); }
 
 .wordmark, h1, h2, h3, legend, summary {
   font-family: var(--display);
-  font-weight: 700;
+  font-weight: 750;
 }
 
 .wordmark {
-  font-size: 1.72rem;
+  font-size: 1.5rem;
+  font-weight: 800;
   line-height: 1;
   letter-spacing: -.06em;
   color: var(--ink);
@@ -114,15 +116,15 @@ main { padding-bottom: calc(var(--section-gap) + 1.5rem); }
 
 h1, h2, h3 {
   margin: 0 0 .7rem;
-  line-height: 1.12;
-  letter-spacing: -.04em;
+  line-height: 1.15;
+  letter-spacing: -.035em;
   text-wrap: balance;
 }
 
 h1 {
   margin-bottom: clamp(1.3rem, 3vw, 2.2rem);
   font-size: clamp(2.38rem, 5.5vw, 4.55rem);
-  line-height: 1.18;
+  line-height: 1.1;
 }
 h2 { margin-bottom: 1.05rem; font-size: clamp(1.55rem, 3vw, 2.15rem); }
 h3 { font-size: clamp(1.15rem, 2vw, 1.45rem); }
@@ -187,7 +189,7 @@ p { margin: 0 0 1rem; }
 .example p { color: var(--muted); }
 .example a { margin-top: auto; font-weight: 650; }
 .weather-example { border-left-color: var(--clay); }
-.weather-example a { color: #963e25; }
+.weather-example a { color: var(--accent); }
 
 .activity-head { padding: var(--page-top) 0 .9rem; }
 .activity-head h1 { max-width: 24ch; }
@@ -230,9 +232,9 @@ p { margin: 0 0 1rem; }
   gap: .35rem;
   min-height: 2.73rem;
   padding: .55rem .8rem;
-  border: 1px solid var(--accent);
-  border-radius: .18rem;
-  background: var(--accent);
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  background: var(--ink);
   color: var(--white);
   font-weight: 650;
   text-align: center;
@@ -241,8 +243,8 @@ p { margin: 0 0 1rem; }
 }
 
 .button:hover {
-  background: var(--ink);
-  border-color: var(--ink);
+  background: #2c4256;
+  border-color: #2c4256;
 }
 
 .ml-lab { margin-top: .65rem; }
@@ -378,7 +380,7 @@ p { margin: 0 0 1rem; }
 .bar-track {
   margin-top: .38rem;
   height: .47rem;
-  background: #e5ede9;
+  background: var(--wash);
 }
 
 .bar-track > span {
@@ -457,8 +459,8 @@ p { margin: 0 0 1rem; }
   border-radius: .16rem;
   padding: .65rem .65rem .55rem;
   margin: .55rem 0 .85rem;
-  color: #f1f7f3;
-  background: #182b28;
+  color: #edf2f7;
+  background: #172533;
 }
 
 .command pre {
@@ -472,20 +474,20 @@ p { margin: 0 0 1rem; }
 .command button {
   justify-self: end;
   padding: .18rem .45rem;
-  border: 1px solid #9eb4ab;
+  border: 1px solid #658095;
   border-radius: .16rem;
-  background: transparent;
-  color: #f1f7f3;
+  background: #24394a;
+  color: #f4f7fa;
   font-size: .9rem;
   cursor: pointer;
 }
 
-.command button:hover { background: #2b5048; }
-.command :focus-visible { outline-color: #9ed7c4; }
+.command button:hover { background: #344d62; }
+.command :focus-visible { outline-color: #ffbd8f; }
 
 .copy-status {
   grid-column: 1 / -1;
-  color: #c3e4da;
+  color: #d3dee8;
   font-size: .875rem;
 }
 
@@ -562,7 +564,7 @@ pre code { overflow-wrap: normal; }
 }
 
 .site-footer {
-  border-top: 1px solid #dce0dd;
+  border-top: 1px solid var(--rule);
   color: var(--muted);
   font-size: .91rem;
 }
@@ -579,8 +581,7 @@ pre code { overflow-wrap: normal; }
 
 .walkthrough-button { display: flex; width: fit-content; margin-top: .6rem; min-height: 2.4rem; }
 .examples:has(.results-example) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.results-example { border-left-color: var(--ink); }
-.results-example a { color: var(--ink); }
+.results-example a { color: var(--accent); }
 
 @media (max-width: 48rem) {
   .examples:has(.results-example) { grid-template-columns: minmax(0, 1fr); }
