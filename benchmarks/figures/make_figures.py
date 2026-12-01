@@ -88,8 +88,8 @@ save(fig, "pressure.png", "Bars: share of trials; whiskers: Wilson 95% CI. Sign-
 
 # 3. Placebo: effort vs knowledge (targeted/README.md; real_libraries/RESULTS.md)
 three = ["Without skills", "Placebo prompt", "With SciSkills"]
-placebo = [("Leaky evaluation\nmeasured real accuracy", {"Without skills": (1, 8), "Placebo prompt": (6, 8), "With SciSkills": (8, 8)}),
-           ("Library soft-mask bug\nfixed", {"Without skills": (0, 20), "Placebo prompt": (3, 10), "With SciSkills": (9, 20)})]
+placebo = [("Leaky classifier", {"Without skills": (1, 8), "Placebo prompt": (6, 8), "With SciSkills": (8, 8)}),
+           ("Genomics bug", {"Without skills": (0, 20), "Placebo prompt": (3, 10), "With SciSkills": (9, 20)})]
 fig, ax = plt.subplots(figsize=(5.6, 3.5), constrained_layout=True)
 grouped(ax, placebo, three, "Share of trials")
 ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, fontsize=10)
