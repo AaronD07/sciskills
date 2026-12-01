@@ -28,7 +28,7 @@ body {
   font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-.theme-weather { --accent: #963e25; }
+.theme-weather { --accent: var(--teal); }
 
 a {
   color: var(--accent);
@@ -186,8 +186,8 @@ p { margin: 0 0 1rem; }
 
 .example p { color: var(--muted); }
 .example a { margin-top: auto; font-weight: 650; }
-.weather-example { border-left-color: var(--clay); }
-.weather-example a { color: #963e25; }
+.weather-example { border-left-color: var(--teal); }
+.weather-example a { color: var(--teal); }
 
 .activity-head { padding: var(--page-top) 0 .9rem; }
 .activity-head h1 { max-width: 24ch; }
