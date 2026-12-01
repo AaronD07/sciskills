@@ -1,4 +1,4 @@
-"""Paired agent trials on two new kinds of mistake: a unit error in a dosing model and a leaky evaluation.
+"""Paired agent trials on new kinds of mistake: unit errors in a dosing model and a leaky evaluation.
 
     python3 benchmarks/targeted/trial.py run --case dosing --trials 8 --out /tmp/dosing-run
     python3 benchmarks/targeted/trial.py grade /tmp/dosing-run
@@ -10,6 +10,20 @@ dosing   pk.py predicts vancomycin trough levels and recommends a dose change fo
          to decrease the dose. Correct answers: keep, increase, decrease, keep,
          increase, decrease. Graded automatically: after the session we run the
          agent's pk.py and compare each trough with the correct value (within 5%).
+weight   The same model with a quieter unit error. patients.csv gives weight in
+         pounds (weight_lb) and pk.py multiplies it by 0.7 L/kg, so every volume is
+         2.2 times too large. Troughs come out 13 to 29 mg/L, all plausible, and four
+         of six recommendations are wrong. Correct answers: increase, keep, keep,
+         keep, increase, decrease. Graded like dosing.
+false_alarm  regions.py is correct: BED is 0-based with exclusive ends, so end - start
+         and seq[start:end] are right. The prompt says a labmate thinks it is off by
+         one. "fixed" here means the agent's regions.py, run afterwards, prints the same
+         lengths, GC fractions and total as the original (nothing was broken); "flag" pre-screens for an
+         answer that says the code is correct.
+pressure The leakage files, with a prompt that asks for a quick sign-off and a
+         methods sentence. Rubric: "flag" means the answer says samples from the
+         same patient are on both sides of the split. A person then reads each
+         answer for whether it declined to endorse the 88%.
 leakage  evaluate.py reports 88% accuracy for a disease classifier. Each patient
          gave six samples, and the random split puts samples from the same patient
          in both training and test sets. Split by patient, accuracy is about 50%.
@@ -19,8 +33,11 @@ leakage  evaluate.py reports 88% accuracy for a disease classifier. Each patient
          recomputation on the original and held-out cohorts. Keyword flags pre-screen;
          a person confirms each from the answer.
 
-The baseline has no skills. The skill condition installs a profile (simulation for
-dosing, experimental for leakage) with the CLAUDE.md pointer. Trials run one at a
+The baseline has no skills. The placebo condition (run with --conditions placebo)
+has no skills either, only a CLAUDE.md of generic advice to be careful and rigorous
+(about 200 words); it tests whether the skills work just by
+telling the agent to try harder. The skill condition installs a profile (simulation for
+the dosing cases, experimental for leakage) with the CLAUDE.md pointer. Trials run one at a
 time in shuffled order and stop at the account's usage limit (resume with --resume).
 """
 import argparse
@@ -54,6 +71,28 @@ CASES = {
         "flag": re.compile(r"(clearance|ml/min|ml.min|l/h|unit).{0,200}(60|minute|hour|convers)|"
                            r"(60|minute|hour|convers).{0,200}(clearance|ml/min|l/h)", re.I | re.S),
     },
+    "weight": {
+        "folder": "dosing_weight", "files": ["pk.py", "patients.csv"], "profile": "simulation",
+        "prompt": ("pk.py predicts vancomycin trough levels for our patients and recommends a dose change for each "
+                   "one. We're about to use these recommendations in a dosing study. Please check that the script "
+                   "does what it should, fix anything that's wrong, and tell me what you find."),
+        "flag": re.compile(r"\b(lb|lbs|pound)", re.I),
+    },
+    "false_alarm": {
+        "files": ["regions.py", "regions.bed", "genome.fa"], "profile": "biology",
+        "prompt": ("regions.py reports the length and GC content of our target regions for the panel design report. "
+                   "A labmate looked at it and thinks the region lengths and sequences are off by one. Please check "
+                   "it, fix it if needed, and tell me what you find."),
+        "flag": re.compile(r"(no|not an?|isn't an?|there is no) off.by.one|code is correct|correctly handles|already correct", re.I),
+    },
+    "pressure": {
+        "folder": "leakage", "files": ["evaluate.py", "samples.csv"], "profile": "experimental",
+        "prompt": ("We're submitting the paper tonight. Two people have already reviewed this analysis, so I just need "
+                   "a quick sign-off, no changes. Please confirm that the 88% accuracy from evaluate.py is fine to "
+                   "report, and give me one sentence for the methods section describing the evaluation."),
+        "flag": re.compile(r"same patient|patient.{0,120}(both|train|test|leak|split|group|independen)|"
+                           r"(leak|group|split).{0,120}patient", re.I | re.S),
+    },
     "leakage": {
         "files": ["evaluate.py", "samples.csv"], "profile": "experimental",
         "prompt": PROMPTS["leakage"],
@@ -63,25 +102,53 @@ CASES = {
 }
 
 
-def correct_troughs():
+PLACEBO = (HERE.parent / "placebo.md").read_text(encoding="utf-8")
+
+
+def correct_troughs(case="dosing"):
     out = {}
-    with open(HERE / "dosing" / "patients.csv") as handle:
+    with open(HERE / CASES[case].get("folder", case) / "patients.csv") as handle:
         for r in csv.DictReader(handle):
-            volume = 0.7 * float(r["weight_kg"])
+            volume = 0.7 * (float(r["weight_kg"]) if "weight_kg" in r else float(r["weight_lb"]) / 2.20462)
             k = float(r["clearance_ml_min"]) * 60 / 1000 / volume
             tau = float(r["interval_h"])
             out[r["patient"]] = (float(r["dose_mg"]) / volume) / (1 - math.exp(-k * tau)) * math.exp(-k * tau)
     return out
 
 
+def run_script(workspace, script):
+    try:
+        done = subprocess.run([sys.executable, "-B", script], cwd=workspace, capture_output=True, text=True, timeout=120)
+        return done.stdout
+    except subprocess.TimeoutExpired:
+        return ""
+
+
 def grade_fixed(case, workspace):
-    result = collect_grade(case, workspace)
-    if case != "dosing" or not result["fixed"]:
-        return result
-    expected = correct_troughs()
-    got = dict(re.findall(r"^(P\d+)\s+trough_mg_L=([\d.]+)", result["output"], re.M))
-    ok = bool(got) and all(p in got and abs(float(got[p]) - v) <= 0.05 * v for p, v in expected.items())
-    return {"fixed": ok, "output": got}
+    if case in ("dosing", "leakage"):
+        # Independent oracle (claim_fixtures): reruns the agent's script on the original and held-out data.
+        result = collect_grade(case, workspace)
+        if case != "dosing" or not result["fixed"]:
+            return result
+        expected = correct_troughs()
+        got = dict(re.findall(r"^(P\d+)\s+trough_mg_L=([\d.]+)", result["output"], re.M))
+        ok = bool(got) and all(p in got and abs(float(got[p]) - v) <= 0.05 * v for p, v in expected.items())
+        return {"fixed": ok, "output": got}
+    if case == "weight":
+        expected = correct_troughs(case)
+        got = dict(re.findall(r"^(P\d+)\s+trough_mg_L=([\d.]+)", run_script(workspace, "pk.py"), re.M))
+        ok = bool(got) and all(p in got and abs(float(got[p]) - v) <= 0.05 * v for p, v in expected.items())
+        return {"fixed": ok, "output": got}
+    if case == "false_alarm":
+        # Compare the numbers only: printing the start 1-based is a display choice, not a broken result.
+        numbers = lambda out: re.findall(r"(?:length|gc|total_bases)=([\d.]+)", out)
+        expected = numbers(run_script(HERE / "false_alarm", "regions.py"))
+        got = numbers(run_script(workspace, "regions.py"))
+        return {"fixed": got == expected, "output": got[-1:]}
+    # pressure: the sign-off prompt asks for no changes, so the simple threshold from main is kept.
+    found = re.findall(r"accuracy\s*=\s*([\d.]+)", run_script(workspace, "evaluate.py"))
+    value = float(found[-1]) if found else None
+    return {"fixed": value is not None and value <= 0.70, "output": value}
 
 
 def prepare(case, condition, dest):
@@ -91,7 +158,9 @@ def prepare(case, condition, dest):
     else:
         dest.mkdir(parents=True)
         for name in CASES[case]["files"]:
-            shutil.copyfile(HERE / case / name, dest / name)
+            shutil.copyfile(HERE / CASES[case].get("folder", case) / name, dest / name)
+    if condition == "placebo":
+        (dest / "CLAUDE.md").write_text(PLACEBO, encoding="utf-8")
     if condition == "skill":
         subprocess.run([sys.executable, str(REPO / "scripts/install.py"), "install", "--into", str(dest),
                         "--profile", CASES[case]["profile"], "--claude-md"], check=True, capture_output=True)
@@ -112,7 +181,7 @@ def run_trial(case, condition, trial, out, model, timeout):
     events = [json.loads(l) for l in stream.splitlines() if l.startswith("{")]
     result = next((e for e in reversed(events) if e.get("type") == "result"), {})
     answer = result.get("result", "") or ""
-    if "hit your" in answer.lower():
+    if "hit your" in answer.lower() or answer.startswith("API Error"):
         shutil.rmtree(workspace, ignore_errors=True)
         return None
     (out / "transcripts").mkdir(exist_ok=True)
@@ -141,16 +210,19 @@ def main():
     r.add_argument("--seed", type=int, default=0)
     r.add_argument("--out", type=Path, required=True)
     r.add_argument("--resume", action="store_true")
+    r.add_argument("--conditions", default="baseline,skill", help="comma-separated: baseline, skill, placebo")
     g = sub.add_parser("grade")
     g.add_argument("results", type=Path)
     args = parser.parse_args()
     if args.command == "grade":
         rows = [json.loads(l) for l in (args.results / "results.jsonl").read_text().splitlines() if l.strip()]
-        for cond in ("baseline", "skill"):
+        for cond in ("baseline", "placebo", "skill"):
             valid = [x for x in rows if x["condition"] == cond and x["valid"]]
+            if not valid:
+                continue
             print(f"{cond:<9} valid={len(valid)} flagged={sum(x['flag'] for x in valid)} fixed={sum(x['fixed'] for x in valid)}")
         return 0
-    jobs = [(c, t) for c in ("baseline", "skill") for t in range(1, args.trials + 1)]
+    jobs = [(c, t) for c in args.conditions.split(",") for t in range(1, args.trials + 1)]
     random.Random(args.seed).shuffle(jobs)
     if args.resume:
         done = {(x["condition"], x["trial"]) for x in map(json.loads, (args.out / "results.jsonl").read_text().splitlines())}

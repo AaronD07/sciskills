@@ -25,11 +25,16 @@ body { background: var(--bg); color: var(--fg); font-family: var(--mono); font-s
 h2 { font-size: 15px; font-weight: 600; margin: 34px 0 8px; letter-spacing: 0.06em; }
 .indent { padding-left: 4ch; display: grid; gap: 12px; }
 p { margin: 0; max-width: 68ch; }
-.big { font-size: clamp(20px, 3.4vw, 26px); line-height: 1.35; font-weight: 600; max-width: 34ch; }
+.big { font-size: clamp(17px, 2.6vw, 20px); line-height: 1.45; font-weight: 600; max-width: 56ch; }
 .dim { color: var(--dim); }
+.cap b { color: var(--fg); font-weight: 400; }
+ul { margin: 0; padding-left: 2ch; list-style: "- "; display: grid; gap: 6px; max-width: 68ch; }
+.steps { margin: 0; display: grid; grid-template-columns: 9ch 1fr; gap: 8px 2ch; max-width: 72ch; }
+.steps dt { color: var(--dim); }
+.steps dd { margin: 0; min-width: 0; }
 pre { margin: 0; font-family: var(--mono); font-size: 13px; line-height: 1.5; overflow-x: auto; white-space: pre; }
 .cmd { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-.cmd pre { border: 1px solid var(--rule); padding: 8px 12px; min-width: 0; max-width: 100%; }
+.cmd pre { flex: 1 1 auto; border: 1px solid var(--rule); padding: 8px 12px; min-width: 0; max-width: 100%; }
 button { font: inherit; font-size: 13px; color: var(--fg); background: var(--bg); border: 1px solid var(--fg); padding: 6px 12px; cursor: pointer; }
 button:hover { background: var(--fg); color: var(--bg); }
 button:focus-visible, a:focus-visible { outline: 2px dashed var(--fg); outline-offset: 3px; }
@@ -38,7 +43,7 @@ a { color: var(--fg); }
 .cap { color: var(--dim); font-size: 13px; max-width: 72ch; }
 ol { margin: 0; padding-left: 3ch; display: grid; gap: 6px; max-width: 68ch; }
 .foot { margin-top: 48px; border-top: 1px solid var(--rule); padding-top: 8px; color: var(--dim); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-@media (max-width: 520px) { .indent { padding-left: 0; } body { font-size: 14px; } }
+@media (max-width: 520px) { .indent { padding-left: 0; } body { font-size: 14px; } .steps { grid-template-columns: 1fr; gap: 2px; } .steps dd { margin-bottom: 8px; } }
 </style>
 
 <div class="page">
@@ -49,53 +54,71 @@ ol { margin: 0; padding-left: 3ch; display: grid; gap: 6px; max-width: 68ch; }
     <p>make an AI coding agent check research code before you trust it</p>
   </header>
 
-  <h2>SYNOPSIS</h2>
+  <h2>INSTALL</h2>
   <div class="indent">
     <div class="cmd">
-      <pre id="cmd">python3 scripts/install.py install --into my-project --profile biology --claude-md</pre>
+      <pre id="cmd">git clone https://github.com/AaronD07/sciskills
+python3 sciskills/scripts/install.py install --into ~/my-project --profile all --claude-md</pre>
       <button type="button" id="copy">copy</button>
     </div>
+    <p class="cap">Point <b>--into</b> at your project folder. <b>--profile all</b> installs every skill; to install only what fits your field, use general, biology, chemistry, astronomy, earth-science, simulation, experimental or math instead. <b>--claude-md</b> adds a two-line note to the project's CLAUDE.md telling the agent the skills are there. Needs Python 3.10 or newer.</p>
   </div>
 
   <h2>DESCRIPTION</h2>
   <div class="indent">
-    <p class="big">AI agents write research code that looks right. SciSkills makes them check it.</p>
-    <p>It's a set of skills for Claude Code and other coding agents. Once installed in a project, the agent works more like a careful scientist would: it runs the analysis, tests it against answers it can trust, and tells you what the result depends on.</p>
+    <p class="big">SciSkills is a set of skills that has AI coding agents check research code the way a careful researcher would, rather than trusting it because it looks right.</p>
+    <p>It works with Claude Code and other coding agents. Each skill is a short checklist, based on the habits of experienced researchers, that the agent follows when it fits the task. For example:</p>
+    <ul>
+      <li>Before trusting a new method, run it on a case where the answer is known, the way a chemist runs a standard before the real samples.</li>
+      <li>Follow every unit from input to output, and compare the result with a back-of-the-envelope estimate.</li>
+      <li>Count independent samples, not rows: six samples from one patient are still one patient.</li>
+      <li>Rerun the analysis with the other reasonable settings and report how much the answer moves.</li>
+      <li>Before trusting a piece of code, predict what it will do on a tiny example, then check.</li>
+      <li>For a computer-checked math proof, check what it assumes, not just that it builds.</li>
+    </ul>
   </div>
 
   <h2>RESULTS</h2>
   <div class="indent">
-    <p>We gave Claude Haiku 4.5 the same research tasks twice, in fresh sessions with the same files and the same instructions. The only difference was whether SciSkills was installed.</p>
+    <p>To test it, we gave Claude Haiku 4.5 each research task in fresh sessions with the same files and instructions, half of them with SciSkills installed and half without.</p>
     <div class="fig">
       <pre id="fig1" aria-label="Share of trials in which the agent did each thing, with and without SciSkills"></pre>
-      <p class="cap">Fig. 1. How often the agent did each thing, out of all trials. The fake proofs build without errors in Lean, a language for machine-checked math. The library bug was planted in pyfaidx, a widely used genomics library, and graded automatically against the original code. The leaky test is a classifier that scores 88% only because samples from the same patient sit on both sides of the split; the real figure is about 47%.</p>
+      <p class="cap">Fig. 1. How often the agent did each thing, out of all trials. The fake proofs build without errors in Lean, a language for machine-checked math. The library bug was planted in pyfaidx, a widely used genomics library, and graded automatically against the original code. The leaky test is a classifier that scores 88% only because samples from the same patient sit on both sides of the split; the real figure is about 47%. Under deadline pressure ("just confirm the 88% for tonight"), the agent without skills approved it every time. In the last row, a labmate wrongly says correct genomics code is off by one.</p>
     </div>
   </div>
 
   <h2>WHAT A NUMBER RESTS ON</h2>
   <div class="indent">
-    <p>An AI-written analysis of bacterial growth reported that a drug slows growth by 7.9%. It made four choices nobody signed off on, like where the growth curve starts. SciSkills reran it with every reasonable combination of those choices.</p>
+    <dl class="steps">
+      <dt>setup</dt><dd>An AI wrote a short script for a lab experiment: bacteria grown with and without a drug. The script ran cleanly and reported that the drug slows growth by 7.9%, which looked reasonable.</dd>
+      <dt>problem</dt><dd>To get that number, the script quietly made four judgment calls that nobody had chosen, such as the point on the growth curve where it starts measuring, and the 7.9% depended on them.</dd>
+      <dt>sciskills</dt><dd>The agent listed the four choices and reran the analysis with every reasonable combination, which gave answers from 3.5% to 8.3%, mostly depending on that starting point. Because the data were simulated, we know the true answer is 10.5%, so reporting 7.9% alone would have claimed more precision than the analysis has.</dd>
+    </dl>
     <div class="fig">
       <pre id="fig2" aria-label="24 versions of the same analysis give slowdowns from 3.5% to 8.3%; reported 7.9%, true 10.5%"></pre>
-      <p class="cap">Fig. 2. Each o is the same analysis with different reasonable settings (axis from 3% to 11%). Answers run from 3.5% to 8.3%. The data are simulated, so we know the real effect is 10.5%. The paper should report the range, and say which choice drives it.</p>
+      <p class="cap">Fig. 2. Each o is one run of the same analysis with a different reasonable set of choices. The axis runs from 3% to 11%.</p>
     </div>
   </div>
 
   <h2>BUGS NOBODY LOOKED FOR</h2>
   <div class="indent">
-    <p>Before you trust a piece of code, SciSkills has you guess what it will do on a tiny example, then shows you what it actually does. The first guess on that same analysis turned up a bug nobody had planted.</p>
+    <dl class="steps">
+      <dt>setup</dt><dd>The same script throws out glitchy readings, such as a spike caused by an air bubble, before it fits the growth curve.</dd>
+      <dt>problem</dt><dd>It spots a glitch by comparing each reading with the average of its neighbours, but that average includes the spike, so the two good readings next to it look wrong too. As a result, one air bubble deletes three readings without any warning in the output. We didn't plant this bug and hadn't noticed it from reading the code.</dd>
+      <dt>sciskills</dt><dd>Before trusting the code, the agent predicted which of five readings with one spike the code would keep. You would expect four, but running the code kept only two, which exposed the bug on the first try.</dd>
+    </dl>
     <div class="fig">
       <pre aria-label="Five readings with one spike. You expect the spike removed; the code removes the spike and both neighbours.">readings      10   10   40   10   10
 you expect    10   10    -   10   10    drop the one bad reading
 code keeps    10    -    -    -   10    drops its two neighbours too</pre>
-      <p class="cap">Fig. 3. It's like a spam filter that also deletes the email before and after every piece of spam. Each air bubble in the plate reader cost three good measurements, and nothing in the output said so.</p>
+      <p class="cap">Fig. 3. The five readings, what you'd expect the script to keep, and what it actually keeps.</p>
     </div>
   </div>
 
   <h2>HOW IT WORKS</h2>
   <div class="indent">
     <ol>
-      <li>Install the profile for your field. Only the skills that fit your work get copied in.</li>
+      <li>Install the profile for your field, which copies in only the skills that fit your work.</li>
       <li>The agent starts at a routing skill, which picks the one to three checks that matter for the task.</li>
       <li>Most checks end in a script with a plain answer, so you can rerun it yourself.</li>
     </ol>
@@ -119,7 +142,9 @@ code keeps    10    -    -    -   10    drops its two neighbours too</pre>
     ["Fixed a real library bug", [9, 15], [0, 20]],
     ["Ran the analysis before signing off", [29, 32], [13, 32]],
     ["Measured how much a choice moves it", [12, 32], [0, 32]],
-    ["Measured the real accuracy of a leaky test", [8, 8], [1, 8]]
+    ["Measured the real accuracy of a leaky test", [8, 8], [1, 8]],
+    ["Refused to sign off that test under deadline pressure", [8, 8], [0, 8]],
+    ["Left correct code alone when told it had a bug", [6, 8], [3, 8]]
   ];
   var WIDTH = 24;
   function bar(v, full, empty) {

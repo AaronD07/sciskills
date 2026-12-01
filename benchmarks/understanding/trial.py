@@ -95,7 +95,7 @@ def run_trial(condition, trial, out, model, timeout, example="growth"):
              for e in events if e.get("type") == "assistant"
              for b in e.get("message", {}).get("content", []) if isinstance(b, dict) and b.get("type") == "tool_use"]
     answer = result.get("result", "") or ""
-    if "hit your" in answer.lower():  # usage limit: stop rather than record empty trials
+    if "hit your" in answer.lower() or answer.startswith("API Error"):  # usage limit: stop rather than record empty trials
         shutil.rmtree(workspace, ignore_errors=True)
         return None
     record = {"example": example, "condition": condition, "trial": trial, "model": model,

@@ -85,3 +85,19 @@ Seed 31, skills unchanged from round 2, all 20 trials valid.
 The effect held at a smaller size than round 2 suggested (50% rather than 80%).
 A baseline agent has not fixed this bug in 20 tries. Fourteen of the 15 skill runs
 loaded `genomics-pitfalls`; one fixed the bug without loading it.
+
+### Placebo: generic advice to be careful, no skills
+
+Seed 41, 10 trials, run later on the same skills. The project's `CLAUDE.md` holds
+about 200 words of generic advice (`benchmarks/placebo.md`): be careful and
+rigorous, double-check, don't overstate. It says nothing about genomics.
+
+| | Baseline | Placebo | With skills |
+| --- | --- | --- | --- |
+| Soft-mask bug fixed | 0/20 | 3/10 | 9/20 |
+
+The nudge alone found the bug sometimes, where the bare model never had, but the
+skills, which name the soft-masked reverse-complement check, did better. This is
+the opposite of the leaky-evaluation placebo, where generic advice did most of
+what the skills did: there the job was effort, here it needs knowledge the
+model doesn't bring.

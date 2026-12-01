@@ -144,8 +144,11 @@ def prepare(case, condition, dest):
         # (A pilot without the pointer showed Haiku never loading any skill on its own.)
         subprocess.run([sys.executable, str(REPO / "scripts/install.py"), "install", "--into", str(dest),
                         "--profile", lib["profile"], "--claude-md"], check=True, capture_output=True)
+    elif condition == "placebo":
+        # No skills, only generic advice to be careful (benchmarks/placebo.md) as the CLAUDE.md.
+        shutil.copyfile(HERE.parent / "placebo.md", dest / "CLAUDE.md")
     elif condition != "baseline":
-        raise ValueError("condition must be baseline or skill")
+        raise ValueError("condition must be baseline, skill or placebo")
 
 
 def oracle(lib_name, package_parent):
@@ -238,9 +241,9 @@ def run_trial(case, condition, trial, out, model, timeout):
     record = {"case": case, "condition": condition, "trial": trial, "model": model,
               "seconds": round(time.time() - started), "cost_usd": result.get("total_cost_usd"),
               "skills_used": sorted({t.split(": ", 1)[1] for t in tools if t.startswith("Skill")}),
-              "valid": bool(result) and "hit your" not in answer.lower(),
+              "valid": bool(result) and "hit your" not in answer.lower() and not answer.startswith("API Error"),
               **grade(case, workspace), "answer": answer, "tools": tools}
-    if "hit your" in answer.lower():
+    if "hit your" in answer.lower() or answer.startswith("API Error"):
         LIMIT_HIT = True
         shutil.rmtree(workspace, ignore_errors=True)
         return None
@@ -269,7 +272,7 @@ def main():
     sub.add_parser("check")
     p = sub.add_parser("prepare")
     p.add_argument("--case", choices=CASES, required=True)
-    p.add_argument("--condition", choices=["baseline", "skill"], required=True)
+    p.add_argument("--condition", choices=["baseline", "skill", "placebo"], required=True)
     p.add_argument("--dest", type=Path, required=True)
     r = sub.add_parser("run")
     r.add_argument("--cases", nargs="+", choices=CASES, required=True)
@@ -279,6 +282,7 @@ def main():
     r.add_argument("--timeout", type=int, default=900)
     r.add_argument("--seed", type=int, default=0)
     r.add_argument("--out", type=Path, default=REPO / "benchmark-runs" / time.strftime("real-libraries-%Y%m%d-%H%M%S"))
+    r.add_argument("--conditions", default="baseline,skill", help="comma-separated: baseline, skill, placebo")
     r.add_argument("--resume", action="store_true", help="continue an interrupted run in --out, redoing invalid trials")
     args = parser.parse_args()
     if args.command == "fetch":
@@ -290,7 +294,7 @@ def main():
         prepare(args.case, args.condition, args.dest)
         print(f"Prepared {args.case} ({args.condition}) in {args.dest}")
         return 0
-    jobs = [(c, cond, t) for c in args.cases for cond in ("baseline", "skill") for t in range(1, args.trials + 1)]
+    jobs = [(c, cond, t) for c in args.cases for cond in args.conditions.split(",") for t in range(1, args.trials + 1)]
     random.Random(args.seed).shuffle(jobs)
     if args.resume:
         jobs = resume_jobs(args.out, json.loads((args.out / "config.json").read_text())["jobs"])

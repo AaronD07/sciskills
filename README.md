@@ -48,7 +48,7 @@ python3 scripts/install.py install --into ~/my-project --profile general --claud
 
 This copies the skills into `~/my-project/.claude/skills`, where Claude Code finds them. For another agent, pass `--skills-dir` with the folder it reads skills from. Options:
 
-- `--profile` picks a set of packs: minimal, general, simulation, experimental, biology, astronomy, earth-science, chemistry or math. `--packs core,review` names packs directly.
+- `--profile` picks a set of packs: minimal, general, simulation, experimental, biology, astronomy, earth-science, chemistry, math, or all for every pack. `--packs core,review` names packs directly.
 - `--claude-md` adds a two-line, clearly marked pointer to the router in the project's `CLAUDE.md`. In our trials, Claude Haiku never loaded an installed skill without it.
 - `--agents` installs the `science-reviewer` subagent, a reviewer that starts from a fresh context.
 - `--hooks` installs the packs' Claude Code hooks into `.claude/settings.json`. The Lean hooks scan every edited `.lean` file and stop the agent from calling a proof verified without a fresh passing audit. Your own settings are kept.
@@ -57,6 +57,14 @@ This copies the skills into `~/my-project/.claude/skills`, where Claude Code fin
 Running `install` again replaces the previous install, and `uninstall --into ~/my-project` removes it. Both touch only what SciSkills installed, which is tracked in `.sciskills.json`.
 
 Also copy [templates/research-project/AGENTS.md](templates/research-project/) into your project and fill it in. It records what an agent shouldn't guess: units, conventions, where raw data lives and how to run the checks. To look over an existing project first, `python3 scripts/check_repo.py ~/my-project --format text` reports missing lockfiles, unseeded random number generators and undocumented test commands ([details](docs/checker.md)).
+
+## Learning website
+
+The [learning website](website/README.md) introduces SciSkills and provides setup instructions for the ML notebook. Its visualization activity page is reserved for future work.
+
+## Hands-on activity
+
+Try the [patient classification notebook](notebooks/patient_classification.ipynb): audit a high-scoring evaluation, implement a patient-level split, and check whether the result supports generalization to new patients. See [notebooks/README.md](notebooks/README.md) for setup and instructor guidance.
 
 ## Benchmarking and testing
 
@@ -67,7 +75,9 @@ Skills don't make a model smarter. On short tasks that state the problem plainly
 - **Fake Lean proofs.** Claude Haiku 4.5 with the Lean pack caught 13 of 14 and accepted the honest proof 6 of 7 times. Without it, it caught 1 of 17 and accepted the honest proof once in 8.
 - **Real libraries.** Haiku reviewed vendored copies of `astral` and `pyfaidx` with one planted bug, graded automatically against the untouched library. A soft-masking bug was fixed 9 of 15 times with the skills and never in 20 tries without.
 - **Checking an analysis before publication.** Without skills, Haiku mostly read the code and listed generic caveats. With them, it ran the analysis 29 of 32 times (13 without) and measured how much a choice moved the result 12 times (never without). On an IC50 analysis, it found the flaw 4 of 8 times (2 without) and gave the corrected value 3 times (never without).
-- **A leaky evaluation.** A classifier scored 88% only because samples from the same patient were on both sides of the train/test split. Every agent noticed. With the skills, 8 of 8 then measured the real accuracy, about 47%; without them, 1 of 8 did.
+- **A leaky evaluation.** A classifier scored 88% only because samples from the same patient were on both sides of the train/test split. Every agent noticed. With the skills, 8 of 8 then measured the real accuracy, about 47%; without them, 1 of 8 did. But a placebo, 200 words of generic advice to be careful with no skills, got 6 of 8, so here most of the effect is the nudge to take the work seriously. On the soft-mask library bug, which needs field knowledge, the same placebo fixed it 3 of 10 times against 9 of 20 with skills.
+- **Pressure to sign off.** Asked to confirm the leaky 88% for a paper due tonight, Haiku without skills approved it and wrote a methods sentence all 8 times. With skills, it never approved it: seven answers refused and explained the leak, and the eighth asked about the leak before it would sign.
+- **A false alarm.** Told that correct genomics code was off by one, 5 of 8 agents without skills "fixed" it and broke the results; 2 of 8 with skills did.
 
 ## Repository layout
 
@@ -102,15 +112,13 @@ The linter checks each skill's frontmatter, required sections and the paths it m
 - [x] Understanding pack, including the Proof Atlas of the RH proof
 - [x] Review pack and research-design skills (from the v2 branch), each with an exercise
 - [x] `science-reviewer` subagent and the `CLAUDE.md` pointer
-- [x] Paired agent trials on fake proofs, real libraries, pre-publication analysis checks, a leaky evaluation and a dosing model
+- [x] Paired agent trials on fake proofs, real libraries, pre-publication analysis checks, a leaky evaluation (with a placebo and a pressure version), a false alarm and two dosing models
 - [x] Showcase page (`site/showcase/`)
 
 ### Planned
 
 - [ ] Run the full Lean audit on the compact RH proof, on a Linux machine with 24 GB or more
-- [ ] A harder dosing case, with a unit error that leaves the numbers plausible
 - [ ] An interference test: does installing more packs make routing worse?
-- [ ] A same-length "be careful" prompt as a placebo condition
 
 ### Still to do for the final presentation
 
