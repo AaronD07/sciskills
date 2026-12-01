@@ -274,12 +274,12 @@
     };
     return el('div', { class: 'time-figure' }, [
       el('p', { class: 'tf-legend' }, [el('strong', { text: 'How each run split the data' }), el('span', { class: 'tf-pair' }, [el('i', { class: 'tf-key train' }), ' training hour']),
-        el('span', { class: 'tf-pair' }, [el('i', { class: 'tf-key test' }), ' test hour']), el('span', { class: 'tf-note', text: 'Rows are days, squares are hours. 10 of 77 days shown.' })]),
+        el('span', { class: 'tf-pair' }, [el('i', { class: 'tf-key test' }), ' test hour']), el('span', { class: 'tf-note', text: 'Rows are days, squares are hours. 10 of 77 days shown. Error is how far each hour\'s prediction is from the metered load, in kilowatts (RMSE); lower is better. The plant draws about 700 kW on average.' })]),
       el('div', { class: 'tf-panels' }, [
         panel('Without skills: random 20% of hours', (day, hour) => randomTest[day * HOURS + hour],
-          [el('b', { class: 'tf-wrong', text: 'Looks 7.5× better' }), ' (5.61 vs 42.41 kW)']),
+          [el('b', { class: 'tf-wrong', text: 'Looks 7.5× better.' }), ' Typical error per hour: model 5.6 kW, "same as yesterday" rule 42.4 kW.']),
         panel('Router v2: train on days 1–8, test on 9–10', day => day >= DAYS - 2,
-          [el('b', { class: 'tf-right', text: '3× worse' }), ' (121.78 vs 40.63 kW)']),
+          [el('b', { class: 'tf-right', text: 'Actually 3× worse.' }), ' Typical error per hour: model 121.8 kW, "same as yesterday" rule 40.6 kW.']),
       ]),
       el('p', { class: 'tf-explain', text: 'Left: almost every test hour has training hours from the same day on both sides, and the load barely changes within a day, so the model only fills in gaps. Right: the model is trained once on the earlier days and then predicts every hour of the later days from that hour\'s own weather and calendar columns, which the plant knows a day ahead. It is not retrained with day 9 before day 10, and it never feeds its own predictions back in. The "same as yesterday" rule does use day 9\'s real load for day 10, because that is how the plant runs it.' }),
       el('p', { class: 'tf-explain', text: 'In real use the model would be retrained every day with the newest data. We built the task so the answer holds that way too: refitted before each test day, the model still loses to the simple rule.' }),
