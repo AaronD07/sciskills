@@ -28,7 +28,7 @@ body {
   font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-.theme-weather { --accent: #963e25; }
+.theme-weather { --accent: var(--teal); }
 
 a {
   color: var(--accent);
@@ -133,7 +133,7 @@ p { margin: 0 0 1rem; }
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   align-items: start;
   gap: clamp(1.75rem, 6vw, 5rem);
-  padding: var(--page-top) 0 var(--section-gap);
+  padding: clamp(1.5rem, 4vw, 3rem) 0 var(--section-gap);
 }
 
 .intro-points {
@@ -186,8 +186,8 @@ p { margin: 0 0 1rem; }
 
 .example p { color: var(--muted); }
 .example a { margin-top: auto; font-weight: 650; }
-.weather-example { border-left-color: var(--clay); }
-.weather-example a { color: #963e25; }
+.weather-example { border-left-color: var(--teal); }
+.weather-example a { color: var(--teal); }
 
 .activity-head { padding: var(--page-top) 0 .9rem; }
 .activity-head h1 { max-width: 24ch; }
@@ -575,4 +575,13 @@ pre code { overflow-wrap: normal; }
   margin-block: 0;
   padding: 1.3rem 0 1.5rem;
   list-style: none;
+}
+
+.walkthrough-button { display: flex; width: fit-content; margin-top: .6rem; min-height: 2.4rem; }
+.examples:has(.results-example) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.results-example { border-left-color: var(--ink); }
+.results-example a { color: var(--ink); }
+
+@media (max-width: 48rem) {
+  .examples:has(.results-example) { grid-template-columns: minmax(0, 1fr); }
 }

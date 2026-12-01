@@ -1,6 +1,6 @@
 # SciSkills learning website
 
-A buildless site with two notebook activities. `index.html` introduces SciSkills and links to the activities. `classification.html` guides users into `notebooks/patient_classification.ipynb`. `visualization.html` guides users through the weather visualization notebook and the skill-enabled setup. Styles and browser interactions live in `styles.css` and `site.js`. No framework, build step, external font, or account is required.
+A buildless site with two notebook activities and a results page. `index.html` introduces SciSkills and links to the activities. `classification.html` guides users into `notebooks/patient_classification.ipynb`. `visualization.html` guides users through the weather visualization notebook and the skill-enabled setup. Styles and browser interactions live in `styles.css` and `site.js`. No framework, build step, external font, or account is required. `results.html` reports what Claude Haiku 4.5 handed back with and without the skills.
 
 ## Public website
 
@@ -23,3 +23,14 @@ The visualization page pairs with `notebooks/weather_visualization.ipynb`. Updat
 ## Notebook figures
 
 The ML page and its browser demo show results from the classification notebook’s reference run. The weather page pairs the original plot with corrected temperatures from the bundled simulated data.
+
+## Results page
+
+`results.html` reads `results-data.js`, which holds the 384 Haiku sessions of the registered trap-task run (`benchmarks/traps/`): each session's outcome, the number it handed back and the opening of its reply. `results.css` and `results.js` belong to this page only. The data file is generated; do not edit it by hand. The build script and the stored runs it reads are on the `v2` branch:
+
+```bash
+python3 scripts/build_site_results.py           # rebuild website/results-data.js
+python3 scripts/build_site_results.py --check   # confirm it matches the stored results
+```
+
+The build stops if the counts stop matching the published table. The six examples at the top of the page are written by hand in `results.js`. Each is shortened from two real runs of one task; lines shown as Haiku's are quoted from its replies. The counts quoted in the page's prose are fixed text, so recheck them if the data changes.
