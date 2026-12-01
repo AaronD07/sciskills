@@ -79,7 +79,7 @@
       <div class="command">
       <pre tabindex="0"><code>git clone https://github.com/AaronD07/sciskills.git
 cd sciskills</code></pre>
-      <button type="button" data-copy aria-label="Copy weather clone commands">Copy</button>
+      <button type="button" data-copy title="Copy" aria-label="Copy weather clone commands"><span class="copy-icon" aria-hidden="true"></span></button>
       <span class="copy-status" role="status"></span>
     </div>
       <h3>Create a practice project and install the skills</h3>
@@ -87,7 +87,7 @@ cd sciskills</code></pre>
       <pre tabindex="0"><code>mkdir -p ~/weather-practice/notebooks
 cp -R notebooks/data notebooks/weather_prep.py notebooks/weather_visualization.ipynb ~/weather-practice/notebooks/
 python3 scripts/install.py install --into ~/weather-practice --packs core,numerics,data-stats,review,understanding --claude-md</code></pre>
-      <button type="button" data-copy aria-label="Copy weather project and install commands">Copy</button>
+      <button type="button" data-copy title="Copy" aria-label="Copy weather project and install commands"><span class="copy-icon" aria-hidden="true"></span></button>
       <span class="copy-status" role="status"></span>
     </div>
       <p>Open <code>~/weather-practice</code> in Claude Code. Its <code>CLAUDE.md</code> pointer tells the agent to load the SciSkills router, which guides skill selection for each task. Skills are instructions the agent reads, not commands you run by hand. Ask which skill it chose, inspect its work, and run the checks yourself. If routing misses a needed skill, name it in your prompt. Other assistants may need separate setup.</p>
@@ -98,7 +98,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install jupyterlab matplotlib
 python -m jupyter lab notebooks/weather_visualization.ipynb</code></pre>
-      <button type="button" data-copy aria-label="Copy weather Jupyter setup">Copy</button>
+      <button type="button" data-copy title="Copy" aria-label="Copy weather Jupyter setup"><span class="copy-icon" aria-hidden="true"></span></button>
       <span class="copy-status" role="status"></span>
     </div>
     </div>
@@ -110,7 +110,7 @@ python -m jupyter lab notebooks/weather_visualization.ipynb</code></pre>
       <pre tabindex="0"><code>Follow the installed SciSkills setup. We are reviewing a site recommendation in notebooks/weather_visualization.ipynb.
 Work one task at a time, tell me which skill the router selected for each, and explain any code you write.
 Wait for me to run each check. Do not edit the data files or weather_prep.py.</code></pre>
-      <button type="button" data-copy aria-label="Copy starter prompt">Copy</button>
+      <button type="button" data-copy title="Copy" aria-label="Copy starter prompt"><span class="copy-icon" aria-hidden="true"></span></button>
       <span class="copy-status" role="status"></span>
     </div>
     </div>
