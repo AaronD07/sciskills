@@ -37,12 +37,19 @@
 
 <section class="rs-section" id="figure"><h2>Tasks Haiku got right, out of 64</h2>
 <div class="score-bars" id="bars" role="img" aria-label="Bar chart of tasks Haiku got right under each setup"></div>
-<p class="rs-text">We ran every task four ways. The "be careful" note is a 200-word reminder to double-check, with no specific instructions. It helps, so part of the gain comes from simply asking for care.</p>
+<p class="rs-text">We ran every task four ways. The "be careful" note is a roughly 200-word reminder to double-check its output, with no specific instructions. Its only purpose is to make the agent more cautious.</p>
 <div class="router-versions">
-<div><h3>Router v1</h3><p>The router the library shipped with. It holds the routing table that matches situations to skills, but it described itself as a tool for reviewing code. On "run this script on the new data" requests, Haiku never opened it in 16 of 64 tasks.</p></div>
-<div><h3>Router v2</h3><p>The same routing table, plus three changes: open it before running analysis code or reporting any number; answer four short checks first; and put the corrected number in the answer. Haiku opened it in all 64 tasks.</p></div>
+<div><h3>Router v1</h3><p>The original, simpler router. It has the routing table that matches situations to skills, but it described itself as a tool for reviewing code. On "run this script on the new data" requests, Haiku did not use it in 16 of 64 tasks.</p></div>
+<div><h3>Router v2</h3><p>The same routing table, plus three changes: open it before running analysis code or reporting any number;</p>
+<details class="checks-detail"><summary>answer four short checks first;</summary><ul>
+<li><strong>Independent units:</strong> count what each row really is, such as cells from the same mouse.</li>
+<li><strong>Fair scoring:</strong> make sure nothing was chosen or tuned on the data used to score it.</li>
+<li><strong>Stable numbers:</strong> rerun with a finer step or different starting points and see if the answer moves.</li>
+<li><strong>Matches the method:</strong> compare the code with the written protocol, units and conventions.</li>
+</ul></details>
+<p>and put the corrected number in the answer. Haiku used it in all 64 tasks.</p></div>
 </div>
-<p class="rs-text">v1 and the note score about the same, so v1's skills rarely got the chance to help. v2 gets 10 more right than the note. The gain came less from new advice than from making sure the agent reads the router and acts on what it finds.</p>
+<p class="rs-text">v2 helped mostly because it is hard to skip. It runs on every task and walks the agent through the same checks, instead of relying on the agent to notice when a skill applies. A skill only helps if it is used, so how strictly it is enforced matters as much as what it says.</p>
 <p class="rs-text">We wrote half of the tasks after the skills were finished, so the skills could not have been tuned to them. On those 32 tasks Haiku went from 11 right to 25.</p>
 </section>
 

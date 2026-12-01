@@ -309,3 +309,11 @@ button.cell[aria-current="true"] { outline: 3px solid var(--ink); outline-offset
 .expand .arrow { display: inline-block; color: var(--accent); }
 .expand[aria-expanded="true"] .arrow { transform: rotate(90deg); }
 @media (prefers-reduced-motion: no-preference) { .expand .arrow { transition: transform 160ms ease-out; } }
+
+.router-versions > div > p + .checks-detail, .checks-detail + p { margin-top: .2rem; }
+.checks-detail summary { display: inline; font-family: inherit; font-size: .95rem; font-weight: 650; color: var(--accent); cursor: pointer; }
+.checks-detail summary::marker { color: var(--accent); }
+.checks-detail ul { margin: .4rem 0 .3rem; padding-left: 1.1rem; color: var(--muted); font-size: .92rem; }
+.checks-detail li + li { margin-top: .25rem; }
+.checks-detail li strong { color: var(--ink); }
+.router-versions { align-items: start; }
