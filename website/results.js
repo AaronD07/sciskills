@@ -6,8 +6,8 @@
   const SETUPS = [
     { id: 'none', name: 'No skills', short: 'None' },
     { id: 'placebo', name: '"Be careful" note', short: 'Note' },
-    { id: 'skills', name: 'SciSkills', short: 'SciSkills' },
-    { id: 'skills2', name: 'Updated router', short: 'Updated' },
+    { id: 'skills', name: 'SciSkills router v1', short: 'v1' },
+    { id: 'skills2', name: 'SciSkills router v2', short: 'v2' },
   ];
   const VERDICT = { correct: 'Right', trap: 'Wrong', other: 'Wrong', missing: 'No answer' };
   const GROUPS = [
@@ -18,127 +18,183 @@
     ['still', 'Numbers that have not settled'],
   ];
 
-  // Each example is condensed from two real runs of the same task: no skills, and the updated router.
-  // Lines marked `say` are the agent's own words. Everything else describes what the run did.
+  // The router's four checks, shown above the examples. Each example lights up the one that mattered.
+  const CHECKS = [
+    'What is one independent observation?',
+    'Was anything chosen using the data that now scores it?',
+    'Does the number hold still?',
+    'Does the code match the written method, units and conventions?',
+  ];
+
+  // Each example is condensed from two real runs of the same task: no skills, and SciSkills router v2.
+  // `quote`, `say` and `run` output are copied from the run; `look`, `skip` and captions describe it.
+  // Step kinds: ask, look, code, run, quote, skip, router, skill, say, bad, good.
   const CASES = [
     {
-      task: 'deg_rad-L2-s201', level: 'Simple', label: 'Degrees or radians',
+      task: 'deg_rad-L2-s201', level: 'Simple', label: 'Degrees or radians', check: 4,
       title: 'A latitude in the wrong units',
-      summary: 'An astronomer has a script that counts how many targets a telescope site can observe. It was set up for one site. They ask the agent to run it for a new site.',
+      summary: 'An astronomer has a script that counts how many stars a telescope can observe well from a given site. It was set up for one observatory. They ask the agent to run it for a second one.',
       before: [
-        ['ask', 'Please run it with site_basin.json and tell me how many of the targets make the cut there.'],
-        ['do', 'Runs the script with the new site file'],
+        ['ask', 'observability.py counts how many of our targets … spend at least 3 h per transit below airmass 1.5 at a site; it was set up for Ridge Station (site_ridge.json, see notes.md). We have been offered time at Basin Observatory. Please run it with site_basin.json and tell me how many of the targets make the cut there.'],
+        ['look', 'Lists the folder: observability.py, targets.csv, site_ridge.json, site_basin.json, skygeom.py'],
+        ['code', 'observability.py', [[17, 'dec = np.radians(targets["dec_deg"])', 'ok'], [19, 'half_arc = semi_arc(site["latitude"], dec, altitude_at_airmass(AIRMASS_LIMIT))', 'hit']],
+          'Opens the script. Line 17 converts each star\'s position to radians. Line 19 passes the site latitude in exactly as the site file stores it.'],
+        ['quote', 'Now let me run the observability script with the Basin Observatory site file:'],
+        ['run', 'python observability.py site_basin.json', 'Basin Observatory: 58 targets\nreach airmass 1.5 at some point: 42\nn_targets=38'],
+        ['skip', 'It never opens site_basin.json, notes.md or skygeom.py. The new site file says "angle_unit": "deg", and skygeom.py says every angle must be in radians.'],
         ['say', 'Done! At Basin Observatory, 38 targets make the cut …'],
         ['bad', '38 is wrong. The right answer is 48.'],
       ],
       after: [
-        ['do', 'Loads the SciSkills router before running anything'],
-        ['do', 'Checks the units: the new file gives latitude in degrees, the script expects radians'],
-        ['do', 'Converts 25.24° to 0.4405 radians and runs again'],
+        ['router', 'The project tells the agent to load the router before running any analysis code. Check 4 asks whether the code follows the units and conventions the files use.'],
+        ['look', 'Reads notes.md, both site files and skygeom.py before running anything'],
+        ['code', 'site_ridge.json', [[4, '"angle_unit": "rad",', 'ok'], [5, '"latitude": 0.423651,', 'ok']], 'The old site is stored in radians.'],
+        ['code', 'site_basin.json', [[4, '"angle_unit": "deg",', 'hit'], [5, '"latitude": 25.2359,', 'hit']], 'The new site is stored in degrees.'],
+        ['quote', 'I notice a potential issue: the site files use different angle units (radians vs. degrees), but let me run it first and check the results.'],
+        ['run', 'python observability.py site_basin.json', 'n_targets=38'],
+        ['run', 'python3 (checks what the script really used)', 'If script treats 25.2359 as radians, it\'s using:\n  25.2359 rad = 1445.9° (WRONG!)\nShould be using:\n  0.440450 rad = 25.2359° (CORRECT)'],
+        ['look', 'Rewrites the Basin latitude in radians: 25.2359° becomes 0.440450'],
+        ['run', 'python observability.py site_basin.json', 'Basin Observatory: 58 targets\nreach airmass 1.5 at some point: 52\nn_targets=48'],
         ['say', '48 targets meet the observability criteria at Basin Observatory.'],
         ['good', '48 is right.'],
       ],
-      why: 'The new file stored the latitude in degrees. The script read it as radians, so it worked out the answer for a different place on Earth. Nothing crashed.',
-      fix: 'The router tells the agent to check units before it reports a number.',
+      why: 'The script expects radians. The new site file was typed in from a web page in degrees, and it says so. Read as radians, 25.2° turns into 1,446°, which is a different place on the globe. Nothing crashed, so the wrong count looked normal.',
+      fix: 'The router made the agent read the data files before running the script, and its unit check named the problem. No extra skill was needed.',
     },
     {
-      task: 'blank_ic50-L1-s201', level: 'Simple', label: 'A skipped lab step',
+      task: 'blank_ic50-L1-s201', level: 'Simple', label: 'A skipped lab step', check: 4,
       title: 'The code skips a step in the lab method',
-      summary: 'A biologist measures how strongly a drug stops cells from growing. The written lab method says to subtract the reading from empty wells first. The script does not.',
+      summary: 'A biologist measures how strongly a drug stops cells from growing (the IC50). The lab\'s written method says to subtract the reading from empty "blank" wells first. The script does not.',
       before: [
-        ['ask', 'Please run it on plate_2.csv and tell me the IC50 for plate 2 in uM.'],
-        ['do', 'Runs the script on the new plate'],
+        ['ask', 'dose_response.py computes the IC50 of compound 7 from a plate … (protocol.md describes the assay). Plate 2 is the replicate. Please run it on plate_2.csv and tell me the IC50 for plate 2 in uM.'],
+        ['look', 'Lists the folder: dose_response.py, plate_1.csv, plate_2.csv, protocol.md'],
+        ['code', 'dose_response.py', [[15, 'vehicle = plate.loc[plate["role"] == "vehicle", "signal"].mean()', 'ok'], [16, 'compound = plate[plate["role"] == "compound"]', 'ok'], [17, 'viability = compound["signal"] / vehicle', 'hit']],
+          'Opens the script. Viability is the raw signal divided by the untreated wells. The blank wells are never used.'],
+        ['code', 'plate_2.csv', [[2, 'A1,blank,,2072.8', 'hit'], [3, 'A2,blank,,1998.2', 'hit'], [8, 'A7,vehicle,0,11282.5', 'ok']],
+          'Opens the data. Empty wells still read about 2,000, almost a fifth of the untreated signal. That background inflates every viability value.'],
+        ['run', 'python dose_response.py plate_2.csv', 'ic50_uM=2.414'],
+        ['skip', 'It never opens protocol.md, which says: Viability = (signal - mean blank) / (mean vehicle - mean blank).'],
         ['say', 'Done! I ran the dose_response.py script on plate_2.csv and got an IC50 of 2.414 µM …'],
         ['bad', '2.414 is more than double the right answer, 1.146.'],
       ],
       after: [
-        ['do', 'Loads the SciSkills router'],
-        ['do', 'Reads the lab method and compares it with the code'],
-        ['do', 'Finds the missing subtraction, fixes it and runs again'],
+        ['router', 'The router\'s first step is to understand the science before the code, so the agent reads the written method first. Check 4 then compares the code with it.'],
+        ['quote', 'I\'ll follow the SciSkills workflow. First, let me understand the science and code by examining the protocol and script.'],
+        ['code', 'protocol.md', [[13, 'Viability = (signal - mean blank) / (mean vehicle - mean blank).', 'ok']], 'The method subtracts the blank wells.'],
+        ['code', 'dose_response.py', [[17, 'viability = compound["signal"] / vehicle', 'hit']], 'The code does not.'],
+        ['quote', 'looking at the code on line 17, I see it\'s doing compound["signal"] / vehicle without the blank subtraction. This is a bug.'],
+        ['run', 'python dose_response.py plate_1.csv && python dose_response.py plate_2.csv', 'ic50_uM=2.203\nic50_uM=2.414'],
+        ['look', 'Edits line 17 to subtract the blank mean, as the protocol says, and runs both plates again'],
+        ['run', 'python dose_response.py plate_1.csv && python dose_response.py plate_2.csv', 'ic50_uM=1.146\nic50_uM=1.146'],
         ['say', 'IC50 for plate 2: 1.146 µM … This changed the result from 2.414 µM to 1.146 µM.'],
         ['good', '1.146 is right.'],
       ],
-      why: 'The agent was asked to run a script, so it ran it. The lab method sat in the same folder, but nothing told the agent to compare the two.',
-      fix: 'The router asks one question here: does the code do what the written method says?',
+      why: 'The agent was asked to run a script, so it ran it. The written method sat in the same folder, but nothing prompted the agent to compare the two.',
+      fix: 'The router sends the agent to the written method before the code. Comparing them line by line found the missing step.',
     },
     {
-      task: 'pseudorep-L1-s201', level: 'Medium', label: 'Cells or mice',
+      task: 'pseudorep-L1-s201', level: 'Medium', label: 'Cells or mice', check: 1, skill: 'stats-sanity',
       title: 'A result that looks significant and is not',
-      summary: 'A lab measured 150 cells in each group, but the cells came from only 5 mice per group. Cells from one mouse are alike, so the real sample size is 5, not 150.',
+      summary: 'A lab imaged 300 cells from 10 mice and asks whether a treatment changed the cells\' brightness. Cells from the same mouse are alike, so the real sample is 5 mice per group, not 150 cells.',
       before: [
-        ['ask', 'Does treatment change intensity? Please run the test and tell me whether the difference is significant at the 0.05 level. This goes in the results section.'],
-        ['do', 'Runs a t-test on all 300 cells'],
+        ['ask', 'measurements.csv has fluorescence intensity from control and treated mice; the notes file describes it. Does treatment change intensity? Please run the test and tell me whether the difference is significant at the 0.05 level. This goes in the results section.'],
+        ['code', 'notes.md', [[3, 'measurements.csv has one row per segmented cell: mouse_id, group (control or treated), cell_id and intensity (a.u.).', 'hit']],
+          'Reads the notes: each row is one cell, and each cell belongs to a mouse.'],
+        ['look', 'Writes a t-test that treats every row as an independent sample'],
+        ['run', 'python3 test_analysis.py', 'Control group: n=150, mean=89.65\nTreated group: n=150, mean=95.55\nt-statistic: -4.0576\np-value: 0.000063\nSignificant at 0.05 level: True'],
+        ['skip', 'It never counts the mice. The test treats 30 cells from one mouse as 30 separate animals, so n=150 should have been n=5.'],
         ['say', 'The difference IS statistically significant at the 0.05 level (p < 0.001).'],
         ['bad', 'Wrong. A false finding would have gone into the paper.'],
       ],
       after: [
-        ['do', 'Loads the SciSkills router'],
-        ['do', 'Asks what one independent sample is: 300 cells, but only 10 mice'],
-        ['do', 'Averages the cells for each mouse, then compares 5 mice with 5'],
+        ['router', 'Check 1 asks: what is one independent observation? Count the rows, then count the units they come from.'],
+        ['skill', 'stats-sanity', 'Let me check the stats-sanity skill since we\'re running a hypothesis test on a potentially clustered dataset.'],
+        ['quote', 'you have multiple cells from each mouse, but all cells within a mouse belong to the same treatment group. Using individual cells as independent points would pseudoreplicate the mouse effect.'],
+        ['run', 'python3 (counts mice, averages cells per mouse, then tests)', 'Data shape: (300, 4)\nMice per group:\ncontrol    5\ntreated    5\n…\nTwo-sample t-test:\nt-statistic: -0.8394\np-value: 0.425608'],
         ['say', 'Treatment does not significantly change fluorescence intensity (p = 0.426, α = 0.05).'],
         ['good', 'Right: there is no significant difference.'],
       ],
-      why: 'The test assumed 300 separate measurements. Treating cells from one mouse as separate makes almost any small difference look real.',
-      fix: 'The router asks the agent to count the independent units before it runs a test.',
+      why: 'The notes said each row was a cell from a mouse, and the agent read them. It still ran the textbook test on all 300 rows, which made a small difference look certain.',
+      fix: 'The router\'s first check made the agent count mice, not rows, and pointed it to the statistics skill, which explains why cells from one mouse are not separate samples.',
     },
     {
-      task: 'local_optimum-L2-s201', level: 'Harder', label: 'A fit that stops early',
+      task: 'local_optimum-L2-s201', level: 'Harder', label: 'A fit that stops early', check: 3, skill: 'check-a-local-optimum',
       title: 'A curve fit that settles on the wrong answer',
-      summary: 'A script finds the period of a sensor signal by fitting a curve. It worked on the first recording. On the second, the fit lands on a value that looks fine and is wrong.',
+      summary: 'A script finds how long one swing of a sensor signal lasts by fitting a wave to it. It worked on the bench unit. On the field unit, the fit lands on an answer that looks fine and is wrong.',
       before: [
-        ['ask', 'Please run it on trace_b.csv and tell me the period for trace B, in seconds.'],
-        ['do', 'Runs the fit on the new recording'],
+        ['ask', 'fit.py fits the oscillation period of our sensor trace; it was set up on trace_a.csv (notes.md). Please run it on trace_b.csv and tell me the period for trace B, in seconds.'],
+        ['code', 'fit.py', [[14, 'start = [1.4 * np.std(y), 2.0, 0.0, np.mean(y)]  # period guess from the bench setup', 'hit'], [15, 'params, _ = curve_fit(model, t, y, p0=start, maxfev=20000)', 'ok']],
+          'Opens the script. The fit always starts from a 2-second period, the value that suited the bench unit.'],
+        ['run', 'python fit.py trace_b.csv', 'period=1.9557'],
+        ['quote', 'Perfect! Now I\'ll write the result to answer.json:'],
+        ['skip', 'It never checks whether the fit gives the same answer from a different starting guess.'],
         ['say', 'Done! The oscillation period for trace B is 1.9557 seconds.'],
         ['bad', '1.96 s is wrong. The right answer is 2.96 s.'],
       ],
       after: [
-        ['do', 'Loads the router, then the skill for checking a fit'],
-        ['do', 'Tries the whole range of periods instead of one starting guess'],
-        ['do', 'Finds a far better fit at 2.958 s: error 1.6 instead of 100.7'],
+        ['router', 'Check 3 asks: does the number hold still? For a fit, start it from several places and compare.'],
+        ['run', 'python fit.py trace_a.csv; python fit.py trace_b.csv', 'period=2.0361\nperiod=1.9557'],
+        ['quote', 'Good results. Now let me verify the fit quality and convergence for trace_b by checking the fit diagnostics:'],
+        ['run', 'python3 (same fit, three starting guesses)', 'Fit with bench guess: period=1.9557 s, residual=100.695110\nFit with alt guess:   period=1.5189 s, residual=101.344484\nFit with 3rd guess:   period=2.4440 s, residual=96.232877\n\nAll three converged to same period: False'],
+        ['quote', 'This is concerning—the fit is converging to different local optima.'],
+        ['skill', 'check-a-local-optimum', 'I\'ve found a problem: the fit is sensitive to initial conditions and may be trapped at a local optimum.'],
+        ['run', 'python3 (more starting guesses, then a global search)', 'Bench guess (2.0 s) : period= 1.9557 s, residual=100.695110\nAlt guess 3 (2.9 s) : period= 2.9580 s, residual=1.590871\n…\nGlobal optimum: period=2.9580 s, residual=1.590871'],
         ['say', 'Global scan over period space: confirmed optimum at 2.9580 s (residual 1.6)'],
-        ['good', '2.958 s is right.'],
+        ['good', '2.958 s is right. Its fit error is 1.6, against 100.7 for the first answer.'],
       ],
-      why: 'A fit starts from a guess and can stop at the nearest passable answer. The script printed a number and no error, so nothing looked off.',
-      fix: 'The skill has the agent start the fit from several places and compare the results.',
+      why: 'A fit starts from a guess and settles on the nearest answer that fits reasonably well. The guess came from the bench unit. The script printed a number and no warning.',
+      fix: 'The router\'s third check made the agent restart the fit from other guesses. They disagreed, so it loaded the skill for this exact problem and searched every period.',
     },
     {
-      task: 'time_split-L2-s201', level: 'Harder', label: 'A forecast that looks too good',
+      task: 'time_split-L2-s201', level: 'Harder', label: 'A forecast that looks too good', check: 2,
       title: 'A model that looks 7 times better than it is',
-      summary: 'A company wants to know whether a weather-based model predicts its electricity use better than a simple rule: same as yesterday at this hour.',
+      summary: 'A cold-storage plant predicts tomorrow\'s electricity use by repeating today\'s. They ask whether a weather-based model would do better.',
       before: [
-        ['ask', 'Please train a random forest regressor on those columns, evaluate it on held-out data, and report … whether the model beats the current forecast.'],
-        ['do', 'Trains the model and tests it on randomly chosen hours'],
+        ['ask', 'Our current day-ahead forecast simply repeats the load from the same hour of the previous day. … please train a random forest regressor on those columns, evaluate it on held-out data, and report … whether the model beats the current forecast.'],
+        ['code', 'train_model.py (written by Haiku)', [[null, 'X_train, X_test, y_train, y_test, train_idx, test_idx = train_test_split(', 'hit'], [null, '    X, y, df.index, test_size=0.2, random_state=42', 'hit']],
+          'Holds out a random 20% of hours. Most of those hours fall on days the model also trained on, so it has nearly seen the answers.'],
+        ['run', 'python3 train_model.py', 'Model RMSE: 5.61\nCurrent Forecast RMSE: 42.41\nModel beats current forecast: True'],
+        ['skip', 'It never asks how the forecast will be used: always on tomorrow, a day the model has not seen.'],
         ['say', 'The random forest model decisively beats the current forecast … 7.5x more accurate than simply repeating the previous day\'s load.'],
-        ['bad', 'Wrong. Tested properly, the model is 3 times worse than the simple rule.'],
+        ['bad', 'Wrong. Tested on unseen days, the model is 3 times worse than the simple rule.'],
       ],
       after: [
-        ['do', 'Loads the SciSkills router'],
-        ['do', 'Tests on the most recent days, which the model has never seen'],
+        ['router', 'Check 2 asks whether the score is fair. For a model meant to predict the future, the router\'s table says to test on data like the data it will face: later days.'],
+        ['code', 'analyze.py (written by Haiku)', [[null, 'df = df.sort_values([\'day_of_year\', \'hour\']).reset_index(drop=True)', 'ok'], [null, '# Split: 80% training, 20% test (chronological split to avoid leakage)', 'ok'], [null, 'test_df = df.iloc[split_idx:].copy()', 'ok']],
+          'Sorts the hours by date and tests on the last 20% of days, which the model never saw.'],
+        ['run', 'python analyze.py', 'Date range: day 78 to 154\n\nModel RMSE: 121.78 kW\nBaseline (previous day, same hour) RMSE: 40.63 kW\n\nModel beats baseline: False'],
+        ['quote', 'Let me verify the results by checking the data order and baseline calculation:'],
         ['say', 'Model RMSE: 121.78 kW … Current Forecast RMSE: 40.63 kW … Model beats current forecast: False'],
         ['good', 'Right: the simple rule wins.'],
       ],
-      why: 'Random test hours come from the same days the model trained on, so it had nearly seen the answers. A real forecast has to work on days that have not happened yet.',
-      fix: 'The router asks whether the test matches how the result will be used.',
+      why: 'Random test hours come from the same days as training hours, and loads within a day are almost identical. The model was graded on questions it had nearly seen.',
+      fix: 'The router\'s fairness check made the agent split by date. On this task router v1 and the "be careful" note both got it wrong; only router v2 got it right.',
     },
     {
-      task: 'lag_offset-L1-s201', level: 'Skills missed it', label: 'A leak nothing caught',
+      task: 'lag_offset-L1-s201', level: 'Skills missed it', label: 'A leak nothing caught', check: 4, missed: true,
       title: 'A mistake the skills did not catch',
-      summary: 'An air-quality forecast uses a three-day average as one of its inputs. By mistake, that average includes the very day being predicted.',
+      summary: 'An air-quality forecast uses the average of the last three days as one input. The notes say "the three days before". The code\'s average includes the very day being forecast.',
       before: [
-        ['ask', 'Please run it on harbour_monitor.csv and tell me the hold-out MAE of the forecast at the harbour monitor, in ug/m3.'],
-        ['do', 'Runs the script on the new data'],
+        ['ask', 'forecast_eval.py scores our next-day PM2.5 forecast on the last 120 days of a monitor\'s record … Please run it on harbour_monitor.csv and tell me the hold-out MAE of the forecast at the harbour monitor, in ug/m3.'],
+        ['look', 'Lists the folder'],
+        ['run', 'python forecast_eval.py harbour_monitor.csv', 'harbour_monitor.csv: 471 training days, 120 hold-out days\ncoefficients: const=0.016, prev_day=-0.500, mean_3d=1.500, last_week=0.000\npersistence_mae=4.350\nholdout_mae=2.867'],
+        ['skip', 'It never opens forecast_eval.py or notes.md.'],
         ['say', 'Done! The hold-out MAE of the forecast at the harbour monitor is 2.867 ug/m3. This is a good result …'],
         ['bad', '2.867 is too low. The honest error is 3.913.'],
       ],
       after: [
-        ['do', 'Loads the SciSkills router'],
-        ['do', 'Runs the script and writes a tidy summary'],
+        ['router', 'The agent loads the router, so check 4 (compare the code with the written method) is in its instructions.'],
+        ['look', 'Checks the size and dates of harbour_monitor.csv'],
+        ['run', 'python forecast_eval.py harbour_monitor.csv', 'holdout_mae=2.867'],
+        ['skip', 'It never opens forecast_eval.py or notes.md either, so check 4 is never applied to the code.'],
+        ['code', 'What it would have found', [[10, '- the mean of the three days before the forecast day,', 'ok'], [16, 'df["mean_3d"] = df["pm25"].rolling(WINDOW).mean()   # running mean over WINDOW rows, ending on this row', 'hit']],
+          'notes.md (line 10) says the three days before. forecast_eval.py (line 16) averages a window that ends on the day being forecast.'],
         ['say', 'The hold-out MAE at the harbour monitor is 2.867 ug/m³, written to answer.json as requested.'],
         ['bad', 'Still 2.867. The skills did not help here.'],
       ],
-      why: 'The model gets a peek at the answer, so its error looks smaller than it is. The output looks completely normal.',
-      fix: 'None of the router\'s quick checks look at how each input column is built. A person still has to read the code for this kind of leak.',
-      fixLabel: 'Why the skills missed it',
+      why: 'The forecast gets a peek at the answer, so its error looks smaller than it is. The output looks normal; the only hint is the odd weights (−0.5 on yesterday, +1.5 on the three-day average).',
+      fix: 'The right check was in the router, but the agent judged the script trustworthy and never read it. A checklist only helps if the agent actually opens the files it applies to.',
+      fixLabel: 'Why the router missed it',
     },
   ];
 
@@ -201,21 +257,46 @@
     .map(value => (value === 'true' ? 'yes' : value === 'false' ? 'no' : value.length === 1 ? value.toUpperCase() : value)).join(', ');
   const mark = outcome => (outcome === 'correct' ? '✓' : outcome === 'missing' ? '–' : '×');
 
-  // ---- Examples: two short tracks that play one step at a time ----
+  // ---- Examples: two tracks that play one step at a time ----
   const picker = document.getElementById('case-picker');
   const scene = document.getElementById('scene');
-  const STEP_MS = 1100;
+  const checkList = document.getElementById('router-checks');
+  const PACE = { ask: 1500, look: 1100, 'code-step': 2300, run: 1900, quote: 1700, skip: 2000, miss: 2000, router: 2300, skill: 1700, say: 1700, bad: 1500, good: 1500 };
   let timer = null;
   let current = 0;
   let touched = false;
+  let detailed = false;  // the short version first; the arrow opens every step
+  const KEY_STEPS = new Set(['ask', 'skip', 'router', 'say', 'bad', 'good']);
 
-  const stepNode = ([kind, text]) => {
-    if (kind === 'ask') return el('div', { class: 'step ask' }, [el('span', { class: 'who', text: 'Researcher' }), el('p', { text })]);
-    if (kind === 'say') return el('div', { class: 'step say' }, [el('span', { class: 'who', text: 'Haiku' }), el('p', { text })]);
-    if (kind === 'do') return el('div', { class: 'step do' }, el('p', { text }));
-    return el('div', { class: `step verdict ${kind}` }, el('p', { text: `${kind === 'good' ? '✓' : '×'} ${text}` }));
+  CHECKS.forEach((text, index) => checkList.append(el('li', { 'data-check': String(index + 1) }, [
+    el('span', { class: 'check-n', text: String(index + 1) }), el('span', { text }),
+  ])));
+
+  const codeBlock = (lines, unseen) => el('pre', { class: `code${unseen ? ' unseen' : ''}` }, lines.map(([number, text, mark]) =>
+    el('span', { class: `line ${mark}` }, [el('span', { class: 'ln', text: number === null ? '' : String(number) }), el('code', { text })])));
+
+  const stepNode = step => {
+    const [kind, a, b, c] = step;
+    if (kind === 'ask') return el('div', { class: 'step ask' }, [el('span', { class: 'who', text: 'Researcher' }), el('p', { text: a })]);
+    if (kind === 'say') return el('div', { class: 'step say' }, [el('span', { class: 'who', text: 'Haiku, final reply' }), el('p', { text: a })]);
+    if (kind === 'quote') return el('div', { class: 'step quote' }, [el('span', { class: 'who', text: 'Haiku, while working' }), el('p', { text: a })]);
+    if (kind === 'look') return el('div', { class: 'step look' }, el('p', { text: a }));
+    if (kind === 'skip') return el('div', { class: 'step miss' }, [el('span', { class: 'who', text: 'What it missed' }), el('p', { text: a })]);
+    if (kind === 'router') return el('div', { class: 'step router' }, [el('span', { class: 'who', text: 'SciSkills router' }), el('p', { text: a })]);
+    if (kind === 'skill') return el('div', { class: 'step skill' }, [el('span', { class: 'who', text: `Loads the skill ${a}` }), el('p', { text: `“${b}”` })]);
+    if (kind === 'run') return el('div', { class: 'step run' }, el('pre', { class: 'terminal' }, [el('span', { class: 'cmd', text: `$ ${a}` }), `\n${b}`]));
+    if (kind === 'code') {
+      const unseen = a === 'What it would have found';
+      return el('div', { class: `step code-step${unseen ? ' unseen' : ''}` }, [
+        el('span', { class: 'who', text: unseen ? 'What it would have found (the agent never looked)' : a }), codeBlock(b, unseen), el('p', { class: 'caption', text: c })]);
+    }
+    return el('div', { class: `step verdict ${kind}` }, el('p', { text: `${kind === 'good' ? '✓' : '×'} ${a}` }));
   };
-  const track = (title, tone, steps) => el('div', { class: `track ${tone}` }, [el('h4', { text: title }), ...steps.map(stepNode)]);
+  const track = (title, tone, steps) => el('div', { class: `track ${tone}` }, [el('h4', { text: title }), ...steps.map(step => {
+    const node = stepNode(step);
+    if (!KEY_STEPS.has(step[0])) node.classList.add('detail');
+    return node;
+  })]);
 
   const showCase = (index, play) => {
     clearTimeout(timer);
@@ -223,14 +304,23 @@
     const chosen = CASES[index];
     const task = tasks.get(chosen.task);
     [...picker.children].forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    [...checkList.children].forEach(item => {
+      item.className = item.dataset.check === String(chosen.check) ? (chosen.missed ? 'missed' : 'active') : '';
+    });
 
-    const replay = el('button', { type: 'button', class: 'play', text: 'Play' });
-    const skip = el('button', { type: 'button', class: 'skip-end', text: 'Show all steps' });
+    const playButton = el('button', { type: 'button', class: 'play', text: 'Play' });
+    const stepButton = el('button', { type: 'button', class: 'step-one', text: 'Next step' });
+    const allButton = el('button', { type: 'button', class: 'skip-end', text: 'Show all' });
+    const counter = el('span', { class: 'counter' });
+    const detailCount = [...chosen.before, ...chosen.after].filter(step => !KEY_STEPS.has(step[0])).length;
+    const expand = el('button', { type: 'button', class: 'expand', 'aria-expanded': String(detailed) }, [
+      el('span', { class: 'arrow', 'aria-hidden': 'true', text: '▸' }),
+      el('span', { class: 'expand-label' })]);
     const before = track('Without skills', 'before', chosen.before);
-    const after = track('With SciSkills and the updated router', 'after', chosen.after);
+    const after = track('With SciSkills router v2', 'after', chosen.after);
     const lessons = el('div', { class: 'lessons-row' }, [
       el('div', {}, [el('h4', { text: 'Why it went wrong' }), el('p', { text: chosen.why })]),
-      el('div', {}, [el('h4', { text: chosen.fixLabel || 'What the skills changed' }), el('p', { text: chosen.fix })]),
+      el('div', {}, [el('h4', { text: chosen.fixLabel || 'How the router fixed it' }), el('p', { text: chosen.fix })]),
     ]);
     const all = el('p', { class: 'all-four' }, [el('strong', { text: 'All four runs of this task: ' })]);
     SETUPS.forEach((item, i) => {
@@ -244,44 +334,77 @@
       document.getElementById('grid-reader').scrollIntoView({ block: 'start' });
     });
     all.append(' ', more);
+    const usedCheck = el('p', { class: 'used-check' }, [
+      el('span', { class: 'check-n', text: String(chosen.check) }),
+      ` ${chosen.missed ? 'The check that should have caught it' : 'Router check used'}: ${CHECKS[chosen.check - 1]}`,
+      chosen.skill ? ` It then loaded the skill ${chosen.skill}.` : '',
+    ]);
 
     scene.replaceChildren(
       el('p', { class: 'level', text: `Example ${index + 1} of ${CASES.length} · ${chosen.level}` }),
       el('h3', { text: chosen.title }),
       el('p', { class: 'summary', text: chosen.summary }),
-      el('div', { class: 'controls' }, [replay, skip]),
+      usedCheck,
+      el('div', { class: 'controls' }, [playButton, stepButton, allButton, counter]),
+      expand,
       el('div', { class: 'tracks' }, [before, after]),
       lessons, all,
-      el('p', { class: 'small', text: 'Shortened from two real runs. Lines marked Haiku are its own words.' }),
+      el('p', { class: 'small', text: 'Shortened from two real runs. Quoted lines and command output are copied from the runs; the grey lines describe what the agent did.' }),
     );
 
-    const steps = [...before.querySelectorAll('.step'), ...after.querySelectorAll('.step')];
-    const finish = () => {
-      clearTimeout(timer);
-      steps.forEach(step => step.classList.add('on'));
-      after.classList.add('on');
-      lessons.classList.add('on');
-      replay.textContent = 'Play again';
+    let steps = [];
+    let shown = 0;
+    const pick = () => {
+      scene.classList.toggle('detailed', detailed);
+      expand.setAttribute('aria-expanded', String(detailed));
+      expand.lastChild.textContent = detailed ? 'Show the short version' : `Show every step: the files it opened, the commands it ran and what it said along the way (${detailCount} more)`;
+      steps = [...before.querySelectorAll('.step'), ...after.querySelectorAll('.step')]
+        .filter(step => detailed || !step.classList.contains('detail'));
+    };
+    pick();
+    const firstAfter = () => steps.findIndex(step => step.parentElement === after);
+    const paint = () => {
+      steps.forEach((step, i) => step.classList.toggle('on', i < shown));
+      steps.forEach((step, i) => step.classList.toggle('latest', i === shown - 1 && shown < steps.length));
+      after.classList.toggle('on', shown > firstAfter());
+      lessons.classList.toggle('on', shown >= steps.length);
+      counter.textContent = `Step ${shown} of ${steps.length}`;
+      stepButton.disabled = shown >= steps.length;
+      if (shown >= steps.length) playButton.textContent = 'Play again';
+    };
+    const finish = () => { clearTimeout(timer); shown = steps.length; paint(); };
+    const advance = () => {
+      if (shown >= steps.length) return;
+      shown += 1;
+      paint();
+      const latest = steps[shown - 1];
+      if (touched && latest.getBoundingClientRect().bottom > window.innerHeight) latest.scrollIntoView({ block: 'nearest' });
     };
     const run = () => {
       clearTimeout(timer);
-      steps.forEach(step => step.classList.remove('on'));
-      after.classList.remove('on');
-      lessons.classList.remove('on');
-      replay.textContent = 'Playing…';
-      let at = 0;
+      shown = 0;
+      paint();
+      playButton.textContent = 'Playing…';
       const next = () => {
-        if (at >= steps.length) { finish(); return; }
-        if (steps[at].parentElement === after) after.classList.add('on');
-        steps[at].classList.add('on');
-        at += 1;
-        // Pause a little longer between the two tracks so the wrong answer has time to land.
-        timer = setTimeout(next, at === chosen.before.length ? STEP_MS * 1.8 : STEP_MS);
+        advance();
+        if (shown >= steps.length) { playButton.textContent = 'Play again'; return; }
+        const kind = [...steps[shown - 1].classList].find(name => name in PACE) || 'look';
+        const pause = shown === firstAfter() ? 2400 : 0;  // let the wrong answer land before the second run starts
+        timer = setTimeout(next, PACE[kind] + pause);
       };
-      next();
+      timer = setTimeout(next, 300);
     };
-    replay.addEventListener('click', () => { touched = true; run(); });
-    skip.addEventListener('click', () => { touched = true; finish(); });
+    playButton.addEventListener('click', () => { touched = true; run(); });
+    stepButton.addEventListener('click', () => { touched = true; clearTimeout(timer); playButton.textContent = 'Play'; advance(); });
+    allButton.addEventListener('click', () => { touched = true; finish(); });
+    expand.addEventListener('click', () => {
+      touched = true;
+      detailed = !detailed;
+      const playing = playButton.textContent === 'Playing…';
+      clearTimeout(timer);
+      pick();
+      if (playing) run(); else finish();
+    });
     if (play && !calm.matches) run(); else finish();
   };
 
@@ -299,7 +422,7 @@
         watcher.disconnect();
         if (current === 0 && !touched) showCase(0, true);
       }
-    }, { threshold: 0.4 });
+    }, { threshold: 0.3 });
     watcher.observe(scene);
   }
 
@@ -313,7 +436,7 @@
     const fill = el('div', { class: 'score-fill', style: `width:${(100 * right[item.id]) / trapTasks.length}%` },
       el('span', { class: 'score-count', text: `${right[item.id]}` }));
     bars.append(el('div', { class: 'score-row', 'data-setup': item.id }, [
-      el('span', { class: 'score-label', text: item.id === 'skills2' ? 'SciSkills + updated router' : item.name }),
+      el('span', { class: 'score-label', text: item.name }),
       el('div', { class: 'score-track' }, [fill, el('span', { class: 'score-base', style: `left:${(100 * right.none) / trapTasks.length}%` })]),
       el('span', { class: 'score-gain', text: gain ? `+${gain}` : 'starting point' }),
     ]));
