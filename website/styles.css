@@ -449,47 +449,110 @@ p { margin: 0 0 1rem; }
 #project { margin-top: var(--section-gap); border-top: 1px solid var(--rule); }
 
 .command {
-  max-width: 100%;
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  align-items: start;
-  gap: .3rem .6rem;
-  border-radius: .16rem;
-  padding: .65rem .65rem .55rem;
+  min-width: 0;
+  max-width: 100%;
   margin: .55rem 0 .85rem;
-  color: #f1f7f3;
+  overflow: hidden;
+  border: 1px solid #2b4a44;
+  border-radius: 6px;
   background: #182b28;
+  color: #f1f7f3;
 }
 
 .command pre {
   margin: 0;
-  max-width: 100%;
-  overflow: auto;
-  padding-block: .16rem;
+  padding: .75rem .4rem .75rem .9rem;
+  overflow-x: auto;
   font-size: .88rem;
+  line-height: 1.65;
+  tab-size: 2;
+}
+
+.command pre code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .command button {
-  justify-self: end;
-  padding: .18rem .45rem;
-  border: 1px solid #9eb4ab;
-  border-radius: .16rem;
-  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: start;
+  width: 2.15rem;
+  height: 2.15rem;
+  margin: .4rem .4rem 0 0;
+  padding: 0;
+  border: 1px solid #6f958a;
+  border-radius: 5px;
+  background: #24413c;
   color: #f1f7f3;
-  font-size: .9rem;
   cursor: pointer;
 }
 
-.command button:hover { background: #2b5048; }
-.command :focus-visible { outline-color: #9ed7c4; }
+.command button:hover { background: #2f544d; }
+.command button:focus-visible { outline-color: #9ed7c4; outline-offset: 2px; }
 
-.copy-status {
-  grid-column: 1 / -1;
-  color: #c3e4da;
-  font-size: .875rem;
+.copy-icon {
+  position: relative;
+  display: inline-block;
+  width: .9rem;
+  height: .9rem;
+  flex: 0 0 .9rem;
 }
 
-.copy-status:empty { margin-top: -.33rem; }
+.copy-icon::before, .copy-icon::after {
+  position: absolute;
+  width: .48rem;
+  height: .55rem;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  content: '';
+}
+
+.copy-icon::before { top: 0; left: 0; }
+.copy-icon::after { right: 0; bottom: 0; background: #24413c; }
+.command button:hover .copy-icon::after { background: #2f544d; }
+
+.command[data-copy-state="copied"] button {
+  border-color: #79bba1;
+  background: #2e5a4f;
+  color: #dcf8e9;
+}
+
+.command[data-copy-state="copied"] .copy-icon::before { display: none; }
+.command[data-copy-state="copied"] .copy-icon::after {
+  right: .22rem;
+  bottom: .05rem;
+  width: .3rem;
+  height: .62rem;
+  transform: rotate(42deg);
+  border-width: 0 2px 2px 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.copy-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+
+.command[data-copy-state="manual"] .copy-status {
+  grid-column: 1 / -1;
+  position: static;
+  display: block;
+  width: auto;
+  height: auto;
+  padding: 0 .9rem .7rem;
+  clip-path: none;
+  color: #c3e4da;
+  font-size: .82rem;
+}
 
 code {
   font: .92em ui-monospace, "SFMono-Regular", Consolas, monospace;
@@ -513,8 +576,6 @@ pre code { overflow-wrap: normal; }
 @media (max-width: 33rem) {
   .examples { grid-template-columns: minmax(0, 1fr); }
   .facts > div { grid-template-columns: 5rem minmax(0, 1fr); }
-  .command { grid-template-columns: minmax(0, 1fr); }
-  .command button { justify-self: start; }
 }
 
 .figure-link { display: block; }
@@ -585,3 +646,31 @@ pre code { overflow-wrap: normal; }
 @media (max-width: 48rem) {
   .examples:has(.results-example) { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Motion: page-to-page fade, smooth disclosures, copy feedback */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  :root { interpolate-size: allow-keywords; }
+  .site-header { view-transition-name: site-header; }
+  ::view-transition-old(site-header) { animation: none; opacity: 0; }
+  ::view-transition-new(site-header) { animation: none; }
+  ::view-transition-old(root) { animation: page-out 120ms ease-in both; }
+  ::view-transition-new(root) { animation: page-in 200ms ease-out both; }
+
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height 260ms cubic-bezier(.2, .7, .2, 1), content-visibility 260ms allow-discrete;
+  }
+  details[open]::details-content { height: auto; }
+
+  .site-header nav a, a, .button, .command button, .plot-controls button {
+    transition: color 140ms, background-color 140ms, border-color 140ms;
+  }
+  .command[data-copy-state="copied"] .copy-icon { animation: copy-check 180ms ease-out; }
+}
+
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; } }
+@keyframes copy-check { from { opacity: 0; transform: translateY(2px); } }
