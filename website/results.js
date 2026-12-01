@@ -327,7 +327,7 @@
 
     const playButton = el('button', { type: 'button', class: 'play', text: 'Play' });
     const stepButton = el('button', { type: 'button', class: 'step-one', text: 'Next step' });
-    const allButton = el('button', { type: 'button', class: 'skip-end', text: 'Show all' });
+    const allButton = el('button', { type: 'button', class: 'skip-end', text: 'Skip to end' });
     const detailButton = el('button', { type: 'button', class: 'detail-toggle', 'aria-pressed': String(detailed) });
     const counter = el('span', { class: 'counter' });
     const before = track('Without skills', 'before', chosen.before);
@@ -359,7 +359,8 @@
       el('h3', { text: chosen.title }),
       el('p', { class: 'summary', text: chosen.summary }),
       usedCheck,
-      el('div', { class: 'controls' }, [playButton, stepButton, allButton, counter, detailButton]),
+      el('div', { class: 'controls' }, [playButton, stepButton, allButton, counter]),
+      detailButton,
       el('div', { class: 'tracks' }, [before, after]),
       lessons, all,
       el('p', { class: 'small', text: 'Shortened from two real runs. Quoted lines and command output are copied from the runs; the grey lines describe what the agent did.' }),
@@ -398,7 +399,8 @@
         toggle.lastChild.textContent = detailed ? 'Hide these steps' : toggle.dataset.closed;
       }
       detailButton.setAttribute('aria-pressed', String(detailed));
-      detailButton.textContent = detailed ? 'Short version' : 'Every step';
+      detailButton.replaceChildren(el('span', { class: 'arrow', 'aria-hidden': 'true', text: '▸' }),
+        detailed ? 'Show less' : 'Show more: files, commands and messages');
       steps = units();
       if (done) shown = steps.length;
       else if (!last) shown = 0;
