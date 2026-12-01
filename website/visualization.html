@@ -47,10 +47,14 @@
     <div>
       <h3>Starter prompt</h3>
       <p>Use this after opening the practice project in your coding assistant.</p>
-      <div class="command"><pre><code>Use the installed SciSkills router. Help me with one task at a time.
+      <div class="command">
+  <pre><code>Use the installed SciSkills router. Help me with one task at a time.
 Name the skill you select and explain any code you suggest.
 Leave the raw CSV unchanged. Wait for me to run each check.
-Do not solve the whole notebook at once.</code></pre><button type="button" data-copy aria-label="Copy AI starter prompt">Copy</button><span class="copy-status" role="status"></span></div>
+Do not solve the whole notebook at once.</code></pre>
+  <button type="button" data-copy title="Copy" aria-label="Copy AI starter prompt"><span class="copy-icon" aria-hidden="true"></span></button>
+  <span class="copy-status" role="status"></span>
+</div>
       <p class="small">The website does not embed an AI model. Use the coding assistant available to you.</p>
     </div>
   </section>
@@ -58,17 +62,25 @@ Do not solve the whole notebook at once.</code></pre><button type="button" data-
     <p class="eyebrow">Setup</p>
     <h2>Install a focused set of skills.</h2>
     <p>SciSkills has 49 skills. This activity uses three packs—<code>core</code>, <code>numerics</code>, and <code>data-stats</code>—not the entire library. From the root of a SciSkills checkout, copy the activity to a separate project and install those packs:</p>
-    <div class="command"><pre><code>mkdir -p ~/weather-practice/notebooks/data
+    <div class="command">
+  <pre><code>mkdir -p ~/weather-practice/notebooks/data
 cp notebooks/weather_visualization.ipynb ~/weather-practice/notebooks/
 cp notebooks/data/weather_observations.csv ~/weather-practice/notebooks/data/
-python3 scripts/install.py install --into ~/weather-practice --packs core,numerics,data-stats --claude-md</code></pre><button type="button" data-copy aria-label="Copy activity and skill setup commands">Copy</button><span class="copy-status" role="status"></span></div>
+python3 scripts/install.py install --into ~/weather-practice --packs core,numerics,data-stats --claude-md</code></pre>
+  <button type="button" data-copy title="Copy" aria-label="Copy activity and skill setup commands"><span class="copy-icon" aria-hidden="true"></span></button>
+  <span class="copy-status" role="status"></span>
+</div>
     <p>Open <code>~/weather-practice</code> in Claude Code. The installer adds skills under <code>.claude/skills</code> and a <code>CLAUDE.md</code> pointer to the router. For other agents, configure their supported skills folder or point them to the installed skill files; discovery varies by tool.</p>
     <p>From the practice project, create the notebook environment and launch Jupyter:</p>
-    <div class="command"><pre><code>cd ~/weather-practice
+    <div class="command">
+  <pre><code>cd ~/weather-practice
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install jupyterlab matplotlib
-python -m jupyter lab notebooks/weather_visualization.ipynb</code></pre><button type="button" data-copy aria-label="Copy Jupyter setup commands">Copy</button><span class="copy-status" role="status"></span></div>
+python -m jupyter lab notebooks/weather_visualization.ipynb</code></pre>
+  <button type="button" data-copy title="Copy" aria-label="Copy Jupyter setup commands"><span class="copy-icon" aria-hidden="true"></span></button>
+  <span class="copy-status" role="status"></span>
+</div>
     <p class="small">Python 3.10 or newer. The CSV is bundled; no external weather data is needed.</p>
   </section>
 </main>
