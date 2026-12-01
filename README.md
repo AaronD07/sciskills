@@ -67,7 +67,7 @@ Also copy [templates/research-project/AGENTS.md](templates/research-project/) in
 The [learning website](https://aarond07.github.io/sciskills/) ([source](website/README.md)) introduces SciSkills and has two hands-on activities, each with a notebook:
 
 - [Patient classification](notebooks/patient_classification.ipynb): a model scores well only because samples from the same patient are in both the training and test sets. Learners find the overlap and split by patient.
-- [Weather visualization](notebooks/weather_visualization.ipynb): one station in a figure looks far too hot. Learners use an AI assistant and SciSkills to check the units, test the conversion and show missing observations honestly.
+- [Weather visualization](notebooks/weather_visualization.ipynb): an analyst recommends a field site from three loggers’ hourly records. Learners use an AI assistant and SciSkills to audit the script, test its unit conversion, check coverage and compare the sites fairly.
 
 [notebooks/README.md](notebooks/README.md) has the details, and the website has setup instructions.
 

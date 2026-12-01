@@ -12,4 +12,6 @@ This activity reuses the leakage benchmark data but is not another measured agen
 
 ## Weather visualization
 
-[Weather visualization](weather_visualization.ipynb) is an AI-assisted activity on scientific plotting, skill use, unit checks, missing data, and figure interpretation. **All learner setup and skill-installation instructions are on the [visualization activity website](../website/visualization.html#setup).** The notebook and simulated dataset are included here for download and local use; the activity is not a measured benchmark.
+[Weather visualization](weather_visualization.ipynb) is a 60-minute AI-assisted activity, plus optional bonus tasks. Learners review a previous analyst's field-site recommendation: they audit the script ([`weather_prep.py`](weather_prep.py)), test its unit conversion, check logger coverage, compare sites on shared dates and make three figures. The hourly records and data note are in [`data/`](data/). **Setup and skill installation are on the [visualization activity website](https://aarond07.github.io/sciskills/visualization.html#setup).** The activity is not a measured benchmark.
+
+Instructors: [`instructor/`](instructor/README.md) has the answer key, the data generator and a reference solution. Keep it out of learners' practice projects. `python3 -m unittest tests.test_weather_activity` checks that the data, the planted problems and the reference solution still agree.

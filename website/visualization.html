@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Example 2: Weather plot visualization · SciSkills</title>
-  <meta name="description" content="Check temperature units and show gaps in a simulated weather plot.">
+  <meta name="description" content="Review an analyst's weather-site recommendation with an AI assistant and SciSkills.">
   <link rel="stylesheet" href="styles.css">
   <script src="site.js" defer></script>
 </head>
@@ -26,9 +26,9 @@
     <section class="activity-head">
       <h1>Example 2: Weather plot visualization</h1>
       <dl class="facts">
-      <div><dt>Goal</dt><dd>Make a defensible comparison of three simulated weather stations.</dd></div>
-      <div><dt>Data</dt><dd>28 days of simulated temperature and precipitation records.</dd></div>
-      <div><dt>SciSkills</dt><dd>Use <a href="https://github.com/AaronD07/sciskills/blob/main/packs/numerics/skills/units-and-dimensions/SKILL.md">Units and dimensions</a> to check the readings and <a href="https://github.com/AaronD07/sciskills/blob/main/packs/core/skills/known-answers-first/SKILL.md">Known answers first</a> to test the conversion.</dd></div>
+      <div><dt>Goal</dt><dd>Decide whether an analyst was right about which field site has the fewest hot days. About 60 minutes, plus optional bonus tasks.</dd></div>
+      <div><dt>Data</dt><dd>92 days of simulated hourly temperature and humidity from three sites, in three file formats, plus the analyst's script.</dd></div>
+      <div><dt>SciSkills</dt><dd>The router picks skills for each stage, such as <a href="https://github.com/AaronD07/sciskills/blob/main/packs/core/skills/known-answers-first/SKILL.md">Known answers first</a> for the conversion and <a href="https://github.com/AaronD07/sciskills/blob/main/packs/data-stats/skills/compare-experiments-fairly/SKILL.md">Compare experiments fairly</a> for sites with missing data.</dd></div>
     </dl>
       <div class="actions">
         <a class="button" href="https://github.com/AaronD07/sciskills/blob/main/notebooks/weather_visualization.ipynb">Open notebook</a>
@@ -38,10 +38,10 @@
     </section>
 
     <section class="weather-lab" aria-labelledby="weather-question">
-      <h2 id="weather-question">What looks off about the first plot?</h2>
+      <h2 id="weather-question">What looks off about the analyst's plot?</h2>
       <details class="weather-answer" id="weather-answer">
         <summary>Show answer</summary>
-        <p>VALLEY-02 looks unusually hot because its temperatures are in Fahrenheit. The axis labels them as Celsius.</p>
+        <p>RIDGE-03 is 850 m higher than VALLEY-02, so it should be about 5.5 °C cooler, yet it plots 12 °C warmer. The script drops the −32 when converting its °F readings. COAST-01’s line also runs straight across a week with no data, during the heatwave.</p>
       </details>
       <div class="chart weather-chart" data-plot-switcher>
         <div class="plot-controls" role="group" aria-label="Show a weather figure">
@@ -49,31 +49,32 @@
           <button type="button" aria-controls="weather-checked" aria-pressed="false">Checked figure</button>
         </div>
         <figure id="weather-first" class="chart-body">
-          <a class="figure-link" href="assets/weather-first.png" target="_blank" rel="noopener" aria-label="Open full-size figure"><img src="assets/weather-first.png" alt="The first notebook plot. One station reports daily maxima of 58 to 81 degrees, while the other two report 5 to 22, all labelled Celsius." decoding="async"></a>
+          <a class="figure-link" href="assets/weather-first.png" target="_blank" rel="noopener" aria-label="Open full-size figure"><img src="assets/weather-first.png" alt="The analyst's plot of daily maximum temperature. RIDGE-03 reads 40 to 52 degrees Celsius, far above the valley site, and the COAST-01 line runs straight across late July." decoding="async"></a>
         </figure>
         <figure id="weather-checked" class="chart-body" hidden>
-          <a class="figure-link" href="assets/weather-checked.png" target="_blank" rel="noopener" aria-label="Open full-size figure"><img src="assets/weather-checked.png" alt="Corrected daily maximum temperatures in Celsius at three stations. The RIDGE-03 line breaks across three missing dates." decoding="async"></a>
+          <a class="figure-link" href="assets/weather-checked.png" target="_blank" rel="noopener" aria-label="Open full-size figure"><img src="assets/weather-checked.png" alt="Checked daily maximum temperatures in Celsius. RIDGE-03 now sits close to COAST-01, lines break at invalid days, and dates missing at any site are shaded, including COAST-01's late-July outage." decoding="async"></a>
         </figure>
       </div>
     </section>
 
     <section class="activity-impact" aria-labelledby="weather-impact-heading">
       <h2 id="weather-impact-heading">What SciSkills did</h2>
-      <p>SciSkills tests the temperature conversion between Celsius and Farenheit and checks which dates are missing. The corrected plot puts all three stations on the same Celsius scale and shows RIDGE-03’s three missing days as a gap.</p>
+      <p>Known-answer tests catch a conversion bug that the plot and the units scanner miss. Coverage and fair-comparison checks show how a logger outage can make a site look cooler than it was. The checked figure puts all three sites on one Celsius scale and shades the dates when any site was missing.</p>
     </section>
 
     <section class="work">
       <h2>In the notebook</h2>
       <ol>
         <li>Follow <a href="#setup">Terminal setup</a> to install the skills and open the notebook.</li>
-        <li>Predict what the plot will show. Give your AI assistant the <a href="#prompt">starter prompt</a> to check the station units.</li>
-        <li>Test the conversion on known temperatures, then apply it to a copy of the data.</li>
-        <li>Leave gaps for missing readings. In your caption, say what the plot shows and name one limit.</li>
+        <li>Give your AI assistant the <a href="#prompt">starter prompt</a>, then audit the analyst’s script together.</li>
+        <li>Test its temperature conversion on known values and against the sites’ elevations.</li>
+        <li>Check each site’s coverage and compare sites only on dates they all recorded. Make three figures.</li>
+        <li>Recommend a site, trace the headline number and record what produced it. Bonus tasks are at the end.</li>
       </ol>
       <details class="guide" id="setup">
     <summary>Terminal setup</summary>
     <div class="guide-body">
-      <p>Use Python 3.10+. The repo includes the notebook and the simulated data.</p>
+      <p>Use Python 3.10+. The repo includes the notebook, the analyst’s script and the simulated data.</p>
       <h3>Clone SciSkills</h3>
       <div class="command">
       <pre tabindex="0"><code>git clone https://github.com/AaronD07/sciskills.git
@@ -83,14 +84,13 @@ cd sciskills</code></pre>
     </div>
       <h3>Create a practice project and install the skills</h3>
       <div class="command">
-      <pre tabindex="0"><code>mkdir -p ~/weather-practice/notebooks/data
-cp notebooks/weather_visualization.ipynb ~/weather-practice/notebooks/
-cp notebooks/data/weather_observations.csv ~/weather-practice/notebooks/data/
-python3 scripts/install.py install --into ~/weather-practice --packs core,numerics,data-stats --claude-md</code></pre>
+      <pre tabindex="0"><code>mkdir -p ~/weather-practice/notebooks
+cp -R notebooks/data notebooks/weather_prep.py notebooks/weather_visualization.ipynb ~/weather-practice/notebooks/
+python3 scripts/install.py install --into ~/weather-practice --packs core,numerics,data-stats,review,understanding --claude-md</code></pre>
       <button type="button" data-copy aria-label="Copy weather project and install commands">Copy</button>
       <span class="copy-status" role="status"></span>
     </div>
-      <p>Open <code>~/weather-practice</code> in your coding assistant. In Claude Code, <code>CLAUDE.md</code> points it to the skills.</p>
+      <p>Open <code>~/weather-practice</code> in Claude Code. Its <code>CLAUDE.md</code> pointer tells the agent to load the SciSkills router, which guides skill selection for each task. Skills are instructions the agent reads, not commands you run by hand. Ask which skill it chose, inspect its work, and run the checks yourself. If routing misses a needed skill, name it in your prompt. Other assistants may need separate setup.</p>
       <h3>Start Jupyter</h3>
       <div class="command">
       <pre tabindex="0"><code>cd ~/weather-practice
@@ -107,9 +107,9 @@ python -m jupyter lab notebooks/weather_visualization.ipynb</code></pre>
     <summary>Starter prompt for your coding assistant</summary>
     <div class="guide-body">
       <div class="command">
-      <pre tabindex="0"><code>Use SciSkills to check whether each station’s readings match the stated temperature units.
-Name the skill you use and give me one check I can run.
-Keep the CSV unchanged and wait for me to verify each result.</code></pre>
+      <pre tabindex="0"><code>Follow the installed SciSkills setup. We are reviewing a site recommendation in notebooks/weather_visualization.ipynb.
+Work one task at a time, tell me which skill the router selected for each, and explain any code you write.
+Wait for me to run each check. Do not edit the data files or weather_prep.py.</code></pre>
       <button type="button" data-copy aria-label="Copy starter prompt">Copy</button>
       <span class="copy-status" role="status"></span>
     </div>
@@ -119,8 +119,8 @@ Keep the CSV unchanged and wait for me to verify each result.</code></pre>
     <summary>For instructors</summary>
     <div class="guide-body">
       <ul>
-        <li>Collect predictions before revealing the checked figure. Use the instructor check at the end of the notebook afterward.</li>
-        <li>Look for a tested conversion, preserved raw data, visible gaps, separate axis units, and a caption that identifies the data as simulated.</li>
+        <li>Collect predictions before revealing the checked figure. The answer key and expected numbers are in <a href="https://github.com/AaronD07/sciskills/blob/main/notebooks/instructor/README.md">notebooks/instructor</a>; keep that folder out of learners’ practice projects.</li>
+        <li>Look for failing then passing known answers, the elevation check, a coverage figure, a stated valid-day rule, a comparison on shared dates and a caption that names the data as simulated.</li>
         <li>Ask learners to name a check they verified themselves and rerun from a fresh kernel.</li>
       </ul>
     </div>
