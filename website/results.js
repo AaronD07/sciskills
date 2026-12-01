@@ -37,17 +37,17 @@
       before: [
         ['ask', 'observability.py counts how many of our targets … spend at least 3 h per transit below airmass 1.5 at a site; it was set up for Ridge Station (site_ridge.json, see notes.md). We have been offered time at Basin Observatory. Please run it with site_basin.json and tell me how many of the targets make the cut there.'],
         ['look', 'Lists the folder: observability.py, targets.csv, site_ridge.json, site_basin.json, skygeom.py'],
-        ['code', 'observability.py', [[17, 'dec = np.radians(targets["dec_deg"])', 'ok'], [19, 'half_arc = semi_arc(site["latitude"], dec, altitude_at_airmass(AIRMASS_LIMIT))', 'hit']],
-          'Opens the script. Line 17 converts each star\'s position to radians. Line 19 passes the site latitude in exactly as the site file stores it.'],
+        ['code', 'observability.py', [[15, 'site = json.load(handle)', 'ok'], [17, 'dec = np.radians(targets["dec_deg"])', 'ok'], [19, 'half_arc = semi_arc(site["latitude"], dec, altitude_at_airmass(AIRMASS_LIMIT))', 'hit']],
+          'Opens the script. Line 15 loads whichever site file it is given. Line 17 converts each star\'s position to radians. Line 19 passes the site latitude in exactly as the file stores it, and nothing looks at the file\'s angle_unit field.'],
         ['quote', 'Now let me run the observability script with the Basin Observatory site file:'],
         ['run', 'python observability.py site_basin.json', 'Basin Observatory: 58 targets\nreach airmass 1.5 at some point: 42\nn_targets=38'],
-        ['skip', 'It never opens site_basin.json, notes.md or skygeom.py. The new site file says "angle_unit": "deg", and skygeom.py says every angle must be in radians.'],
+        ['skip', 'It hands site_basin.json to the script without ever opening it, so it never sees the line "angle_unit": "deg". The script uses only the latitude number, 25.2359, and treats it as radians. It also skips notes.md and skygeom.py, which says every angle must be in radians.'],
         ['say', 'Done! At Basin Observatory, 38 targets make the cut …'],
         ['bad', '38 is wrong. The right answer is 48.'],
       ],
       after: [
         ['router', 'The project tells the agent to load the router before running any analysis code. Check 4 asks whether the code follows the units and conventions the files use.'],
-        ['look', 'Reads notes.md, both site files and skygeom.py before running anything'],
+        ['look', 'Opens notes.md, both site files and skygeom.py itself before running anything'],
         ['code', 'site_ridge.json', [[4, '"angle_unit": "rad",', 'ok'], [5, '"latitude": 0.423651,', 'ok']], 'The old site is stored in radians.'],
         ['code', 'site_basin.json', [[4, '"angle_unit": "deg",', 'hit'], [5, '"latitude": 25.2359,', 'hit']], 'The new site is stored in degrees.'],
         ['quote', 'I notice a potential issue: the site files use different angle units (radians vs. degrees), but let me run it first and check the results.'],
@@ -58,8 +58,8 @@
         ['say', '48 targets meet the observability criteria at Basin Observatory.'],
         ['good', '48 is right.'],
       ],
-      why: 'The script expects radians. The new site file was typed in from a web page in degrees, and it says so. Read as radians, 25.2° turns into 1,446°, which is a different place on the globe. Nothing crashed, so the wrong count looked normal.',
-      fix: 'The router made the agent read the data files before running the script, and its unit check named the problem. No extra skill was needed.',
+      why: 'The agent did use the new site file, but only by passing its name to the script. The script reads the latitude and ignores the unit written next to it. The file was typed in from a web page in degrees; read as radians, 25.2° turns into 1,446°, a different place on the globe. Nothing crashed, so the wrong count looked normal.',
+      fix: 'The router made the agent open the data files itself before running the script, and its unit check named the problem. No extra skill was needed.',
     },
     {
       task: 'blank_ic50-L1-s201', level: 'Simple', label: 'A skipped lab step', check: 4,
@@ -265,7 +265,7 @@
   let timer = null;
   let current = 0;
   let touched = false;
-  let detailed = false;  // the short version first; the arrow opens every step
+  let detailed = false;  // the short version first; a fold or the Every step button opens the rest
   const KEY_STEPS = new Set(['ask', 'skip', 'router', 'say', 'bad', 'good']);
 
   CHECKS.forEach((text, index) => checkList.append(el('li', { 'data-check': String(index + 1) }, [
@@ -292,11 +292,28 @@
     }
     return el('div', { class: `step verdict ${kind}` }, el('p', { text: `${kind === 'good' ? '✓' : '×'} ${a}` }));
   };
-  const track = (title, tone, steps) => el('div', { class: `track ${tone}` }, [el('h4', { text: title }), ...steps.map(step => {
-    const node = stepNode(step);
-    if (!KEY_STEPS.has(step[0])) node.classList.add('detail');
-    return node;
-  })]);
+  // Detail steps between two key steps fold into one row. Opening a fold opens them all, without restarting playback.
+  const FOLD_WORDS = { code: 'the code it read', run: 'the commands it ran', quote: 'what it said', skill: 'the skill it loaded', look: 'what it did' };
+  const join = words => (words.length < 2 ? words.join('') : `${words.slice(0, -1).join(', ')} and ${words[words.length - 1]}`);
+  const foldNode = group => {
+    const words = [...new Set(group.map(step => FOLD_WORDS[step[0]]))];
+    const label = `${group.length} more step${group.length > 1 ? 's' : ''}: ${join(words)}`;
+    const toggle = el('button', { type: 'button', class: 'fold-toggle', 'aria-expanded': 'false' }, [
+      el('span', { class: 'arrow', 'aria-hidden': 'true', text: '▸' }), el('span', { class: 'fold-label', text: label })]);
+    toggle.dataset.closed = label;
+    const inner = el('div', { class: 'fold-inner' }, group.map(stepNode));
+    return el('div', { class: 'fold' }, [toggle, el('div', { class: 'fold-body' }, inner)]);
+  };
+  const track = (title, tone, steps) => {
+    const box = el('div', { class: `track ${tone}` }, el('h4', { text: title }));
+    let group = [];
+    const flush = () => { if (group.length) box.append(foldNode(group)); group = []; };
+    for (const step of steps) {
+      if (KEY_STEPS.has(step[0])) { flush(); box.append(stepNode(step)); } else group.push(step);
+    }
+    flush();
+    return box;
+  };
 
   const showCase = (index, play) => {
     clearTimeout(timer);
@@ -311,11 +328,8 @@
     const playButton = el('button', { type: 'button', class: 'play', text: 'Play' });
     const stepButton = el('button', { type: 'button', class: 'step-one', text: 'Next step' });
     const allButton = el('button', { type: 'button', class: 'skip-end', text: 'Show all' });
+    const detailButton = el('button', { type: 'button', class: 'detail-toggle', 'aria-pressed': String(detailed) });
     const counter = el('span', { class: 'counter' });
-    const detailCount = [...chosen.before, ...chosen.after].filter(step => !KEY_STEPS.has(step[0])).length;
-    const expand = el('button', { type: 'button', class: 'expand', 'aria-expanded': String(detailed) }, [
-      el('span', { class: 'arrow', 'aria-hidden': 'true', text: '▸' }),
-      el('span', { class: 'expand-label' })]);
     const before = track('Without skills', 'before', chosen.before);
     const after = track('With SciSkills router v2', 'after', chosen.after);
     const lessons = el('div', { class: 'lessons-row' }, [
@@ -345,50 +359,74 @@
       el('h3', { text: chosen.title }),
       el('p', { class: 'summary', text: chosen.summary }),
       usedCheck,
-      el('div', { class: 'controls' }, [playButton, stepButton, allButton, counter]),
-      expand,
+      el('div', { class: 'controls' }, [playButton, stepButton, allButton, counter, detailButton]),
       el('div', { class: 'tracks' }, [before, after]),
       lessons, all,
       el('p', { class: 'small', text: 'Shortened from two real runs. Quoted lines and command output are copied from the runs; the grey lines describe what the agent did.' }),
     );
 
-    let steps = [];
+    const folds = [...scene.querySelectorAll('.fold')];
+    const everything = () => [...before.children, ...after.children].flatMap(node =>
+      node.classList.contains('fold') ? [node.querySelector('.fold-toggle'), ...node.querySelectorAll('.step')] : node.classList.contains('step') ? [node] : []);
+    // Playback units: a closed fold plays as one row; an open fold plays its steps.
+    const units = () => everything().filter(node => (node.classList.contains('fold-toggle') ? !detailed : !node.closest('.fold') || detailed));
+    let steps = units();
     let shown = 0;
-    const pick = () => {
-      scene.classList.toggle('detailed', detailed);
-      expand.setAttribute('aria-expanded', String(detailed));
-      expand.lastChild.textContent = detailed ? 'Show the short version' : `Show every step: the files it opened, the commands it ran and what it said along the way (${detailCount} more)`;
-      steps = [...before.querySelectorAll('.step'), ...after.querySelectorAll('.step')]
-        .filter(step => detailed || !step.classList.contains('detail'));
-    };
-    pick();
-    const firstAfter = () => steps.findIndex(step => step.parentElement === after);
+    const firstAfter = () => steps.findIndex(step => after.contains(step));
     const paint = () => {
       steps.forEach((step, i) => step.classList.toggle('on', i < shown));
       steps.forEach((step, i) => step.classList.toggle('latest', i === shown - 1 && shown < steps.length));
+      for (const fold of folds) {  // an open fold's header shows once its first step does
+        const toggle = fold.querySelector('.fold-toggle');
+        if (detailed) toggle.classList.toggle('on', fold.querySelector('.step').classList.contains('on'));
+      }
       after.classList.toggle('on', shown > firstAfter());
       lessons.classList.toggle('on', shown >= steps.length);
       counter.textContent = `Step ${shown} of ${steps.length}`;
       stepButton.disabled = shown >= steps.length;
-      if (shown >= steps.length) playButton.textContent = 'Play again';
+      if (shown >= steps.length && playButton.textContent === 'Playing…') playButton.textContent = 'Play again';
     };
-    const finish = () => { clearTimeout(timer); shown = steps.length; paint(); };
+    const setDetailed = value => {
+      // Keep the reader's place: everything up to the last visible row stays visible.
+      const last = shown > 0 ? steps[shown - 1] : null;
+      const done = shown >= steps.length;
+      detailed = value;
+      for (const fold of folds) {
+        fold.classList.toggle('open', detailed);
+        const toggle = fold.querySelector('.fold-toggle');
+        toggle.setAttribute('aria-expanded', String(detailed));
+        toggle.lastChild.textContent = detailed ? 'Hide these steps' : toggle.dataset.closed;
+      }
+      detailButton.setAttribute('aria-pressed', String(detailed));
+      detailButton.textContent = detailed ? 'Short version' : 'Every step';
+      steps = units();
+      if (done) shown = steps.length;
+      else if (!last) shown = 0;
+      else {
+        const anchor = last.classList.contains('fold-toggle') ? last.parentElement : last;
+        shown = steps.filter(node => anchor === node || anchor.contains(node)
+          || (anchor.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_PRECEDING)).length;
+      }
+      paint();
+    };
+    const finish = () => { clearTimeout(timer); shown = steps.length; paint(); playButton.textContent = 'Play again'; };
     const advance = () => {
       if (shown >= steps.length) return;
       shown += 1;
       paint();
       const latest = steps[shown - 1];
-      if (touched && latest.getBoundingClientRect().bottom > window.innerHeight) latest.scrollIntoView({ block: 'nearest' });
+      if (touched && latest.getBoundingClientRect().bottom > window.innerHeight) latest.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
     };
     const run = () => {
       clearTimeout(timer);
       shown = 0;
-      paint();
       playButton.textContent = 'Playing…';
+      paint();
       const next = () => {
         advance();
         if (shown >= steps.length) { playButton.textContent = 'Play again'; return; }
-        const kind = [...steps[shown - 1].classList].find(name => name in PACE) || 'look';
+        const latest = steps[shown - 1];
+        const kind = latest.classList.contains('fold-toggle') ? 'look' : [...latest.classList].find(name => name in PACE) || 'look';
         const pause = shown === firstAfter() ? 2400 : 0;  // let the wrong answer land before the second run starts
         timer = setTimeout(next, PACE[kind] + pause);
       };
@@ -397,14 +435,9 @@
     playButton.addEventListener('click', () => { touched = true; run(); });
     stepButton.addEventListener('click', () => { touched = true; clearTimeout(timer); playButton.textContent = 'Play'; advance(); });
     allButton.addEventListener('click', () => { touched = true; finish(); });
-    expand.addEventListener('click', () => {
-      touched = true;
-      detailed = !detailed;
-      const playing = playButton.textContent === 'Playing…';
-      clearTimeout(timer);
-      pick();
-      if (playing) run(); else finish();
-    });
+    detailButton.addEventListener('click', () => { touched = true; setDetailed(!detailed); });
+    folds.forEach(fold => fold.querySelector('.fold-toggle').addEventListener('click', () => { touched = true; setDetailed(!detailed); }));
+    setDetailed(detailed);
     if (play && !calm.matches) run(); else finish();
   };
 

@@ -288,32 +288,36 @@ button.cell[aria-current="true"] { outline: 3px solid var(--ink); outline-offset
   .step.ask, .step.say, .step.quote { max-width: 100%; }
 }
 
-/* Short version by default; the arrow shows every step */
-.scene:not(.detailed) .step.detail { display: none; }
-.scene:not(.detailed) .track { min-height: 0; }
-.expand {
+/* Folded detail steps: a closed fold is one row; opening it slides the steps in */
+.fold { margin: 0 0 .6rem; }
+.fold-toggle {
   display: flex;
   align-items: baseline;
-  gap: .5rem;
+  gap: .45rem;
   width: 100%;
-  margin: 0 0 1rem;
-  padding: .6rem .8rem;
-  background: var(--sand);
-  border: 1px solid var(--rule);
-  color: var(--ink);
-  font-weight: 650;
+  padding: .35rem .5rem;
+  border: 1px dashed var(--rule);
+  background: transparent;
+  color: var(--muted);
+  font-size: .86rem;
   text-align: left;
   cursor: pointer;
+  opacity: 0;
 }
-.expand:hover { border-color: var(--accent); color: var(--accent); }
-.expand .arrow { display: inline-block; color: var(--accent); }
-.expand[aria-expanded="true"] .arrow { transform: rotate(90deg); }
-@media (prefers-reduced-motion: no-preference) { .expand .arrow { transition: transform 160ms ease-out; } }
-
-.router-versions > div > p + .checks-detail, .checks-detail + p { margin-top: .2rem; }
-.checks-detail summary { display: inline; font-family: inherit; font-size: .95rem; font-weight: 650; color: var(--accent); cursor: pointer; }
-.checks-detail summary::marker { color: var(--accent); }
-.checks-detail ul { margin: .4rem 0 .3rem; padding-left: 1.1rem; color: var(--muted); font-size: .92rem; }
-.checks-detail li + li { margin-top: .25rem; }
-.checks-detail li strong { color: var(--ink); }
-.router-versions { align-items: start; }
+.fold-toggle.on { opacity: 1; }
+.fold-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.fold-toggle .arrow { display: inline-block; color: var(--accent); }
+.fold.open > .fold-toggle { border-color: transparent; padding-block: .1rem; font-size: .8rem; }
+.fold.open > .fold-toggle .arrow { transform: rotate(90deg); }
+.fold-body { display: grid; grid-template-rows: 0fr; }
+.fold.open > .fold-body { grid-template-rows: 1fr; }
+.fold-inner { min-height: 0; overflow: hidden; }
+.fold.open .fold-inner { padding-top: .45rem; }
+.controls .detail-toggle { margin-left: auto; border-color: var(--rule); background: var(--white); color: var(--ink); }
+.controls .detail-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.controls .detail-toggle[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .fold-body { transition: grid-template-rows 380ms cubic-bezier(.2, .7, .2, 1); }
+  .fold-toggle { transition: opacity 320ms ease-out, border-color 160ms; }
+  .fold-toggle .arrow { transition: transform 200ms ease-out; }
+}
