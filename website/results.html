@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Results · SciSkills</title>
+  <meta name="description" content="Claude Haiku 4.5 got 26 of 64 analysis tasks right on its own and 47 with SciSkills. See real examples and every run.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="results.css">
+  <script src="site.js" defer></script>
+  <script src="results-data.js" defer></script>
+  <script src="results.js" defer></script>
+</head>
+<body class="theme-results">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="wordmark" href="index.html">SciSkills</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Introduction</a>
+        <a href="classification.html">ML Classification</a>
+        <a href="visualization.html">Weather Plot</a>
+        <a href="results.html" aria-current="page">Results</a>
+        <a href="https://github.com/AaronD07/sciskills">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main class="frame" id="main">
+    <section class="activity-head rs-head"><p class="rs-kicker">Results · tested on Claude Haiku 4.5</p><h1>Does installing SciSkills make an AI agent more accurate?</h1><p class="rs-lede">We built 64 data-analysis tasks, each based on a kind of mistake documented in published research. In many of them, the agent's answer looked fine but contained an error that threw off the final result. Claude Haiku 4.5 got 26/64 right on its own, and 47/64 right with SciSkills router v2.</p><div class="actions"><a class="button" href="#examples">See the examples</a><a href="#runs">Browse every run</a><a href="#faq">Questions</a></div></section>
+
+<section class="rs-section" id="examples"><h2>What the mistakes look like</h2>
+<div class="router-explainer"><div><h3>How the router works</h3><p>SciSkills installs a short file that tells the agent to load the router before it runs analysis code or reports a number. The router asks four quick questions about the work in front of it. When one of them fits, it points the agent to a more detailed skill, and it tells the agent to hand over the corrected number, not the original one with a warning.</p></div><ol class="router-checks" id="router-checks" aria-label="The router's four checks"></ol></div>
+<p class="rs-text">Six real tasks, from simple to hard. Press play to watch each step of both runs, or step through them one at a time. The highlighted question above is the one that mattered.</p>
+<div class="case-picker" id="case-picker" role="group" aria-label="Examples"></div>
+<div class="scene" id="scene"><noscript><p>These examples need JavaScript. The same runs are in <a href="https://github.com/AaronD07/sciskills/blob/v2/benchmarks/traps/RESULTS-full.md">the written results</a>.</p></noscript></div>
+</section>
+
+<section class="rs-section" id="figure"><h2>Tasks Haiku got right, out of 64</h2>
+<div class="score-bars" id="bars" role="img" aria-label="Bar chart of tasks Haiku got right under each setup"></div>
+<p class="rs-text">We ran every task four ways. The "be careful" note is a roughly 200-word reminder to double-check its output, with no specific instructions. Its only purpose is to make the agent more cautious.</p>
+<div class="router-versions">
+<div><h3>Router v1</h3><p>The original, simpler router. It has the routing table that matches situations to skills, but it described itself as a tool for reviewing code. On "run this script on the new data" requests, Haiku did not use it in 16 of 64 tasks.</p></div>
+<div><h3>Router v2</h3><p>The same routing table, plus three changes:</p>
+<ol class="v2-changes">
+<li>Open it before running analysis code or reporting any number.</li>
+<li><details class="checks-detail"><summary>Answer four short checks first.</summary>
+<ul class="check-grid">
+<li><b>Units</b> what is one real sample?</li>
+<li><b>Fairness</b> nothing tuned on test data</li>
+<li><b>Stability</b> rerun: does it move?</li>
+<li><b>Method</b> code matches the protocol</li>
+</ul></details></li>
+<li>Put the corrected number in the answer.</li>
+</ol>
+<p>Haiku used it in all 64 tasks.</p></div>
+</div>
+<p class="rs-text">v2 helped mostly because it is hard to skip. It runs on every task and walks the agent through the same checks, instead of relying on the agent to notice when a skill applies. A skill only helps if it is used, so how strictly it is enforced matters as much as what it says.</p>
+<p class="rs-text">We wrote half of the tasks after the skills were finished, so the skills could not have been tuned to them. On those 32 tasks Haiku went from 11 right to 25.</p>
+</section>
+
+<section class="rs-section" id="runs"><h2>Browse every run</h2><p class="rs-text">Each square is one run. Rows are the 24 kinds of hidden mistake. Columns are the four ways we ran each task. Click a square to read the task and Haiku's reply.</p>
+<div class="legend" aria-hidden="true"><span><i class="cell correct"></i>Right</span><span><i class="cell trap">×</i>Wrong: fell for the hidden mistake</span><span><i class="cell other">–</i>Wrong in another way, or no answer</span></div>
+<label class="toggle"><input type="checkbox" id="show-clean"> Also show 32 control tasks that have no hidden mistake</label>
+<div class="grid-layout"><div class="grid-wrap"><table class="grid" id="grid"><thead><tr><th scope="col">Hidden mistake</th><th scope="col">No skills</th><th scope="col">"Be careful" note</th><th scope="col">Router v1</th><th scope="col">Router v2</th></tr></thead><tbody></tbody></table></div>
+<div class="reader side" id="grid-reader"><p class="reader-empty">Click a square to read that run.</p></div></div>
+</section>
+
+<section class="rs-section" id="faq"><h2>What this means for working with AI agents</h2>
+<div class="faq">
+<details open><summary>Why does an agent get these wrong in the first place?</summary><div class="answer"><p>It does what you ask. Asked to run a script, it runs the script and reports the number. In 36 of 64 tasks, Haiku without skills gave the wrong answer this way, usually in under 20 seconds and with no warning.</p><p>"Done!" means the code finished. It does not mean the number is right. This is not only a small-model habit: in OpenAI's <a href="https://arxiv.org/abs/2504.01848">PaperBench</a>, agents asked to rebuild published papers "often stopped early, claiming they had finished".</p></div></details>
+<details open><summary>Is it enough to tell the agent to be careful?</summary><div class="answer"><p>It helps more than we expected. A short note with no specific instructions took Haiku from 26 right to 37. If you add nothing else to a project, add a line saying results will be used and should be checked first.</p><p>It was not enough for the harder mistakes. Router v2 got 10 more right than the note.</p></div></details>
+<details open><summary>What changed from router v1 to v2?</summary><div class="answer"><p>Two things. First, it tells the agent when to check: before running analysis code or reporting any number. Router v1 described itself as a tool for reviewing code, so Haiku skipped it in 16 of 64 tasks that only asked it to run something.</p><p>Second, it tells the agent to hand over the corrected number. With router v1, Haiku sometimes found the bug and then stopped to ask a question:</p>
+<div class="mini-chat"><div class="turn agent" data-outcome="missing"><span class="who">Haiku with router v1</span><p class="said">Which should I report? The code as currently written (2.414 µM), or the protocol-corrected version (1.146 µM)?</p></div><div class="turn agent" data-outcome="correct"><span class="who">Haiku with router v2</span><p class="said">IC50 for plate 2: 1.146 µM (written to answer.json)</p></div></div>
+<p>Right answers went from 38 to 47.</p></div></details>
+<details open><summary>What do the skills still miss?</summary><div class="answer"><p>In four kinds of mistake, all ten tasks were wrong every time, with or without skills. Three of them are leaks, where information about the answer slips into the model's inputs: the same patient in training and test data, features chosen using the test samples, and an average that includes the day being predicted. The fourth is reporting the one significant subgroup out of sixteen.</p><p>In these cases the script runs, the score looks good and nothing in the output hints at a problem. Keep checking these yourself.</p></div></details>
+<details open><summary>Do the skills help stronger models?</summary><div class="answer"><p>Not on these tasks. Claude Sonnet 5.5 got all 64 right with no skills. GPT-6.1 Terra got 59 right with no skills and 63 with router v2. Stronger models already avoid most textbook mistakes, so there is little left for a skill to fix.</p><p>We then wrote harder tasks. Sonnet got all 144 of those right too. Terra kept missing one kind, and there a single sentence naming the problem fixed 12 of 12 tasks, while the full skill library fixed 5.</p><p>We are now testing longer, open-ended research tasks, where the best models still fail often. Those results will be added here.</p></div></details>
+<details open><summary>How could skills be made useful for stronger models?</summary><div class="answer"><p>Most of the advice on this page comes from Haiku. Here is what we think carries over, and what we would change.</p><ul><li><strong>Target what strong models actually get wrong.</strong> They rarely make unit or statistics slips. On long tasks they tend to stop early or never test their result against the stated goal. Skills for them should be about finishing and verifying, not about textbook errors. In <a href="https://arxiv.org/abs/2504.01848">PaperBench</a> the best agent scored 21% in 2025, and stopping early was a main reason.</li><li><strong>Say when to act.</strong> The biggest gain for Haiku came from changing when the router is loaded, not from adding checks. Others see the same thing: in <a href="https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals">one test by Vercel</a>, an installed skill was never used in 56% of cases until the instructions said when to use it.</li><li><strong>Keep it short and specific.</strong> For Terra, one sentence beat 49 skills. A long library can bury the one instruction that matters. <a href="https://arxiv.org/abs/2602.12670">SkillsBench</a> found that sets of three or fewer skills beat large bundles, and a <a href="https://arxiv.org/abs/2602.11988">study of AGENTS.md files</a> found that general project notes did not improve success and raised cost by over 20%.</li><li><strong>Always compare against a plain "be careful" note.</strong> Otherwise you cannot tell whether a skill's content helped or the agent just tried harder.</li><li><strong>Test on tasks written after the skill.</strong> A skill tuned on its own test tasks will look better than it is.</li></ul></div></details>
+<details open><summary>What have we seen on the longer research tasks so far?</summary><div class="answer"><p>These notes come from reading the logs of about 45 failed practice runs by Sonnet and Terra on two public benchmarks, <a href="https://github.com/harbor-framework/terminal-bench-science">Terminal-Bench-Science</a> and <a href="https://arxiv.org/abs/2410.05080">ScienceAgentBench</a>. They are early. The final comparison, on tasks we have not looked at, is still running.</p><ul><li><strong>A strong model will tell you its result is short and hand it in anyway.</strong> On the hour-long tasks, 8 of 19 failed runs stopped with time left, and seven of those had used less than half the hour. One reply said it "ran out of time" with 64% of the time unused. Read the caveats in a reply as a to-do list, and ask the agent how much time it used.</li><li><strong>More effort often would not have been enough.</strong> Another 8 of the 19 tried seriously and the method was not good enough: a solver several times too slow, or a score well under a bar the reference solution barely clears. No instruction fixes that. Use a stronger model or split the task up.</li><li><strong>Agents test the easy case.</strong> Several runs checked their program on one simple example and never on the harder condition the task named. One swapped a test case it was failing for one it passed. Ask which cases were tested, and whether any were dropped.</li><li><strong>The last edit is often untested.</strong> Three runs changed their code just before finishing and did not run it again. One switched to faster arithmetic and broke a result its earlier check had passed. Ask for a rerun after the final change.</li><li><strong>Say exactly what you will check.</strong> On the shorter benchmark, in our first pass, 24 of 27 failures came from requirements the task never stated, such as a column name or whether a percentage should be written as 40 or 0.4. If you know the format you need, write it in the request.</li><li><strong>Your own settings are part of the experiment.</strong> In one of our runs, personal coding rules saved on the test machine reached the agent in the "no skills" setup, and we had to throw those sessions out. Before comparing two setups, open one session's log and read what the agent was actually given.</li><li><strong>So far the skills change nothing here.</strong> On 14 practice tasks, Sonnet got 7 right with no skills and 7 or 8 with them; Terra got 8, and 7 or 8. We will report the final comparison whichever way it comes out.</li></ul></div></details>
+<details open><summary>Does using the skills cost anything?</summary><div class="answer"><p>Time. On these 64 tasks a typical run took 19 seconds without skills and 42 with router v2. One task that Haiku got right on its own came back wrong with router v2.</p></div></details>
+<details open><summary>How was this tested?</summary><div class="answer"><p>Each of the 64 tasks has a known right answer. A script compared it with the number in the agent's answer file, so nobody had to judge the replies. We fixed the tasks and the scoring before the first run. All data is simulated. Each task was run once per setup, so a single square can change on a rerun.</p><p>On the 32 tasks written after the skills were finished, router v2 beat no skills by 44 percentage points. It beat the "be careful" note by 9 points, which is too small a gap to be sure of with 32 tasks.</p><p><a href="https://github.com/AaronD07/sciskills/blob/v2/benchmarks/traps/RESULTS-full.md">Full results and tables</a> · <a href="https://github.com/AaronD07/sciskills/blob/v2/benchmarks/traps/protocol-full.md">Test plan, written before the run</a> · <a href="https://github.com/AaronD07/sciskills/tree/v2/benchmarks/traps/revision">Router v2</a></p>
+<div class="command">
+  <pre><code>python3 -m benchmarks.traps.replay</code></pre>
+  <button type="button" data-copy title="Copy" aria-label="Copy replay command"><span class="copy-icon" aria-hidden="true"></span></button>
+  <span class="copy-status" role="status"></span>
+</div><p class="small">Run this from a copy of the repository's v2 branch to re-score every stored run.</p></div></details>
+</div></section>
+  </main>
+  <footer class="site-footer" aria-label="Project team">
+    <ul class="frame team-members">
+      <li>Aaron Dumas</li>
+      <li>Alex Kumar</li>
+      <li>Andrew Qin</li>
+      <li>Ellie Wang</li>
+      <li>Om Sanan</li>
+    </ul>
+  </footer>
+</body>
+</html>
