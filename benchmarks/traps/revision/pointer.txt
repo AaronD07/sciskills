@@ -1,0 +1,1 @@
+This project uses SciSkills. Before you run, change or write analysis code here, or report a number from it, load the `sciskills-start-here` skill and follow it. That includes routine requests such as rerunning a script on new data.
