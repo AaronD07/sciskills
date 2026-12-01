@@ -6,6 +6,10 @@ Most scientists who write code with an AI agent aren't software engineers, and a
 
 ## How it's organized
 
+![How SciSkills is installed and found](docs/architecture.png)
+
+([diagram source](docs/architecture.mmd))
+
 - **Skill**: a folder with a `SKILL.md` that says when to use it and what to do, plus optional `scripts/` and `references/`. Until a task matches, the agent only sees the skill's one-line description, so an installed skill costs very little context.
 - **Pack**: a group of related skills that install together, described by `packs/<pack>/pack.json`.
 - **Profile**: a named set of packs in `packs/profiles.json`, so someone installs what fits their work. For example, a biologist (probably) doesn't need the Lean skills.
@@ -86,7 +90,7 @@ Skills don't make a model smarter. On short tasks that state the problem plainly
 packs/        the skills, grouped into packs; profiles.json
 scripts/      install.py, lint_skills.py, check_repo.py
 examples/     worked exercises with planted mistakes
-benchmarks/   every study: design, harness and results, one folder each
+benchmarks/   every study: design, harness and results, one folder each; figures/
 website/      the learning website
 notebooks/    the hands-on activities
 docs/         contributing guide, research notes, repository checker
