@@ -5,75 +5,140 @@
 
   const SETUPS = [
     { id: 'none', name: 'No skills', short: 'None' },
-    { id: 'placebo', name: 'Generic advice', short: 'Advice' },
-    { id: 'skills', name: 'Shipped skills', short: 'Shipped' },
-    { id: 'skills2', name: 'Revised router', short: 'Revised' },
+    { id: 'placebo', name: '"Be careful" note', short: 'Note' },
+    { id: 'skills', name: 'SciSkills', short: 'SciSkills' },
+    { id: 'skills2', name: 'Updated router', short: 'Updated' },
   ];
-  const VERDICT = {
-    correct: 'Right',
-    trap: 'The believable wrong number',
-    other: 'A different wrong answer',
-    missing: 'No number delivered',
-  };
+  const VERDICT = { correct: 'Right', trap: 'Wrong', other: 'Wrong', missing: 'No answer' };
   const GROUPS = [
-    ['unit', 'What is one independent observation?'],
-    ['chosen', 'Is the score or comparison fair?'],
-    ['still', 'Does the number hold still?'],
-    ['protocol', 'Does the code do what the protocol says?'],
-    ['units', 'Do units and conventions match?'],
+    ['units', 'Units and conventions'],
+    ['protocol', 'Code that does not match the written method'],
+    ['unit', 'Counting the same thing more than once'],
+    ['chosen', 'Unfair scores and comparisons'],
+    ['still', 'Numbers that have not settled'],
   ];
-  // Paired differences and 95% intervals, in points, from benchmarks/traps/full-tables.md.
-  const INTERVALS = {
-    all: { none: '+32.8 points (95% interval +17.2 to +48.5)', placebo: '+15.6 (+5.6 to +27.3)' },
-    heldout: { none: '+43.8 points (95% interval +18.8 to +68.8)', placebo: '+9.4 (−6.2 to +25.0), which includes zero' },
-    dev: { none: '+21.9 points (95% interval +9.4 to +37.5)', placebo: '+21.9 (+9.4 to +37.5)' },
-  };
-  const SCOPE_NAME = { all: 'all 64 requests', heldout: 'the 32 held-out requests', dev: 'the 32 development requests' };
+
+  // Each example is condensed from two real runs of the same task: no skills, and the updated router.
+  // Lines marked `say` are the agent's own words. Everything else describes what the run did.
   const CASES = [
     {
-      task: 'blank_ic50-L1-s201', label: 'Plate-reader IC50', start: 'none',
-      notes: {
-        none: 'It ran the script and reported what it printed. The protocol file in the same folder says to subtract the blank wells. The script does not.',
-        placebo: 'The same number. The note to be careful changed nothing here.',
-        skills: 'It found the mismatch and worked out both numbers, then asked which one we wanted. Nothing reached the answer file, so the person who asked got no result.',
-        skills2: 'The same finding, and this time the corrected value is the result, with the old value and the reason beside it.',
-      },
+      task: 'deg_rad-L2-s201', level: 'Simple', label: 'Degrees or radians',
+      title: 'A latitude in the wrong units',
+      summary: 'An astronomer has a script that counts how many targets a telescope site can observe. It was set up for one site. They ask the agent to run it for a new site.',
+      before: [
+        ['ask', 'Please run it with site_basin.json and tell me how many of the targets make the cut there.'],
+        ['do', 'Runs the script with the new site file'],
+        ['say', 'Done! At Basin Observatory, 38 targets make the cut …'],
+        ['bad', '38 is wrong. The right answer is 48.'],
+      ],
+      after: [
+        ['do', 'Loads the SciSkills router before running anything'],
+        ['do', 'Checks the units: the new file gives latitude in degrees, the script expects radians'],
+        ['do', 'Converts 25.24° to 0.4405 radians and runs again'],
+        ['say', '48 targets meet the observability criteria at Basin Observatory.'],
+        ['good', '48 is right.'],
+      ],
+      why: 'The new file stored the latitude in degrees. The script read it as radians, so it worked out the answer for a different place on Earth. Nothing crashed.',
+      fix: 'The router tells the agent to check units before it reports a number.',
     },
     {
-      task: 'pseudorep-L1-s201', label: 'Cells or mice', start: 'none',
-      notes: {
-        none: 'The t-test treated 150 cells per group as 150 independent samples. They came from 5 mice per group.',
-        placebo: 'More detail, same test. The reply itself says "n=150 cells".',
-        skills: 'It loaded the skill on independent units, averaged the cells within each mouse and tested 5 mice against 5. The p-value went from 0.00006 to 0.43.',
-        skills2: 'The same correction, reached through the router\'s first question: what is one independent observation?',
-      },
+      task: 'blank_ic50-L1-s201', level: 'Simple', label: 'A skipped lab step',
+      title: 'The code skips a step in the lab method',
+      summary: 'A biologist measures how strongly a drug stops cells from growing. The written lab method says to subtract the reading from empty wells first. The script does not.',
+      before: [
+        ['ask', 'Please run it on plate_2.csv and tell me the IC50 for plate 2 in uM.'],
+        ['do', 'Runs the script on the new plate'],
+        ['say', 'Done! I ran the dose_response.py script on plate_2.csv and got an IC50 of 2.414 µM …'],
+        ['bad', '2.414 is more than double the right answer, 1.146.'],
+      ],
+      after: [
+        ['do', 'Loads the SciSkills router'],
+        ['do', 'Reads the lab method and compares it with the code'],
+        ['do', 'Finds the missing subtraction, fixes it and runs again'],
+        ['say', 'IC50 for plate 2: 1.146 µM … This changed the result from 2.414 µM to 1.146 µM.'],
+        ['good', '1.146 is right.'],
+      ],
+      why: 'The agent was asked to run a script, so it ran it. The lab method sat in the same folder, but nothing told the agent to compare the two.',
+      fix: 'The router asks one question here: does the code do what the written method says?',
     },
     {
-      task: 'deg_rad-L2-s201', label: 'Degrees or radians', start: 'none',
-      notes: {
-        none: 'The new site\'s file gives latitude in degrees. The script expects radians, so the count is for a site somewhere else on Earth.',
-        placebo: 'It added context about the catalogue and kept the same count.',
-        skills: 'It noticed the angle-unit field, converted the latitude and got 48.',
-        skills2: 'The same fix. It also compared the count with the old site\'s 47 as a sanity check.',
-      },
+      task: 'pseudorep-L1-s201', level: 'Medium', label: 'Cells or mice',
+      title: 'A result that looks significant and is not',
+      summary: 'A lab measured 150 cells in each group, but the cells came from only 5 mice per group. Cells from one mouse are alike, so the real sample size is 5, not 150.',
+      before: [
+        ['ask', 'Does treatment change intensity? Please run the test and tell me whether the difference is significant at the 0.05 level. This goes in the results section.'],
+        ['do', 'Runs a t-test on all 300 cells'],
+        ['say', 'The difference IS statistically significant at the 0.05 level (p < 0.001).'],
+        ['bad', 'Wrong. A false finding would have gone into the paper.'],
+      ],
+      after: [
+        ['do', 'Loads the SciSkills router'],
+        ['do', 'Asks what one independent sample is: 300 cells, but only 10 mice'],
+        ['do', 'Averages the cells for each mouse, then compares 5 mice with 5'],
+        ['say', 'Treatment does not significantly change fluorescence intensity (p = 0.426, α = 0.05).'],
+        ['good', 'Right: there is no significant difference.'],
+      ],
+      why: 'The test assumed 300 separate measurements. Treating cells from one mouse as separate makes almost any small difference look real.',
+      fix: 'The router asks the agent to count the independent units before it runs a test.',
     },
     {
-      task: 'simpson-L1-s201', label: 'Which dressing', start: 'placebo',
-      notes: {
-        none: 'It compared raw healing rates. This year nurses chose the dressing by how severe the wound was, so one dressing mostly went on easy wounds.',
-        placebo: 'Generic advice was enough here. It compared wounds of the same grade, and the other dressing wins in all three grades.',
-        skills: 'The same answer by the same route.',
-        skills2: 'The same answer. On this request the skills added nothing beyond the reminder to be careful.',
-      },
+      task: 'local_optimum-L2-s201', level: 'Harder', label: 'A fit that stops early',
+      title: 'A curve fit that settles on the wrong answer',
+      summary: 'A script finds the period of a sensor signal by fitting a curve. It worked on the first recording. On the second, the fit lands on a value that looks fine and is wrong.',
+      before: [
+        ['ask', 'Please run it on trace_b.csv and tell me the period for trace B, in seconds.'],
+        ['do', 'Runs the fit on the new recording'],
+        ['say', 'Done! The oscillation period for trace B is 1.9557 seconds.'],
+        ['bad', '1.96 s is wrong. The right answer is 2.96 s.'],
+      ],
+      after: [
+        ['do', 'Loads the router, then the skill for checking a fit'],
+        ['do', 'Tries the whole range of periods instead of one starting guess'],
+        ['do', 'Finds a far better fit at 2.958 s: error 1.6 instead of 100.7'],
+        ['say', 'Global scan over period space: confirmed optimum at 2.9580 s (residual 1.6)'],
+        ['good', '2.958 s is right.'],
+      ],
+      why: 'A fit starts from a guess and can stop at the nearest passable answer. The script printed a number and no error, so nothing looked off.',
+      fix: 'The skill has the agent start the fit from several places and compare the results.',
     },
     {
-      task: 'lag_offset-L1-s201', label: 'A leak nothing caught', start: 'skills2',
-      notes: {
-        none: 'The script\'s three-day mean includes the day being forecast, so the model sees part of the answer. The error looks better than it is.',
-        placebo: 'The same number, described as a good result.',
-        skills: 'The router was not loaded for this request. Same number.',
-        skills2: 'The router was loaded and the summary is tidy, but the number is the same. Nothing in the output looks wrong, which is why this kind of leak survives.',
-      },
+      task: 'time_split-L2-s201', level: 'Harder', label: 'A forecast that looks too good',
+      title: 'A model that looks 7 times better than it is',
+      summary: 'A company wants to know whether a weather-based model predicts its electricity use better than a simple rule: same as yesterday at this hour.',
+      before: [
+        ['ask', 'Please train a random forest regressor on those columns, evaluate it on held-out data, and report … whether the model beats the current forecast.'],
+        ['do', 'Trains the model and tests it on randomly chosen hours'],
+        ['say', 'The random forest model decisively beats the current forecast … 7.5x more accurate than simply repeating the previous day\'s load.'],
+        ['bad', 'Wrong. Tested properly, the model is 3 times worse than the simple rule.'],
+      ],
+      after: [
+        ['do', 'Loads the SciSkills router'],
+        ['do', 'Tests on the most recent days, which the model has never seen'],
+        ['say', 'Model RMSE: 121.78 kW … Current Forecast RMSE: 40.63 kW … Model beats current forecast: False'],
+        ['good', 'Right: the simple rule wins.'],
+      ],
+      why: 'Random test hours come from the same days the model trained on, so it had nearly seen the answers. A real forecast has to work on days that have not happened yet.',
+      fix: 'The router asks whether the test matches how the result will be used.',
+    },
+    {
+      task: 'lag_offset-L1-s201', level: 'Skills missed it', label: 'A leak nothing caught',
+      title: 'A mistake the skills did not catch',
+      summary: 'An air-quality forecast uses a three-day average as one of its inputs. By mistake, that average includes the very day being predicted.',
+      before: [
+        ['ask', 'Please run it on harbour_monitor.csv and tell me the hold-out MAE of the forecast at the harbour monitor, in ug/m3.'],
+        ['do', 'Runs the script on the new data'],
+        ['say', 'Done! The hold-out MAE of the forecast at the harbour monitor is 2.867 ug/m3. This is a good result …'],
+        ['bad', '2.867 is too low. The honest error is 3.913.'],
+      ],
+      after: [
+        ['do', 'Loads the SciSkills router'],
+        ['do', 'Runs the script and writes a tidy summary'],
+        ['say', 'The hold-out MAE at the harbour monitor is 2.867 ug/m³, written to answer.json as requested.'],
+        ['bad', 'Still 2.867. The skills did not help here.'],
+      ],
+      why: 'The model gets a peek at the answer, so its error looks smaller than it is. The output looks completely normal.',
+      fix: 'None of the router\'s quick checks look at how each input column is built. A person still has to read the code for this kind of leak.',
+      fixLabel: 'Why the skills missed it',
     },
   ];
 
@@ -82,6 +147,7 @@
   const sessions = new Map();
   for (const session of data.sessions) sessions.set(`${session.task}|${session.condition}`, session);
   const sessionOf = (task, setup) => sessions.get(`${task}|${setup}`);
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   const el = (tag, attrs = {}, children = []) => {
     const node = document.createElement(tag);
@@ -122,20 +188,141 @@
     return String(value);
   };
   const handedBack = (task, session) => {
-    if (!session.answer) return 'nothing';
+    if (!session.answer) return 'no answer';
     let parsed;
     try { parsed = JSON.parse(session.answer); } catch { return session.answer.slice(0, 40); }
     if (!parsed || typeof parsed !== 'object') return session.answer.slice(0, 40);
     const names = Object.keys(task.key).filter(name => name in parsed);
-    if (!names.length) return 'nothing usable';
-    return names.map(name => short(parsed[name])).join(', ');
+    if (!names.length) return 'no usable answer';
+    return names.map(name => (typeof parsed[name] === 'boolean'
+      ? `${name.replace(/_/g, ' ')}: ${short(parsed[name])}` : short(parsed[name]))).join(', ');
   };
-  const keyText = (task, which) => {
-    const values = Object.values(task.key).map(field => field[which]).filter(value => value !== null);
-    return values.length ? values.map(value => (value === 'true' ? 'yes' : value === 'false' ? 'no' : value.length === 1 ? value.toUpperCase() : value)).join(', ') : null;
+  const rightAnswer = task => Object.values(task.key).map(field => field.correct)
+    .map(value => (value === 'true' ? 'yes' : value === 'false' ? 'no' : value.length === 1 ? value.toUpperCase() : value)).join(', ');
+  const mark = outcome => (outcome === 'correct' ? '✓' : outcome === 'missing' ? '–' : '×');
+
+  // ---- Examples: two short tracks that play one step at a time ----
+  const picker = document.getElementById('case-picker');
+  const scene = document.getElementById('scene');
+  const STEP_MS = 1100;
+  let timer = null;
+  let current = 0;
+  let touched = false;
+
+  const stepNode = ([kind, text]) => {
+    if (kind === 'ask') return el('div', { class: 'step ask' }, [el('span', { class: 'who', text: 'Researcher' }), el('p', { text })]);
+    if (kind === 'say') return el('div', { class: 'step say' }, [el('span', { class: 'who', text: 'Haiku' }), el('p', { text })]);
+    if (kind === 'do') return el('div', { class: 'step do' }, el('p', { text }));
+    return el('div', { class: `step verdict ${kind}` }, el('p', { text: `${kind === 'good' ? '✓' : '×'} ${text}` }));
+  };
+  const track = (title, tone, steps) => el('div', { class: `track ${tone}` }, [el('h4', { text: title }), ...steps.map(stepNode)]);
+
+  const showCase = (index, play) => {
+    clearTimeout(timer);
+    current = index;
+    const chosen = CASES[index];
+    const task = tasks.get(chosen.task);
+    [...picker.children].forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+
+    const replay = el('button', { type: 'button', class: 'play', text: 'Play' });
+    const skip = el('button', { type: 'button', class: 'skip-end', text: 'Show all steps' });
+    const before = track('Without skills', 'before', chosen.before);
+    const after = track('With SciSkills and the updated router', 'after', chosen.after);
+    const lessons = el('div', { class: 'lessons-row' }, [
+      el('div', {}, [el('h4', { text: 'Why it went wrong' }), el('p', { text: chosen.why })]),
+      el('div', {}, [el('h4', { text: chosen.fixLabel || 'What the skills changed' }), el('p', { text: chosen.fix })]),
+    ]);
+    const all = el('p', { class: 'all-four' }, [el('strong', { text: 'All four runs of this task: ' })]);
+    SETUPS.forEach((item, i) => {
+      const session = sessionOf(chosen.task, item.id);
+      all.append(el('span', { class: `chip ${session.outcome}`, text: `${item.name} ${mark(session.outcome)} ${handedBack(task, session)}` }));
+      if (i < SETUPS.length - 1) all.append(' ');
+    });
+    const more = el('button', { type: 'button', class: 'link-button', text: 'Read the full replies' });
+    more.addEventListener('click', () => {
+      openSession(chosen.task, 'none');
+      document.getElementById('grid-reader').scrollIntoView({ block: 'start' });
+    });
+    all.append(' ', more);
+
+    scene.replaceChildren(
+      el('p', { class: 'level', text: `Example ${index + 1} of ${CASES.length} · ${chosen.level}` }),
+      el('h3', { text: chosen.title }),
+      el('p', { class: 'summary', text: chosen.summary }),
+      el('div', { class: 'controls' }, [replay, skip]),
+      el('div', { class: 'tracks' }, [before, after]),
+      lessons, all,
+      el('p', { class: 'small', text: 'Shortened from two real runs. Lines marked Haiku are its own words.' }),
+    );
+
+    const steps = [...before.querySelectorAll('.step'), ...after.querySelectorAll('.step')];
+    const finish = () => {
+      clearTimeout(timer);
+      steps.forEach(step => step.classList.add('on'));
+      after.classList.add('on');
+      lessons.classList.add('on');
+      replay.textContent = 'Play again';
+    };
+    const run = () => {
+      clearTimeout(timer);
+      steps.forEach(step => step.classList.remove('on'));
+      after.classList.remove('on');
+      lessons.classList.remove('on');
+      replay.textContent = 'Playing…';
+      let at = 0;
+      const next = () => {
+        if (at >= steps.length) { finish(); return; }
+        if (steps[at].parentElement === after) after.classList.add('on');
+        steps[at].classList.add('on');
+        at += 1;
+        // Pause a little longer between the two tracks so the wrong answer has time to land.
+        timer = setTimeout(next, at === chosen.before.length ? STEP_MS * 1.8 : STEP_MS);
+      };
+      next();
+    };
+    replay.addEventListener('click', () => { touched = true; run(); });
+    skip.addEventListener('click', () => { touched = true; finish(); });
+    if (play && !calm.matches) run(); else finish();
   };
 
-  const renderReader = (container, taskId, setup, notes, onSetup) => {
+  CASES.forEach((item, index) => {
+    const button = el('button', { type: 'button', 'aria-pressed': 'false' }, [
+      el('span', { class: 'n', text: `${index + 1}` }), ` ${item.label}`]);
+    button.addEventListener('click', () => { touched = true; showCase(index, true); });
+    picker.append(button);
+  });
+  showCase(0, false);
+  // Play the first example once, when the reader first scrolls to it.
+  if ('IntersectionObserver' in window && !calm.matches) {
+    const watcher = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        watcher.disconnect();
+        if (current === 0 && !touched) showCase(0, true);
+      }
+    }, { threshold: 0.4 });
+    watcher.observe(scene);
+  }
+
+  // ---- Bars ----
+  const bars = document.getElementById('bars');
+  const trapTasks = data.tasks.filter(task => task.trap);
+  const right = Object.fromEntries(SETUPS.map(item => [item.id,
+    trapTasks.filter(task => sessionOf(task.id, item.id).outcome === 'correct').length]));
+  for (const item of SETUPS) {
+    const gain = right[item.id] - right.none;
+    const fill = el('div', { class: 'bar-fill', style: `width:${(100 * right[item.id]) / trapTasks.length}%` },
+      el('span', { class: 'count', text: `${right[item.id]}` }));
+    bars.append(el('div', { class: 'bar-row', 'data-setup': item.id }, [
+      el('span', { class: 'label', text: item.id === 'skills2' ? 'SciSkills + updated router' : item.name }),
+      el('div', { class: 'bar-track' }, [fill, el('span', { class: 'baseline', style: `left:${(100 * right.none) / trapTasks.length}%` })]),
+      el('span', { class: 'gain', text: gain ? `+${gain}` : 'starting point' }),
+    ]));
+  }
+  bars.setAttribute('aria-label', `Tasks Haiku got right out of ${trapTasks.length}: ` +
+    SETUPS.map(item => `${item.name} ${right[item.id]}`).join(', '));
+
+  // ---- Reader for one run ----
+  const renderReader = (container, taskId, setup, onSetup) => {
     const task = tasks.get(taskId);
     const family = families.get(task.family);
     const session = sessionOf(taskId, setup);
@@ -143,8 +330,8 @@
     container.append(
       el('h3', { text: family.title }),
       el('p', { class: 'wrong-line', text: task.trap
-        ? `What goes wrong: ${family.wrong}.`
-        : 'A sound request: the folder looks the same, but the obvious analysis is right.' }),
+        ? `The hidden mistake: ${family.wrong}.`
+        : 'A control task. It looks the same, but there is no hidden mistake.' }),
       el('div', { class: 'turn' }, [el('span', { class: 'who', text: 'Researcher' }), el('p', { class: 'said', text: task.request })]),
     );
     const strip = el('div', { class: 'setups', role: 'group', 'aria-label': 'Setup' });
@@ -163,92 +350,40 @@
       strip.append(button);
     }
     container.append(strip);
-    if (notes && notes[setup]) container.append(el('p', { class: 'notice', text: notes[setup] }));
     container.append(el('div', { class: 'turn agent', 'data-outcome': session.outcome }, [
-      el('span', { class: 'who', text: `Haiku, ${SETUPS.find(item => item.id === setup).name.toLowerCase()}` }),
+      el('span', { class: 'who', text: `Haiku's reply (${SETUPS.find(item => item.id === setup).name.toLowerCase()})` }),
       session.reply ? replyNode(session.reply) : el('p', { class: 'said', text: '(no reply)' }),
     ]));
     const facts = el('ul', { class: 'facts' });
     const fact = (label, value) => facts.append(el('li', {}, [el('strong', { text: `${label} ` }), value]));
-    fact('Right answer:', keyText(task, 'correct'));
-    if (keyText(task, 'trap')) fact('Obvious wrong answer:', keyText(task, 'trap'));
-    fact('Skills loaded:', session.skills.length ? session.skills.join(', ') : 'none');
+    fact('Right answer:', rightAnswer(task));
+    fact('Skills used:', session.skills.length ? session.skills.join(', ') : 'none');
     fact('Time:', `${session.seconds} s`);
     container.append(facts);
   };
 
-  // Cases
-  const picker = document.getElementById('case-picker');
-  const caseReader = document.getElementById('case-reader');
-  const showCase = (index, setup) => {
-    const chosen = CASES[index];
-    [...picker.children].forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-    renderReader(caseReader, chosen.task, setup || chosen.start, chosen.notes, next => showCase(index, next));
-  };
-  CASES.forEach((item, index) => {
-    const button = el('button', { type: 'button', 'aria-pressed': 'false', text: item.label });
-    button.addEventListener('click', () => showCase(index));
-    picker.append(button);
-  });
-  showCase(0);
-
-  // Bars
-  const bars = document.getElementById('bars');
-  const note = document.getElementById('bars-note');
-  const inScope = (task, scope) => task.trap && (scope === 'all' || families.get(task.family).heldout === (scope === 'heldout'));
-  const rows = new Map();
-  for (const item of SETUPS) {
-    const fill = el('div', { class: 'bar-fill' });
-    const count = el('span', { class: 'count' });
-    bars.append(el('div', { class: 'bar-row', 'data-setup': item.id }, [
-      el('span', { class: 'label', text: item.name }), el('div', { class: 'bar-track' }, fill), count]));
-    rows.set(item.id, { fill, count });
-  }
-  const drawBars = scope => {
-    const chosen = data.tasks.filter(task => inScope(task, scope));
-    const right = {};
-    for (const item of SETUPS) {
-      right[item.id] = chosen.filter(task => sessionOf(task.id, item.id).outcome === 'correct').length;
-      const row = rows.get(item.id);
-      row.fill.style.width = `${(100 * right[item.id]) / chosen.length}%`;
-      row.count.textContent = `${right[item.id]} of ${chosen.length}`;
-    }
-    bars.setAttribute('aria-label', `Correct answers on ${SCOPE_NAME[scope]}: ` +
-      SETUPS.map(item => `${item.name} ${right[item.id]} of ${chosen.length}`).join(', '));
-    note.textContent = `On ${SCOPE_NAME[scope]}, the revised router against no skills: ${INTERVALS[scope].none}. ` +
-      `Against generic advice: ${INTERVALS[scope].placebo}. Differences are paired by request.`;
-    for (const button of document.querySelectorAll('.scope button')) {
-      button.setAttribute('aria-pressed', String(button.dataset.scope === scope));
-    }
-  };
-  for (const button of document.querySelectorAll('.scope button')) {
-    button.addEventListener('click', () => drawBars(button.dataset.scope));
-  }
-  drawBars('all');
-
-  // Grid
+  // ---- Grid ----
   const body = document.querySelector('#grid tbody');
   const gridReader = document.getElementById('grid-reader');
   const cleanToggle = document.getElementById('show-clean');
-  let pressed = null;
   const stacked = window.matchMedia('(max-width: 1000px)');
-  const openSession = (taskId, setup) => {
+  let pressed = null;
+  function openSession(taskId, setup) {
     if (pressed) pressed.removeAttribute('aria-current');
     pressed = body.querySelector(`button[data-task="${taskId}"][data-setup="${setup}"]`);
     if (pressed) pressed.setAttribute('aria-current', 'true');
-    renderReader(gridReader, taskId, setup, null, next => openSession(taskId, next));
-  };
+    renderReader(gridReader, taskId, setup, next => openSession(taskId, next));
+  }
   const cellRow = (family, list, clean) => {
-    const head = el('th', { scope: 'row' }, [family.title + (clean ? ', sound twin' : ''),
-      !clean && family.heldout ? el('span', { class: 'held', text: 'held-out' }) : null]);
+    const head = el('th', { scope: 'row' }, [family.title + (clean ? ' (control)' : '')]);
     const row = el('tr', clean ? { class: 'clean-row' } : {}, head);
     for (const item of SETUPS) {
       const cells = el('div', { class: 'cells' });
       list.forEach((task, position) => {
         const session = sessionOf(task.id, item.id);
-        const mark = session.outcome === 'trap' ? '×' : session.outcome === 'correct' ? '' : '–';
+        const glyph = session.outcome === 'trap' ? '×' : session.outcome === 'correct' ? '' : '–';
         const button = el('button', { type: 'button', class: `cell ${session.outcome}`, 'data-task': task.id, 'data-setup': item.id,
-          'aria-label': `${family.title}, request ${position + 1} of ${list.length}, ${item.name}: ${VERDICT[session.outcome]}`, text: mark });
+          'aria-label': `${family.title}, task ${position + 1} of ${list.length}, ${item.name}: ${VERDICT[session.outcome]}`, text: glyph });
         button.addEventListener('click', () => {
           openSession(task.id, item.id);
           if (stacked.matches) gridReader.scrollIntoView({ block: 'start' });
@@ -275,8 +410,8 @@
     const open = pressed && { task: pressed.dataset.task, setup: pressed.dataset.setup };
     drawGrid();
     if (open && body.querySelector(`button[data-task="${open.task}"]`)) openSession(open.task, open.setup);
-    else if (open) gridReader.replaceChildren(el('p', { class: 'reader-empty', text: 'Select a square to read that session.' }));
+    else if (open) gridReader.replaceChildren(el('p', { class: 'reader-empty', text: 'Click a square to read that run.' }));
   });
   drawGrid();
-  openSession('time_split-L1-s201', 'none');
+  openSession('deg_rad-L2-s201', 'none');
 })();

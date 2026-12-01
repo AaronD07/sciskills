@@ -80,8 +80,12 @@ class BuildTest(unittest.TestCase):
         self.assertEqual((len(families_all_wrong), in_those), (4, 10))
         self.assertEqual(set(sound_right.values()), {31})
         self.assertEqual((medians, regressions), ({"none": 19, "skills2": 42}, 1))
-        for phrase in ("in 36 of 64 sessions", "in 16 of 64 sessions", "In four families every request, ten in all",
-                       "every setup scored 31 of 32", "19 seconds with nothing installed and 42", "One request that"):
+        right = {condition: sum(rows[condition]["outcome"] == "correct" for rows in trap_rows.values())
+                 for condition in site.CONDITIONS}
+        self.assertEqual(right["skills2"] - right["placebo"], 10)
+        for phrase in ("In 36 of 64 tasks", "skipped it in 16 of 64 tasks", "all ten tasks were wrong every time",
+                       "from 26 right to 37", "went from 38 to 47", "19 seconds without skills and 42",
+                       "One task that Haiku got right on its own", "from 11 right to 25"):
             self.assertIn(phrase, page)
 
     def test_the_file_on_disk_is_current(self) -> None:

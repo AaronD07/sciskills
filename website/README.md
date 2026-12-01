@@ -37,4 +37,4 @@ python3 scripts/build_site_results.py           # rebuild website/results-data.j
 python3 scripts/build_site_results.py --check   # confirm it matches the stored results
 ```
 
-The build stops if the counts stop matching the published table. The five cases at the top of the page and their one-line notes are written by hand in `results.js`; the replies shown are the agent's own text. The counts quoted in the page's prose are fixed text, so recheck them if the data changes.
+The build stops if the counts stop matching the published table. The six examples at the top of the page are written by hand in `results.js`. Each is shortened from two real runs of one task; lines shown as Haiku's are quoted from its replies. The counts quoted in the page's prose are fixed text, so recheck them if the data changes.
