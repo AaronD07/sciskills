@@ -389,7 +389,6 @@
       el('h3', { text: chosen.title }),
       el('p', { class: 'summary', text: chosen.summary }),
       usedCheck,
-      el('div', { class: 'controls' }, [playButton, stepButton, allButton, counter]),
       detailButton,
       el('div', { class: 'tracks' }, [before, after]),
       ...(chosen.figure ? [FIGURES[chosen.figure]()] : []),
@@ -471,7 +470,7 @@
     detailButton.addEventListener('click', () => { touched = true; setDetailed(!detailed); });
     folds.forEach(fold => fold.querySelector('.fold-toggle').addEventListener('click', () => { touched = true; setDetailed(!detailed); }));
     setDetailed(detailed);
-    if (play && !calm.matches) run(); else finish();
+    finish();  // examples open fully shown; no playback
   };
 
   CASES.forEach((item, index) => {
@@ -481,16 +480,6 @@
     picker.append(button);
   });
   showCase(0, false);
-  // Play the first example once, when the reader first scrolls to it.
-  if ('IntersectionObserver' in window && !calm.matches) {
-    const watcher = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        watcher.disconnect();
-        if (current === 0 && !touched) showCase(0, true);
-      }
-    }, { threshold: 0.3 });
-    watcher.observe(scene);
-  }
 
   // ---- Bars ----
   const bars = document.getElementById('bars');

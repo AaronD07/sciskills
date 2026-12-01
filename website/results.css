@@ -385,3 +385,9 @@ button.cell[aria-current="true"] { outline: 3px solid var(--ink); outline-offset
   .step.on, .fold-toggle.on, .lessons-row.on { animation: step-in 320ms ease-out; }
 }
 @keyframes step-in { from { opacity: 0; transform: translateY(6px); } }
+
+/* Examples open fully shown: no step-by-step fade or slide. */
+#scene .step, #scene .fold-toggle, #scene .lessons-row, #scene .track.after {
+  transition: none;
+  animation: none;
+}
