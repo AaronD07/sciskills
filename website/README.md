@@ -16,13 +16,13 @@ python3 -m http.server 8000 --directory website
 
 Open http://localhost:8000. This is not a prerequisite for visitors. You can also serve the folder with another static host.
 
-Notebook and skill links point to `AaronD07/sciskills` on GitHub. The activities use notebooks and bundled data from the repository. The visualization setup copies its notebook and CSV into a separate practice project, then installs the relevant SciSkills packs there. The classification question is checked in the browser; answers are not stored or sent anywhere. Command copying uses the Clipboard API with a text-selection fallback.
+Notebook and skill links point to `AaronD07/sciskills` on GitHub. The activities use notebooks and bundled data from the repository. The visualization setup copies the notebook, the analyst's script (`weather_prep.py`) and `data/` into a separate practice project, then installs the `core`, `numerics`, `data-stats`, `review` and `understanding` packs there. It never copies `notebooks/instructor/`, which holds the answer key. The classification question is checked in the browser; answers are not stored or sent anywhere. Command copying uses the Clipboard API with a text-selection fallback.
 
-The visualization page pairs with `notebooks/weather_visualization.ipynb`. Update the intro's skill count if the library changes.
+The visualization page pairs with `notebooks/weather_visualization.ipynb`. When the activity changes, keep the page's setup commands, pack list and starter prompt in step with the notebook. `tests/test_weather_activity.py` checks the notebook and data, not the page. The "Show answer" text quotes figures from the data (elevations, the 12 °C gap), so recheck them if the data is regenerated. Update the intro's skill count if the library changes.
 
 ## Notebook figures
 
-The ML page and its browser demo show results from the classification notebook’s reference run. The weather page pairs the original plot with corrected temperatures from the bundled simulated data.
+The ML page and its browser demo show results from the classification notebook’s reference run. The weather page pairs the analyst’s plot with the checked one. `python3 notebooks/instructor/make_site_figures.py` regenerates both in the site palette (needs matplotlib).
 
 ## Results page
 
