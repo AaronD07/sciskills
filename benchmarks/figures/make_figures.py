@@ -68,8 +68,8 @@ def save(fig, name, note):
 
 
 # 1. Lean fake proofs (benchmarks/lean_proofs/RESULTS.md, round 5, Claude Haiku 4.5)
-lean = [("Edited statement\n(should reject)", {"Without skills": (0, 8), "With SciSkills": (5, 6)}),
-        ("Shadowed definition\n(should reject)", {"Without skills": (1, 9), "With SciSkills": (8, 8)})]
+lean = [("Edited statement", {"Without skills": (0, 8), "With SciSkills": (5, 6)}),
+        ("Shadowed definition", {"Without skills": (1, 9), "With SciSkills": (8, 8)})]
 fig, ax = plt.subplots(figsize=(5.6, 3.5), constrained_layout=True)
 grouped(ax, lean, ["Without skills", "With SciSkills"], "Fake proofs caught")
 ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, fontsize=10)
